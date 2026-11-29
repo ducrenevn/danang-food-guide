@@ -21,6 +21,7 @@ function mapPosition(p){
   return DEMO_PINS[p.id]?{latlng:DEMO_PINS[p.id],approx:true}:null;
 }
 function resetMap(){
+  disposeBasemap();
   if(liveMap){liveMap.remove();liveMap=null}
   markerGroup=null;markerRefs.clear();mapBuilt=false;tileFailed=false;
   closeCompact();$('map').replaceChildren();
@@ -38,7 +39,7 @@ function buildMap(){
   canvas.id='street-map';canvas.setAttribute('aria-label','Interactive street map of Da Nang');
   const tools=el('div','map-tools'),status=el('p','map-status','Loading street map…');
   status.id='map-status';status.setAttribute('role','status');
-  tools.append(status,button('Reset map','secondary',()=>fitPins()));frame.append(canvas,tools);
+  tools.append(status,button('Reset map','secondary',()=>fitPins()));frame.append(canvas,tools,basemapControls());
   const list=el('details','map-list');list.open=window.innerWidth>=950;
   const summary=el('summary','','Places in this area');summary.id='map-list-summary';
   const rows=el('div');rows.id='map-rows';list.append(summary,rows);wrap.append(frame,list);v.append(wrap);
@@ -49,13 +50,9 @@ function buildMap(){
   }
   try{
     liveMap=L.map(canvas,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:10,maxZoom:19}).setView(MAP_DEFAULT,14);
-    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    });
-    tiles.on('tileerror',()=>{tileFailed=true;updateMapStatus();list.open=true});
-    tiles.on('load',()=>updateMapStatus());tiles.addTo(liveMap);
     markerGroup=L.layerGroup().addTo(liveMap);
     refreshPlaces();fitPins();
+    changeBasemap(preferredBasemap());
   }catch(e){
     if(liveMap)liveMap.remove();liveMap=null;markerGroup=null;
     canvas.replaceChildren(empty('Street map unavailable. Use the place list and directions.'));
@@ -74,6 +71,7 @@ function updateMapStatus(){
   const n=mapList().filter(mapPosition).length;
   $('map-status').textContent=!liveMap?'Street map unavailable · '+mapList().length+' places':
     tileFailed?'Some tiles unavailable · list and directions still work':n+' map pins · '+mapList().length+' places';
+  renderBasemapStatus();
 }
 function refreshPlaces(){
   const rows=$('map-rows');if(!rows)return;

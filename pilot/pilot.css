@@ -40,3 +40,12 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
 .compact .actions .secondary,.compact .actions .primary { flex:1; white-space:nowrap; }
 @media(min-width:950px){.map-canvas{height:66dvh}.map-list{margin-top:0}.map-list summary{padding-top:0}}
 @media(max-width:350px){.compact .compact-thumb{display:none}.compact .actions .primary,.compact .actions .secondary{padding:8px;font-size:13px}}
+
+/* Basemap comparison is a small pilot control, not permanent navigation. */
+.basemap-tools { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin:2px 0 8px; }
+.basemap-tools label { font-size:12px; font-weight:700; color:var(--muted); }
+.basemap-tools select { border:1px solid var(--line); border-radius:8px; background:var(--card); padding:6px 10px; min-height:44px; font-size:13px; }
+.basemap-status { flex:1 1 120px; font-size:11px; color:var(--muted); margin:0; }
+.map-canvas .leaflet-maplibre-gl-layer { filter:none; }
+.map-canvas .leaflet-tile-pane:has(.leaflet-maplibre-gl-layer) { filter:none; }
+.map-canvas .maplibregl-ctrl-attrib { font-size:10px; }
