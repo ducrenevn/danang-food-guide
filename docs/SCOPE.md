@@ -1,0 +1,5 @@
+# Scope and decisions
+Visitor base: Awaken Danang Hotel; exact hotel pin to be verified before inclusion. English first, preserve Vietnamese names and accents. Explore dishes first, locations second, optional itineraries; not a fixed schedule.
+Content backlog (not curated): phở, bánh xèo/nem lụi, cao lầu, bún chả Hà Nội, bánh mì, bò né, mì Quảng, bún chả cá, bún bò Huế, bánh tráng cuốn thịt heo, cơm gà, bánh bèo/nậm/bột lọc, bánh cuốn, bò kho, cơm tấm, bún thịt nướng, bánh canh, bún riêu, market snacks, seafood, chè, kem bơ, coffee and other drinks. Korean BBQ, Chinese/Cantonese dim sum, Japanese izakaya and other Asian dining; massage/wellness.
+Future: map with filters and verified coordinates, Google Maps directions, delivery links (GrabFood/ShopeeFood), favourites, food passport, meal and area filters, optional Hội An, offline export. No geolocation without explicit user interaction. No backend or account requirements.
+Do not publish, populate bulk listings, collect visitor personal data, or add dependencies until review. Provisional styling is not final visual direction.

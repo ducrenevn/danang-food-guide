@@ -1,0 +1,4 @@
+# Independent review — Claude
+Review branch feat/guide-foundation against main. Do not merge or deploy. Return PASS / PASS WITH CONDITIONS / FAIL with severity, evidence, file/line and targeted fixes. Distinguish observed defects from proposed future work.
+Check: scope restraint; static GitHub Pages relative paths; mobile layout at 320/390/768px and desktop; keyboard and screen-reader basics; accent-insensitive search (including đ); category filter, empty states, HTTP failure; data contract and many-to-many integrity; safe DOM rendering; provenance, image rights, privacy and map/delivery feasibility; offline HTML trade-offs. Run python scripts/validate.py and browser smoke tests if available.
+Expected omissions: live map, real restaurants, delivery URLs, images, favourites, offline build, final styling. No restaurant research or bulk content during review. Recommend smallest next implementation steps. Owner approves corrections and publication separately.

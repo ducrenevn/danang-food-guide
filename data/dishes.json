@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bo-ne",
+    "name": "Bò né",
+    "englishName": "Sizzling beef breakfast",
+    "description": "Beef and egg served on a hot plate, often with pâté and baguette.",
+    "category": "Vietnamese breakfast",
+    "mealTimes": [
+      "breakfast",
+      "brunch"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "mi-quang",
+    "name": "Mì Quảng",
+    "englishName": "Quảng-style noodles",
+    "description": "Rice noodles with concentrated broth and assorted toppings.",
+    "category": "Central Vietnamese",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "kem-bo",
+    "name": "Kem bơ",
+    "englishName": "Avocado ice cream",
+    "description": "Avocado served with ice cream.",
+    "category": "Dessert",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "draft"
+  }
+]
