@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Taste Da Nang · Design pilot</title><link rel="stylesheet" href="./pilot.css"><script defer src="./pilot.js"></script></head>
+<body>
+<header class="top"><a href="#discover" class="brand">taste<span>.</span><small>ĐÀ NẴNG</small></a><span class="pilot-label">DESIGN PILOT</span><button id="theme" class="icon-button" aria-label="Switch colour theme" title="Switch colour theme">◐</button></header>
+<main id="main"><section id="discover" class="view"></section><section id="map" class="view" hidden></section><section id="library" class="view" hidden></section><section id="saved" class="view" hidden></section><p id="load-error" role="alert" hidden>Unable to load the pilot. <button id="retry">Retry</button></p></main>
+<nav class="bottom" aria-label="Main navigation"><button data-view="discover" aria-current="page"><span>◈</span>Discover</button><button data-view="map"><span>⌖</span>Map</button><button data-view="library"><span>▤</span>Library</button><button data-view="saved"><span>♡</span>Saved</button></nav>
+<aside id="compact" class="compact" hidden aria-label="Selected place preview"></aside>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><button id="collapse" hidden>↓ Collapse</button><button id="close" class="icon-button" aria-label="Close details">×</button></div><div id="detail-body" class="detail-body"></div></dialog>
+<noscript>This interactive pilot requires JavaScript.</noscript>
+</body></html>
