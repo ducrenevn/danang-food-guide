@@ -1,9 +1,9 @@
-# Data contract v0.1 (proposal)
-JSON arrays; stable ASCII slug IDs unique per entity type; UTF-8 Vietnamese display names. Null or omitted means unknown, never invented values.
-- dishes: id, name, englishName, description, category, mealTimes[], status; future image metadata and dietary notes.
-- places: id, name, category, description, area, address, coordinates {lat,lng}, navigationUrl, deliveryLinks {grabFood,shopeeFood}, priceVnd {min,max,unit}, openingHours, recommendationType (personal/researched/convenient/explore), status, sources[], verifiedAt.
-- experiences: same location/provenance fields as places; category such as massage; price unit and duration where known.
-- dish-places: dishId, placeId, orderNote, priceVnd, sources[], verifiedAt; many-to-many, no duplicate pairs.
-- source: url, checkedAt (ISO date), note. Image: path, creator, sourceUrl, license, attribution, alt.
-- status: draft/verified/retired. Only verified listings eligible for eventual public visitor view; prototype explicitly shows draft dishes.
-Separate static content from local visitor state. Don't infer delivery availability, opening hours, prices or dietary safety. Validate URL scheme and coordinates before rendering map links. No exact hotel coordinates until checked.
+# Data contract v0.2
+Canonical enums: data/taxonomy.json. UTF-8 NFC; ASCII slug IDs unique within each entity array. Null/omitted means unknown. Never invent values.
+- dishes: required id,name,englishName,description,type,region,mealTimes[],status. Optional sources[],verifiedAt,image.
+- places: required id,name,kind,description,area,status,recommendationType; cuisine required for food, experienceType required for experience. Optional nameLang (vi/en/ko/ja/zh/th), address, coordinates {lat,lng}, googlePlaceId, delivery [{platform,url,checkedAt}], deliverySearchName, priceVnd {min,max,unit}, openingHours (free-text note), sources[],verifiedAt,image. Verified places require address, but coordinates may remain unknown. Coordinates must be within broad review bounds (15.5–16.4 N, 107.7–109.0 E); not a substitute for checking the pin.
+- dish-places: dishId,placeId, optional orderNote, priceVnd, sources[],verifiedAt. Only food places can be linked. Unique pairs. Links require provenance/date before visitor display; render only if both endpoints verified. Actual join rendering is deferred.
+- source: HTTPS url, checkedAt (YYYY-MM-DD), optional note. Source hosts intentionally unrestricted because primary sources vary; no automatic opening. Delivery hosts restricted by platform taxonomy.
+- image: relative path under images/, creator, sourceUrl (HTTPS if external; optional for original), license, attribution, alt. Verify file exists; licensing and EXIF require manual review.
+- status: draft/verified/retired. Verified entries need at least one source and verifiedAt. Normal view shows verified only; preview query ?preview=1 includes drafts, clearly labelled. Public git and static JSON remain public regardless of filters.
+Generate Maps search/directions from address or coordinates and optionally googlePlaceId; use api=1 and correct matching parameters. No free-text override for now. Delivery URLs must be explicitly checked; merchant links and app handoff are not guaranteed. No scraping or bulk extraction of Google coordinates. Prefer original pins or appropriately licensed OSM data.

@@ -1,25 +1,210 @@
+"""Dependency-free validation; run from any directory."""
 import json
+import math
+import re
+import sys
+import unicodedata
+from datetime import date
 from pathlib import Path
-root = Path(__file__).resolve().parents[1] / "data"
-def read(name):
-    rows = json.loads((root / (name + ".json")).read_text(encoding="utf-8"))
-    assert isinstance(rows, list), name
-    return rows
-ids = {}
-for name in ("dishes", "places", "experiences"):
-    rows = read(name)
-    seen = set()
-    for row in rows:
-        for key in ("id", "name", "category", "status"):
-            assert isinstance(row.get(key), str) and row[key].strip(), (name, key)
-        assert row["id"] not in seen, row["id"]
-        assert row["status"] in ("draft", "verified", "retired"), row
-        seen.add(row["id"])
-    ids[name] = seen
-pairs = set()
-for row in read("dish-places"):
-    pair = (row["dishId"], row["placeId"])
-    assert pair[0] in ids["dishes"] and pair[1] in ids["places"], pair
-    assert pair not in pairs, pair
-    pairs.add(pair)
-print("Basic data integrity checks passed")
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
+
+
+def validate(root=ROOT):
+    errors = []
+
+    def check(ok, where, message):
+        if not ok:
+            errors.append(f"{where}: {message}")
+        return ok
+
+    def read(name, expected):
+        try:
+            value = json.loads((root / "data" / (name + ".json")).read_text(encoding="utf-8"))
+            if check(isinstance(value, expected), name, "wrong JSON shape"):
+                return value
+        except (OSError, ValueError) as exc:
+            errors.append(f"{name}: {exc}")
+        return expected()
+
+    def string(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def day(value):
+        if not isinstance(value, str) or not DATE.fullmatch(value):
+            return False
+        try:
+            date.fromisoformat(value)
+            return True
+        except ValueError:
+            return False
+
+    def https(value, hosts=None):
+        if not string(value) or any(c.isspace() for c in value):
+            return False
+        try:
+            u = urlsplit(value)
+            return (u.scheme == "https" and bool(u.hostname) and not u.username
+                    and not u.password and u.port in (None, 443)
+                    and (hosts is None or u.hostname in hosts))
+        except ValueError:
+            return False
+
+    def nfc(value, where):
+        if isinstance(value, str):
+            check(unicodedata.is_normalized("NFC", value), where, "text must be NFC")
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                nfc(item, f"{where}[{i}]")
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                nfc(key, where)
+                nfc(item, f"{where}.{key}")
+
+    taxonomy = read("taxonomy", dict)
+    keys = ("dishTypes", "regions", "mealTimes", "placeKinds", "cuisines", "areas",
+            "experienceTypes", "recommendationTypes", "statuses")
+    enums = {}
+    for key in keys:
+        values = taxonomy.get(key)
+        valid = isinstance(values, list) and bool(values) and all(
+            isinstance(v, str) and SLUG.fullmatch(v) for v in values)
+        check(valid and len(set(values)) == len(values), "taxonomy." + key, "invalid or duplicate enum")
+        enums[key] = set(values) if valid else set()
+    check(enums["statuses"] == {"draft", "verified", "retired"}, "taxonomy", "invalid statuses")
+    check(enums["placeKinds"] == {"food", "experience"}, "taxonomy", "invalid place kinds")
+    delivery_hosts = taxonomy.get("deliveryHosts")
+    if not check(isinstance(delivery_hosts, dict), "taxonomy", "deliveryHosts must be object"):
+        delivery_hosts = {}
+    for platform, hosts in delivery_hosts.items():
+        check(bool(SLUG.fullmatch(platform)) and isinstance(hosts, list) and bool(hosts)
+              and all(isinstance(h, str) and re.fullmatch(r"[a-z0-9.-]+", h) for h in hosts),
+              "taxonomy.deliveryHosts", "invalid platform or hosts")
+
+    def enum(row, key, values, where):
+        value = row.get(key)
+        check(isinstance(value, str) and value in enums[values], where + "." + key, "unknown enum")
+
+    def sources(row, where, required=False):
+        items = row.get("sources", [])
+        if not check(isinstance(items, list) and (not required or bool(items)), where, "invalid/missing sources"):
+            return
+        for item in items:
+            check(isinstance(item, dict) and https(item.get("url")) and day(item.get("checkedAt")),
+                  where, "source needs HTTPS URL and ISO date")
+        if required or "verifiedAt" in row:
+            check(day(row.get("verifiedAt")), where, "invalid/missing verifiedAt")
+
+    def price(row, where):
+        if "priceVnd" not in row:
+            return
+        p = row["priceVnd"]
+        check(isinstance(p, dict) and all(type(p.get(k)) is int and p[k] >= 0 for k in ("min", "max"))
+              and p["min"] <= p["max"] and string(p.get("unit")), where, "invalid price range/unit")
+
+    def image(row, where):
+        if "image" not in row:
+            return
+        img = row["image"]
+        if not check(isinstance(img, dict), where, "image must be object"):
+            return
+        for k in ("path", "creator", "license", "attribution", "alt"):
+            check(string(img.get(k)), where + ".image." + k, "required")
+        path = img.get("path")
+        if string(path):
+            target = (root / path).resolve()
+            check(target.is_relative_to((root / "images").resolve()) and target.is_file(),
+                  where, "image path must exist within images/")
+        if "sourceUrl" in img:
+            check(https(img["sourceUrl"]), where, "invalid image source URL")
+
+    indexes = {}
+    for name in ("dishes", "places"):
+        index = {}
+        for i, row in enumerate(read(name, list)):
+            where = f"{name}[{i}]"
+            nfc(row, where)
+            if not check(isinstance(row, dict), where, "must be object"):
+                continue
+            for key in ("id", "name", "description"):
+                check(string(row.get(key)), where + "." + key, "required text")
+            slug = row.get("id")
+            if check(isinstance(slug, str) and bool(SLUG.fullmatch(slug)), where, "invalid slug"):
+                if check(slug not in index, where, "duplicate id"):
+                    index[slug] = row
+            enum(row, "status", "statuses", where)
+            verified = row.get("status") == "verified"
+            sources(row, where, verified)
+            image(row, where)
+            if name == "dishes":
+                check(string(row.get("englishName")), where, "englishName required")
+                enum(row, "type", "dishTypes", where)
+                enum(row, "region", "regions", where)
+                meals = row.get("mealTimes")
+                check(isinstance(meals, list) and bool(meals) and all(
+                    isinstance(m, str) and m in enums["mealTimes"] for m in meals),
+                    where, "invalid mealTimes")
+            else:
+                enum(row, "kind", "placeKinds", where)
+                enum(row, "area", "areas", where)
+                enum(row, "recommendationType", "recommendationTypes", where)
+                if row.get("kind") == "food":
+                    enum(row, "cuisine", "cuisines", where)
+                if row.get("kind") == "experience":
+                    enum(row, "experienceType", "experienceTypes", where)
+                if verified or "address" in row:
+                    check(string(row.get("address")), where, "address required")
+                for k in ("googlePlaceId", "openingHours", "deliverySearchName"):
+                    if k in row:
+                        check(string(row[k]), where + "." + k, "must be nonempty text")
+                if "nameLang" in row:
+                    check(row["nameLang"] in ("vi", "en", "ko", "ja", "zh", "th"), where, "invalid nameLang")
+                if "coordinates" in row:
+                    c = row["coordinates"]
+                    def bound(key, lo, hi):
+                        value = c.get(key)
+                        return type(value) in (int, float) and math.isfinite(value) and lo <= value <= hi
+                    check(isinstance(c, dict) and bound("lat", 15.5, 16.4) and bound("lng", 107.7, 109.0),
+                          where, "coordinates outside review bounds")
+                check("navigationUrl" not in row and "deliveryLinks" not in row, where, "obsolete URL fields")
+                delivery = row.get("delivery", [])
+                if check(isinstance(delivery, list), where, "delivery must be list"):
+                    for d in delivery:
+                        if not check(isinstance(d, dict), where, "invalid delivery entry"):
+                            continue
+                        platform = d.get("platform")
+                        hosts = delivery_hosts.get(platform) if isinstance(platform, str) else None
+                        check(isinstance(hosts, list) and https(d.get("url"), hosts) and day(d.get("checkedAt")),
+                              where, "invalid delivery platform/host/date")
+                price(row, where)
+        indexes[name] = index
+
+    pairs = set()
+    for i, row in enumerate(read("dish-places", list)):
+        where = f"dish-places[{i}]"
+        nfc(row, where)
+        if not check(isinstance(row, dict), where, "must be object"):
+            continue
+        dish, place = row.get("dishId"), row.get("placeId")
+        if not check(isinstance(dish, str) and isinstance(place, str), where, "dishId/placeId required"):
+            continue
+        check(dish in indexes["dishes"], where, "unknown dish")
+        p = indexes["places"].get(place, {})
+        check(p.get("kind") == "food", where, "unknown or non-food place")
+        pair = (dish, place)
+        check(pair not in pairs, where, "duplicate pair")
+        pairs.add(pair)
+        sources(row, where, indexes["dishes"].get(dish, {}).get("status") == "verified" and p.get("status") == "verified")
+        price(row, where)
+    return errors
+
+
+if __name__ == "__main__":
+    errors = validate()
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        sys.exit(1)
+    print("Data integrity checks passed")
