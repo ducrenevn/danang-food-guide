@@ -23,7 +23,7 @@ function mapPosition(p){
 function resetMap(){
   disposeBasemap();
   if(liveMap){try{liveMap.remove()}catch(e){console.warn('Map cleanup failed',e)}liveMap=null}
-  markerGroup=null;markerRefs.clear();mapBuilt=false;tileFailed=false;
+  hotelMarker=null;markerGroup=null;markerRefs.clear();mapBuilt=false;tileFailed=false;
   closeCompact();$('map').replaceChildren();
 }
 function showMap(){
@@ -35,6 +35,7 @@ function buildMap(){
   const v=$('map');
   v.replaceChildren(heading('Explore the map.','Tap a pin to discover a place.'));
   v.append(el('p','notice','Design preview · Dashed pins are approximate test locations. Use Google Maps for directions.'));
+  const hotelBox=el('section','hotel-controls');hotelBox.id='hotel-controls';hotelBox.setAttribute('aria-label','My hotel');v.append(hotelBox);renderHotelControls();
   const filter=el('div');filter.id='map-filter';v.append(filter);
   const wrap=el('div','map-layout'),frame=el('div','map-frame'),canvas=el('div','map-canvas');
   canvas.id='street-map';canvas.setAttribute('aria-label','Interactive street map of Da Nang');
@@ -59,7 +60,7 @@ async function initStreetMap(){
     canvas.replaceChildren();
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     liveMap=L.map(canvas,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:10,maxZoom:19,zoomAnimation:!reduce,fadeAnimation:!reduce,markerZoomAnimation:!reduce}).setView(MAP_DEFAULT,14);
-    markerGroup=L.layerGroup().addTo(liveMap);
+    markerGroup=L.layerGroup().addTo(liveMap);syncHotelMarker();
     refreshPlaces();fitPins();if(S.selected)requestAnimationFrame(()=>keepPinVisible(S.selected));changeBasemap(preferredBasemap());
   }catch(e){
     if($('street-map')!==canvas)return;
@@ -121,7 +122,7 @@ function refreshPlaces(){
 }
 function fitPins(){
   if(!liveMap)return;
-  const points=mapList().map(mapPosition).filter(Boolean).map(p=>p.latlng);
+  const points=mapList().map(mapPosition).filter(Boolean).map(p=>p.latlng);if(hotel)points.push([hotel.lat,hotel.lng]);
   liveMap.invalidateSize({pan:false});
   if(points.length)liveMap.fitBounds(L.latLngBounds(points),{padding:[40,40],maxZoom:15,animate:false});
   else liveMap.setView(MAP_DEFAULT,14,{animate:false});
