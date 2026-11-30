@@ -19,12 +19,14 @@ function el(tag, className, text) {
 
 function updateSummary() {
   if (!state.manifest) return;
-  const picks = state.manifest.dishes.map(d => `${d.id}: ${state.selections[d.id] || d.recommendedId}`);
+  const picks = state.manifest.dishes.map(d => `${d.id}: ${state.selections[d.id] || d.approvedId || d.recommendedId}`);
   summaryEl.textContent = picks.join('  ·  ');
 }
 
 function buildTabs(dishes) {
   const allBtn = document.getElementById('tab-all');
+  const totalCands = dishes.reduce((sum, d) => sum + d.candidates.length, 0);
+  allBtn.textContent = `All ${dishes.length} Dishes (${totalCands})`;
   allBtn.addEventListener('click', () => selectTab('all'));
 
   for (const dish of dishes) {
@@ -116,8 +118,11 @@ function createCandidatePanel(dish, cand) {
   const top = el('div', 'cand-top');
   const idRow = el('div', 'cand-id-row');
   idRow.append(el('code', 'stable-id', cand.id));
-  const badge = el('span', 'rank-badge', `Rank ${cand.rank} · ${cand.badge}`);
-  badge.dataset.rank = String(cand.rank);
+  if (dish.approvedId === cand.id) {
+    idRow.append(el('span', 'approved-badge', 'Owner Approved'));
+  }
+  const badge = el('span', 'rank-badge', cand.rank ? `Rank ${cand.rank} · ${cand.badge}` : cand.badge);
+  badge.dataset.rank = String(cand.rank || '');
   idRow.append(badge);
 
   const label = el('label', 'select-label');
@@ -165,7 +170,7 @@ function createCandidatePanel(dish, cand) {
 function renderGallery(manifest) {
   rootEl.replaceChildren();
   for (const dish of manifest.dishes) {
-    state.selections[dish.id] = dish.recommendedId;
+    state.selections[dish.id] = dish.approvedId || dish.recommendedId;
 
     const section = el('section', 'dish-section');
     section.dataset.dishId = dish.id;

@@ -6,7 +6,7 @@
   "generator": {
     "tool": "Antigravity image-generator subagent (generate_image)",
     "provenance": "Illustrative AI-generated dish study (not real venue photography)",
-    "originalsStoredOutsideRepo": "C:\\Users\\Duc René van Nguyen\\.gemini\\antigravity\\brain\\8af52a32-f869-407c-968f-8500a4e1ed5d\\*.jpg",
+    "originalsStoredOutsideRepo": "Preserved locally outside repository (excluded from git)",
     "optimization": "ffmpeg libwebp, longest edge 1080px, -map_metadata -1 (EXIF/GPS stripped)"
   },
   "dishes": [
@@ -17,6 +17,7 @@
       "mealCue": "Breakfast · Lunch",
       "description": "Wide rice noodles, a little rich broth, herbs, peanuts and crisp rice crackers.",
       "recommendedId": "mi-quang-v1",
+      "approvedId": "mi-quang-v1",
       "candidates": [
         {
           "id": "mi-quang-v1",
@@ -72,6 +73,7 @@
       "mealCue": "Lunch · Dinner",
       "description": "Golden rice-flour pancakes with fillings, fresh herbs, rice paper and dipping sauce.",
       "recommendedId": "banh-xeo-v2",
+      "approvedId": "banh-xeo-v2",
       "candidates": [
         {
           "id": "banh-xeo-v2",
@@ -127,6 +129,7 @@
       "mealCue": "Breakfast · Brunch",
       "description": "Beef, fried egg and often pâté, served on a hot plate with baguette.",
       "recommendedId": "bo-ne-v2",
+      "approvedId": "bo-ne-v1",
       "candidates": [
         {
           "id": "bo-ne-v2",
@@ -182,6 +185,7 @@
       "mealCue": "Breakfast · Snack",
       "description": "Vietnamese coffee with a lightly salted creamy topping.",
       "recommendedId": "ca-phe-muoi-v1",
+      "approvedId": "ca-phe-muoi-v2",
       "candidates": [
         {
           "id": "ca-phe-muoi-v1",
