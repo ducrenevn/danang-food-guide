@@ -1,0 +1,234 @@
+{
+  "generatedAt": "2026-11-30",
+  "baselineBranch": "feat/guide-foundation",
+  "baselineCommit": "f62ea8a",
+  "labBranch": "feat/photography-lab",
+  "generator": {
+    "tool": "Antigravity image-generator subagent (generate_image)",
+    "provenance": "Illustrative AI-generated dish study (not real venue photography)",
+    "originalsStoredOutsideRepo": "C:\\Users\\Duc René van Nguyen\\.gemini\\antigravity\\brain\\8af52a32-f869-407c-968f-8500a4e1ed5d\\*.jpg",
+    "optimization": "ffmpeg libwebp, longest edge 1080px, -map_metadata -1 (EXIF/GPS stripped)"
+  },
+  "dishes": [
+    {
+      "id": "mi-quang",
+      "name": "Mì Quảng",
+      "englishName": "Quảng-style rice noodles",
+      "mealCue": "Breakfast · Lunch",
+      "description": "Wide rice noodles, a little rich broth, herbs, peanuts and crisp rice crackers.",
+      "recommendedId": "mi-quang-v1",
+      "candidates": [
+        {
+          "id": "mi-quang-v1",
+          "rank": 1,
+          "badge": "Recommended",
+          "file": "assets/mi-quang-v1.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 103.2,
+          "quality": 82,
+          "setting": "Weathered stainless steel street-food table, morning side daylight",
+          "framing": "Three-quarter angle with leaning sesame rice cracker and blurred herb basket",
+          "promptSummary": "Central Vietnamese Mì Quảng in rustic ceramic bowl: broad turmeric-tinted rice noodles, shallow amber broth, pork, shrimp, half boiled egg, roasted peanuts, banana blossom, mint, mustard greens, leaning sesame rice cracker, chopsticks on weathered steel table.",
+          "rationale": "Strongest Da Nang street-food character and colour separation against warm ivory cards; rice cracker silhouette and broad noodles stay unmistakable even at 114px list-thumbnail size, with clean margins for 4:3 and 16:10 crops.",
+          "limitations": "None notable; minor background herb basket adds context without clutter."
+        },
+        {
+          "id": "mi-quang-v2",
+          "rank": 2,
+          "badge": "Runner-up",
+          "file": "assets/mi-quang-v2.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 112.7,
+          "quality": 82,
+          "setting": "Dark weathered wooden table, soft natural shade",
+          "framing": "60-degree overhead-angled view with broken rice cracker and chopsticks on ceramic rest",
+          "promptSummary": "Da Nang Mì Quảng in simple ceramic bowl: flat rice noodles, modest shallow broth, braised pork, shrimp, quail egg, crushed peanuts, banana blossom, herbs, broken sesame rice cracker, wooden chopsticks on dark wood table.",
+          "rationale": "Very crisp ingredient readability and authentic quail egg + broken cracker presentation; slightly darker mood than v1 and chopstick ends sit close to the lower-left edge in tight crops.",
+          "limitations": "Chopstick tips near lower-left edge; 3:2 source crops slightly tighter on 1:1 list thumb."
+        },
+        {
+          "id": "mi-quang-v3",
+          "rank": 3,
+          "badge": "Alternative",
+          "file": "assets/mi-quang-v3.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 90.5,
+          "quality": 82,
+          "setting": "Worn pale Formica eatery table, bright natural daylight",
+          "framing": "Tighter three-quarter view with whole blistered black-sesame rice cracker beside bowl",
+          "promptSummary": "Close three-quarter daylight photo of Da Nang Mì Quảng in pale speckled ceramic bowl: broad rice noodles, shallow turmeric-annatto broth, glazed pork, shrimp, peanuts, herbs, blistered sesame rice cracker beside bowl.",
+          "rationale": "Bright, clean daylight and great blistered cracker texture; lacks boiled/quail egg and pale table provides slightly less contrast with the pale bowl on white cards.",
+          "limitations": "No egg topping; brighter pale surface."
+        }
+      ]
+    },
+    {
+      "id": "banh-xeo",
+      "name": "Bánh xèo",
+      "englishName": "Crispy savoury pancakes",
+      "mealCue": "Lunch · Dinner",
+      "description": "Golden rice-flour pancakes with fillings, fresh herbs, rice paper and dipping sauce.",
+      "recommendedId": "banh-xeo-v2",
+      "candidates": [
+        {
+          "id": "banh-xeo-v2",
+          "rank": 1,
+          "badge": "Recommended",
+          "file": "assets/banh-xeo-v2.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 100.0,
+          "quality": 82,
+          "setting": "Weathered wooden local table, natural daylight",
+          "framing": "60-degree overhead-angled view showing 3 small Central-style pancakes, herbs, rice paper, and nước lèo",
+          "promptSummary": "Three small palm-sized crisp golden Central Vietnamese Bánh Xèo pancakes with shrimp, pork, and bean sprouts on simple ceramic plate alongside fresh leafy herbs, thin rice paper rounds, and peanut-amber dipping sauce on weathered wood table.",
+          "rationale": "Most accurate Central Vietnamese (Miền Trung) scale and full wrap ensemble (3 small crisp pancakes, rice paper, herbs, thick peanut-sesame nước lèo) with zero background distractions and clean 4:3 / 16:10 framing.",
+          "limitations": "In narrow 1:1 list thumbnails, the side bowls crop out, leaving the 3 crisp pancakes centered."
+        },
+        {
+          "id": "banh-xeo-v3",
+          "rank": 2,
+          "badge": "Runner-up",
+          "file": "assets/banh-xeo-v3.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 88.2,
+          "quality": 85,
+          "setting": "Simple wooden alley table, warm late-afternoon daylight",
+          "framing": "Close three-quarter view highlighting lacy blistered pancake edges",
+          "promptSummary": "Close three-quarter view of 3 small lacy blistered golden-brown Central Vietnamese Bánh Xèo pancakes with shrimp and bean sprouts on white ceramic plate, herbs and dipping sauce beside, warm alley daylight.",
+          "rationale": "Best close-up crispness and lacy batter texture at small thumbnail size; however, dipping sauce resembles chili fish sauce rather than Da Nang peanut-liver nước lèo and rice paper is not shown.",
+          "limitations": "No rice paper visible; fish-sauce style dip instead of thick nước lèo."
+        },
+        {
+          "id": "banh-xeo-v1",
+          "rank": 3,
+          "badge": "Alternative",
+          "file": "assets/banh-xeo-v1.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 90.2,
+          "quality": 82,
+          "setting": "Weathered stainless steel table, midday shade",
+          "framing": "Three-quarter view with nước lèo, herbs, and rice paper stack",
+          "promptSummary": "Central Vietnamese Bánh Xèo on ceramic plate with thick peanut-sesame dipping sauce, fresh herbs, and dry rice paper on weathered stainless steel table.",
+          "rationale": "Authentic steel-table street setting and accurate nước lèo + rice paper, but rendered 2 pancakes instead of 3 and includes out-of-focus diners' legs/stools in upper background.",
+          "limitations": "Partial background diners/stools; 2 pancakes instead of 3 (regeneration blocked by 429 quota)."
+        }
+      ]
+    },
+    {
+      "id": "bo-ne",
+      "name": "Bò né",
+      "englishName": "Sizzling beef & egg",
+      "mealCue": "Breakfast · Brunch",
+      "description": "Beef, fried egg and often pâté, served on a hot plate with baguette.",
+      "recommendedId": "bo-ne-v2",
+      "candidates": [
+        {
+          "id": "bo-ne-v2",
+          "rank": 1,
+          "badge": "Recommended",
+          "file": "assets/bo-ne-v2.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 97.9,
+          "quality": 82,
+          "setting": "Weathered wooden eatery table, natural morning window light",
+          "framing": "Slightly elevated three-quarter view with cow-shaped cast-iron skillet, baguette, and pickled veg",
+          "promptSummary": "Vietnamese Bò Né in cast-iron cow-shaped skillet on wooden board (seared beef strips, sunny-side-up egg, pork pâté, onions, scallions) with crusty baguette on plate and pickled carrot/daikon on weathered wood table.",
+          "rationale": "Iconic Vietnamese cow-shaped cast-iron skillet, complete breakfast accompaniments, zero people in background, and clean horizontal breathing room for both 4:3 cards and 16:10 detail hero.",
+          "limitations": "At 1:1 list thumbnail, the pickled veg dish on the far left crops out while the skillet remains centered."
+        },
+        {
+          "id": "bo-ne-v1",
+          "rank": 2,
+          "badge": "Runner-up",
+          "file": "assets/bo-ne-v1.webp",
+          "width": 1080,
+          "height": 725,
+          "sizeKB": 98.1,
+          "quality": 82,
+          "setting": "Weathered stainless steel street-side table, crisp morning sunlight",
+          "framing": "Three-quarter view with oval skillet, baguette, lime-pepper-salt, and pickled veg",
+          "promptSummary": "Da Nang Bò Né in sizzling cast-iron skillet on wooden trivet with beef, sunny-side-up egg, pâté, baguette, lime-pepper-salt saucer, and pickled daikon/carrot on stainless steel table.",
+          "rationale": "Strong morning sunlight and authentic steel-table street breakfast feel; held back by two out-of-focus seated diners in the upper background.",
+          "limitations": "Out-of-focus seated diners in upper background (regeneration blocked by 429 quota)."
+        },
+        {
+          "id": "bo-ne-v3",
+          "rank": 3,
+          "badge": "Alternative",
+          "file": "assets/bo-ne-v3.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 116.6,
+          "quality": 82,
+          "setting": "Worn pale laminate breakfast table, soft morning shade",
+          "framing": "Close three-quarter view with torn crusty baguette beside skillet",
+          "promptSummary": "Close three-quarter view of Bò Né on cast-iron plate with seared beef, runny fried egg, pâté, and torn crusty baguette on worn pale table.",
+          "rationale": "Very appetizing close-up texture on beef, egg, and torn baguette, but includes partial background diners in upper-right and extra tabletop clutter (cutlery crock, plastic tub edge).",
+          "limitations": "Partial background diners and tabletop clutter (regeneration blocked by 429 quota)."
+        }
+      ]
+    },
+    {
+      "id": "ca-phe-muoi",
+      "name": "Cà phê muối",
+      "englishName": "Salted cream coffee",
+      "mealCue": "Breakfast · Snack",
+      "description": "Vietnamese coffee with a lightly salted creamy topping.",
+      "recommendedId": "ca-phe-muoi-v1",
+      "candidates": [
+        {
+          "id": "ca-phe-muoi-v1",
+          "rank": 1,
+          "badge": "Recommended",
+          "file": "assets/ca-phe-muoi-v1.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 49.0,
+          "quality": 85,
+          "setting": "Weathered metal sidewalk café table, soft morning daylight",
+          "framing": "Three-quarter glass-height view with small metal spoon and blurred street greenery",
+          "promptSummary": "Small clear local glass of iced Vietnamese Cà Phê Muối (dark coffee below, thick velvety off-white salted cream foam, condensation) beside small metal spoon on weathered metal sidewalk table, blurred greenery.",
+          "rationale": "Effortlessly authentic Da Nang sidewalk café atmosphere, zero people or logos, crisp two-tone coffee/cream separation that reads instantly at 114px thumbnail size, and generous negative space.",
+          "limitations": "Slightly smaller WebP byte size (49 KB at q=85) due to smooth out-of-focus background."
+        },
+        {
+          "id": "ca-phe-muoi-v2",
+          "rank": 2,
+          "badge": "Runner-up",
+          "file": "assets/ca-phe-muoi-v2.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 76.6,
+          "quality": 85,
+          "setting": "Weathered dark wooden café table, warm window daylight",
+          "framing": "Close three-quarter view of short faceted glass with cocoa-dusted salted cream",
+          "promptSummary": "Short faceted local glass of iced Cà Phê Muối with dark coffee, ice, thick salted cream lightly dusted with cocoa, and stainless spoon on dark wood café table.",
+          "rationale": "Rich warm tones and strong glass/cream texture; faint blurred silhouette in far top-right background.",
+          "limitations": "Faint blurred person silhouette in far top-right (regeneration blocked by 429 quota)."
+        },
+        {
+          "id": "ca-phe-muoi-v3",
+          "rank": 3,
+          "badge": "Alternative",
+          "file": "assets/ca-phe-muoi-v3.webp",
+          "width": 1080,
+          "height": 806,
+          "sizeKB": 71.0,
+          "quality": 85,
+          "setting": "Pale terrazzo courtyard table, bright diffused daylight",
+          "framing": "Slightly elevated three-quarter view on white ceramic saucer",
+          "promptSummary": "Clear local glass of iced Cà Phê Muối on small white ceramic saucer on pale terrazzo courtyard table in bright diffused daylight.",
+          "rationale": "Clean, people-free composition with crisp coffee/cream contrast; slightly more polished courtyard café look than v1's everyday street-side metal table.",
+          "limitations": "Brighter/cooler background feels slightly less street-side than v1."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography Lab | Taste Da Nang</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-header-inner">
+      <div>
+        <p class="eyebrow">Taste Da Nang · Photography Laboratory</p>
+        <h1>Candidate Comparison Gallery</h1>
+        <p class="subtitle">Four representative dishes, three variations each. Illustrative AI-generated dish studies optimised to 1080px WebP (EXIF stripped) and tested in actual application crops.</p>
+      </div>
+      <div class="lab-controls" aria-label="Preview settings">
+        <div class="control-group">
+          <span class="control-label">Palette</span>
+          <div class="segmented" role="group" aria-label="Theme palette">
+            <button type="button" class="seg-btn" data-theme-btn="warm" aria-pressed="true">Warm Editorial (A)</button>
+            <button type="button" class="seg-btn" data-theme-btn="cool" aria-pressed="false">Cool Ivory (B)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Card Width</span>
+          <div class="segmented" role="group" aria-label="Mockup viewport width">
+            <button type="button" class="seg-btn" data-bp-btn="mobile" aria-pressed="true">390px Mobile</button>
+            <button type="button" class="seg-btn" data-bp-btn="narrow" aria-pressed="false">350px Narrow</button>
+            <button type="button" class="seg-btn" data-bp-btn="desktop" aria-pressed="false">Desktop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="lab-main">
+    <section class="summary-bar" aria-label="Owner selection summary">
+      <div class="summary-info">
+        <h2>Owner Selection</h2>
+        <p id="selection-summary" class="muted">Pre-loaded with Rank 1 recommendations. Pick any candidate ID below to update your shortlist.</p>
+      </div>
+      <div class="summary-actions">
+        <button type="button" id="copy-selection" class="btn-primary">Copy selection IDs</button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <div class="tabs-bar">
+      <div id="dish-tablist" class="tablist" role="tablist" aria-label="Representative dishes">
+        <button type="button" role="tab" id="tab-all" aria-selected="true" data-dish-tab="all">All 4 Dishes (12)</button>
+      </div>
+    </div>
+
+    <div id="gallery-root" class="gallery-root" data-bp="mobile">
+      <p class="loading-msg">Loading photography manifest…</p>
+    </div>
+  </main>
+
+  <footer class="lab-footer">
+    <p>Branch: <code>feat/photography-lab</code> · Standalone review gallery · Not connected to live pilot or production data.</p>
+  </footer>
+
+  <script src="lab.js" defer></script>
+</body>
+</html>
