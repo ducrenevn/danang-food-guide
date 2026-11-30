@@ -90,7 +90,7 @@ function refreshPlaces(){
       : '<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M18 3c-3 2-4 5-4 9h4m0-9v18"/>';
     const icon=L.divIcon({
       className:'guide-marker',
-      html:'<span class="marker-shape"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyph+'</svg></span>',
+      html:'<span class="marker-shape"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyph+'</svg></span>',
       iconSize:[44,48],iconAnchor:[22,45]
     });
     const m=L.marker(pos.latlng,{icon,keyboard:true,title:p.name+(pos.approx?' — approximate test pin':''),riseOnHover:true});

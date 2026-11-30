@@ -85,3 +85,10 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
   .compact { bottom:22px; right:max(22px,calc((100vw - 1176px)/2)); width:min(400px,33vw); }
   dialog { margin:auto; border-radius:16px; max-height:min(86dvh,900px); }
 }
+
+/* Explicit SVG dimensions and flex sizing; independent of inherited line height. */
+.bottom button { min-width:0; }
+.bottom .nav-icon { flex:0 0 30px; width:44px; height:30px; min-height:30px; display:flex; align-items:center; justify-content:center; overflow:visible; }
+.bottom .nav-icon > svg { display:block; flex:none; width:24px; height:24px; min-width:24px; min-height:24px; color:inherit; stroke:currentColor; fill:none; overflow:visible; }
+.guide-marker .marker-shape > svg { display:block; width:20px; height:20px; flex:none; stroke:currentColor; fill:none; }
+@media(min-width:950px){.bottom .nav-icon{flex:0 0 28px;width:28px;}}
