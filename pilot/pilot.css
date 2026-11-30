@@ -65,16 +65,12 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
 .basemap-tools { margin:0 0 5px; }
 .basemap-status { font-size:11px; }
 @media(min-width:950px){
-  body { padding-bottom:24px; }
+  body { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
   .top { max-width:1240px; padding:20px 32px; gap:18px; }
   main { max-width:1240px; }
   .view { padding:0 32px 32px; }
-  .bottom { position:sticky; top:0; bottom:auto; left:auto; right:auto; transform:none; width:min(100% - 64px,1176px); height:auto; margin:0 auto 18px; border:1px solid var(--line); border-radius:12px; padding:4px; grid-template-columns:repeat(4,1fr); z-index:12; }
-  body { display:flex; flex-direction:column; }
-  .top { order:0; width:100%; }
-  .bottom { order:1; }
-  main { order:2; width:100%; }
-  .bottom button { flex-direction:row; font-size:14px; min-height:48px; gap:8px; border-radius:8px; }
+  .bottom { position:fixed; top:auto; bottom:12px; left:50%; right:auto; transform:translateX(-50%); width:min(640px,calc(100% - 48px)); height:64px; margin:0; border:1px solid var(--line); border-radius:16px; padding:4px; grid-template-columns:repeat(4,1fr); z-index:12; box-shadow:0 4px 24px #26332f16; }
+  .bottom button { flex-direction:row; font-size:14px; min-height:48px; gap:8px; border-radius:10px; }
   .bottom button[aria-current=page] { background:#ae302a12; }
   .bottom button[aria-current=page] .nav-icon { background:transparent; }
   .bottom .nav-icon { width:27px; height:30px; }
@@ -82,7 +78,7 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
   .card-copy { padding:14px 15px 16px; }
   .map-layout { grid-template-columns:minmax(0,2fr) minmax(290px,1fr); gap:20px; align-items:start; }
   .map-list { max-height:66dvh; overflow:auto; padding-right:4px; }
-  .compact { bottom:22px; right:max(22px,calc((100vw - 1176px)/2)); width:min(400px,33vw); }
+  .compact { bottom:88px; right:max(22px,calc((100vw - 1176px)/2)); width:min(400px,33vw); }
   dialog { margin:auto; border-radius:16px; max-height:min(86dvh,900px); }
 }
 
