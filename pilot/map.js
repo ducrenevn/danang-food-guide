@@ -22,13 +22,14 @@ function mapPosition(p){
 }
 function resetMap(){
   disposeBasemap();
-  if(liveMap){liveMap.remove();liveMap=null}
+  if(liveMap){try{liveMap.remove()}catch(e){console.warn('Map cleanup failed',e)}liveMap=null}
   markerGroup=null;markerRefs.clear();mapBuilt=false;tileFailed=false;
   closeCompact();$('map').replaceChildren();
 }
 function showMap(){
   if(!mapBuilt)buildMap();
   if(liveMap)requestAnimationFrame(()=>liveMap?.invalidateSize({pan:false}));
+  else initStreetMap();
 }
 function buildMap(){
   const v=$('map');
@@ -39,25 +40,34 @@ function buildMap(){
   canvas.id='street-map';canvas.setAttribute('aria-label','Interactive street map of Da Nang');
   const tools=el('div','map-tools'),status=el('p','map-status','Loading street map…');
   status.id='map-status';status.setAttribute('role','status');
-  tools.append(status,button('Reset map','secondary',()=>fitPins()));frame.append(canvas,tools,basemapControls());
+  tools.append(status,button('Reset / retry','secondary',()=>liveMap?fitPins():initStreetMap()));frame.append(canvas,tools,basemapControls());
   const list=el('details','map-list');list.open=window.innerWidth>=950;
   const summary=el('summary','','Places in this area');summary.id='map-list-summary';
   const rows=el('div');rows.id='map-rows';list.append(summary,rows);wrap.append(frame,list);v.append(wrap);
-  mapBuilt=true;refreshFilter();
-  if(!window.L){
-    canvas.append(empty('Street map could not load. Use the place list and Google Maps directions.'));
-    list.open=true;refreshPlaces();return;
-  }
+  mapBuilt=true;refreshFilter();refreshPlaces();
+}
+async function initStreetMap(){
+  const canvas=$('street-map'),list=$('map-rows')?.parentElement;
+  if(!canvas||!list||liveMap||canvas.dataset.loading==='true')return;
+  canvas.dataset.loading='true';
+  canvas.replaceChildren(el('div','map-loading','Loading street map…'));
+  $('map-status').textContent='Loading street map…';
   try{
-    liveMap=L.map(canvas,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:10,maxZoom:19}).setView(MAP_DEFAULT,14);
+    await loadLeaflet();
+    // A data reload can replace the old canvas; never initialise a stale instance.
+    if($('street-map')!==canvas||S.view!=='map')return;
+    canvas.replaceChildren();
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    liveMap=L.map(canvas,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:10,maxZoom:19,zoomAnimation:!reduce,fadeAnimation:!reduce,markerZoomAnimation:!reduce}).setView(MAP_DEFAULT,14);
     markerGroup=L.layerGroup().addTo(liveMap);
-    refreshPlaces();fitPins();
-    changeBasemap(preferredBasemap());
+    refreshPlaces();fitPins();changeBasemap(preferredBasemap());
   }catch(e){
-    if(liveMap)liveMap.remove();liveMap=null;markerGroup=null;
-    canvas.replaceChildren(empty('Street map unavailable. Use the place list and directions.'));
+    if($('street-map')!==canvas)return;
+    if(liveMap){try{liveMap.remove()}catch(ignore){}}
+    liveMap=null;markerGroup=null;markerRefs.clear();
+    canvas.replaceChildren(empty('Street map unavailable. Use the place list and Google Maps directions.'));
     list.open=true;refreshPlaces();
-  }
+  }finally{canvas.dataset.loading='false'}
 }
 function refreshFilter(){
   const target=$('map-filter');if(!target)return;
@@ -101,7 +111,7 @@ function refreshPlaces(){
       node.setAttribute('role','button');
       node.setAttribute('aria-label',p.name+(pos.approx?' — approximate test pin':''));
       node.setAttribute('aria-pressed','false');
-      node.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();selectPin(p.id,node)}});
+      node.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();selectPin(p.id,node)}});
     }
     m.on('click',()=>selectPin(p.id,m.getElement()));
   });
@@ -130,7 +140,7 @@ function selectPin(id,focus){
   S.selected=id;S.returnFocus=focus;highlight();
   const c=$('compact');c.replaceChildren(el('div','grip'));
   const head=el('div','compact-head'),d=dish(S.joins.find(j=>j.placeId===id)?.dishId);
-  if(d){const thumb=photo(d);thumb.classList.add('compact-thumb');thumb.setAttribute('aria-label','Illustrative dish photo');head.append(thumb)}
+  if(d){const thumb=photo(d);thumb.classList.add('compact-thumb');thumb.setAttribute('aria-label','Illustrative dish photo');thumb.append(el('span','dish-photo-tag','Dish photo'));head.append(thumb)}
   const b=button('','compact-text',()=>openDetail('place',id,true));
   b.append(el('h3','',p.name),el('p','muted',(labels[p.area]||p.area)+' · '+p.description));
   const x=button('×','icon-button',()=>closeCompact(true));x.setAttribute('aria-label','Close place preview');

@@ -9,3 +9,6 @@ Default: OpenFreeMap Liberty, with POI/house-number symbol layers removed and su
 
 ## Pilot 04: owner-selected Liberty and restrained interface polish
 Liberty is the default; the comparison selector is retired, original OSM remains automatic fallback. Minor transport labels are deferred to zoom 16 where layer names identify them, buildings further muted. The four tabs use inline vector icons with labels and a subtle active tint. Map markers use anchored food/experience glyphs with dashed outlines for approximate test pins. Desktop >=950px uses centered top navigation, wider max-width, map/list columns, and centered detail dialog. Mobile retains fixed bottom navigation and sheets. No changes to content, coordinates, directions or colour palettes. Browser acceptance pending.
+
+## Pilot 04.2 / 05.0
+Owner approved bottom navigation at all widths (desktop floating and centred). Pilot 05.0 begins Claude review corrections: Leaflet now loads only upon opening Map, with bounded resource loading; WebGL preflight and guarded fallback cleanup; Enter/Space pin activation; non-colour selected marker cue; visible illustrative dish thumbnail label; explicit vector attribution and reduced-motion map options. All changes pending independent runtime regression. H3/history and remaining product findings are not yet addressed.

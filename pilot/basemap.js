@@ -7,7 +7,6 @@ const mapCdn='https://unpkg.com/maplibre-gl@5.24.1/dist/';
 const bridgeCdn='https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
 const attribution=' <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 function preferredBasemap(){
-  const saved=store('taste-basemap');
   return 'liberty';
 }
 function basemapControls(){
@@ -18,17 +17,39 @@ function basemapControls(){
 function renderBasemapStatus(){
   const s=$('basemap-status');if(s)s.textContent=basemapMessage;
 }
-function scriptResource(src){
+function resource(url,kind,integrity){
   return new Promise((resolve,reject)=>{
-    const s=document.createElement('script');
-    s.src=src;s.crossOrigin='anonymous';s.onload=resolve;s.onerror=()=>reject(Error('Script unavailable'));document.head.append(s);
+    const node=document.createElement(kind==='script'?'script':'link');
+    let done=false;
+    const finish=(ok)=>{
+      if(done)return;done=true;clearTimeout(timer);
+      node.onload=null;node.onerror=null;
+      if(ok)resolve();else{node.remove();reject(Error('Resource unavailable: '+url))}
+    };
+    if(kind==='script')node.src=url;else{node.rel='stylesheet';node.href=url}
+    node.crossOrigin='anonymous';if(integrity)node.integrity=integrity;
+    const timer=setTimeout(()=>finish(false),10000);
+    node.onload=()=>finish(true);node.onerror=()=>finish(false);
+    document.head.append(node);
   });
 }
-function styleResource(url){
-  return new Promise((resolve,reject)=>{
-    const l=document.createElement('link');
-    l.rel='stylesheet';l.href=url;l.crossOrigin='anonymous';l.onload=resolve;l.onerror=()=>reject(Error('CSS unavailable'));document.head.append(l);
-  });
+const scriptResource=(url,integrity)=>resource(url,'script',integrity);
+const styleResource=(url,integrity)=>resource(url,'style',integrity);
+let leafletPromise=null;
+function loadLeaflet(){
+  if(!leafletPromise)leafletPromise=Promise.all([
+    styleResource('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),
+    window.L?Promise.resolve():scriptResource('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')
+  ]).then(()=>{if(!window.L)throw Error('Leaflet unavailable')}).catch(e=>{leafletPromise=null;throw e});
+  return leafletPromise;
+}
+function webglAvailable(){
+  try{
+    const c=document.createElement('canvas'),gl=c.getContext('webgl2',{failIfMajorPerformanceCaveat:false});
+    if(!gl)return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  }catch(e){return false}
 }
 function loadVector(){
   if(!vectorPromise)vectorPromise=(async()=>{
@@ -39,7 +60,12 @@ function loadVector(){
   return vectorPromise;
 }
 function removeLayer(layer){
-  if(layer&&liveMap&&liveMap.hasLayer(layer))liveMap.removeLayer(layer);
+  if(!layer||!liveMap||!liveMap.hasLayer(layer))return;
+  try{liveMap.removeLayer(layer)}catch(e){
+    // A partially initialised bridge may throw in onRemove. Do not block the raster fallback.
+    try{layer.getContainer?.()?.remove();layer._container?.remove()}catch(ignore){}
+    console.warn('Basemap layer cleanup failed',e);
+  }
 }
 function disposeBasemap(){
   mapGeneration++;clearTimeout(mapTimer);
@@ -56,11 +82,13 @@ function streetLayer(){
 }
 function fallback(reason){
   clearTimeout(mapTimer);
+  if(!liveMap)return;
+  tileFailed=false;
+  try{if(!fallbackLayer)fallbackLayer=streetLayer().addTo(liveMap)}
+  catch(e){tileFailed=true;basemapMessage='Street map unavailable · use list and directions';$('map-rows')?.parentElement?.setAttribute('open','')}
   removeLayer(basemapLayer);basemapLayer=null;
-  if(!fallbackLayer)fallbackLayer=streetLayer().addTo(liveMap);
-  activeBasemap='street';tileFailed=false;
-  basemapMessage=reason||'Original street map';
-  const select=$('basemap-select');if(select)select.value='street';
+  activeBasemap='street';
+  if(fallbackLayer)basemapMessage=reason||'Original street map';
   updateMapStatus();
 }
 function simplifyStyle(style,choice){
@@ -87,9 +115,10 @@ function simplifyStyle(style,choice){
 async function changeBasemap(choice){
   if(!liveMap||!Object.hasOwn(BASEMAPS,choice))return;
   const ticket=++mapGeneration;
-  clearTimeout(mapTimer);requestedBasemap=choice;store('taste-basemap',choice);
+  clearTimeout(mapTimer);requestedBasemap=choice;
   removeLayer(basemapLayer);basemapLayer=null;
   if(choice==='street'){fallback();return}
+  if(!webglAvailable()){fallback('WebGL unavailable · using original map.');return}
   tileFailed=false;
   basemapMessage='Loading '+BASEMAPS[choice]+'…';renderBasemapStatus();
   // The old raster layer, if present, stays visible until the vector style is ready.
@@ -103,7 +132,7 @@ async function changeBasemap(choice){
     const style=simplifyStyle(await response.json(),choice);
     if(ticket!==mapGeneration||!liveMap)return;
     if(!Array.isArray(style.layers)||!style.layers.length)throw Error('Invalid style');
-    const layer=L.maplibreGL({style,attribution,interactive:false});
+    const layer=L.maplibreGL({style,attribution,interactive:false,attributionControl:{customAttribution:attribution}});
     basemapLayer=layer;layer.addTo(liveMap);
     const gl=layer.getMaplibreMap();
     let loaded=false;
