@@ -85,7 +85,14 @@ function refreshPlaces(){
     if(!pos)row.querySelector('button').append(el('span','note','Pin pending'));
     rows.append(row);
     if(!pos||!markerGroup)return;
-    const icon=L.divIcon({className:'guide-marker',html:'<span class="marker-dot">'+(i+1)+'</span>',iconSize:[44,44],iconAnchor:[22,22]});
+    const glyph=p.kind==='experience'
+      ? '<path d="M12 3v6m0 6v6M3 12h6m6 0h6M5.6 5.6l3.1 3.1m6.6 6.6 3.1 3.1m0-12.8-3.1 3.1m-6.6 6.6-3.1 3.1"/>'
+      : '<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M18 3c-3 2-4 5-4 9h4m0-9v18"/>';
+    const icon=L.divIcon({
+      className:'guide-marker',
+      html:'<span class="marker-shape"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyph+'</svg></span>',
+      iconSize:[44,48],iconAnchor:[22,45]
+    });
     const m=L.marker(pos.latlng,{icon,keyboard:true,title:p.name+(pos.approx?' — approximate test pin':''),riseOnHover:true});
     m.addTo(markerGroup);markerRefs.set(p.id,m);
     const node=m.getElement();

@@ -49,3 +49,39 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
 .map-canvas .leaflet-maplibre-gl-layer { filter:none; }
 .map-canvas .leaflet-tile-pane:has(.leaflet-maplibre-gl-layer) { filter:none; }
 .map-canvas .maplibregl-ctrl-attrib { font-size:10px; }
+
+/* Pilot 04 — restrained icon and responsive polish */
+.bottom button { position:relative; gap:3px; font-weight:600; }
+.bottom .nav-icon { display:grid; place-items:center; width:44px; height:30px; border-radius:10px; line-height:1; }
+.bottom .nav-icon svg { width:23px; height:23px; }
+.bottom button[aria-current=page] .nav-icon { background:#ae302a12; }
+.bottom button[aria-current=page] { font-weight:750; }
+.guide-marker { display:grid; align-items:start; justify-items:center; }
+.guide-marker .marker-shape { position:relative; width:34px; height:34px; margin-top:3px; border:2px solid white; border-radius:50% 50% 50% 4px; transform:rotate(-45deg); background:var(--jade); color:white; box-shadow:-2px 3px 6px #0004; display:grid; place-items:center; }
+.guide-marker .marker-shape svg { width:20px; height:20px; transform:rotate(45deg); }
+.guide-marker[data-approx="true"] .marker-shape { border-style:dashed; }
+.guide-marker.selected .marker-shape { background:var(--red); box-shadow:-2px 3px 8px #0005,0 0 0 3px #ae302a33; }
+.guide-marker:focus-visible { outline:2px solid var(--red); outline-offset:1px; border-radius:12px; }
+.basemap-tools { margin:0 0 5px; }
+.basemap-status { font-size:11px; }
+@media(min-width:950px){
+  body { padding-bottom:24px; }
+  .top { max-width:1240px; padding:20px 32px; gap:18px; }
+  main { max-width:1240px; }
+  .view { padding:0 32px 32px; }
+  .bottom { position:sticky; top:0; bottom:auto; left:auto; right:auto; transform:none; width:min(100% - 64px,1176px); height:auto; margin:0 auto 18px; border:1px solid var(--line); border-radius:12px; padding:4px; grid-template-columns:repeat(4,1fr); z-index:12; }
+  body { display:flex; flex-direction:column; }
+  .top { order:0; width:100%; }
+  .bottom { order:1; }
+  main { order:2; width:100%; }
+  .bottom button { flex-direction:row; font-size:14px; min-height:48px; gap:8px; border-radius:8px; }
+  .bottom button[aria-current=page] { background:#ae302a12; }
+  .bottom button[aria-current=page] .nav-icon { background:transparent; }
+  .bottom .nav-icon { width:27px; height:30px; }
+  .cards { gap:18px; }
+  .card-copy { padding:14px 15px 16px; }
+  .map-layout { grid-template-columns:minmax(0,2fr) minmax(290px,1fr); gap:20px; align-items:start; }
+  .map-list { max-height:66dvh; overflow:auto; padding-right:4px; }
+  .compact { bottom:22px; right:max(22px,calc((100vw - 1176px)/2)); width:min(400px,33vw); }
+  dialog { margin:auto; border-radius:16px; max-height:min(86dvh,900px); }
+}

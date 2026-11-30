@@ -8,16 +8,12 @@ const bridgeCdn='https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-m
 const attribution=' <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 function preferredBasemap(){
   const saved=store('taste-basemap');
-  return Object.hasOwn(BASEMAPS,saved)?saved:'liberty';
+  return 'liberty';
 }
 function basemapControls(){
-  const section=el('div','basemap-tools'), label=el('label','','Map style'), select=el('select');
-  select.id='basemap-select';label.htmlFor=select.id;
-  Object.entries(BASEMAPS).forEach(([value,name])=>select.add(new Option(name,value)));
-  select.value=preferredBasemap();
-  select.addEventListener('change',()=>changeBasemap(select.value));
+  const section=el('div','basemap-tools');
   const status=el('p','basemap-status');status.id='basemap-status';status.setAttribute('role','status');
-  section.append(label,select,status);return section;
+  section.append(status);return section;
 }
 function renderBasemapStatus(){
   const s=$('basemap-status');if(s)s.textContent=basemapMessage;
@@ -80,8 +76,10 @@ function simplifyStyle(style,choice){
     ));
   }).map(l=>{
     if(choice==='liberty'&&l.type==='fill'&&l['source-layer']==='building'){
-      return {...l,paint:{...l.paint,'fill-opacity':0.42}};
+      return {...l,paint:{...l.paint,'fill-opacity':0.25}};
     }
+    if(choice==='liberty'&&l.type==='line'&&l['source-layer']==='building')return {...l,paint:{...l.paint,'line-opacity':0.20}};
+    if(choice==='liberty'&&l.type==='symbol'&&/minor|service|path|track/.test(String(l.id).toLowerCase())&&/road|street|transportation/.test(String(l.id).toLowerCase()+' '+String(l['source-layer'])))return {...l,minzoom:Math.max(l.minzoom||0,16)};
     return l;
   });
   return {...style,layers:cleaned};
@@ -112,14 +110,14 @@ async function changeBasemap(choice){
     const ready=()=>{
       if(ticket!==mapGeneration||basemapLayer!==layer)return;
       loaded=true;clearTimeout(mapTimer);removeLayer(fallbackLayer);fallbackLayer=null;
-      activeBasemap=choice;basemapMessage=BASEMAPS[choice]+' · simplified labels';tileFailed=false;
+      activeBasemap=choice;basemapMessage='Map: OpenFreeMap';tileFailed=false;
       updateMapStatus();
     };
     gl.once('load',ready);
     gl.on('error',()=>{
       if(ticket!==mapGeneration||basemapLayer!==layer)return;
       if(!loaded){mapGeneration++;fallback('Vector map unavailable · using original map.')}
-      else{basemapMessage='Some vector tiles unavailable · original map available';renderBasemapStatus()}
+      else{mapGeneration++;fallback('Vector tiles unavailable · using original map.')}
     });
     if(gl.loaded())ready();
   }catch(e){
