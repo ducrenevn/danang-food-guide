@@ -12,3 +12,6 @@ Liberty is the default; the comparison selector is retired, original OSM remains
 
 ## Pilot 04.2 / 05.0
 Owner approved bottom navigation at all widths (desktop floating and centred). Pilot 05.0 begins Claude review corrections: Leaflet now loads only upon opening Map, with bounded resource loading; WebGL preflight and guarded fallback cleanup; Enter/Space pin activation; non-colour selected marker cue; visible illustrative dish thumbnail label; explicit vector attribution and reduced-motion map options. All changes pending independent runtime regression. H3/history and remaining product findings are not yet addressed.
+
+## Pilot 05.1
+Hash-based view, pin and detail routes; explicit history navigation and direct detail links; dish place counts and earlier restaurant links; Show on map; visitor-friendly areas and dinner filter; explicit searchable fields; selected pin overlap adjustment; saved focus and photo failure text; short landscape and contrast polish. Unverified Cô Sáu delivery link removed pending branch verification. Browser regression pending.

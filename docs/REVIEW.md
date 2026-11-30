@@ -6,3 +6,5 @@ Expected omissions: live map, real listings, join rendering, delivery links, ima
 
 ## Integrated pilot review — checkpoint 5668145
 Claude reported PASS WITH CONDITIONS, 10 viewports without horizontal overflow, validator (normal and optimized) and 7 unit tests passing. External live resources and actual mobile browser handoff were not verified. Priority correction IDs: H1 WebGL fallback, H2 CDN blocks Discover, H3 history; M1 Enter, M2 pin/sheet overlap, M3 non-colour selection, M4 dish/place/map connection, M8a branch delivery, M9 visitor labels; L1 search, L2 stale history event, L3 saved focus, L9 attribution. Pilot 05.0 first pass implements H1/H2/M1/M3/M5/L9/L11 changes; no claim of test acceptance until rerun. H3/L2 should be implemented together. Photography can proceed in parallel, isolated branch. Do not merge or release to visitors yet.
+
+Pilot 05.1: H3/L2, M2/M4/M9, L1/L3/L6/L7/L8/L14, M7 partial implemented; M8a questionable link removed pending verification. Runtime tests required, especially history and map sheet transitions. No real coordinates changed.

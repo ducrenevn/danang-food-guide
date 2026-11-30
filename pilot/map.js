@@ -60,7 +60,7 @@ async function initStreetMap(){
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     liveMap=L.map(canvas,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:10,maxZoom:19,zoomAnimation:!reduce,fadeAnimation:!reduce,markerZoomAnimation:!reduce}).setView(MAP_DEFAULT,14);
     markerGroup=L.layerGroup().addTo(liveMap);
-    refreshPlaces();fitPins();changeBasemap(preferredBasemap());
+    refreshPlaces();fitPins();if(S.selected)requestAnimationFrame(()=>keepPinVisible(S.selected));changeBasemap(preferredBasemap());
   }catch(e){
     if($('street-map')!==canvas)return;
     if(liveMap){try{liveMap.remove()}catch(ignore){}}
@@ -71,9 +71,9 @@ async function initStreetMap(){
 }
 function refreshFilter(){
   const target=$('map-filter');if(!target)return;
-  target.replaceChildren(chips([['','All areas'],['son-tra','Sơn Trà'],['hai-chau','Hải Châu'],['an-thuong','An Thượng']],S.mapArea,k=>{
+  target.replaceChildren(chips([['','All areas'],...Object.entries(labels)],S.mapArea,k=>{
     if(k===S.mapArea)return;
-    S.mapArea=k;closeCompact();refreshFilter();refreshPlaces();fitPins();
+    S.mapArea=k;if(currentRoute?.pin)navigate({view:'map'},true,0);else closeCompact();refreshFilter();refreshPlaces();fitPins();
   }));
 }
 function updateMapStatus(){
@@ -136,6 +136,12 @@ function highlight(){
   document.querySelectorAll('#map-rows [data-place]').forEach(row=>row.classList.toggle('selected',row.dataset.place===S.selected));
 }
 function selectPin(id,focus){
+  if(pendingPop)return;
+  const already=!!currentRoute?.pin;
+  navigate({view:'map',pin:id},already,already?(history.state?.depth||0):1);
+  if(focus?.isConnected)S.returnFocus=focus;
+}
+function renderPin(id,focus){
   const p=place(id);if(!p)return;
   S.selected=id;S.returnFocus=focus;highlight();
   const c=$('compact');c.replaceChildren(el('div','grip'));
@@ -143,15 +149,26 @@ function selectPin(id,focus){
   if(d){const thumb=photo(d);thumb.classList.add('compact-thumb');thumb.setAttribute('aria-label','Illustrative dish photo');thumb.append(el('span','dish-photo-tag','Dish photo'));head.append(thumb)}
   const b=button('','compact-text',()=>openDetail('place',id,true));
   b.append(el('h3','',p.name),el('p','muted',(labels[p.area]||p.area)+' · '+p.description));
-  const x=button('×','icon-button',()=>closeCompact(true));x.setAttribute('aria-label','Close place preview');
+  const x=button('×','icon-button',()=>closePreview());x.setAttribute('aria-label','Close place preview');
   head.append(b,x);
   const actions=el('div','actions');
   actions.append(link('↗ Google Maps',directions(p),'primary'),button('↑ Full details','secondary',()=>openDetail('place',id,true)));
   c.append(head);
   if(mapPosition(p)?.approx)c.append(el('p','preview-caption','Approximate pin · Directions use restaurant name and address.'));
-  c.append(actions);c.hidden=false;
+  c.append(actions);c.hidden=false;requestAnimationFrame(()=>keepPinVisible(id));
 }
 function closeCompact(restore=false){
   $('compact').hidden=true;S.selected=null;highlight();
   if(restore&&S.returnFocus?.isConnected)S.returnFocus.focus({preventScroll:true});
+}
+
+function keepPinVisible(id){
+  if(!liveMap||S.selected!==id)return;
+  const node=markerRefs.get(id)?.getElement(),sheet=$('compact');
+  if(!node||sheet.hidden)return;
+  const a=node.getBoundingClientRect(),b=sheet.getBoundingClientRect(),c=$('street-map').getBoundingClientRect();
+  if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom){
+    const dy=Math.min(a.bottom-b.top+16,Math.max(0,a.top-c.top-12));
+    if(dy>0)liveMap.panBy([0,dy],{animate:false});
+  }
 }

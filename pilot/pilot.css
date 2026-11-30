@@ -93,3 +93,6 @@ main{max-width:1100px;margin:auto}.view{padding:0 18px 24px}.hero{padding:12px 0
 .map-loading{height:100%;display:grid;place-items:center;font-size:14px;color:var(--muted)}
 .guide-marker.selected .marker-shape{transform:rotate(-45deg) scale(1.15);outline:2px solid var(--red);outline-offset:3px}
 .compact-thumb .dish-photo-tag{position:absolute;bottom:0;left:0;right:0;background:#26332fdb;color:white;text-align:center;font-size:10px;line-height:1.5;z-index:1}
+
+/* Review batch: legible controls and short landscape. */
+.place-count{font-size:13px;color:var(--jade);font-weight:650}.card-copy .muted,.cue,.credit,.note,.map-status,.footer-note{font-size:13px}.filters input,.filters select,.chip,.switches{border-color:#87958b}.detail-body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}.photo{color:#5b4a32}.detail-body .place-row{margin-top:9px}@media(max-height:480px) and (orientation:landscape) and (max-width:949px){:root{--nav:54px}.bottom button{flex-direction:row;gap:4px}.bottom .nav-icon{width:28px}.compact .grip,.compact .compact-thumb,.compact .compact-text p{display:none}.compact{padding:6px 12px}.compact .actions{margin-top:2px}.map-canvas{height:65dvh;min-height:220px}}
