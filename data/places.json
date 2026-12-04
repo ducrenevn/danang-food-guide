@@ -1,0 +1,122 @@
+[
+  {
+    "id": "co-sau",
+    "name": "Mỳ Quảng Cô Sáu",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Riverside noodle shop specialising in Mì Quảng.",
+    "area": "son-tra",
+    "address": "397 Trần Hưng Đạo, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "id": "mi-quang-1a",
+    "name": "Mì Quảng 1A",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Classic Central Vietnamese noodle shop.",
+    "area": "hai-chau",
+    "address": "1A Hải Phòng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "id": "ba-duong",
+    "name": "Bánh Xèo Bà Dưỡng",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Long-running alley restaurant for crisp pancakes and grilled skewers.",
+    "area": "hai-chau",
+    "address": "280/23 Hoàng Diệu, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "id": "ba-hoa",
+    "name": "Bún Chả Cá Bà Hoa",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Fishcake noodle soup in the city centre.",
+    "area": "hai-chau",
+    "address": "27 Lê Hồng Phong, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "id": "ba-be",
+    "name": "Bánh Bèo Bà Bé",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A stop for Central Vietnamese steamed rice cakes.",
+    "area": "hai-chau",
+    "address": "100 Hoàng Văn Thụ, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/en/mien-trung",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "id": "pho-thin",
+    "name": "Phở Thìn 13 Lò Đúc",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A Vietnamese noodle soup stop on the beach side of town.",
+    "area": "an-thuong",
+    "address": "102 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/cua-ngo-cafe?food=0",
+        "checkedAt": "2026-11-29",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  }
+]

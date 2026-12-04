@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Taste of Da Nang — foundation</title>
+  <link rel="stylesheet" href="./css/site.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">LOCAL FOOD GUIDE · FOUNDATION</p>
+    <h1>A Taste of Da Nang</h1>
+    <p>Explore small bites, local favourites and shared meals.</p>
+    <p id="preview-notice" class="notice" hidden>Preview mode — draft entries are not recommendations.</p>
+  </header>
+  <main>
+    <div role="group" aria-label="Guide sections" class="views">
+      <button type="button" data-view="dishes" aria-pressed="true" disabled>Dishes</button>
+      <button type="button" data-view="food" aria-pressed="false" disabled>Places</button>
+      <button type="button" data-view="experience" aria-pressed="false" disabled>Experiences</button>
+    </div>
+    <section aria-labelledby="browse">
+      <h2 id="browse">Explore dishes</h2>
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Try bò né or beef" disabled>
+      <label for="category">Category</label>
+      <select id="category" disabled><option value="">All categories</option></select>
+      <button id="clear" type="button" disabled>Clear filters</button>
+      <p id="status" role="status">Loading guide…</p>
+      <button id="retry" type="button" hidden>Retry</button>
+      <div id="results" class="cards"></div>
+    </section>
+    <section><h2>Map &amp; delivery</h2><p>Verified navigation and delivery links are planned for the content pilot.</p></section>
+  </main>
+  <footer>Foundation preview · No verified listings yet</footer>
+  <noscript>This prototype needs JavaScript to browse its data.</noscript>
+</body>
+</html>

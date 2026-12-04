@@ -1,0 +1,185 @@
+[
+  {
+    "id": "mi-quang",
+    "name": "Mì Quảng",
+    "englishName": "Quảng-style rice noodles",
+    "description": "Wide rice noodles, a little rich broth, herbs, peanuts and crisp rice crackers.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "draft",
+    "tip": "A brilliant first taste of Da Nang. Break the cracker into the bowl."
+  },
+  {
+    "id": "bo-ne",
+    "name": "Bò né",
+    "englishName": "Sizzling beef & egg",
+    "description": "Beef, fried egg and often pâté, served on a hot plate with baguette.",
+    "type": "meat",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "brunch"
+    ],
+    "status": "draft",
+    "tip": "A hearty breakfast; split a plate if you are planning another stop."
+  },
+  {
+    "id": "banh-xeo",
+    "name": "Bánh xèo",
+    "englishName": "Crispy savoury pancakes",
+    "description": "Golden rice-flour pancakes with fillings, fresh herbs, rice paper and dipping sauce.",
+    "type": "pancakes",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "draft",
+    "tip": "Order a plate for the table and assemble your own wraps."
+  },
+  {
+    "id": "pho-bo",
+    "name": "Phở bò",
+    "englishName": "Beef noodle soup",
+    "description": "Rice noodles in fragrant beef broth with beef, herbs and optional chilli.",
+    "type": "noodles",
+    "region": "northern-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "draft",
+    "tip": "A comforting first breakfast. Ask for chilli on the side if you prefer mild food."
+  },
+  {
+    "id": "banh-mi",
+    "name": "Bánh mì",
+    "englishName": "Vietnamese baguette",
+    "description": "A crisp baguette filled with meats or other fillings, pickled vegetables and herbs.",
+    "type": "bread",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack",
+      "lunch"
+    ],
+    "status": "draft",
+    "tip": "Easy to share, and a good option to take away."
+  },
+  {
+    "id": "bun-cha",
+    "name": "Bún chả",
+    "englishName": "Hanoi grilled pork noodles",
+    "description": "Grilled pork served with rice vermicelli, herbs and sweet-sour dipping broth.",
+    "type": "noodles",
+    "region": "northern-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "draft",
+    "tip": "Dip small bundles of noodles into the broth."
+  },
+  {
+    "id": "cao-lau",
+    "name": "Cao lầu",
+    "englishName": "Hội An-style noodles",
+    "description": "Chewy noodles with pork, greens, crispy toppings and a little sauce.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "draft",
+    "tip": "Especially worth trying during a visit to Hội An."
+  },
+  {
+    "id": "banh-beo",
+    "name": "Bánh bèo",
+    "englishName": "Steamed rice cakes",
+    "description": "Small steamed rice cakes with savoury toppings, often shrimp, served in little dishes.",
+    "type": "dumplings",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack",
+      "lunch"
+    ],
+    "status": "draft",
+    "tip": "Order several little dishes and share them."
+  },
+  {
+    "id": "kem-bo",
+    "name": "Kem bơ",
+    "englishName": "Avocado ice cream",
+    "description": "Creamy avocado paired with ice cream, sometimes topped with coconut.",
+    "type": "dessert",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "draft",
+    "tip": "A refreshing afternoon stop."
+  },
+  {
+    "id": "ca-phe-muoi",
+    "name": "Cà phê muối",
+    "englishName": "Salted cream coffee",
+    "description": "Vietnamese coffee with a lightly salted creamy topping.",
+    "type": "drink",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "status": "draft",
+    "tip": "A coffee break between food stops."
+  },
+  {
+    "id": "korean-bbq",
+    "name": "Korean BBQ",
+    "englishName": "Grilled meat & side dishes",
+    "description": "Grill meat at the table and enjoy it with vegetables, sauces and banchan.",
+    "type": "meat",
+    "region": "other",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "draft",
+    "tip": "Plan this as a longer shared meal."
+  },
+  {
+    "id": "dim-sum",
+    "name": "Dim sum",
+    "englishName": "Cantonese small plates",
+    "description": "A selection of dumplings, buns and other small dishes to share.",
+    "type": "dumplings",
+    "region": "other",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "status": "draft",
+    "tip": "Order several different dishes for the table."
+  },
+  {
+    "id": "bun-cha-ca",
+    "name": "Bún chả cá",
+    "englishName": "Fishcake noodle soup",
+    "description": "Rice vermicelli and fishcakes in a savoury broth, with herbs.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "draft",
+    "tip": "A particularly local breakfast option."
+  }
+]
