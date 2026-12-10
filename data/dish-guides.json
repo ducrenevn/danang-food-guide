@@ -48,13 +48,13 @@
     },
     "nam": {
       "vi": "nạm",
-      "en": "beef flank / brisket",
-      "note": "Usually a cooked cut with a firmer bite; exact cut and fat vary."
+      "en": "cooked beef flank / brisket",
+      "note": "Usually a simmered cut with a firmer, sometimes slightly fatty bite; regional butchery terms and trimming vary."
     },
     "gau": {
       "vi": "gầu",
       "en": "fatty beef brisket",
-      "note": "A richer, often fatty cut."
+      "note": "Rich, fatty brisket; expect visible fat and softer connective tissue."
     },
     "gan": {
       "vi": "gân",
@@ -111,7 +111,8 @@
     },
     "bo": {
       "vi": "bò",
-      "en": "beef"
+      "en": "beef",
+      "note": "Beef; specific cuts vary by dish."
     },
     "bap-bo": {
       "vi": "bắp bò",
@@ -228,6 +229,26 @@
       "vi": "chay",
       "en": "vegetarian",
       "note": "Ask whether the broth and sauces are vegetarian too."
+    },
+    "uc-ga": {
+      "vi": "ức gà",
+      "en": "chicken breast",
+      "note": "Leaner white meat; ask whether skin and bones are removed."
+    },
+    "dui-ga": {
+      "vi": "đùi gà",
+      "en": "chicken thigh / leg",
+      "note": "Juicier dark meat, often served with skin or bone; ask if you prefer boneless."
+    },
+    "op-la": {
+      "vi": "ốp la",
+      "en": "fried egg",
+      "note": "Often served with a soft yolk; ask for it fully cooked if preferred."
+    },
+    "xiu-mai": {
+      "vi": "xíu mại",
+      "en": "meatball",
+      "note": "Often a soft pork meatball; recipe varies."
     }
   },
   "dishes": {
@@ -302,16 +323,47 @@
     },
     "bo-ne": {
       "facts": {
-        "Serving": "A sizzling hot plate with bread",
-        "Flavour": "Rich, savoury beef and egg"
+        "Serving": "Hot iron plate with bread",
+        "Flavour": "Rich, savoury beef and egg",
+        "Texture": "Sizzling meat, soft egg and crisp bread"
       },
-      "discoveryNote": "A hearty breakfast rather than a light snack. Be careful around the hot plate.",
+      "discoveryNote": "A hearty morning meal; some plates come with pâté or a meatball, not all. The iron plate stays hot.",
       "sources": [
         {
           "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "Local editorial description of the hot plate, egg and pâté; reported price not a current menu."
+        },
+        {
+          "url": "https://ghiendanang.com/bo-ne-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates the named branch and morning service."
+        },
+        {
+          "url": "https://daivietourist.vn/quan-bo-ne-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates address, bread, egg and xíu mại; price differs from other reports."
         }
-      ]
+      ],
+      "menu": {
+        "vocabulary": [
+          "bo",
+          "op-la",
+          "pate",
+          "xiu-mai"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi trứng chín kỹ, được không?",
+            "en": "Could I have the egg fully cooked?"
+          },
+          {
+            "vi": "Phần này có pa-tê không?",
+            "en": "Does this portion include pâté?"
+          }
+        ]
+      },
+      "ingredientNote": "Egg and wheat bread are usual; pâté or meatballs may contain pork and other ingredients."
     },
     "banh-xeo": {
       "facts": {
@@ -348,17 +400,39 @@
         {
           "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-tom-nhay-co-ba",
+          "checkedAt": "2026-12-11",
+          "note": "Michelin identifies the address, Bình Định-style shrimp pancakes and dips."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
+          "checkedAt": "2026-12-11",
+          "note": "City tourism page corroborates branch, dining occasions and facilities; its published hours differ slightly."
         }
       ]
     },
     "pho-bo": {
       "facts": {
-        "Flavour": "Aromatic beef broth",
-        "Texture": "Soft flat rice noodles",
-        "Serving": "Individual soup bowl"
+        "Flavour": "Fragrant broth; beef and chicken versions taste different",
+        "Texture": "Soft flat rice noodles, with toppings from lean slices to springy meatballs",
+        "Serving": "Individual noodle soup"
       },
       "menu": {
         "options": [
+          {
+            "label": "Phở bò",
+            "termIds": [
+              "bo"
+            ]
+          },
+          {
+            "label": "Phở gà",
+            "termIds": [
+              "ga"
+            ]
+          },
           {
             "label": "Phở tái",
             "termIds": [
@@ -375,6 +449,19 @@
             "label": "Phở nạm",
             "termIds": [
               "nam"
+            ]
+          },
+          {
+            "label": "Phở bò viên",
+            "termIds": [
+              "bo-vien"
+            ]
+          },
+          {
+            "label": "Phở tái chín",
+            "termIds": [
+              "tai",
+              "chin"
             ]
           },
           {
@@ -403,26 +490,40 @@
             ]
           },
           {
-            "label": "Phở bò viên",
-            "termIds": [
-              "bo-vien"
-            ]
-          },
-          {
             "label": "Phở đặc biệt",
             "termIds": [
               "dac-biet"
+            ]
+          },
+          {
+            "label": "Phở ức gà",
+            "termIds": [
+              "uc-ga"
+            ]
+          },
+          {
+            "label": "Phở đùi gà",
+            "termIds": [
+              "dui-ga"
             ]
           }
         ],
         "phrases": [
           {
-            "vi": "Cho tôi phở chín, không gân, được không?",
-            "en": "Could I have well-done beef pho without tendon?"
+            "vi": "Cho tôi một tô phở gà, được không?",
+            "en": "Could I have a bowl of chicken phở?"
           },
           {
-            "vi": "Cho tôi phần thịt nạc, không mỡ, được không?",
-            "en": "Could I have lean meat without fat, please?"
+            "vi": "Cho tôi phở chín, không gân, được không?",
+            "en": "Could I have fully cooked beef phở without tendon?"
+          },
+          {
+            "vi": "Phở đặc biệt gồm những gì?",
+            "en": "What comes in the house special?"
+          },
+          {
+            "vi": "Cho tôi thịt gà không da, không xương, được không?",
+            "en": "Could I have chicken without skin or bones?"
           },
           {
             "vi": "Cho tôi không ớt, được không?",
@@ -430,21 +531,30 @@
           }
         ]
       },
-      "discoveryNote": "The broth is the constant; the cuts of beef make the bowls quite different.",
+      "discoveryNote": "Phở bò and phở gà are different preparations, often with different stocks. Some shops specialize in only one. The illustration shows beef phở.",
       "sources": [
         {
           "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "National tourism introduction recognizes beef and chicken phở."
         },
         {
           "url": "https://phoguide.com/pho/menu-guide/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "General terms and combinations, not a merchant menu."
         },
         {
           "url": "https://www.phoguide.com/pho/cuts/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "General beef-cut textures; translations vary by shop."
+        },
+        {
+          "url": "https://www.pho168.vn/danh-muc/thuc-don",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnamese restaurant menu lists breast and thigh chicken phở; general vocabulary evidence only."
         }
-      ]
+      ],
+      "ingredientNote": "Broth and garnishes vary; selecting chicken or leaving off a topping does not establish that the broth is free of other meats or allergens. Ask the kitchen."
     },
     "banh-mi": {
       "facts": {
@@ -537,17 +647,24 @@
     },
     "cao-lau": {
       "facts": {
-        "Texture": "Chewy noodles with crisp toppings",
-        "Serving": "A lightly sauced noodle bowl",
-        "Origin": "Hội An"
+        "Texture": "Thick, chewy noodles with crisp toppings",
+        "Serving": "A lightly sauced bowl, not noodle soup",
+        "Origin": "Hội An, Central Vietnam"
       },
-      "discoveryNote": "Different from a noodle soup: the small amount of sauce coats the noodles.",
+      "discoveryNote": "Try the texture contrast of chewy noodles, pork, fresh greens and crunchy topping. The dish is closely associated with Hội An; a Da Nang shop is a convenient alternative.",
       "sources": [
         {
-          "url": "https://vietnam.travel/things-to-do/explore-food-hoi-an/",
-          "checkedAt": "2026-12-10"
+          "url": "https://hoianheritage.danang.gov.vn/vi/trao-doi-chuyen-nganh/chuyen-de-nghien-cuu-trao-doi/cao-lau-pho-hoi-1137.html",
+          "checkedAt": "2026-12-11",
+          "note": "Hội An heritage centre documents the dish's historical association with the old town."
+        },
+        {
+          "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "General preparation and Đà Nẵng coverage."
         }
-      ]
+      ],
+      "ingredientNote": "Traditionally served with pork; ask about meat, sauces and allergens before ordering."
     },
     "banh-beo": {
       "facts": {
