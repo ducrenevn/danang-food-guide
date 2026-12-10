@@ -1,0 +1,61 @@
+const { test, expect } = require('@playwright/test');
+for (const width of [320,1366]) {
+  test('quiet image credit and one sources section at ' + width, async ({page}) => {
+    await page.setViewportSize({width,height:width === 320 ? 844 : 768});
+    await page.goto('/pilot/#dish/mi-quang');
+    await expect(page.locator('#detail-title')).toHaveText('Mì Quảng');
+    const control = page.getByRole('button',{name:'Image credit: AI dish illustration'});
+    const popup = page.locator('#hero-image-credit');
+    await expect(control).toBeVisible();
+    await expect(control).toHaveText('AI illustration');
+    await expect(popup).toBeHidden();
+    await control.click();
+    await expect(control).toHaveAttribute('aria-expanded','true');
+    await expect(popup).toBeVisible();
+    await expect(control).toBeFocused();
+    await expect(popup).toContainText('Representative AI dish illustration');
+    await expect(popup).toContainText('not a meal from a particular restaurant');
+    const rect = await popup.boundingBox(), media = await page.locator('.detail-hero-media').boundingBox();
+    expect(rect.x).toBeGreaterThanOrEqual(media.x - 1);
+    expect(rect.x + rect.width).toBeLessThanOrEqual(media.x + media.width + 1);
+    expect(rect.y).toBeGreaterThanOrEqual(media.y - 1);
+    await page.keyboard.press('Escape');
+    await expect(popup).toBeHidden();
+    await expect(control).toBeFocused();
+    await expect(page.locator('#detail')).toBeVisible();
+    await control.click();
+    await page.locator('#detail-title').click();
+    await expect(popup).toBeHidden();
+    await expect(page.locator('#detail-body .sources-notes')).toHaveCount(1);
+    await expect(page.locator('#detail-body .sources-notes summary')).toHaveText('Sources and notes');
+    await expect(page.locator('#detail-body .sources-notes .source-links')).toBeHidden();
+    await page.locator('#detail-body .sources-notes summary').click();
+    await expect(page.locator('#detail-body .sources-notes .source-links')).toBeVisible();
+    await expect(page.locator('#detail-body')).not.toContainText('About this image');
+    await page.locator('#dish-tab-menu').click();
+    await expect(page.locator('#detail-body .sources-notes')).toHaveCount(1);
+    expect(await page.locator('#detail-body').evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+    await page.locator('#detail-actions .primary').click();
+    await page.locator('#where-to-try [data-open-id="co-sau"]').click();
+    await expect(page.locator('#detail-title')).toHaveText('Mỳ Quảng Cô Sáu');
+    const restaurantRoute = page.url();
+    await control.click();
+    await expect(control).toHaveAttribute('aria-expanded','true');
+    await expect(control).toBeFocused();
+    await expect(popup).toBeVisible();
+    await expect(popup).toContainText('not a photo of this restaurant');
+    await expect(page.locator('#detail-body .sources-notes summary')).toHaveText('Sources and notes');
+    // Test Escape from within the disclosure, not just its opener.
+    await popup.focus();
+    await expect(popup).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(popup).toBeHidden();
+    await expect(control).toHaveAttribute('aria-expanded','false');
+    await expect(control).toBeFocused();
+    await expect(page.locator('#detail')).toBeVisible();
+    await expect(page).toHaveURL(restaurantRoute);
+    // The second distinct Escape still closes the whole detail.
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#detail')).toBeHidden();
+  });
+}

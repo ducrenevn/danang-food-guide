@@ -213,7 +213,7 @@ test('dish imagery is disclosed immediately and generated controls have stable i
   await expectTouchTarget(page.getByRole('button', { name: 'List view', exact: true }));
   await expectTouchTarget(page.getByRole('button', { name: 'Save: Mì Quảng', exact: true }));
   await page.getByRole('button', { name: 'Explore Mì Quảng', exact: true }).click();
-  await expect(page.locator('#detail-body > .detail-hero .photo + .photo-caption-detail')).toHaveText('Representative AI dish illustration');
+  await expect(page.locator('#detail-body > .detail-hero .photo + .image-credit .image-credit-button')).toHaveText('AI illustration');
   await page.locator('#close').click();
   await expect(page.getByRole('button', { name: 'Explore Mì Quảng', exact: true })).toBeFocused();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Places', exact: true }).click();
