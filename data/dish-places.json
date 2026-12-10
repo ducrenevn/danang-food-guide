@@ -59,13 +59,28 @@
   {
     "dishId": "banh-beo",
     "placeId": "ba-be",
-    "orderNote": "Try a selection of bánh bèo and other steamed rice cakes.",
-    "verifiedAt": "2026-12-10",
+    "orderNote": "Try a small selection of bánh bèo, bánh nậm and bánh bột lọc.",
+    "verifiedAt": "2026-12-11",
     "sources": [
       {
         "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
         "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/ba-be-banh-beo",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant delivery listing corroborates 100 Hoàng Văn Thụ; displayed range does not establish current item prices."
+      },
+      {
+        "url": "https://tripmap.vn/news-10_000_dong_mot_khay_7_chen_banh_beo_ba_be_va_3_quan-ae32f55e.html",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 30 November 2026 identifies exact address and assorted rice-cake offerings. Do not treat article price as guaranteed."
       }
     ]
   },
@@ -572,6 +587,352 @@
         "url": "https://www.foodtourdanang.vn/com-ga-lan",
         "checkedAt": "2026-12-11",
         "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-nam",
+    "placeId": "ba-be",
+    "orderNote": "Try bánh nậm alongside bánh bèo and bánh bột lọc; ask for a small mixed selection.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/ba-be-banh-beo",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant delivery listing corroborates 100 Hoàng Văn Thụ; displayed range does not establish current item prices."
+      },
+      {
+        "url": "https://tripmap.vn/news-10_000_dong_mot_khay_7_chen_banh_beo_ba_be_va_3_quan-ae32f55e.html",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 30 November 2026 identifies exact address and assorted rice-cake offerings. Do not treat article price as guaranteed."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-bot-loc",
+    "placeId": "ba-be",
+    "orderNote": "Order bánh bột lọc with a few other Huế-style rice cakes; ask whether they are leaf-wrapped.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/ba-be-banh-beo",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant delivery listing corroborates 100 Hoàng Văn Thụ; displayed range does not establish current item prices."
+      },
+      {
+        "url": "https://tripmap.vn/news-10_000_dong_mot_khay_7_chen_banh_beo_ba_be_va_3_quan-ae32f55e.html",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 30 November 2026 identifies exact address and assorted rice-cake offerings. Do not treat article price as guaranteed."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-nam",
+    "placeId": "banh-loc-hue-ba-van",
+    "orderNote": "Ask for cooked bánh nậm, or combine with bánh lọc.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://banhlochuebavan.com/lien-he/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+      },
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/378087858727373/B%E1%BA%BFp-B%C3%A0-V%C3%A2n---%E1%BA%A8m-Th%E1%BB%B1c-Hu%E1%BA%BF-t%E1%BA%A1i-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of operator social posts identifies the branch and distinguishes cooked dine-in cakes from uncooked takeaway; April 2026 update announced resumption of dine-in in May. Current service should be confirmed."
+      },
+      {
+        "url": "https://danang.plus/banh-bot-loc/",
+        "checkedAt": "2026-12-11",
+        "note": "Local article lists branch, customer feedback and reported 10:00–20:00 hours; original publication older, no current price inferred."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-bot-loc",
+    "placeId": "banh-loc-hue-ba-van",
+    "orderNote": "Try cooked bánh lọc; the shop also sells uncooked cakes for takeaway, so specify ready to eat.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://banhlochuebavan.com/lien-he/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+      },
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/378087858727373/B%E1%BA%BFp-B%C3%A0-V%C3%A2n---%E1%BA%A8m-Th%E1%BB%B1c-Hu%E1%BA%BF-t%E1%BA%A1i-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of operator social posts identifies the branch and distinguishes cooked dine-in cakes from uncooked takeaway; April 2026 update announced resumption of dine-in in May. Current service should be confirmed."
+      },
+      {
+        "url": "https://danang.plus/banh-bot-loc/",
+        "checkedAt": "2026-12-11",
+        "note": "Local article lists branch, customer feedback and reported 10:00–20:00 hours; original publication older, no current price inferred."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-cuon",
+    "placeId": "banh-cuon-nong-hoa",
+    "orderNote": "Try bánh cuốn nóng with chả quế and dipping sauce; ask about available fillings.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thinhadventures.com/vi/banh-cuon-ngon-o-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide identifies Hoa at 04 Nguyễn Duy Cung, hot made-to-order rolls, minced pork and wood ear mushrooms, chả quế and morning hours."
+      },
+      {
+        "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+      }
+    ]
+  },
+  {
+    "dishId": "com-tam",
+    "placeId": "com-tam-trinh-nguyen-van-thoai",
+    "orderNote": "Operator lists cơm tấm sườn ốp la and sườn bì chả ốp la, plus sườn cây options.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
+      },
+      {
+        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "pho-bi-beo",
+    "orderNote": "A useful chicken-phở alternative; customer accounts also describe beef phở.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/pho-bi-beo-quan-rds5xhv2cdte",
+        "checkedAt": "2026-12-11",
+        "note": "Address, reported split service with Sunday morning only, customer accounts of beef and chicken phở; recent reviews note modest warm seating."
+      },
+      {
+        "url": "https://restaurantguru.com/PHo-BI-BEO-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner mentions beef and chicken phở and owner response; corroborates address, split hours and reported cash-only service."
+      },
+      {
+        "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g298085-d34145772-Reviews-Ph_Bi_Beo-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Unclaimed venue listing independently corroborates address and Sunday morning-only schedule; no price claim."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "pho-ga-trang-an-fpt",
+    "orderNote": "Specializes in chicken phở; ask about breast, leg or other cuts. Beef phở is not established here.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/pho-ga-trang-an-quan-rvnryp9dif8q",
+        "checkedAt": "2026-12-11",
+        "note": "Address in FPT City and recent direct diner reports of chicken phở, breast meat and broth. Reports vary on chicken texture."
+      },
+      {
+        "url": "https://foodreview.vn/da-nang/phuong-ngu-hanh-son/pho",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 directory listing reports 06:00–13:30 daily; same publisher, not independent cross-check. Separate structured business result corroborates branch and chicken specialty."
+      }
+    ]
+  },
+  {
+    "dishId": "com-nha",
+    "placeId": "bep-cua-ngoai-le-quang-dao",
+    "orderNote": "Choose several shared dishes with rice: a braise, vegetables and soup. Ask about the day's menu.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/126825792452312/B%E1%BA%BFp-c%E1%BB%A7a-Ngo%E1%BA%A1i---50-%C4%91%C6%B0%E1%BB%9Dng-2-9%2C-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of dated operator posts through 31 October 2026 lists four official addresses including 165–167 Lê Quang Đạo, and shared rice, braised dishes, greens and soup. Brand-level menu context; not today's branch menu."
+      },
+      {
+        "url": "https://restaurantguru.com/Bep-Cua-Ngoai-Da-Nang-4/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific diner menu uploads and identity at 165 Lê Quang Đạo; menu images not independently transcribed."
+      },
+      {
+        "url": "https://daivietourist.vn/tiem-com-bep-cua-ngoai-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review describes separately ordered dishes and beach branch; other branch addresses are outdated and not adopted."
+      }
+    ]
+  },
+  {
+    "dishId": "com-nha",
+    "placeId": "bep-hue-nguyen-van-thoai",
+    "orderNote": "Choose rice, braised fish or meat, greens and soup; local profile describes shared combos.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.momo.vn/page/9850494",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant-verified listing confirms 185 Nguyễn Văn Thoại, family dining, takeaway and reported 09:00–20:00 schedule; average price is not a current menu."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-bot-loc",
+    "placeId": "bep-hue-nguyen-van-thoai",
+    "orderNote": "A local menu profile lists bánh lọc as a starter; confirm availability before making a special trip.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.momo.vn/page/9850494",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant-verified listing confirms 185 Nguyễn Văn Thoại, family dining, takeaway and reported 09:00–20:00 schedule; average price is not a current menu."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
+      }
+    ]
+  },
+  {
+    "dishId": "mi-quang",
+    "placeId": "madame-lan-bach-dang",
+    "orderNote": "Comfortable alternative for a regional noodle dish; the operator's selected menu describes shrimp, pork and quail egg.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://madamelan.com/en/news/madame-lan-selected-menu.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator's 30 September 2025 selected-menu article identifies Mì Quảng shrimp/pork/quail egg and bún bò Huế. Confirm current menu."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-xeo",
+    "placeId": "madame-lan-bach-dang",
+    "orderNote": "Try Central-style crispy pancakes as part of a broader shared meal; operator menu descriptions list bánh xèo.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://www.madamelan.com/en/news/madamelan-a-vietnamese-culinary-journey-in-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator article describes bánh xèo, bánh bèo, Mì Quảng, cao lầu and other regional food; historical menu descriptions, not guarantee of current availability."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-beo",
+    "placeId": "madame-lan-bach-dang",
+    "orderNote": "Try a small plate of bánh bèo with other regional dishes rather than a specialist snack stop.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://www.madamelan.com/en/news/madamelan-a-vietnamese-culinary-journey-in-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator article describes bánh xèo, bánh bèo, Mì Quảng, cao lầu and other regional food; historical menu descriptions, not guarantee of current availability."
+      }
+    ]
+  },
+  {
+    "dishId": "cao-lau",
+    "placeId": "madame-lan-bach-dang",
+    "orderNote": "The operator describes Hội An cao lầu among its regional noodles; confirm the day's menu.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://www.madamelan.com/en/news/madamelan-a-vietnamese-culinary-journey-in-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator article describes bánh xèo, bánh bèo, Mì Quảng, cao lầu and other regional food; historical menu descriptions, not guarantee of current availability."
+      }
+    ]
+  },
+  {
+    "dishId": "nem-lui",
+    "placeId": "madame-lan-bach-dang",
+    "orderNote": "Operator's menu article lists nem lụi; ask if available as a shared starter.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://www.madamelan.com/van-hoa-con-nguoi-madame-lan/am-thuc/trai-nghiem-am-thuc-viet-tai-nha-hang-madame-lan-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator's regional menu article explicitly lists bánh xèo, bánh bèo and nem lụi, among other dishes; availability may change."
+      }
+    ]
+  },
+  {
+    "dishId": "dim-sum",
+    "placeId": "ctao-hai-chau",
+    "orderNote": "Share several dim sum plates, including shrimp har gow, siu mai and Shanghai-style xiao long bao.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://ctao.com.vn/en/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu landing page identifies Da Nang A15–A16, 2 Tháng 9 and split lunch/dinner service."
+      },
+      {
+        "url": "https://ctao.com.vn/kham-pha-am-thuc-trung-hoa-tai-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator's 30 June 2026 branch-specific article confirms har gow, siu mai, xiao long bao, custard buns and other dim sum."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/c-tao-chinese-restaurant-a16-d-2-thang-9/",
+        "checkedAt": "2026-12-11",
+        "note": "Local branch review provides dish descriptions and plate-size examples; no current price inferred."
       }
     ]
   }
