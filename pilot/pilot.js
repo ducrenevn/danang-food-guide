@@ -130,7 +130,7 @@ function photo(row, options = {}) {
   image.src = item.src960 || item.url;
   if (item.src480 && item.src960) {
     image.srcset = item.src480 + ' 480w, ' + item.src960 + ' 960w';
-    image.sizes = options.hero ? '(min-width: 900px) 900px, 100vw' : '(max-width: 760px) 50vw, (max-width: 1050px) 33vw, 300px';
+    image.sizes = options.hero ? '(min-width: 900px) 380px, (min-width: 761px) 45vw, calc(100vw - 64px)' : '(max-width: 760px) 50vw, (max-width: 1050px) 33vw, 300px';
   }
   image.addEventListener('error', () => { image.remove(); root.classList.add('missing'); fallback.lastElementChild.textContent = 'Image unavailable · dish details still available'; }, { once: true });
   root.append(image); return root;
@@ -142,7 +142,7 @@ function credit(row) {
   if (item.kind === 'generated') {
     root.append(el('p', '', 'AI-created illustration of this dish. It is representative, and does not show a meal from any of the listed restaurants.'));
   } else {
-    root.append(el('p', '', 'Representative dish photograph, displayed cropped. It does not show the meal served by a particular restaurant.'));
+    root.append(el('p', '', 'Representative dish photograph. It does not show the meal served by a particular restaurant.'));
     const credits = el('p', 'source-links');
     if (item.source) credits.append(link(item.creator || 'Original image', item.source));
     if (item.licenseUrl) credits.append(link(item.license || 'Image licence', item.licenseUrl));
@@ -395,6 +395,26 @@ function updateDetailNavigation() {
   collapse.hidden = !currentRoute?.pin; collapse.textContent = 'Map preview';
   collapse.setAttribute('aria-description', 'Collapse the details to the selected place preview.');
 }
+// Reuse the guide's existing dish imagery, never imply a restaurant photo.
+function detailHero(intro, representative, kind) {
+  const hero = el('div', 'detail-hero detail-hero--' + kind);
+  hero.append(intro);
+  const item = representative && S.photos[representative.id];
+  if (!item?.url && !item?.src960) {
+    hero.classList.add('detail-hero--text-only');
+    return hero;
+  }
+  const figure = el('figure', 'detail-hero-media');
+  const image = photo(representative, { eager: true, hero: true });
+  const disclosure = item.kind === 'generated' ? 'Representative AI dish illustration' : 'Representative dish photograph';
+  const caption = el('figcaption', 'photo-caption-detail', disclosure +
+    (kind === 'place' ? ' · ' + representative.name + ' · not a photo of this restaurant' : ''));
+  image.querySelector('img')?.addEventListener('error', () => { caption.hidden = true; }, { once: true });
+  figure.append(image, caption);
+  hero.append(figure);
+  return hero;
+}
+
 function renderDetail(kind, id, fromMap = false) {
   const dialog = $('detail'), body = $('detail-body'), actions = $('detail-actions'), row = kind === 'dish' ? dish(id) : place(id);
   if (!row) return;
@@ -406,12 +426,13 @@ function renderDetail(kind, id, fromMap = false) {
   const intro = el('div', 'detail-intro'), title = el('h2', '', row.name); title.id = 'detail-title';
   if ((kind === 'dish' && row.region !== 'other') || row.nameLang === 'vi') title.lang = 'vi';
   if (kind === 'dish') {
-    body.append(photo(row, { eager: true, hero: true }));
-    if (S.photos[row.id]?.kind === 'generated') body.append(el('p', 'photo-caption-detail', 'Representative AI dish illustration'));
-    intro.append(title, el('p', 'muted', row.englishName), el('p', 'description', row.description)); body.append(intro);
-    const facts = el('div', 'detail-facts'); facts.append(fact(mealLabel(row), 'clock'));
+    intro.append(title, el('p', 'muted detail-subtitle', row.englishName), el('p', 'description', row.description));
+    const facts = el('div', 'detail-facts');
+    if (row.type && row.type !== 'other') facts.append(fact(row.type.charAt(0).toUpperCase() + row.type.slice(1), 'utensils'));
+    if (row.mealTimes?.length) facts.append(fact(mealLabel(row), 'clock'));
     if (row.region === 'central-vietnam') facts.append(fact('A Central Vietnamese favourite', 'leaf'));
-    body.append(facts);
+    if (facts.children.length) intro.append(facts);
+    body.append(detailHero(intro, row, kind));
     const associations = dishPlaces(id), places = el('div', 'detail-places'); places.id = 'where-to-try';
     associations.forEach(join => places.append(placeRow(place(join.placeId), () => openDetail('place', join.placeId, fromMap))));
     if (!associations.length) places.append(el('p', 'muted', 'We’re still choosing a place to recommend for this dish. You can save it now and explore the rest of the guide.'));
@@ -426,12 +447,15 @@ function renderDetail(kind, id, fromMap = false) {
     }), 'pin'));
     else actions.append(button('Explore more dishes', 'primary', () => { closeDetail(); }));
   } else {
-    intro.append(recommendationBadge(row), title, el('p', 'muted', labels[row.area] || row.area), el('p', 'description', row.description)); body.append(intro);
-    const address = el('p', 'detail-address', row.address); address.prepend(icon('pin')); body.append(address);
+    intro.append(recommendationBadge(row), title, el('p', 'muted detail-subtitle', labels[row.area] || row.area), el('p', 'description', row.description));
+    const address = el('p', 'detail-address', row.address); address.prepend(icon('pin')); intro.append(address);
     const facts = el('div', 'detail-facts'), price = GuideCore.priceLabel(row), distance = hotelDistanceLabel(row);
     if (row.mealTimes?.length) facts.append(fact(mealLabel(row), 'clock'));
-    if (price) facts.append(fact(price)); if (distance) facts.append(fact(distance, 'bed')); body.append(facts);
-    if (row.priceEstimateVnd) body.append(el('p', 'price-explanation', row.priceEstimateVnd.unit + ' · owner estimate from ' + formatDate(row.priceEstimateVnd.asOf) + ', not a current menu price.'));
+    if (price) facts.append(fact(price)); if (distance) facts.append(fact(distance, 'bed'));
+    if (facts.children.length) intro.append(facts);
+    if (row.priceEstimateVnd) intro.append(el('p', 'price-explanation', row.priceEstimateVnd.unit + ' · owner estimate from ' + formatDate(row.priceEstimateVnd.asOf) + ', not a current menu price.'));
+    const representative = placeDishes(id).find(item => S.photos[item.id]?.url || S.photos[item.id]?.src960);
+    body.append(detailHero(intro, representative, kind));
     if (row.orderNote) body.append(section('What to order', el('p', '', row.orderNote)));
     const orders = el('div', 'order-dishes');
     S.joins.filter(join => join.placeId === id).forEach(join => {
