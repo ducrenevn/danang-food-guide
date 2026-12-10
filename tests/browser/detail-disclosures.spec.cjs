@@ -33,7 +33,7 @@ for (const width of [320,1366]) {
     await expect(page.locator('#detail-body')).not.toContainText('About this image');
     await page.locator('#dish-tab-menu').click();
     await expect(page.locator('#detail-body .sources-notes')).toHaveCount(1);
-    await expect(page.locator('#detail-body').evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
+    expect(await page.locator('#detail-body').evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
     await page.locator('#detail-actions .primary').click();
     await page.locator('#where-to-try [data-open-id="co-sau"]').click();
     await expect(page.locator('#detail-title')).toHaveText('Mỳ Quảng Cô Sáu');
