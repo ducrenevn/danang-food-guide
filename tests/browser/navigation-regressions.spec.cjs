@@ -23,8 +23,11 @@ async function expectFocusOnPlace(page, id) {
 async function expectTouchTarget(locator) {
   const bounds = await locator.boundingBox();
   expect(bounds).not.toBeNull();
-  expect(bounds.width).toBeGreaterThanOrEqual(44);
-  expect(bounds.height).toBeGreaterThanOrEqual(44);
+  // Firefox can report a 44px CSS target as 43.999996px. Keep the 44px
+  // requirement while allowing only floating-point measurement noise.
+  const precision = 0.001;
+  expect(bounds.width).toBeGreaterThanOrEqual(44 - precision);
+  expect(bounds.height).toBeGreaterThanOrEqual(44 - precision);
 }
 async function afterPaint(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
