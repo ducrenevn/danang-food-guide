@@ -989,5 +989,216 @@
         "note": "Current published menu includes Mì Quảng Trộn, Wok Fried Mì Quảng, Bánh Cuốn Lasagna and Bánh Xèo Nachos. Shared online menu; verify availability at visit."
       }
     ]
+  },
+  {
+    "dishId": "ram-cuon-cai",
+    "placeId": "ram-cuon-cai-di-hoa",
+    "orderNote": "Order freshly fried ram with cải xanh, herbs, rice paper and dipping sauce.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.travel/vi/phat-cuong-voi-top-6-quan-ram-cuon-cai-da-nang-ngon-chuan-vi-10977",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide describes fried rolls with mustard greens, rice paper, vegetables and dipping sauce; Dì Hoa and Bà Thanh addresses, service and reference prices."
+      },
+      {
+        "url": "https://danang.digital/ram-cuon-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates Dì Hoa's alley address and afternoon/evening service; reference 10,000–25,000 VND, not a current menu."
+      }
+    ]
+  },
+  {
+    "dishId": "ram-cuon-cai",
+    "placeId": "ram-cuon-cai-ba-thanh",
+    "orderNote": "Ask for a portion of ram with mustard greens and dipping sauce.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.travel/vi/phat-cuong-voi-top-6-quan-ram-cuon-cai-da-nang-ngon-chuan-vi-10977",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide describes fried rolls with mustard greens, rice paper, vegetables and dipping sauce; Dì Hoa and Bà Thanh addresses, service and reference prices."
+      },
+      {
+        "url": "https://mia.vn/cam-nang-du-lich/ram-cuon-cai-dao-duy-tu-am-thuc-doc-dao-tai-thanh-pho-da-nang-1970",
+        "checkedAt": "2026-12-11",
+        "note": "2023 guide corroborates 14/22 Đào Duy Từ; reported daytime service, sometimes sells out. Historical price not adopted."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-thit-nuong",
+    "placeId": "bun-thit-nuong-kim-anh-huynh-thuc-khang",
+    "orderNote": "Try bún thịt nướng; the city tourism listing also identifies nem lụi, bò lá lốt and bánh xèo.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+      }
+    ]
+  },
+  {
+    "dishId": "nem-lui",
+    "placeId": "bun-thit-nuong-kim-anh-huynh-thuc-khang",
+    "orderNote": "City tourism listing identifies nem lụi; order a few skewers alongside the noodles.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-xeo",
+    "placeId": "bun-thit-nuong-kim-anh-huynh-thuc-khang",
+    "orderNote": "City tourism listing identifies bánh xèo; confirm serving size.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+      }
+    ]
+  },
+  {
+    "dishId": "chao",
+    "placeId": "quan-nhan-chao-vit",
+    "orderNote": "Try cháo vịt; share poached duck or gỏi vịt if you want a larger meal.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/quan-nhan",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms 83 Phan Tứ, duck porridge with rice, mung beans and coix seeds, poached duck and duck salad; cash only."
+      },
+      {
+        "url": "https://foodtourdanang.vn/quan-nhan?food=134",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism venue listing corroborates address, porridge and salad; reported hours and price units conflict with other sources, not adopted."
+      },
+      {
+        "url": "https://sgotrip.com/vi/post/local-food/chao-vit-quan-nhan-phan-tu-53",
+        "checkedAt": "2026-12-11",
+        "note": "October 30 2026 article describes duck porridge, ginger fish sauce, shared duck salad and reported late service."
+      }
+    ]
+  },
+  {
+    "dishId": "chao",
+    "placeId": "chao-ngheu-o-hoen",
+    "orderNote": "Ask for cháo nghêu (clam porridge); recent diners also describe shrimp and pork rib combinations and size options.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/chao-ngheu-o-hoen-quan-rouqrhdk5ujy",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner reports mention clam, shrimp and pork rib porridge and size options at 8 An Thượng 37. No menu price inferred."
+      },
+      {
+        "url": "https://foodreview.vn/da-nang/phuong-ngu-hanh-son/chao",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 directory listing confirms address and reported hours; same publisher, not independent corroboration."
+      }
+    ]
+  },
+  {
+    "dishId": "lau",
+    "placeId": "moi-lau-nuong-nui-thanh",
+    "orderNote": "Ask about hotpot options and the price of each ingredient or set before ordering.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/477260555707613/M%E1%BB%8CI---L%E1%BA%A9u-%26-N%C6%B0%E1%BB%9Bng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of operator posts dated November 2026 confirms 114 Núi Thành, barbecue/hotpot and afternoon/evening service. Advertised 39–79k unspecified dishes, not a complete hotpot or per-person price."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/g_ChIJKf-r28UZQjERPsXXgsz2v00-moi-lau-nuong",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates location and type; review summary reports smoke, inconsistent experiences and unclear surcharges. Do not assert buffet terms."
+      }
+    ]
+  },
+  {
+    "dishId": "lau",
+    "placeId": "thai-market-vincom",
+    "orderNote": "The mall's menu overview lists seafood and mushroom Tom Yum hotpot, green and red curries and pineapple fried rice.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://vincom.com.vn/brand/thai-market",
+        "checkedAt": "2026-12-11",
+        "note": "Mall operator lists Thai Market at Vincom Plaza Ngô Quyền floor 4, and menu examples including seafood mushroom Tom Yum hotpot. Verify actual branch menu and price."
+      }
+    ]
+  },
+  {
+    "dishId": "com-chay",
+    "placeId": "tinh-quan-tran-nhat-duat",
+    "orderNote": "Try vegetarian chicken-style rice, tofu seaweed rolls or mushroom noodles; ask about today's menu.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.hocthiendanang.com/ve-am-thuc-chay-tinh-quan",
+        "checkedAt": "2026-12-11",
+        "note": "Venue-associated site lists vegetarian chicken-style rice, tofu seaweed rolls, mushroom noodles and turmeric mì Quảng."
+      },
+      {
+        "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/da-nang-vegetarian-restaurants",
+        "checkedAt": "2026-12-11",
+        "note": "Airline guide confirms 11 Trần Nhật Duật, Vietnamese plant-based dishes and reference 30,000–65,000 VND per dish. Hours conflict across sources."
+      },
+      {
+        "url": "https://www.novotel-danang-premier.com/vi/news/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent hotel guide corroborates address and vegetarian rice/noodle meals, including mushroom seaweed fried rice."
+      }
+    ]
+  },
+  {
+    "dishId": "com-chay",
+    "placeId": "chay-an-lac-an-tu-cong-chua",
+    "orderNote": "Try a daily cơm chay rice plate; local guide also mentions vegetarian noodles and fried rolls.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://hellodanang.vn/topAZ/quan-chay-o-ngu-hanh-son",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide describes family-run vegetarian restaurant at 12 An Tư Công Chúa, rice plates and morning noodles; business listing corroborates."
+      },
+      {
+        "url": "https://restaurantguru.com/Quan-Chay-An-Lac-Da-Nang-4/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific menu uploads corroborate venue; images not transcribed and older prices not adopted."
+      }
+    ]
+  },
+  {
+    "dishId": "che",
+    "placeId": "che-lien-hai-phong",
+    "orderNote": "Try chè Thái sầu riêng if you like durian, or ask for chè Thái không sầu riêng; bean and coconut desserts are alternatives.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://chelien.com.vn/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms Hải Phòng branch at 175 Hải Phòng; additional branches 320 Điện Biên Phủ and 80 Lê Thanh Nghị, not separately imported."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/che-lien-da-nang-hai-phong",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism profile confirms branch, dessert type and reported 08:00–23:00; reference range 15,000–35,000 VND, no item unit specified."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/quan-che-lien-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
+      }
+    ]
   }
 ]
