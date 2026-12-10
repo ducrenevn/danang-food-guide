@@ -182,3 +182,26 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
 .sources-notes>.source-links>a{font-size:.75rem;line-height:1.4;padding:6px 9px;background:var(--card);border:1px solid var(--line);border-radius:7px;text-decoration:none}
 .sources-notes>.source-links>a:hover{text-decoration:underline}
 .sources-notes>.source-links>a+a::before{content:none;padding:0}
+
+/* Keep grid cards top-aligned when neighbouring text wraps differently.
+   A full-height block button can vertically centre its intrinsic content
+   in some engines. Explicit flex layout removes that browser default.
+   Scope to grids so the horizontal list and detail hero stay unchanged. */
+.cards:not(.list) .card-open{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+}
+.cards:not(.list) .card-open>.photo{
+  width:100%;
+  flex:0 0 auto;
+}
+.cards:not(.list) .card-copy{
+  flex:1 0 auto;
+  min-width:0;
+}
+.cards:not(.list) .card-copy>.place-count{
+  margin-top:auto;
+  padding-top:4px;
+}
