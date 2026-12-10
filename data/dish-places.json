@@ -502,5 +502,77 @@
         "note": "Official city tourism list corroborates establishment and address."
       }
     ]
+  },
+  {
+    "dishId": "hu-tieu",
+    "placeId": "hu-tieu-co-ut",
+    "orderNote": "Choose hủ tiếu Nam Vang khô (dry) or nước (soup). Recent diners describe pork, shrimp and quail egg toppings.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/hu-tieu-nam-vang-co-ut-quan-rmbdbefdo0ik",
+        "checkedAt": "2026-12-11",
+        "note": "Address and reported 11:00–23:30 service, recent customer accounts mention mixed toppings and takeaway; not a merchant-confirmed price."
+      },
+      {
+        "url": "https://ghiendanang.com/quan-hu-tieu-nam-vang-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates address, dry and soup versions and reported hours."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-canh",
+    "placeId": "banh-canh-yen",
+    "orderNote": "Choose bánh canh cá lóc or fishcake; Michelin describes additional crab cake, quail egg and fried dough.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "Thick noodles, fish and pork stock, fish/crab cakes, quail egg and fried dough; branch and reported hours."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-mam-nem",
+    "placeId": "bun-mam-ba-dong",
+    "orderNote": "Try bún mắm heo quay (crispy roast pork), or ask about the mixed toppings.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+        "checkedAt": "2026-12-11",
+        "note": "Family sauce recipe, roast pork and mixed topping options, address."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+      }
+    ]
+  },
+  {
+    "dishId": "com-ga",
+    "placeId": "com-ga-lan",
+    "orderNote": "Try cơm gà xé bóp (shredded chicken dressed with herbs and aromatics); roast and steamed options are also described by Michelin.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "Branch, roast/steamed/shredded chicken and the shredded chicken recommendation."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+      }
+    ]
   }
 ]
