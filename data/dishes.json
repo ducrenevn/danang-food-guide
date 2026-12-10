@@ -857,5 +857,197 @@
         "note": "Example specialist menu distinguishes pre-rolled pork/beef fillings and self-roll platters; not a Da Nang merchant."
       }
     ]
+  },
+  {
+    "id": "ram-cuon-cai",
+    "name": "Ram cuốn cải",
+    "englishName": "Crispy rolls with mustard greens",
+    "description": "Small fried rice-paper rolls, often filled with minced pork, mushrooms and glass noodles. Wrap them in fresh mustard greens and herbs, with rice paper if supplied, and dip into a savoury-sweet sauce.",
+    "type": "snack",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Try a few freshly fried rolls with the greens rather than eating them plain.",
+    "sources": [
+      {
+        "url": "https://visitdanang.travel/vi/phat-cuong-voi-top-6-quan-ram-cuon-cai-da-nang-ngon-chuan-vi-10977",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide describes fried rolls with mustard greens, rice paper, vegetables and dipping sauce; Dì Hoa and Bà Thanh addresses, service and reference prices."
+      },
+      {
+        "url": "https://danang.digital/ram-cuon-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates Dì Hoa's alley address and afternoon/evening service; reference 10,000–25,000 VND, not a current menu."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "bun-thit-nuong",
+    "name": "Bún thịt nướng",
+    "englishName": "Grilled pork vermicelli",
+    "description": "A bowl of rice vermicelli, grilled pork, herbs and crunchy vegetables, dressed with the shop's sauce. In Đà Nẵng, some specialists use a thick nutty sauce; lighter fish-sauce dressings are also possible.",
+    "type": "noodles",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Mix the noodles and toppings with a little dressing first; ask about extras.",
+    "sources": [
+      {
+        "url": "https://govietnam.travel/en/food/bun-thit-nuong-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local dish guide describes grilled pork vermicelli, greens, regional sauces and optional fried rolls. Older addresses in article not adopted."
+      },
+      {
+        "url": "https://exotrails.com/routes/bun-thit-nuong-ba-trai",
+        "checkedAt": "2026-12-11",
+        "note": "September 2026 guide describes peanut sauce, grilled pork noodles, nem lụi and bò lá lốt; branch 194 Đống Đa. Used for regional sauce example, not venue endorsement."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "chao",
+    "name": "Cháo",
+    "englishName": "Vietnamese rice porridge",
+    "description": "Rice simmered until soft in water or a savoury broth. Choose plain porridge or versions with chicken, duck, fish, clams, pork ribs or offal; toppings and thickness differ by shop.",
+    "type": "rice",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner",
+      "late-night"
+    ],
+    "status": "verified",
+    "tip": "Look for a specialist's name on the sign, such as cháo vịt or cháo nghêu.",
+    "sources": [
+      {
+        "url": "https://enviet.com/en/food/chao/",
+        "checkedAt": "2026-12-11",
+        "note": "General background for plain, chicken, fish, duck and offal rice porridge."
+      },
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/quan-nhan",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms 83 Phan Tứ, duck porridge with rice, mung beans and coix seeds, poached duck and duck salad; cash only."
+      },
+      {
+        "url": "https://foodreview.vn/restaurant/chao-ngheu-o-hoen-quan-rouqrhdk5ujy",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner reports mention clam, shrimp and pork rib porridge and size options at 8 An Thượng 37. No menu price inferred."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "lau",
+    "name": "Lẩu",
+    "englishName": "Hotpot to share",
+    "description": "A pot of simmering broth at the table, with meat, seafood, mushrooms, greens or tofu to cook and eat together. Choose a broth and ingredients; noodles or rice vermicelli often accompany the meal.",
+    "type": "other",
+    "region": "vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner",
+      "late-night"
+    ],
+    "status": "verified",
+    "tip": "Ask what comes with the pot and whether ingredients or extra broth cost more.",
+    "sources": [
+      {
+        "url": "https://govietnam.travel/en/food/lau/",
+        "checkedAt": "2026-12-11",
+        "note": "General Vietnamese hotpot description, broth and regional ingredient styles; not evidence of any merchant's menu."
+      },
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/477260555707613/M%E1%BB%8CI---L%E1%BA%A9u-%26-N%C6%B0%E1%BB%9Bng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of operator posts dated November 2026 confirms 114 Núi Thành, barbecue/hotpot and afternoon/evening service. Advertised 39–79k unspecified dishes, not a complete hotpot or per-person price."
+      },
+      {
+        "url": "https://vincom.com.vn/brand/thai-market",
+        "checkedAt": "2026-12-11",
+        "note": "Mall operator lists Thai Market at Vincom Plaza Ngô Quyền floor 4, and menu examples including seafood mushroom Tom Yum hotpot. Verify actual branch menu and price."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "com-chay",
+    "name": "Cơm chay",
+    "englishName": "Vegetarian rice and meals",
+    "description": "Vietnamese vegetarian cooking ranges from inexpensive rice plates with tofu, vegetables and braised dishes to dedicated restaurants with plant-based versions of familiar noodles and shared meals.",
+    "type": "rice",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Look for quán chay or cơm chay; confirm stock and sauces if you need strictly plant-based food.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/vegetarian-guide-vietnam/",
+        "checkedAt": "2026-12-11",
+        "note": "National tourism overview explains chay vocabulary, vegetarian meals and lunar first/fifteenth eating occasions."
+      },
+      {
+        "url": "https://www.hocthiendanang.com/ve-am-thuc-chay-tinh-quan",
+        "checkedAt": "2026-12-11",
+        "note": "Venue-associated site lists vegetarian chicken-style rice, tofu seaweed rolls, mushroom noodles and turmeric mì Quảng."
+      },
+      {
+        "url": "https://hellodanang.vn/topAZ/quan-chay-o-ngu-hanh-son",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide describes family-run vegetarian restaurant at 12 An Tư Công Chúa, rice plates and morning noodles; business listing corroborates."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "che",
+    "name": "Chè",
+    "englishName": "Vietnamese sweet soups and desserts",
+    "description": "A varied family of sweet soups and spoonable desserts, often with beans, jellies, fruit, coconut milk or crushed ice. Some are warm and others chilled. The flavours and textures can be very different from one bowl to the next.",
+    "type": "dessert",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Try chè thập cẩm for mixed textures or chè Thái for a fruit-and-jelly dessert; ask about durian.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+        "checkedAt": "2026-12-11",
+        "note": "National tourism introduction describes chè as a family of hot/cold sweet soups and puddings with beans, jellies, coconut and fruit."
+      },
+      {
+        "url": "https://vietnam.travel//node/1668",
+        "checkedAt": "2026-12-11",
+        "note": "Tourism overview describes three-colour, pomelo, banana, Thai-style and other dessert preparations."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/quan-che-lien-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
   }
 ]
