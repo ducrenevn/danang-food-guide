@@ -8,3 +8,6 @@ Keep the balanced hero, but default to Discover. Where to eat only appears when 
 
 ## Validation
 Added schema validation and responsive, adaptive-tab, copy, focus, history, fallback browser tests; updated prior journeys to deliberately enter Where to eat. Live branch stays unchanged until checks and review.
+
+## Pre-release reference review
+The first full run passed 13 Python, 29 JavaScript, and 129 browser checks on `5b28cdd483a83abc2c1908d9d01f451e01462fb6`. Before release, newly introduced reference URLs were checked through public search and accessible page text. Unconfirmed additional references were removed or replaced with relevant retrievable sources (Vietnam Tourism, PhoGuide, Michelin, local Mì Quảng coverage and Vietlingo). Existing catalogue references were retained; these links supply background, not line-by-line verification of each general culinary statement. No translations, food facts, menu options, steps, runtime or assets changed in this reference-only pass. Local editorial review of the guidance is still recommended.
