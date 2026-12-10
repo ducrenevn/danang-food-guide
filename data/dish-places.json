@@ -370,31 +370,136 @@
   {
     "dishId": "bo-ne",
     "placeId": "bo-ne-lan-huong",
-    "orderNote": "A sizzling beef-and-egg breakfast with bread.",
-    "verifiedAt": "2026-12-10",
+    "orderNote": "Try the classic beef and egg plate with bread; ask whether pâté or xíu mại is included.",
+    "verifiedAt": "2026-12-11",
     "sources": [
       {
         "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
-        "checkedAt": "2026-12-10",
-        "note": "Published listing checked for name, address and dish; not a personal visit."
+        "checkedAt": "2026-12-11",
+        "note": "Local editorial description of the hot plate, egg and pâté; reported price not a current menu."
+      },
+      {
+        "url": "https://ghiendanang.com/bo-ne-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates the named branch and morning service."
+      },
+      {
+        "url": "https://daivietourist.vn/quan-bo-ne-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address, bread, egg and xíu mại; price differs from other reports."
       }
     ]
   },
   {
     "dishId": "bun-cha",
     "placeId": "bun-cha-thai-phien",
-    "orderNote": "Try grilled pork with rice noodles, herbs and dipping broth.",
-    "verifiedAt": "2026-12-10",
+    "orderNote": "Order bún chả; diners also mention fried spring rolls, but check the day's menu.",
+    "verifiedAt": "2026-12-11",
     "sources": [
       {
         "url": "https://shopeefood.vn/da-nang/bun-cha-ha-noi-113-thai-phien",
-        "checkedAt": "2026-12-10",
-        "note": "Published listing checked for name, address and dish; not a personal visit."
+        "checkedAt": "2026-12-11",
+        "note": "Merchant listing confirms 113B Thái Phiên; displayed price is not usable."
       },
       {
         "url": "https://toididau.net/place/bun-cha-ha-noi/34835",
-        "checkedAt": "2026-12-10",
-        "note": "Supporting public listing checked for the named branch and food."
+        "checkedAt": "2026-12-11",
+        "note": "Address and diner accounts describe grilled pork, noodles and fried spring rolls; not independent visits by Taste Da Nang."
+      }
+    ]
+  },
+  {
+    "dishId": "cao-lau",
+    "placeId": "cao-lau-hoai-pho",
+    "orderNote": "Start with cao lầu: chewy noodles, pork and crisp toppings.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Airline culinary guide names this branch for cao lầu."
+      },
+      {
+        "url": "https://danangthanhkhe.aeonmall-vietnam.com/vi/da-nang-co-gi-hay/cao-lau-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide corroborates address and specialty."
+      },
+      {
+        "url": "https://www.foody.vn/da-nang/cao-lau-hoai-pho",
+        "checkedAt": "2026-12-11",
+        "note": "Additional address and customer menu evidence; prices and older reviews are not current."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-cha",
+    "placeId": "pho-bun-cha-ha-noi-xua",
+    "orderNote": "Order bún chả for a northern-style grilled pork and vermicelli meal.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://restaurantguru.com/Ha-Noi-Xua-Da-Nang/menu",
+        "checkedAt": "2026-12-11",
+        "note": "User menu listing identifies both dishes and exact street address; photographs not reused."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/g_ChIJ5aNZcB4XQjERaAde_OHhl3s-pho-bun-cha-ha-noi-xua-21-ngo-thi-si",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborating restaurant listing and review summary for beef phở and grilled pork noodles; summary is AI-derived, not direct inspection."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "pho-bun-cha-ha-noi-xua",
+    "orderNote": "Order phở bò; chicken phở is not verified at this branch.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://restaurantguru.com/Ha-Noi-Xua-Da-Nang/menu",
+        "checkedAt": "2026-12-11",
+        "note": "User menu listing identifies both dishes and exact street address; photographs not reused."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/g_ChIJ5aNZcB4XQjERaAde_OHhl3s-pho-bun-cha-ha-noi-xua-21-ngo-thi-si",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborating restaurant listing and review summary for beef phở and grilled pork noodles; summary is AI-derived, not direct inspection."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-xeo",
+    "placeId": "banh-xeo-tom-nhay-co-ba",
+    "orderNote": "Try bánh xèo tôm nhảy, a thin Bình Định-style shrimp pancake.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-tom-nhay-co-ba",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin identifies the address, Bình Định-style shrimp pancakes and dips."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism page corroborates branch, dining occasions and facilities; its published hours differ slightly."
+      }
+    ]
+  },
+  {
+    "dishId": "hai-san",
+    "placeId": "moc-quan-seafood",
+    "orderNote": "Ask about live seafood and weight-based prices; garlic-butter lobster is described by Michelin.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/moc",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin restaurant description supports address, seafood selection, garlic-butter lobster, outdoor seating and air conditioning."
+      },
+      {
+        "url": "https://danangfantasticity.com/tin-tuc/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+        "checkedAt": "2026-12-11",
+        "note": "Official city tourism list corroborates establishment and address."
       }
     ]
   }
