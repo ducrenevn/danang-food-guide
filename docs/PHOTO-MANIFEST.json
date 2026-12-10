@@ -1,0 +1,522 @@
+{
+  "updatedAt": "2026-12-10",
+  "purpose": "Representative dish illustrations for discovery and dish details. These are not venue photographs and do not document the preparation or portion size at a listed restaurant.",
+  "approvalPolicy": "Four prior selections were approved by the owner. Sixteen new images are proposed selections pending owner preference review.",
+  "direction": "Authentic food-focused environmental editorial photography, natural daylight, ordinary local tables, incidental softly blurred activity allowed.",
+  "optimization": "RGB WebP, widths480and960, quality84, LANCZOS resizing, method6. No creative edits or cropping during optimization. EXIF and embedded metadata excluded. Display uses CSS object-fit crop.",
+  "assets": {
+    "mi-quang": {
+      "approved": true,
+      "approvedId": "mi-quang-v1",
+      "generatedAt": "2026-11-30",
+      "generator": "Antigravity image-generator (generate_image)",
+      "prompt": "Central Vietnamese Mì Quảng in rustic ceramic bowl: broad turmeric-tinted rice noodles, shallow amber broth, pork, shrimp, half boiled egg, roasted peanuts, banana blossom, mint, mustard greens, leaning sesame rice cracker, chopsticks on weathered steel table.",
+      "promptType": "summary from original approved manifest",
+      "sourceCommit": "28867ae7427f9c124bc28f5198a90f6597fa3eb7",
+      "sourcePath": "photography-lab/assets/mi-quang-v1.webp",
+      "review": "Owner approved",
+      "alt": "Mì Quảng — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/mi-quang-480.webp",
+          "width": 480,
+          "height": 358,
+          "bytes": 34152,
+          "sha256": "5abfaa6fd7efc9049c22b3e1c52c4dc075dc9be6864b7175ea2b8e0fc3f7336e"
+        },
+        {
+          "path": "images/food/mi-quang-960.webp",
+          "width": 960,
+          "height": 716,
+          "bytes": 87056,
+          "sha256": "2802ccf357ab1630c76433af18232680c4de3740360cfb5fcb25782834d8868d"
+        }
+      ]
+    },
+    "banh-xeo": {
+      "approved": true,
+      "approvedId": "banh-xeo-v2",
+      "generatedAt": "2026-11-30",
+      "generator": "Antigravity image-generator (generate_image)",
+      "prompt": "Three small palm-sized crisp golden Central Vietnamese Bánh Xèo pancakes with shrimp, pork, and bean sprouts on simple ceramic plate alongside fresh leafy herbs, thin rice paper rounds, and peanut-amber dipping sauce on weathered wood table.",
+      "promptType": "summary from original approved manifest",
+      "sourceCommit": "28867ae7427f9c124bc28f5198a90f6597fa3eb7",
+      "sourcePath": "photography-lab/assets/banh-xeo-v2.webp",
+      "review": "Owner approved",
+      "alt": "Bánh xèo — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-xeo-480.webp",
+          "width": 480,
+          "height": 322,
+          "bytes": 32738,
+          "sha256": "6ab6563f92fcc3c5b055cb94c1896da8c2d559c377c69eb421207da812f80d8a"
+        },
+        {
+          "path": "images/food/banh-xeo-960.webp",
+          "width": 960,
+          "height": 644,
+          "bytes": 83772,
+          "sha256": "b47e49201d5a1b8cd529364528920ce11550da79133b0ea4f06b9857399a1d36"
+        }
+      ]
+    },
+    "bo-ne": {
+      "approved": true,
+      "approvedId": "bo-ne-v1",
+      "generatedAt": "2026-11-30",
+      "generator": "Antigravity image-generator (generate_image)",
+      "prompt": "Da Nang Bò Né in sizzling cast-iron skillet on wooden trivet with beef, sunny-side-up egg, pâté, baguette, lime-pepper-salt saucer, and pickled daikon/carrot on stainless steel table.",
+      "promptType": "summary from original approved manifest",
+      "sourceCommit": "28867ae7427f9c124bc28f5198a90f6597fa3eb7",
+      "sourcePath": "photography-lab/assets/bo-ne-v1.webp",
+      "review": "Owner approved",
+      "alt": "Bò né — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bo-ne-480.webp",
+          "width": 480,
+          "height": 322,
+          "bytes": 33064,
+          "sha256": "e3821beefdb2944dfb791a1df72c1901fc84eb16dfbb48c463e4152538b0961e"
+        },
+        {
+          "path": "images/food/bo-ne-960.webp",
+          "width": 960,
+          "height": 644,
+          "bytes": 83518,
+          "sha256": "a50f55818548e4c03b31ba29c375d80bc81a51a5ae71c187ed4d33406eaf0b9f"
+        }
+      ]
+    },
+    "ca-phe-muoi": {
+      "approved": true,
+      "approvedId": "ca-phe-muoi-v2",
+      "generatedAt": "2026-11-30",
+      "generator": "Antigravity image-generator (generate_image)",
+      "prompt": "Short faceted local glass of iced Cà Phê Muối with dark coffee, ice, thick salted cream lightly dusted with cocoa, and stainless spoon on dark wood café table.",
+      "promptType": "summary from original approved manifest",
+      "sourceCommit": "28867ae7427f9c124bc28f5198a90f6597fa3eb7",
+      "sourcePath": "photography-lab/assets/ca-phe-muoi-v2.webp",
+      "review": "Owner approved",
+      "alt": "Cà phê muối — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ca-phe-muoi-480.webp",
+          "width": 480,
+          "height": 358,
+          "bytes": 22176,
+          "sha256": "4c3a7996a1482fe6b3479f76566008e08f04acea1d24950b7a349fde596b0391"
+        },
+        {
+          "path": "images/food/ca-phe-muoi-960.webp",
+          "width": 960,
+          "height": 716,
+          "bytes": 56540,
+          "sha256": "926f8e71aba172b548c0079e8ad0fa95c0a23699096af939f41f385af40bb93a"
+        }
+      ]
+    },
+    "pho-bo": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, editorial food photography, horizontal 4:3 image with no text. Scene: a modest Vietnamese street-side breakfast noodle shop, a worn stainless steel table, soft natural morning daylight; distant local stools and an incidental out-of-focus diner are welcome. Main subject: one ordinary ceramic bowl of authentic phở bò, flat white rice noodles in clear amber beef broth, thin slices of cooked beef, chopped scallion, a little coriander and very thin onion. A small side plate with lime wedge, fresh chili and basil at edge; natural chopsticks resting beside bowl. Framing: close elevated three-quarter viewpoint, bowl fills most of image, enough margin around entire bowl for a 4:3 card crop. Tactile honest everyday presentation, appetizing without advertising perfection, medium shallow depth of field, warm but true-to-life colors. No logos, readable signs, text or watermark. No invented restaurant name, no giant garnish, no ramen egg, no excessive noodles protruding. Generate one photograph-style illustration only.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "A bowl of phở bò with beef, flat rice noodles and herbs on a street-side table — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/pho-bo-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 37298,
+          "sha256": "ee304e64b422f39538d334b11f611a833411db3455b84eeeb1bc28fd1412cb5f"
+        },
+        {
+          "path": "images/food/pho-bo-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 112262,
+          "sha256": "01758fa58e179000e2f2202d5f4c1432fb5e351190fb02a1168fb9d6bb3660f0"
+        }
+      ]
+    },
+    "banh-mi": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: worn pale wooden counter beside a Vietnamese neighborhood bakery opening to the street, morning side light. Subject: one small crusty Vietnamese bánh mì baguette opened just enough to reveal Vietnamese chả lụa pork sausage, a gently fried egg, pickled carrot and daikon, long cucumber strips, coriander, a little pâté, chili optional. Sandwich partly wrapped in plain unprinted paper on a small enamel plate, knife absent. One glass iced coffee softly blurred in background and incidental distant pedestrian blur welcome. Three-quarter close view at table height; flaky golden bread crust and recognisable simple fillings, not a giant American sandwich, no cheese, no burger bun.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "A crisp bánh mì baguette with Vietnamese pork sausage, fried egg, pickles and herbs — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-mi-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 36384,
+          "sha256": "187ec504943bf5e416baf682f0390cab2e80fe3a58d5a764ddd73c9e9c473565"
+        },
+        {
+          "path": "images/food/banh-mi-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 112012,
+          "sha256": "8e488e47a5604ade03f6ddfadf8fa8c7f924b520dbf8ee09e687cee0e242002b"
+        }
+      ]
+    },
+    "bun-cha": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: informal Hanoi-style grilled pork noodle lunch in a small local Da Nang eatery, worn dark wood table and soft open-door daylight. Subject: authentic bún chả meal: a small deep ceramic bowl of amber dipping broth containing char-grilled pork patties and slices of grilled pork belly with pale green papaya and orange carrot pickles; next to it a separate modest plate of white rice vermicelli nests and a small basket of leafy herbs. Bowl and noodle plate dominate foreground, chopsticks beside them, a tiny chili garlic dish at edge. Slightly elevated three-quarter framing showing each component clearly. Pork sits in dipping broth; do not turn it into one large noodle soup, no fried spring rolls or extravagant garnish.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Grilled pork patties and slices in dipping broth beside vermicelli and fresh herbs — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-cha-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 45764,
+          "sha256": "9a09eec0f6c8a49f1408cdbbf5ce0bb4161a3bad56a8544c87552a233c177b17"
+        },
+        {
+          "path": "images/food/bun-cha-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 140860,
+          "sha256": "f7c9f80c52a3bd10e52dc4e2a7ea2bbf583ae9eb42dd4e0cd964373a724a7eda"
+        }
+      ]
+    },
+    "cao-lau": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: weathered wooden table at an unbranded old-town Hội An noodle shop, soft warm daylight from an open doorway. Main subject: authentic cao lầu in a medium rustic ceramic bowl, thick slightly chewy yellow-brown flat noodles, thin slices of dark-edged char siu-style pork, crunchy golden fried noodle croutons, blanched bean sprouts and a small amount of fresh local herbs. Only a little rich sauce at bottom, it is NOT a soup. Framing elevated three-quarter, bowl entire and central, wooden chopsticks and tiny chili saucer at side. Quiet faded plaster, a wooden stool, perhaps very blurred incidental activity in background. No giant fresh garnish or seafood or boiled egg.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Cao lầu noodles with sliced pork, crisp noodle pieces, bean sprouts and herbs — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/cao-lau-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 44390,
+          "sha256": "b819b62002c2ca961425a0f3275f55a030085525799a9bc0f4eb3440cabb46fe"
+        },
+        {
+          "path": "images/food/cao-lau-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 133866,
+          "sha256": "bf4cad9eacca550b09a053b0666ef97670c2dab5e17f69f306197f1617bb6baf"
+        }
+      ]
+    },
+    "banh-beo": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: a humble central Vietnamese rice-cake shop, worn stainless steel table in bright diffuse daylight. Main subject: a small round metal tray with exactly six small white ceramic shallow saucers of bánh bèo chén, each containing one soft white steamed rice-flour cake with a shallow center, finely shredded orange shrimp topping, glossy scallion oil and a few little crisp golden pork-skin croutons. A small bowl of amber chili fish sauce and flat spoon nearby. Close slightly overhead angled viewpoint showing the complete tray and small saucer scale. Natural slight irregularity, soft cake texture, understated authentic presentation, no large pancakes or cupcakes or mayonnaise.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Small saucers of steamed bánh bèo with shrimp topping and scallion oil — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-beo-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 40218,
+          "sha256": "46ff0242b4b7a6eb1040670abf3d53dcdd4385c1c62f386d00cdeb6acd90e560"
+        },
+        {
+          "path": "images/food/banh-beo-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 130026,
+          "sha256": "85e3dc965a0e6c6196c6d0992e434a03e8eb1b236fedc4270e3efae8f5e98188"
+        }
+      ]
+    },
+    "bun-cha-ca": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: simple ceramic bowl on worn stainless steel breakfast table near an open street stall, local stools and a person very softly out of focus behind. Dish: Đà Nẵng bún chả cá, thin round white rice vermicelli in light orange-clear fish broth, several sliced golden-fried fishcakes and pale steamed fishcakes, tomato wedges, a few pieces of pineapple, chopped scallion, thin cabbage. Small plate of herbs beside the bowl, spoon and chopsticks resting naturally. Elevated three-quarter close view, natural not perfect arrangement. Fishcakes are smooth dense slices with a golden edge, no breaded fish fingers, no salmon fillet, no ramen egg.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Fishcake noodle soup with fried and steamed fishcake slices, tomato and pineapple — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-cha-ca-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 35810,
+          "sha256": "8220f8a06b3e218cc9a54d57c4ac8af6eb8aa3dee1a7e8705bfcb5bd8c1b7a20"
+        },
+        {
+          "path": "images/food/bun-cha-ca-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 101630,
+          "sha256": "114f1a1534b2b40dd057c5b625fb1996bdb9c0bb50d124e5d30605dc462409e1"
+        }
+      ]
+    },
+    "kem-bo": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: small everyday Da Nang dessert stall with a pale terrazzo table, bright soft afternoon daylight, distant indistinct plastic stools. Dish: one short ordinary clear glass holding silky pale green blended avocado cream at bottom, one modest rounded scoop of white coconut ice cream on top, a little toasted coconut flakes and fresh coconut shreds; a small stainless spoon next to it. Three-quarter tabletop viewpoint, glass prominent but full rim and base visible, attractive natural condensation. No chocolate syrup, strawberries, mint garnish or decorative luxury sundae; no giant avocado half in the glass.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Avocado cream topped with coconut ice cream and coconut shreds in a glass — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/kem-bo-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 40372,
+          "sha256": "d1f63c7eb706009d4ab8c3a42370e0331ffd512116e4878f28aa49a90004dd6a"
+        },
+        {
+          "path": "images/food/kem-bo-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 119702,
+          "sha256": "fd2283462930862336e853934c3f37b199fa156618d970e68fa978362c41ed54"
+        }
+      ]
+    },
+    "bun-bo-hue": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: an informal Huế-style breakfast noodle shop in central Vietnam, worn wooden table, soft morning window daylight and plain local crockery. Subject: one bowl of authentic bún bò Huế with round thick white rice noodles in reddish amber lemongrass beef broth, several slices of tender cooked beef shank, a piece of Vietnamese pork sausage, a small pork knuckle piece partially submerged, chopped scallions and a small herb scatter. A modest side plate of shredded banana blossom, bean sprouts and herbs at edge. Three-quarter elevated close framing, entire bowl in frame. Genuine broth with light chili oil flecks, not opaque curry, no ramen egg, no noodles lifted by invisible chopsticks.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Bún bò Huế with round rice noodles, beef shank, pork and fragrant broth — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-bo-hue-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 44682,
+          "sha256": "c8874cfceb5a5fd42dc55c3d9a72434ec3fef7a4309d8e11d142365dfc26f834"
+        },
+        {
+          "path": "images/food/bun-bo-hue-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 134478,
+          "sha256": "2c433d669e34e8011c8c515bf584f8bd9fa525368ccff553f4e3c4ff70f31168"
+        }
+      ]
+    },
+    "banh-dap": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: small local central Vietnamese snack shop with weathered wooden table and soft afternoon daylight. Main subject: bánh đập, crisp pale sesame rice cracker layered with a thin moist white steamed rice sheet, the whole pressed together then folded and cracked into large irregular pieces on a simple ceramic plate. Show contrasting crunchy bubbled sesame cracker and soft translucent rice sheet layers at torn edges. Small bowl of brown fermented anchovy mắm nêm dipping sauce topped with fried shallots beside it, small spoon. No meat filling, no spring rolls, no pancakes, no large pile of herbs. Elevated three-quarter close framing, plate and dip clearly visible.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Crisp sesame rice crackers layered with soft rice sheets beside mắm nêm — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-dap-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 45780,
+          "sha256": "49f47bb4ab0f3fa0b6a6baaff8a493e3d32751596414afc32d1d2441713d7813"
+        },
+        {
+          "path": "images/food/banh-dap-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 140772,
+          "sha256": "b6c89bf0c44ac0b846b332f1540f1bb5e4c8d176fde9ae122a22f7ab7d01080f"
+        }
+      ]
+    },
+    "bun-ga": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: a modest Da Nang neighborhood breakfast shop, slightly worn pale table near an open window in diffuse morning daylight. Main subject: bún gà, one ordinary white ceramic bowl of thin round white rice vermicelli in clear golden chicken broth, pieces of tender poached chicken with a little yellow skin, small chopped scallion and coriander, a few very thin onion slices. Small lime wedge and chili saucer beside bowl, wooden chopsticks and spoon neatly resting. Elevated three-quarter close framing, full bowl visible. Do not use flat phở noodles, no ramen egg, no coconut milk curry or cheese, no exaggerated steam.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Chicken rice-vermicelli soup with scallions and herbs in golden broth — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-ga-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 36532,
+          "sha256": "18b24db783985d68b7f367f29f20f0fa699c8cff3a8d6523a6022038bf74d5c4"
+        },
+        {
+          "path": "images/food/bun-ga-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 107772,
+          "sha256": "7e4aa9e3fc9fe880202c7d393349c5b8e4022aceef45dd6a68f6c56aa0013177"
+        }
+      ]
+    },
+    "hai-san": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: a casual central Vietnamese coastal seafood meal for two on a well-used stainless steel table near an open doorway, late afternoon natural light, indistinct plastic chairs and gentle restaurant activity blurred behind. Main subject: three modest shared dishes: six grilled scallops in their natural ridged half shells topped with scallion oil and crushed peanuts on a white plate at front, a smaller plate of grilled whole prawns behind, and a small bowl of steamed clams with lemongrass. Lime-salt-pepper dipping saucer and two plain rice bowls partly visible at edges. Food dominates, elevated three-quarter view, honest everyday portions and natural seafood texture. No giant lobster or luxurious seafood tower, no raw oysters or fake restaurant signage, keep all plates distinct.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Grilled scallops, prawns and steamed clams for a shared seafood meal — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/hai-san-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 51008,
+          "sha256": "cdec40168e6c4ae1c5c3f65b20f660b9dfe679496b8938bec2e89e55944613b7"
+        },
+        {
+          "path": "images/food/hai-san-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 156430,
+          "sha256": "0b0fa0171d0d46f450521275da621577e30b264814bb0a86cd8b878a1fe42a0a"
+        }
+      ]
+    },
+    "korean-bbq": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: a casual contemporary Korean restaurant, plain dark wooden table by a large side window, daylight and softly blurred dining-room activity. Main subject: table-grilled Korean pork and beef in natural bite-size pieces on a round built-in metal grill, edges browned and a few sesame seeds. Around grill a modest array of small ceramic banchan dishes with kimchi, pickled radish and greens, fresh lettuce leaves and a small dish of ssamjang. Close slightly elevated view so grill and food dominate. Actual cooked meat on grill, no raw meat pile, no enormous barbecue spread, no flames, no text on dishes, no decorative flowers.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Table-grilled Korean pork and beef with lettuce and small side dishes — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/korean-bbq-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 49448,
+          "sha256": "86f95594aaf640c1e74c99e776aabac3856c6c12693ffb74055ff3e3cbbab7f4"
+        },
+        {
+          "path": "images/food/korean-bbq-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 147330,
+          "sha256": "30dad77a930a3a0b5a4764e1a393c89d0b792f3a66393b8c1b52c7b8ca6f63df"
+        }
+      ]
+    },
+    "dim-sum": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: an ordinary Cantonese-style restaurant table near a window in soft natural daylight, warm bamboo and pale porcelain with restrained color. Main subject: three bamboo steamers arranged close together, one with three translucent pleated har gow shrimp dumplings, one with four yellow-wrapper siu mai topped with tiny orange roe, one with two white steamed barbecue-pork buns slightly opened at seam. Small pale porcelain tea cup and tiny soy dipping dish at the edge, blurred dining context behind. Appetizing honest steamed textures, elevated three-quarter composition centered on food, no ornate banquet, no sushi or spring rolls, no faces dominating frame.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Bamboo steamers of har gow, siu mai and steamed barbecue-pork buns — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/dim-sum-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 32284,
+          "sha256": "6e39be3391f3862dff0382406421d1895d833c7c157a767329b80993436cd213"
+        },
+        {
+          "path": "images/food/dim-sum-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 94320,
+          "sha256": "32e0925165d998f2a688fbf5ede855a374139d2df8ae1c7e2941b76b29205ec0"
+        }
+      ]
+    },
+    "banh-trang-thit-heo": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: modest central Vietnamese lunch shop, worn wooden table, open-door daylight. Main subject: bánh tráng cuốn thịt heo meal for two, a simple white plate of thin slices of boiled pork belly showing natural layers of lean meat, fat and skin; beside it a modest wicker basket with fresh lettuce, mint, perilla, cucumber sticks and green banana slices; a small neat stack of dry round white rice paper and a ceramic bowl of brown fermented anchovy mắm nêm with chili and crushed pineapple. One partly assembled roll rests on a side plate showing how ingredients are wrapped. Elevated three-quarter composition, pork plate dominant and all essential components visible, unpretentious portions. No fried spring rolls, no prawns or sweet peanut sauce.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Sliced boiled pork with rice paper, herbs and fermented anchovy dipping sauce — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-trang-thit-heo-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 39110,
+          "sha256": "638dab22ea5b9ae063a0438a968367e1d6044a0caa9bbf346bec0c1544dbb1b3"
+        },
+        {
+          "path": "images/food/banh-trang-thit-heo-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 113790,
+          "sha256": "fc49b688000aea3cd4e82a94f046be94207984368619cd8569196f472db57833"
+        }
+      ]
+    },
+    "nem-lui": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: modest Da Nang alley restaurant with a worn stainless steel table, soft late afternoon daylight, distant stools softly out of focus. Main subject: five small skewers of Vietnamese nem lụi, lightly charred golden-brown seasoned minced pork molded around short bamboo skewers, arranged on an ordinary ceramic plate. Around it a modest basket of fresh lettuce, perilla and cucumber, a few thin dry rice paper sheets and a small bowl of thick nutty brown dipping sauce. Meat texture fine and irregular, appetizing grilled edges, genuine small skewer scale. Elevated three-quarter close view, no kebab vegetable chunks, no sausage in bun, no lamb skewers or raw pork.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Grilled minced-pork skewers with rice paper, herbs and dipping sauce — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/nem-lui-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 48890,
+          "sha256": "3bf714c878e392b9d54fae4add78b4e28beffabdc82197f2b1d459131179f85f"
+        },
+        {
+          "path": "images/food/nem-lui-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 145578,
+          "sha256": "87ce46f4b87d5c6257be5e27c6346889cccc3b7791204ec73f058a979f0292b0"
+        }
+      ]
+    },
+    "xoi-ga": {
+      "approved": false,
+      "generatedAt": "2026-12-10",
+      "generator": "OpenAI built-in image_gen.imagegen",
+      "prompt": "Use case: photorealistic-natural. Asset type: representative dish image for Taste Da Nang food guide, environmental editorial food photography. Horizontal 4:3, no text, logos or watermark. Authentic everyday food in an ordinary central Vietnamese eatery, tactile real ingredients, natural daylight, warm restrained colors, shallow background blur, no advertising studio styling or invented venue identity. Fill frame with food while retaining room for card cropping. Scene: small Da Nang breakfast eatery, plain pale ceramic plate on a weathered wooden table with natural morning light. Main subject: xôi gà, a modest mound of warm pale yellow-white glutinous sticky rice topped with tender shredded poached chicken and a few slices of yellow chicken skin, golden fried shallots, a little scallion oil and small coriander sprig. Tiny dish of soy sauce and chili at edge, a stainless spoon beside plate, blurred local dining context. Close elevated three-quarter view, rice grains visibly sticky and plump, ordinary breakfast portion. No fried rice, no risotto, no Western roasted whole chicken, no eggs or sausages or elaborate garnish.",
+      "promptType": "full prompt",
+      "review": "Visually reviewed for food type, composition and obvious artifacts; pending owner preference review",
+      "alt": "Sticky rice topped with shredded chicken, scallion oil and fried shallots — AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/xoi-ga-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 39484,
+          "sha256": "a99e54234a513cd057514faa583589c3f9a0fd24a5d83af0f953299b72bc7997"
+        },
+        {
+          "path": "images/food/xoi-ga-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 122466,
+          "sha256": "9510159ea4d1504f19e25ef38337cb1557e1cfc6994670d5646e45f858e25a29"
+        }
+      ]
+    }
+  },
+  "retiredReferenceImages": "Prior remote Wikimedia reference URLs are no longer loaded by the app. No third-party photographs are included in this image set."
+}

@@ -2,12 +2,12 @@
   {
     "dishId": "mi-quang",
     "placeId": "co-sau",
-    "orderNote": "Try a bowl of Mì Quảng with your preferred toppings.",
-    "verifiedAt": "2026-11-29",
+    "orderNote": "Try Mì Quảng with chicken, fish or shrimp. Pork belly with rice paper and herbs is another option.",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ]
@@ -15,12 +15,12 @@
   {
     "dishId": "mi-quang",
     "placeId": "mi-quang-1a",
-    "orderNote": "Try the shrimp and pork version.",
-    "verifiedAt": "2026-11-29",
+    "orderNote": "Choose pork and shrimp or chicken; the special combines the toppings.",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ]
@@ -28,12 +28,17 @@
   {
     "dishId": "banh-xeo",
     "placeId": "ba-duong",
-    "orderNote": "Share pancakes and nem lụi with herbs and rice paper.",
-    "verifiedAt": "2026-11-29",
+    "orderNote": "Share bánh xèo and nem lụi, then wrap them in rice paper with fresh herbs.",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
+        "url": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      },
+      {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ]
@@ -41,12 +46,12 @@
   {
     "dishId": "bun-cha-ca",
     "placeId": "ba-hoa",
-    "orderNote": "Try the fishcake noodle soup.",
-    "verifiedAt": "2026-11-29",
+    "orderNote": "Try fishcake noodle soup, with optional mackerel or tuna.",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ]
@@ -54,12 +59,12 @@
   {
     "dishId": "banh-beo",
     "placeId": "ba-be",
-    "orderNote": "Try a selection of small rice cakes.",
-    "verifiedAt": "2026-11-29",
+    "orderNote": "Try a selection of bánh bèo and other steamed rice cakes.",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
-        "url": "https://www.foodtourdanang.vn/en/mien-trung",
-        "checkedAt": "2026-11-29",
+        "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ]
@@ -68,12 +73,328 @@
     "dishId": "pho-bo",
     "placeId": "pho-thin",
     "orderNote": "Try phở bò.",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
-        "url": "https://www.foodtourdanang.vn/cua-ngo-cafe?food=0",
-        "checkedAt": "2026-11-29",
+        "url": "https://www.foodtourdanang.vn/pho-thin-13-lo-duc",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "nem-lui",
+    "placeId": "ba-duong",
+    "orderNote": "Try the grilled pork skewers with rice paper, herbs and dipping sauce.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      },
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-trang-thit-heo",
+    "placeId": "co-sau",
+    "orderNote": "Try the sliced pork belly with rice paper, herbs and vegetables.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "anh-quan-loseby",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "nha-viet-ha-chuong",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "ba-hung-nguyen-van-thoai",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "dong-tien-nguyen-cong-tru",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ]
+  },
+  {
+    "dishId": "mi-quang",
+    "placeId": "que-xua",
+    "orderNote": "Choose a bowl of Mì Quảng or share pork belly, rice paper and herbs with fermented anchovy dipping sauce.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-trang-thit-heo",
+    "placeId": "que-xua",
+    "orderNote": "Choose a bowl of Mì Quảng or share pork belly, rice paper and herbs with fermented anchovy dipping sauce.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-cha-ca",
+    "placeId": "bun-cha-ca-hon",
+    "orderNote": "The đặc biệt combines crabmeat with fried and poached fishcakes. Mackerel or tuna toppings are also listed.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-hon",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-bo-hue",
+    "placeId": "ba-thuong",
+    "orderNote": "Choose sliced beef, pork knuckle or meatballs to suit your preference.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/au/en/da-nang-region/da-nang_2984390/restaurant/bun-bo-hue-ba-thuong",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-bo-hue",
+    "placeId": "le-gia-khang",
+    "orderNote": "Choose your toppings. The thập cẩm includes blood curd, pork loaf and tendon; xí quách is a large beef bone.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-beo",
+    "placeId": "banh-beo-banh-dap",
+    "orderNote": "Try both dishes. The bánh bèo here has pork and wood-ear sauce, shallots and peanuts.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-dap",
+    "placeId": "banh-beo-banh-dap",
+    "orderNote": "Try both dishes. The bánh bèo here has pork and wood-ear sauce, shallots and peanuts.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "hai-san",
+    "placeId": "nam-danh",
+    "orderNote": "Choose seafood and confirm the preparation and total price before ordering. Share a few dishes across the table.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "xoi-ga",
+    "placeId": "ba-vui",
+    "orderNote": "Choose xôi gà for sticky rice topped with pulled chicken and fried shallots, or bún gà for a brothy bowl.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-ga",
+    "placeId": "ba-vui",
+    "orderNote": "Choose xôi gà for sticky rice topped with pulled chicken and fried shallots, or bún gà for a brothy bowl.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "ca-phe-muoi",
+    "placeId": "ca-phe-muoi-hue-3",
+    "orderNote": "Try the signature cà phê muối.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://caphemuoihue.com/lien-he/",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://caphemuoihue.com/",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ]
+  },
+  {
+    "dishId": "kem-bo",
+    "placeId": "bac-my-an-market",
+    "orderNote": "Look for the kem bơ stalls in the food section; Cô Vân is named in the city tourism guide.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/cho-bac-my-an?food=507",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://danangfantasticity.com/en/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ]
+  },
+  {
+    "dishId": "korean-bbq",
+    "placeId": "veteran",
+    "orderNote": "Choose grill meats and share them with the accompanying side dishes.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://veteran.com.vn/en",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://foodtourdanang.vn/en/nha-hang-han-quoc-veteran-restaurant",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ]
+  },
+  {
+    "dishId": "dim-sum",
+    "placeId": "golden-dragon",
+    "orderNote": "Choose dim sum from the menu or check the current set-menu or buffet offering.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/nha-hang-golden-dragon?food=81",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ]
+  },
+  {
+    "dishId": "bo-ne",
+    "placeId": "bo-ne-lan-huong",
+    "orderNote": "A sizzling beef-and-egg breakfast with bread.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-cha",
+    "placeId": "bun-cha-thai-phien",
+    "orderNote": "Try grilled pork with rice noodles, herbs and dipping broth.",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/bun-cha-ha-noi-113-thai-phien",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://toididau.net/place/bun-cha-ha-noi/34835",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
       }
     ]
   }

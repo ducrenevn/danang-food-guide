@@ -10,14 +10,31 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
-    ]
+    ],
+    "coordinates": {
+      "lat": 16.0664166,
+      "lng": 108.2296495
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link."
+    },
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "orderNote": "Try Mì Quảng with chicken, fish or shrimp. Pork belly with rice paper and herbs is another option.",
+    "practicalNote": "On the east bank of the Hàn River. Published opening days disagree; check before going.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
   },
   {
     "id": "mi-quang-1a",
@@ -30,14 +47,31 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
-    ]
+    ],
+    "coordinates": {
+      "lat": 16.0722697,
+      "lng": 108.2191652
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link."
+    },
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "orderNote": "Choose pork and shrimp or chicken; the special combines the toppings.",
+    "practicalNote": "Use the restaurant name as well as the street address when navigating; listings differ on the street number.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
   },
   {
     "id": "ba-duong",
@@ -49,15 +83,45 @@
     "address": "280/23 Hoàng Diệu, Đà Nẵng",
     "cuisine": "vietnamese",
     "status": "verified",
-    "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
+        "url": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      },
+      {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
-    ]
+    ],
+    "coordinates": {
+      "lat": 16.059052457519535,
+      "lng": 108.2161981821115
+    },
+    "coordinateSource": {
+      "url": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
+      "checkedAt": "2026-11-30",
+      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+    },
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "orderNote": "Share bánh xèo and nem lụi, then wrap them in rice paper with fresh herbs.",
+    "practicalNote": "At the end of the alley. The owner recommends the pancakes and grilled pork skewers.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status.",
+    "mapsUrl": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
+    "priceEstimateVnd": {
+      "min": 100000,
+      "max": 200000,
+      "unit": "per person",
+      "basis": "owner estimate",
+      "asOf": "2026-11-30"
+    },
+    "allergyNote": "The dipping sauce contains peanuts. Ask the restaurant about other allergens."
   },
   {
     "id": "ba-hoa",
@@ -70,14 +134,31 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
-    ]
+    ],
+    "coordinates": {
+      "lat": 16.06389,
+      "lng": 108.22159
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link."
+    },
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "orderNote": "Try fishcake noodle soup, with optional mackerel or tuna.",
+    "practicalNote": "A city-centre stop for a bowl of fishcake noodles.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
   },
   {
     "id": "ba-be",
@@ -90,14 +171,31 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
-        "url": "https://www.foodtourdanang.vn/en/mien-trung",
-        "checkedAt": "2026-11-29",
+        "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
-    ]
+    ],
+    "coordinates": {
+      "lat": 16.063354093529565,
+      "lng": 108.21891654428494
+    },
+    "coordinateSource": {
+      "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
+      "checkedAt": "2026-12-10",
+      "note": "Fetched raw public venue-page HTML; var lat='16.063354093529565';var lng='108.21891654428494', alongside matching name and100HoàngVănThụ address."
+    },
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ],
+    "orderNote": "Try a selection of bánh bèo and other steamed rice cakes.",
+    "practicalNote": "A casual rice-cake stop. Published opening hours differ; check before going.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
   },
   {
     "id": "pho-thin",
@@ -110,13 +208,678 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-10",
     "sources": [
       {
-        "url": "https://www.foodtourdanang.vn/cua-ngo-cafe?food=0",
-        "checkedAt": "2026-11-29",
+        "url": "https://www.foodtourdanang.vn/pho-thin-13-lo-duc",
+        "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
+    ],
+    "coordinates": {
+      "lat": 16.05492294297055,
+      "lng": 108.24111238780877
+    },
+    "coordinateSource": {
+      "url": "https://www.foodtourdanang.vn/pho-thin-13-lo-duc",
+      "checkedAt": "2026-12-10",
+      "note": "Fetched raw public venue-page HTML; var lat='16.05492294297055';var lng='108.24111238780877', with matching name and102NguyễnVănThoại address."
+    },
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "orderNote": "Try phở bò.",
+    "practicalNote": "This listing is for the 102 Nguyễn Văn Thoại branch; use the full address.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
+  },
+  {
+    "id": "anh-quan-loseby",
+    "name": "Anh Quân Bakery",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A bakery stop on Loseby for a quick bánh mì.",
+    "area": "son-tra",
+    "address": "69 Loseby, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ],
+    "coordinates": {
+      "lat": 16.073985861361177,
+      "lng": 108.24204138340534
+    },
+    "coordinateSource": {
+      "url": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
+      "checkedAt": "2026-11-30",
+      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+    },
+    "mapsUrl": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Owner-suggested meal occasions; not live opening hours.",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "practicalNote": "A convenient takeaway option when you want a simple breakfast or snack.",
+    "priceEstimateVnd": {
+      "min": 25000,
+      "max": 25000,
+      "unit": "per bánh mì",
+      "basis": "owner estimate",
+      "asOf": "2026-11-30"
+    }
+  },
+  {
+    "id": "nha-viet-ha-chuong",
+    "name": "Bánh mì & Coffee NHÀ VIỆT",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A place to sit down with bánh mì and coffee near the beach.",
+    "area": "my-khe",
+    "address": "4 Hà Chương, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ],
+    "coordinates": {
+      "lat": 16.0654283406239,
+      "lng": 108.24464623044487
+    },
+    "coordinateSource": {
+      "url": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
+      "checkedAt": "2026-11-30",
+      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+    },
+    "mapsUrl": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Owner-suggested meal occasions; not live opening hours.",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "practicalNote": "Choose this when you would like coffee and a seat with your bánh mì.",
+    "priceEstimateVnd": {
+      "min": 50000,
+      "max": 100000,
+      "unit": "per person",
+      "basis": "owner estimate",
+      "asOf": "2026-11-30"
+    }
+  },
+  {
+    "id": "ba-hung-nguyen-van-thoai",
+    "name": "Ba Hưng Bakery",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "The owner’s favourite bánh mì, at the Nguyễn Văn Thoại branch.",
+    "area": "an-thuong",
+    "address": "47 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ],
+    "coordinates": {
+      "lat": 16.054041343084506,
+      "lng": 108.2377123838516
+    },
+    "coordinateSource": {
+      "url": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
+      "checkedAt": "2026-11-30",
+      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+    },
+    "mapsUrl": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Owner-suggested meal occasions; not live opening hours.",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "practicalNote": "A personal favourite for a quick baguette to take away.",
+    "priceEstimateVnd": {
+      "min": 25000,
+      "max": 25000,
+      "unit": "per bánh mì",
+      "basis": "owner estimate",
+      "asOf": "2026-11-30"
+    },
+    "ownerFavourite": true
+  },
+  {
+    "id": "dong-tien-nguyen-cong-tru",
+    "name": "Đồng Tiến Bakery",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A dependable bánh mì stop on Nguyễn Công Trứ, recommended by the owner.",
+    "area": "son-tra",
+    "address": "147 Nguyễn Công Trứ, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-11-30",
+    "sources": [
+      {
+        "url": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
+        "checkedAt": "2026-11-30",
+        "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      }
+    ],
+    "coordinates": {
+      "lat": 16.067048946158415,
+      "lng": 108.23543768962853
+    },
+    "coordinateSource": {
+      "url": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
+      "checkedAt": "2026-11-30",
+      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+    },
+    "mapsUrl": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Owner-suggested meal occasions; not live opening hours.",
+    "orderNote": "Try chả (Vietnamese sausage), xúc xích (sausage) or thịt nướng (grilled pork), with egg.",
+    "practicalNote": "This listing points to the Nguyễn Công Trứ branch; other branches may differ.",
+    "priceEstimateVnd": {
+      "min": 25000,
+      "max": 25000,
+      "unit": "per bánh mì",
+      "basis": "owner estimate",
+      "asOf": "2026-11-30"
+    }
+  },
+  {
+    "id": "que-xua",
+    "name": "Quê Xưa (Hòa Cường)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Two regional favourites in one stop: Mì Quảng and pork belly rolls with herbs.",
+    "area": "hai-chau",
+    "address": "165–167 Núi Thành, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose a bowl of Mì Quảng or share pork belly, rice paper and herbs with fermented anchovy dipping sauce.",
+    "practicalNote": "A lively two-floor restaurant; tables may be shared.",
+    "coordinates": {
+      "lat": 16.04708,
+      "lng": 108.2211049
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+      "checkedAt": "2026-12-10",
+      "note": "Coordinates extracted from the Michelin page's Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "bun-cha-ca-hon",
+    "name": "Bún Chả Cá Hờn",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "An alley fishcake noodle shop with a tomato-based broth and several fish toppings.",
+    "area": "hai-chau",
+    "address": "113/03 Nguyễn Chí Thanh, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-hon",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "The đặc biệt combines crabmeat with fried and poached fishcakes. Mackerel or tuna toppings are also listed.",
+    "practicalNote": "Use the full alley address, 113/03. Bring cash.",
+    "coordinates": {
+      "lat": 16.0741438,
+      "lng": 108.2212217
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-hon",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "ba-thuong",
+    "name": "Bún Bò Huế Bà Thương",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A morning stop for Huế-style beef noodle soup with a lemongrass broth.",
+    "area": "hai-chau",
+    "address": "23 Trần Quốc Toản, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/au/en/da-nang-region/da-nang_2984390/restaurant/bun-bo-hue-ba-thuong",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose sliced beef, pork knuckle or meatballs to suit your preference.",
+    "practicalNote": "Plan this for breakfast: the published listing has morning-only service. Check before going.",
+    "coordinates": {
+      "lat": 16.0669093,
+      "lng": 108.2229997
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/au/en/da-nang-region/da-nang_2984390/restaurant/bun-bo-hue-ba-thuong",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "le-gia-khang",
+    "name": "Lê Gia Khang (Ngũ Hành Sơn)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Huế-style bún bò on the beach side, with a choice of hearty toppings.",
+    "area": "an-thuong",
+    "address": "19 Lê Quang Đạo, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose your toppings. The thập cẩm includes blood curd, pork loaf and tendon; xí quách is a large beef bone.",
+    "practicalNote": "The listed service has an afternoon break. Arrive early if you want the limited beef-bone option.",
+    "coordinates": {
+      "lat": 16.0548911,
+      "lng": 108.2441419
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "banh-beo-banh-dap",
+    "name": "Bánh Bèo – Bánh Đập",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A small afternoon stop for steamed rice cakes and crisp-and-soft bánh đập.",
+    "area": "hai-chau",
+    "address": "251 Phan Châu Trinh, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Try both dishes. The bánh bèo here has pork and wood-ear sauce, shallots and peanuts.",
+    "practicalNote": "A late-afternoon or early-evening stop. Bring cash and check service before going.",
+    "coordinates": {
+      "lat": 16.0598894,
+      "lng": 108.2194858
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    },
+    "aliases": [
+      "Bánh Bèo Chén – Bánh Đập Anh Thư"
     ]
+  },
+  {
+    "id": "nam-danh",
+    "name": "Năm Đảnh",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A large, casual seafood restaurant tucked into a residential part of Sơn Trà.",
+    "area": "son-tra",
+    "address": "139/59/38 Trần Quang Khải, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose seafood and confirm the preparation and total price before ordering. Share a few dishes across the table.",
+    "practicalNote": "The alley route needs care. Michelin describes a shuttle from Phan Vinh Street; confirm locally if you need it.",
+    "coordinates": {
+      "lat": 16.1021138,
+      "lng": 108.2528756
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "ba-vui",
+    "name": "Bà Vui",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A focused chicken menu: sticky rice or a bowl of chicken noodles.",
+    "area": "hai-chau",
+    "address": "55 Lê Hồng Phong, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose xôi gà for sticky rice topped with pulled chicken and fried shallots, or bún gà for a brothy bowl.",
+    "practicalNote": "Useful when you want a simple choice between rice and noodles.",
+    "coordinates": {
+      "lat": 16.0641542,
+      "lng": 108.2208754
+    },
+    "coordinateSource": {
+      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+      "checkedAt": "2026-12-10",
+      "note": "Michelin Location map link (q parameter)."
+    }
+  },
+  {
+    "id": "ca-phe-muoi-hue-3",
+    "name": "Cà Phê Muối Huế 3 – N Cafe",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A central stop for Huế-style salt coffee at the operator's Trần Phú branch.",
+    "area": "hai-chau",
+    "address": "254 Trần Phú, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://caphemuoihue.com/lien-he/",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://caphemuoihue.com/",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Try the signature cà phê muối.",
+    "practicalNote": "Match the 254 Trần Phú address; other cafés use similar names."
+  },
+  {
+    "id": "bac-my-an-market",
+    "name": "Chợ Bắc Mỹ An",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A local market food stop for a cup of avocado ice cream.",
+    "area": "ngu-hanh-son",
+    "address": "25 Nguyễn Bá Lân, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://www.foodtourdanang.vn/cho-bac-my-an?food=507",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://danangfantasticity.com/en/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ],
+    "mealTimes": [
+      "snack"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Look for the kem bơ stalls in the food section; Cô Vân is named in the city tourism guide.",
+    "practicalNote": "The pin marks the market, not a particular stall. Walk inside to the food section.",
+    "coordinates": {
+      "lat": 16.041804128050458,
+      "lng": 108.24225566598182
+    },
+    "coordinateSource": {
+      "url": "https://www.foodtourdanang.vn/cho-bac-my-an?food=507",
+      "checkedAt": "2026-12-10",
+      "note": "Published tourism map pin for the market, not a particular stall. Walk inside to the food section."
+    }
+  },
+  {
+    "id": "veteran",
+    "name": "Veteran (Dương Đình Nghệ)",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "A Korean barbecue option on the beach side for a longer shared dinner.",
+    "area": "son-tra",
+    "address": "8 Dương Đình Nghệ, Đà Nẵng",
+    "cuisine": "korean",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://veteran.com.vn/en",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://foodtourdanang.vn/en/nha-hang-han-quoc-veteran-restaurant",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ],
+    "mealTimes": [
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose grill meats and share them with the accompanying side dishes.",
+    "practicalNote": "This is the Dương Đình Nghệ branch. The operator currently lists evening service; check the menu before going.",
+    "coordinates": {
+      "lat": 16.06916377754952,
+      "lng": 108.24267502698736
+    },
+    "coordinateSource": {
+      "url": "https://foodtourdanang.vn/en/nha-hang-han-quoc-veteran-restaurant",
+      "checkedAt": "2026-12-10",
+      "note": "Public tourism venue-page HTML map variables alongside matching restaurant name and8DươngĐìnhNghệ address."
+    }
+  },
+  {
+    "id": "golden-dragon",
+    "name": "Golden Dragon",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "A hotel restaurant for Cantonese dishes and dim sum, suited to a more leisurely meal.",
+    "area": "hai-chau",
+    "address": "Tầng 2, Grand Mercure Danang, Lô A1 Đảo Xanh, Đà Nẵng",
+    "cuisine": "chinese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/nha-hang-golden-dragon?food=81",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Choose dim sum from the menu or check the current set-menu or buffet offering.",
+    "practicalNote": "On the second floor of Grand Mercure. The operator currently lists Tuesday–Sunday service; menus and promotions vary by day.",
+    "coordinates": {
+      "lat": 16.048599020318303,
+      "lng": 108.22695195041688
+    },
+    "coordinateSource": {
+      "url": "https://www.foodtourdanang.vn/nha-hang-golden-dragon?food=81",
+      "checkedAt": "2026-12-10",
+      "note": "Public tourism venue-page HTML map variables alongside matching name andGrandMercure address; building-level locator."
+    }
+  },
+  {
+    "id": "bo-ne-lan-huong",
+    "name": "Bò Né Lan Hương",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A breakfast candidate for sizzling beef and egg.",
+    "area": "hai-chau",
+    "address": "110 Nguyễn Chí Thanh, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "draft",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "mealTimes": [
+      "breakfast"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "A sizzling beef-and-egg breakfast with bread.",
+    "practicalNote": "Business listing indicates morning service only; check before going.",
+    "googlePlaceId": "ChIJTy4P4TMYQjERq3iMDUxgSYU"
+  },
+  {
+    "id": "bun-cha-thai-phien",
+    "name": "Bún Chả Hà Nội (Thái Phiên)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A researched candidate for Hanoi-style grilled pork noodles.",
+    "area": "hai-chau",
+    "address": "113B Thái Phiên, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "draft",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/bun-cha-ha-noi-113-thai-phien",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://toididau.net/place/bun-cha-ha-noi/34835",
+        "checkedAt": "2026-12-10",
+        "note": "Supporting public listing checked for the named branch and food."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
+    "orderNote": "Try grilled pork with rice noodles, herbs and dipping broth.",
+    "practicalNote": "Source hours conflict (22:00 versus23:59 closing); avoid open-now claim.",
+    "googlePlaceId": "ChIJMxHxPQAZQjERtPn635PyvA0"
   }
 ]
