@@ -44,7 +44,7 @@ const GuideCore = (() => {
     const q = phrase(query);
     const linkedJoins = joins.filter(j => j.placeId === row.id);
     const linked = linkedJoins.map(j => dishes.find(d => d.id === j.dishId)).filter(Boolean);
-    const family = dishes.filter(d => [d.name, d.englishName, ...(d.aliases || [])].some(value => phrase(value) === q));
+    const family = dishes.filter(d => [d.name, d.englishName].some(value => phrase(value) === q));
     if (q && family.length) return linked.some(d => family.some(match => match.id === d.id));
     const branchText = [row.name, row.aliases, row.description, row.orderNote, linkedJoins.map(j => j.orderNote)];
     // General menu knowledge is not merchant availability.
@@ -52,7 +52,7 @@ const GuideCore = (() => {
       (guides.dishes?.[d.id]?.menu?.options || []).some(o => phrase(o.label) === q));
     if (q && variants.length) return linked.some(d => variants.some(v => v.id === d.id)) &&
       branchText.flat(Infinity).some(value => (' ' + phrase(value) + ' ').includes(' ' + q + ' '));
-    const byId = dishes.filter(d => phrase(d.id) === q);
+    const byId = dishes.filter(d => [d.id, ...(d.aliases || [])].some(value => phrase(value) === q));
     if (q && byId.length) return linked.some(d => byId.some(match => match.id === d.id));
     return matches(query, [branchText, row.address, row.area, row.cuisine, row.kind, row.brandGroup?.name, row.mealTimes, areaLabel,
       row.kind === 'drinks' ? 'drinks beverages' : '',

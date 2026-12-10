@@ -45,6 +45,7 @@ const dish = id => S.dishes.find(row => row.id === id);
 const place = id => S.places.find(row => row.id === id);
 const dishPlaces = id => S.joins.filter(row => row.dishId === id && eligiblePlace(place(row.placeId) || {}));
 const placeDishes = id => S.joins.filter(row => row.placeId === id).map(row => dish(row.dishId)).filter(Boolean);
+const placeAccessibleName = row => row ? row.name + (row.brandGroup && row.address ? ' · ' + row.address : '') : '';
 const mealLabel = row => (row.mealTimes || []).map(value => mealNames[value] || value).join(' · ');
 const countPlaces = () => S.places.filter(eligiblePlace).length;
 const formatDate = value => {
@@ -137,7 +138,7 @@ function photo(row, options = {}) {
 function updateSavedControls() {
   document.querySelectorAll('[data-save]').forEach(node => {
     const active = S.saved.has(node.dataset.save), [kind, id] = node.dataset.save.split(':');
-    const name = (kind === 'dish' ? dish(id) : place(id))?.name || id;
+    const name = (kind === 'dish' ? dish(id)?.name : placeAccessibleName(place(id))) || id;
     node.setAttribute('aria-pressed', String(active)); node.setAttribute('aria-label', (active ? 'Remove from saved: ' : 'Save: ') + name);
     const word = node.querySelector('.save-word'); if (word) word.textContent = active ? 'Saved' : 'Save';
   });
@@ -162,7 +163,7 @@ function saveButton(kind, id, labelled = false) {
   node.append(icon('heart'));
   if (labelled) node.append(el('span', 'save-word', S.saved.has(key) ? 'Saved' : 'Save'));
   node.setAttribute('aria-pressed', String(S.saved.has(key)));
-  node.setAttribute('aria-label', (S.saved.has(key) ? 'Remove from saved: ' : 'Save: ') + (kind === 'dish' ? dish(id)?.name : place(id)?.name));
+  node.setAttribute('aria-label', (S.saved.has(key) ? 'Remove from saved: ' : 'Save: ') + ((kind === 'dish' ? dish(id)?.name : placeAccessibleName(place(id))) || id));
   return node;
 }
 function card(row, layout, index) {
@@ -267,7 +268,7 @@ function recommendationBadge(row) {
 }
 function placeRow(row, action, options = {}) {
   const root = el('article', 'place-row'), open = button('', 'place-open', action);
-  open.setAttribute('aria-label', 'Explore ' + row.name + (options.branch ? ' · ' + row.address : ''));
+  open.setAttribute('aria-label', 'Explore ' + placeAccessibleName(row));
   open.dataset.openKind = 'place'; open.dataset.openId = row.id;
   const representative = placeDishes(row.id).find(item => S.photos[item.id]);
   if (representative && !options.compact) {
@@ -275,7 +276,7 @@ function placeRow(row, action, options = {}) {
   }
   const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', options.orderNote || row.description));
   if (options.compact) root.classList.add('dish-place-row');
-  if (options.branch) {
+  if (row.brandGroup) {
     root.classList.add('branch-row');
     info.insertBefore(el('p', 'branch-address muted', row.address), info.lastElementChild);
   }
@@ -287,11 +288,11 @@ function placeRow(row, action, options = {}) {
   open.append(info);
   const actions = el('div', 'place-actions');
   const go = link('Directions', directions(row), 'secondary');
-  if (options.branch) go.setAttribute('aria-label', 'Directions to ' + row.name + ' · ' + row.address);
+  if (row.brandGroup) go.setAttribute('aria-label', 'Directions to ' + placeAccessibleName(row));
   actions.append(go);
   if (mapPosition(row) && currentRoute?.pin !== row.id) {
     const mapAction = withIcon(button('Map', 'secondary', () => showPlaceOnMap(row.id)), 'pin');
-    if (options.branch) mapAction.setAttribute('aria-label', 'Map ' + row.name + ' · ' + row.address);
+    if (row.brandGroup) mapAction.setAttribute('aria-label', 'Map ' + placeAccessibleName(row));
     actions.append(mapAction);
   }
   actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
@@ -311,11 +312,11 @@ function placeGroup(group, scope, renderRow) {
   const root = el('details', 'place-group');
   root.dataset.groupKey = scope + ':' + group.key;
   root.open = S.expandedGroups.has(root.dataset.groupKey);
-  const summary = el('summary', 'place-group-summary'), copy = el('div', 'place-group-copy');
+  const summary = el('summary', 'place-group-summary'), copy = el('span', 'place-group-copy');
   copy.append(el('strong', '', group.name), el('span', 'muted', group.rows.length + ' locations'));
   if (hotel) {
     const nearest = GuideCore.closestMapped(group.rows, hotelDistance);
-    if (nearest) copy.append(el('span', 'hotel-distance', 'Closest mapped branch: ' + (labels[nearest.area] || nearest.area) + ' · ' + hotelDistanceLabel(nearest)));
+    if (nearest) copy.append(el('span', 'hotel-distance', 'Closest mapped branch: ' + nearest.name + ' · ' + (labels[nearest.area] || nearest.area) + ' · ' + hotelDistanceLabel(nearest)));
   }
   summary.append(copy, el('span', 'group-toggle-label', 'Branches'));
   const list = el('div', 'place-group-branches');
@@ -384,7 +385,7 @@ function libraryResults() {
   if (!rows.length) root.append(empty('Try a different neighbourhood, meal or search. There may be a good option just outside these filters.', clearPlaceFilters));
   else {
     const list = el('div', 'place-results');
-    groups.forEach(group => list.append(placeGroup(group, 'library', (row, branch) => placeRow(row, () => openDetail('place', row.id), {branch}))));
+    groups.forEach(group => list.append(placeGroup(group, 'library', (row, branch) => placeRow(row, () => openDetail('place', row.id), {branch, compact:branch}))));
     root.append(list);
   }
 }
@@ -446,8 +447,9 @@ function sourcesDisclosure(row) {
   const root = notesDisclosure();
   root.append(el('p', '', row.recommendationType === 'personal' ? 'A personal recommendation from the guide owner. Details supplied by the owner are distinguished from independently researched listings.' : 'A researched suggestion, checked against the linked public sources. This is not a personal visit or a claim of live availability.'));
   root.append(el('p', '', 'Details checked ' + formatDate(row.verifiedAt) + '. Check current hours and menu before a special trip.'));
-  if (row.coordinates) root.append(el('p', '', row.recommendationType === 'personal' ? 'The location was supplied by the guide owner. Use directions to check the entrance.' : 'The map location comes from a published source. It may locate the building or market rather than an exact entrance.'));
-  else root.append(el('p', '', 'The address is listed, but an exact map pin is still being checked. Directions use the restaurant name and address.'));
+  if (mapPosition(row)) {
+    root.append(el('p', '', 'Map position: ' + (row.coordinateSource?.note || 'Sourced location') + (row.coordinateSource?.checkedAt ? ' Checked ' + formatDate(row.coordinateSource.checkedAt) + '.' : '.') + ' Use directions to check the entrance.'));
+  } else root.append(el('p', '', 'The address is listed, but an exact map pin is still being checked. Directions use the place name and address.'));
   if (row.mealTimesBasis) root.append(el('p', '', row.mealTimesBasis));
   appendReferences(root, row.sources); return root;
 }

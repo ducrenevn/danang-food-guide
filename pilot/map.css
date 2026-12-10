@@ -179,3 +179,6 @@
 
 /* Drinks venues retain the ordinary numbered physical-place marker. */
 .drinks-marker .marker-head,.drinks-number{background:#79586e}
+
+.drinks-marker .marker-tail{background:#79586e}
+.map-row-number.drinks-number{border-color:#79586e}

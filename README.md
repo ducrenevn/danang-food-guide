@@ -56,3 +56,7 @@ The owner intake spreadsheet is a separate editorial source. This app does not e
 Leaflet 1.9.4 is vendored with its license. OpenFreeMap Liberty is the preferred visual map, with OpenStreetMap raster fallback; provider attribution remains visible. Only visible tiles are requested. See `pilot/README.md` for runtime details.
 
 Dish images are AI-generated representative illustrations, not photographs of meals served by the listed restaurants. Individual image disclosures are available in dish details. No open-source license for project content or code is granted at present; third-party assets retain their own licenses.
+
+## Culinary architecture development
+
+The architecture work is isolated on feat/culinary-architecture-20261211. See docs/CULINARY-ARCHITECTURE-IMPLEMENTATION-2026-12-11.md and docs/DATA-CONTRACT.md. Current live and culinary branches remain independent. The generated dist/ and standalone review use the same public catalogue projection; the Git repository itself is public. No private research intake belongs in Git. No deployment or hosting configuration changes are part of this architecture branch.

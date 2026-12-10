@@ -215,6 +215,8 @@ def validate(root=ROOT):
                         check(string(row[k]), where + "." + k, "must be nonempty text")
                 if "ownerFavourite" in row:
                     check(type(row["ownerFavourite"]) is bool, where, "ownerFavourite must be boolean")
+                    if verified and row["ownerFavourite"] is True:
+                        check(row.get("recommendationType") == "personal", where, "ownerFavourite requires personal provenance")
                 check("navigationUrl" not in row and "deliveryLinks" not in row, where, "obsolete URL fields")
                 delivery = row.get("delivery", [])
                 if check(isinstance(delivery, list), where, "delivery must be list"):

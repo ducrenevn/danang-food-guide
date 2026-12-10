@@ -290,15 +290,16 @@ function mapPlaceRow(p, pinNumber) {
   if (order.length) copy.append(el('span', 'map-row-food', order.slice(0, 3).join(' · ')));
   else if (p.kind === 'drinks') copy.append(el('span', 'map-row-food', 'Drinks'));
   copy.append(el('span', 'map-row-area', labels[p.area] || p.area));
+  if (p.brandGroup) copy.append(el('span', 'map-row-note', p.address));
   const distance = hotelDistanceLabel(p);
   if (distance) copy.append(el('span', 'hotel-distance', distance));
   if (!pinNumber) copy.append(el('span', 'map-row-note', 'Address only · map pin not confirmed'));
   select.append(number, copy);
-  select.setAttribute('aria-label', 'View ' + p.name);
+  select.setAttribute('aria-label', 'View ' + placeAccessibleName(p));
   const actions = el('div', 'map-row-actions');
   const badge = el('span', 'map-row-source', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion');
   const go = link('Directions', directions(p), 'map-directions');
-  go.setAttribute('aria-label', 'Directions to ' + p.name);
+  go.setAttribute('aria-label', 'Directions to ' + placeAccessibleName(p));
   actions.append(badge, go);
   row.append(select, actions);
   return row;
@@ -323,14 +324,14 @@ function refreshPlaces() {
       html: '<span class="marker-head">' + number + '</span><span class="marker-tail"></span>',
       iconSize: [44, 49], iconAnchor: [22, 46],
     });
-    const marker = L.marker(position.latlng, {icon, keyboard: true, title: p.name, riseOnHover: true}).addTo(markerGroup);
+    const marker = L.marker(position.latlng, {icon, keyboard: true, title: placeAccessibleName(p), riseOnHover: true}).addTo(markerGroup);
     markerRefs.set(p.id, marker);
-    marker.bindTooltip(el('span', '', p.name), {direction: 'top', offset: [0, -38]});
+    marker.bindTooltip(el('span', '', placeAccessibleName(p)), {direction: 'top', offset: [0, -38]});
     const node = marker.getElement();
     if (node) {
       node.dataset.pin = p.id;
       node.setAttribute('role', 'button');
-      node.setAttribute('aria-label', 'View ' + p.name);
+      node.setAttribute('aria-label', 'View ' + placeAccessibleName(p));
       node.setAttribute('aria-pressed', String(S.selected === p.id));
       // Leaflet binds Enter to its own popups, not to a custom preview sheet.
       // Handle both button keys here so each key press selects the place once.
@@ -404,7 +405,7 @@ function renderPin(id, focus) {
   highlight();
   const root = $('compact');
   root.replaceChildren();
-  root.setAttribute('aria-label', p.name + ' preview');
+  root.setAttribute('aria-label', placeAccessibleName(p) + ' preview');
   const head = el('div', 'compact-head');
   const d = dish(S.joins.find(j => j.placeId === id)?.dishId);
   if (d) {
@@ -423,7 +424,8 @@ function renderPin(id, focus) {
   head.append(text, close);
   const note = hotelDistanceLabel(p) || (labels[p.area] || p.area);
   root.append(head, el('p', 'preview-caption', note));
-  if (!mapPosition(p)) root.append(el('p', 'preview-caption', 'Pin not confirmed. Directions use the restaurant name and address.'));
+  if (p.brandGroup) root.append(el('p', 'preview-caption', p.address));
+  if (!mapPosition(p)) root.append(el('p', 'preview-caption', 'Pin not confirmed. Directions use the place name and address.'));
   const actions = el('div', 'actions');
   actions.append(link('Directions', directions(p), 'primary'), button('Details', 'secondary', () => openDetail('place', id, true)));
   root.append(actions);

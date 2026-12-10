@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readPublicCatalogue } from './public-catalogue.mjs';
+import { readPublicCatalogue, publicImagePaths } from './public-catalogue.mjs';
 
 // A self-contained review copy. No server or deployment is created.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -10,7 +10,9 @@ await fs.mkdir(out, { recursive: true });
 const read = name => fs.readFile(path.join(root, name), 'utf8');
 const safeScript = source => source.replace(/<\/script/gi, '<\\/script');
 const embed = async (name, type) => 'data:' + type + ';base64,' + (await fs.readFile(path.join(root, name))).toString('base64');
-const { dishes, places, joins, photos, guides } = await readPublicCatalogue(root);
+const catalogue = await readPublicCatalogue(root);
+publicImagePaths(catalogue); // Reject non-catalogue or out-of-tree image paths before embedding.
+const { dishes, places, joins, photos, guides } = catalogue;
 const imageRecords = [];
 for (const [id, photo] of Object.entries(photos)) {
   imageRecords.push([id, await embed(path.join('pilot', photo.src960), 'image/webp')]);
