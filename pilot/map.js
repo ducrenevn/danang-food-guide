@@ -33,9 +33,9 @@ function mapDishNames(p) {
 
 function mapList() {
   const result = S.places.filter(p => {
-    if (!eligiblePlace(p) || (S.mapArea && p.area !== S.mapArea)) return false;
+    if (!eligiblePlace(p) || (S.mapArea && p.area !== S.mapArea) || (S.mapKind && p.kind !== S.mapKind)) return false;
     if (S.mapDish && !S.joins.some(j => j.placeId === p.id && j.dishId === S.mapDish)) return false;
-    return GuideCore.matchesPlace(S.mapQuery || '', p, S.dishes, S.joins, labels[p.area]);
+    return GuideCore.matchesPlace(S.mapQuery || '', p, S.dishes, S.joins, labels[p.area], S.guides);
   });
   if (S.mapSort === 'hotel' && hotel) {
     result.sort((a, b) => (hotelDistance(a) ?? Infinity) - (hotelDistance(b) ?? Infinity) || a.name.localeCompare(b.name));
@@ -232,6 +232,8 @@ function refreshFilter() {
   const sortOptions = [['recommended', 'Guide order'], ['name', 'A–Z']];
   if (hotel) sortOptions.splice(1, 0, ['hotel', 'Near my hotel']);
   controls.append(mapSelect('Sort places', sortOptions, hotel ? (S.mapSort || 'recommended') : (S.mapSort === 'hotel' ? 'recommended' : S.mapSort || 'recommended'), value => changeMapFilter('mapSort', value)));
+  const kinds = GuideCore.venueKindOptions(S.places);
+  if (kinds.length) controls.append(mapSelect('Venue type', kinds, S.mapKind, value => changeMapFilter('mapKind', value)));
   advanced.append(controls);
   advanced.addEventListener('toggle', () => { S.mapFiltersOpen = advanced.open; });
   const top = el('div', 'map-filter-top');
@@ -247,9 +249,9 @@ function refreshFilter() {
   areaChips.classList.add('map-area-chips');
   areaChips.setAttribute('aria-label', 'Filter map by area');
   root.replaceChildren(top, areaChips);
-  if (S.mapQuery || S.mapArea || S.mapDish || (S.mapSort && S.mapSort !== 'recommended')) {
+  if (S.mapQuery || S.mapArea || S.mapDish || S.mapKind || (S.mapSort && S.mapSort !== 'recommended')) {
     root.append(button('Clear filters', 'map-clear', () => {
-      S.mapQuery = ''; S.mapArea = ''; S.mapDish = ''; S.mapSort = 'recommended';
+      S.mapQuery = ''; S.mapArea = ''; S.mapDish = ''; S.mapKind = ''; S.mapSort = 'recommended';
       refreshFilter(); refreshPlaces(); fitPins();
     }));
   }
@@ -270,7 +272,7 @@ function updateMapStatus() {
 }
 
 function isCafe(p) {
-  return /ca phe|coffee|cafe/.test(norm(p.name)) || S.joins.some(j => j.placeId === p.id && dish(j.dishId)?.type === 'drink');
+  return p.kind !== 'drinks' && (/ca phe|coffee|cafe/.test(norm(p.name)) || S.joins.some(j => j.placeId === p.id && dish(j.dishId)?.type === 'drink'));
 }
 
 function mapPlaceRow(p, pinNumber) {
@@ -278,7 +280,7 @@ function mapPlaceRow(p, pinNumber) {
   row.dataset.place = p.id;
   const select = button('', 'map-place-open', () => selectPin(p.id, select));
   const number = pinNumber
-    ? el('span', 'map-row-number' + (isCafe(p) ? ' cafe-number' : ''), String(pinNumber))
+    ? el('span', 'map-row-number' + (isCafe(p) ? ' cafe-number' : '') + (p.kind === 'drinks' ? ' drinks-number' : ''), String(pinNumber))
     : el('span', 'map-row-unpinned');
   if (!pinNumber) number.append(icon('info'));
   number.setAttribute('aria-hidden', 'true');
@@ -286,6 +288,7 @@ function mapPlaceRow(p, pinNumber) {
   copy.append(el('strong', '', p.name));
   const order = S.joins.filter(j => j.placeId === p.id).map(j => dish(j.dishId)?.name).filter(Boolean);
   if (order.length) copy.append(el('span', 'map-row-food', order.slice(0, 3).join(' · ')));
+  else if (p.kind === 'drinks') copy.append(el('span', 'map-row-food', 'Drinks'));
   copy.append(el('span', 'map-row-area', labels[p.area] || p.area));
   const distance = hotelDistanceLabel(p);
   if (distance) copy.append(el('span', 'hotel-distance', distance));
@@ -316,7 +319,7 @@ function refreshPlaces() {
     rows.append(mapPlaceRow(p, number));
     if (!position || !markerGroup) return;
     const icon = L.divIcon({
-      className: 'guide-marker' + (isCafe(p) ? ' cafe-marker' : ''),
+      className: 'guide-marker' + (isCafe(p) ? ' cafe-marker' : '') + (p.kind === 'drinks' ? ' drinks-marker' : ''),
       html: '<span class="marker-head">' + number + '</span><span class="marker-tail"></span>',
       iconSize: [44, 49], iconAnchor: [22, 46],
     });
@@ -344,7 +347,7 @@ function refreshPlaces() {
   if (!items.length) {
     const message = el('div', 'map-empty');
     message.append(el('p', '', 'No places match these filters.'), button('Show every place', 'secondary', () => {
-      S.mapQuery = ''; S.mapArea = ''; S.mapDish = ''; S.mapSort = 'recommended';
+      S.mapQuery = ''; S.mapArea = ''; S.mapDish = ''; S.mapKind = ''; S.mapSort = 'recommended';
       refreshFilter(); refreshPlaces(); fitPins();
     }));
     rows.append(message);
@@ -414,7 +417,7 @@ function renderPin(id, focus) {
   const text = button('', 'compact-text', () => openDetail('place', id, true));
   text.append(el('p', 'compact-kicker', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion'), el('h3', '', p.name));
   const order = S.joins.filter(j => j.placeId === id).map(j => dish(j.dishId)?.name).filter(Boolean);
-  text.append(el('p', 'muted', order.length ? order.slice(0, 3).join(' · ') : labels[p.area] || p.area));
+  text.append(el('p', 'muted', order.length ? order.slice(0, 3).join(' · ') : p.kind === 'drinks' ? 'Drinks · ' + (labels[p.area] || p.area) : labels[p.area] || p.area));
   const close = button('×', 'icon-button', closePreview);
   close.setAttribute('aria-label', 'Close place preview');
   head.append(text, close);

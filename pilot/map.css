@@ -176,3 +176,6 @@
   .compact .actions{margin-top:5px}
   .hotel-placement{left:65px;right:auto;max-width:380px}
 }
+
+/* Drinks venues retain the ordinary numbered physical-place marker. */
+.drinks-marker .marker-head,.drinks-number{background:#79586e}

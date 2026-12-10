@@ -87,6 +87,7 @@ function focusMapPreview(id) {
 }
 function restoreDetailFocus(route, trail) {
   const origin = trail[0] || route;
+  if (origin.kind === 'place' && revealBranchControl($(route.view), origin.id)) return;
   const trigger = $(route.view)?.querySelector('[data-open-kind="' + origin.kind + '"][data-open-id="' + origin.id + '"]');
   if (focusVisible(trigger)) {
     trigger.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -109,13 +110,16 @@ function applyRoute(route, options = {}) {
   if (route.view === 'map') {
     if (route.pin) {
       const filteredOut = (S.mapArea && place(route.pin)?.area !== S.mapArea) || !mapList().some(p => p.id === route.pin);
-      if (filteredOut) { S.mapArea = ''; S.mapQuery = ''; S.mapDish = ''; refreshFilter(); refreshPlaces(); }
+      if (filteredOut) { S.mapArea = ''; S.mapQuery = ''; S.mapDish = ''; S.mapKind = ''; refreshFilter(); refreshPlaces(); }
       if (S.selected !== route.pin || $('compact').hidden) renderPin(route.pin);
     } else if (S.selected) closeCompact();
   } else if (S.selected) closeCompact();
   if (route.kind) {
-    if (!dialog.open || !old || routeHash(old) !== routeHash(route)) renderDetail(route.kind, route.id, !!route.pin);
-    else updateDetailNavigation();
+    if (!dialog.open || !old || routeHash(old) !== routeHash(route)) {
+      renderDetail(route.kind, route.id, !!route.pin);
+      if (old?.kind === 'place' && route.kind === 'dish' && old.view === route.view)
+        revealBranchControl($('detail-body'), old.id);
+    } else updateDetailNavigation();
     return;
   }
   // Restore only after every overlay has reached its final state. The former

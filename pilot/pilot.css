@@ -205,3 +205,22 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
   margin-top:auto;
   padding-top:4px;
 }
+
+/* Restaurant grouping is a presentation layer above physical place rows. */
+.place-group{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--card);align-self:start;overflow:hidden}
+.place-group-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;min-height:64px;cursor:pointer;list-style:none}
+.place-group-summary::-webkit-details-marker{display:none}
+.place-group-summary:focus-visible{outline-offset:-4px}
+.place-group-copy{min-width:0;display:grid;gap:4px}
+.place-group-copy>strong{line-height:1.35;font-size:1rem;overflow-wrap:anywhere}
+.place-group-copy>.muted{font-size:.8rem}
+.group-toggle-label{font-size:.8rem;white-space:nowrap;color:var(--jade);font-weight:650}
+.group-toggle-label::after{content:'';display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);vertical-align:3px;margin-left:8px}
+.place-group[open] .group-toggle-label::after{transform:rotate(225deg);vertical-align:0}
+.place-group-branches{display:grid;gap:8px;padding:8px 10px 10px;border-top:1px solid var(--line);background:var(--soft)}
+.place-group-branches>.place-row{border-radius:10px}
+.branch-address{overflow-wrap:anywhere}
+.venue-kind-label{display:block;font-size:.75rem;color:var(--jade);font-weight:650;margin-top:4px}
+.reported-hours{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem;line-height:1.55}
+.reported-hours>.muted{margin-top:6px;font-size:.8rem}
+@media(max-width:760px){.place-group-summary{padding:12px}.place-group-branches{padding:7px}.group-toggle-label{font-size:.72rem}.place-group-copy>strong{font-size:.95rem}}
