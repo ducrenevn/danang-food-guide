@@ -1,123 +1,494 @@
 'use strict';
-const $=id=>document.getElementById(id);
-const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/-/g,' ').trim();
-const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
-const button=(txt,cls,fn)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b};
-const link=(txt,url,cls)=>{const a=el('a',cls,txt);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
-const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-const S={view:'discover',category:'All',layout:store('taste-layout')==='list'?'list':'grid',library:'dishes',query:'',meal:'',area:'',mapArea:'',selected:null,detailKind:null,returnFocus:null,scroll:{},saved:new Set(),dishes:[],places:[],joins:[],photos:{}};
-try{const a=JSON.parse(store('taste-saved')||'[]');if(Array.isArray(a))S.saved=new Set(a.filter(x=>typeof x==='string'))}catch(e){}
-restoreHotel();
-document.documentElement.dataset.theme=store('taste-theme')==='cool'?'cool':'warm';
-$('theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='cool'?'warm':'cool';document.documentElement.dataset.theme=t;store('taste-theme',t)});
-const labels={'son-tra':'Sơn Trà','hai-chau':'City centre · Hải Châu','an-thuong':'Beach · An Thượng','my-khe':'Beach · Mỹ Khê','ngu-hanh-son':'Ngũ Hành Sơn','hoi-an':'Hội An','other':'Other areas'};
-const mealLabel=d=>d.mealTimes.map(x=>x.replace(/-/g,' ')).join(' · ');
-const eligiblePlace=p=>p.status==='verified';
-const dish=id=>S.dishes.find(d=>d.id===id);
-const place=id=>S.places.find(p=>p.id===id);
-const matches=(q,r)=>{
-  const fields=['name','englishName','description','tip','type','region','mealTimes','cuisine','area','address'];
-  const words=norm(fields.flatMap(k=>Array.isArray(r[k])?r[k]:[r[k]??'']).join(' ')).split(/[^a-z0-9]+/).filter(Boolean);
-  return norm(q).split(/[^a-z0-9]+/).filter(Boolean).every(w=>words.some(x=>x.startsWith(w)));
+
+const $ = id => document.getElementById(id);
+const norm = GuideCore.normalize;
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
 };
-const dishPlaces=id=>S.joins.filter(j=>j.dishId===id&&eligiblePlace(place(j.placeId)||{}));
-function photo(d){const box=el('div','photo missing');const f=S.photos[d.id];box.append(el('span','',f?'Reference photo':'Photo to be added'));if(f){const im=el('img');im.alt=d.name+' — dish reference photo';im.loading='lazy';im.decoding='async';im.src=f.url;im.addEventListener('error',()=>{im.remove();box.querySelector('span').textContent='Photo unavailable'},{once:true});box.append(im)}return box}
-function credit(d){const f=S.photos[d.id];if(!f)return el('p','credit','Photography pending.');const p=el('p','credit','Reference photo: ');p.append(link(f.creator,f.source),document.createTextNode(' · '),link(f.license,f.licenseUrl),document.createTextNode(' · displayed cropped'));return p}
-function saveButton(kind,id){const key=kind+':'+id,b=button(S.saved.has(key)?'♥':'♡','save',()=>{if(S.saved.has(key))S.saved.delete(key);else S.saved.add(key);store('taste-saved',JSON.stringify([...S.saved]));document.querySelectorAll('[data-save]').forEach(x=>{if(x.dataset.save===key){x.textContent=S.saved.has(key)?'♥':'♡';x.setAttribute('aria-pressed',String(S.saved.has(key)));x.setAttribute('aria-label',(S.saved.has(key)?'Remove from saved: ':'Save: ')+((kind==='dish'?dish(id):place(id))?.name||id))}});if(S.view==='saved'){const hadFocus=document.activeElement===b;renderSaved();if(hadFocus)($('saved').querySelector('[data-save]')||$('saved').querySelector('h1'))?.focus()}});b.dataset.save=key;b.setAttribute('aria-pressed',String(S.saved.has(key)));b.setAttribute('aria-label',(S.saved.has(key)?'Remove from saved: ':'Save: ')+((kind==='dish'?dish(id):place(id))?.name||id));return b}
-function card(d,layout){const a=el('article','card');const b=button('','card-open',()=>openDetail('dish',d.id));b.setAttribute('aria-label','Explore '+d.name);b.append(photo(d));const c=el('div','card-copy'),h=el('h3','',d.name);if(d.region!=='other')h.lang='vi';c.append(h,el('p','muted',d.englishName),el('p','cue',mealLabel(d)));const count=dishPlaces(d.id).length;if(count)c.append(el('p','place-count',count+' '+(count===1?'place':'places')+' to try'));if(layout==='list')c.append(el('p','muted',d.tip));b.append(c);a.append(b,saveButton('dish',d.id));return a}
-function empty(msg){return el('div','empty',msg)}
-function grid(rows,layout){const g=el('div','cards '+(layout==='list'?'list':''));rows.forEach(d=>g.append(card(d,layout)));if(!rows.length)g.append(empty('Nothing matches this selection. Try another category.'));return g}
-function heading(title,sub){const h=el('div','hero');h.append(el('p','eyebrow','A local food companion'),el('h1','',title),el('p','muted',sub));return h}
-function chips(opts,current,fn){const div=el('div','chips');opts.forEach(([k,v])=>{const b=button(v,'chip',()=>fn(k));b.setAttribute('aria-pressed',String(k===current));div.append(b)});return div}
-const categories=[['All','All'],['local','Local favourites'],['breakfast','Breakfast'],['dinner','Dinner & sharing'],['snack','Small bites'],['sweet','Sweet'],['coffee','Coffee'],['asian','Asian dining']];
-function inCat(d){switch(S.category){case'local':return d.region==='central-vietnam';case'breakfast':return d.mealTimes.includes('breakfast');case'dinner':return d.mealTimes.includes('dinner');case'snack':return d.mealTimes.includes('snack')&&d.type!=='drink'&&d.type!=='dessert';case'sweet':return d.type==='dessert';case'coffee':return d.type==='drink';case'asian':return d.region==='other';default:return true}}
-function renderDiscover(){const v=$('discover');v.replaceChildren(heading('Eat your way through Da Nang.','Little bites, local favourites and meals worth sharing.'),el('p','notice','Design preview · Dish descriptions are draft; place listings are researched, not personally endorsed.'),chips(categories,S.category,k=>{S.category=k;renderDiscover()}));const head=el('div','section-head');head.append(el('h2','','Discover food'));const switches=el('div','switches');['grid','list'].forEach(k=>{const b=button(k==='grid'?'▦ Grid':'☰ List','switch',()=>{S.layout=k;store('taste-layout',k);renderDiscover()});b.setAttribute('aria-pressed',String(S.layout===k));switches.append(b)});head.append(switches);v.append(head,grid(S.dishes.filter(inCat),S.layout),el('p','footer-note','Dish imagery is illustrative. Individual photo credits are available in details. Some photographs are pending.'))}
-function directions(p){
-  const params=new URLSearchParams({api:'1',destination:p.name+', '+p.address});
-  if(p.googlePlaceId)params.set('destination_place_id',p.googlePlaceId);
-  return 'https://www.google.com/maps/dir/?'+params.toString();
+const button = (text, cls, action) => {
+  const node = el('button', cls, text); node.type = 'button';
+  node.addEventListener('click', action); return node;
+};
+const link = (text, url, cls) => {
+  const node = el('a', cls, text), safe = GuideCore.safeUrl(url);
+  if (safe) { node.href = safe; node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+  return node;
+};
+const store = (key, value) => {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value); return localStorage.getItem(key) === value;
+  } catch { return value === undefined ? null : false; }
+};
+const S = {
+  view: 'discover', category: 'All', discoverQuery: '',
+  layout: store('taste-layout') === 'list' ? 'list' : 'grid',
+  library: 'places', query: '', meal: '', area: '', collection: '', sort: 'recommended',
+  mapArea: '', mapQuery: '', mapDish: '', mapSort: 'recommended', selected: null,
+  detailKind: null, returnFocus: null, scroll: {},
+  saved: new Set(GuideCore.savedKeys(store('taste-saved'))),
+  dishes: [], places: [], joins: [], photos: {}
+};
+restoreHotel();
+const labels = {
+  'son-tra': 'Sơn Trà · beach side', 'hai-chau': 'Hải Châu · city centre',
+  'an-thuong': 'An Thượng', 'my-khe': 'Mỹ Khê beach',
+  'ngu-hanh-son': 'Ngũ Hành Sơn', 'hoi-an': 'Hội An', 'other': 'Other areas'
+};
+const mealNames = { breakfast: 'Breakfast', brunch: 'Brunch', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner', 'late-night': 'Late night' };
+const eligiblePlace = place => place.status === 'verified';
+const dish = id => S.dishes.find(row => row.id === id);
+const place = id => S.places.find(row => row.id === id);
+const dishPlaces = id => S.joins.filter(row => row.dishId === id && eligiblePlace(place(row.placeId) || {}));
+const placeDishes = id => S.joins.filter(row => row.placeId === id).map(row => dish(row.dishId)).filter(Boolean);
+const mealLabel = row => (row.mealTimes || []).map(value => mealNames[value] || value).join(' · ');
+const countPlaces = () => S.places.filter(eligiblePlace).length;
+const formatDate = value => {
+  const date = new Date(value + 'T12:00:00Z');
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+const paths = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
+  map: '<path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3ZM9 3v15m6-12v15"/>',
+  pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  heart: '<path d="M20.8 8.5c0 4.4-8.8 10-8.8 10s-8.8-5.6-8.8-10A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.5Z"/>',
+  utensils: '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 2-4 5-4 9h4m0-9v18"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  bed: '<path d="M3 5v15m18-8v8M3 17h18M3 9h5v8m0-5h10a3 3 0 0 1 3 3v2"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  list: '<path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  coffee: '<path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm12 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/>',
+  leaf: '<path d="M20 3C8 2 2 7 5 15s15 4 15-12ZM5 20 15 9"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>'
+};
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  for (const [key, value] of Object.entries({ width: '20', height: '20', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(key, value);
+  svg.innerHTML = paths[name] || paths.info; // Static, application-owned SVG paths only.
+  return svg;
 }
-function placeRow(p,fn){const r=el('article','place-row');const b=button('','',fn);b.append(el('strong','',p.name),el('span','muted',labels[p.area]||p.area),el('p','muted',p.description));const distance=hotelDistanceLabel(p);if(distance)b.append(el('p','hotel-distance',distance));r.append(b,link('Directions',directions(p),'secondary'));return r}
-function renderLibrary(){const v=$('library');v.replaceChildren(heading('Food library.','Search in English or Vietnamese.'),chips([['dishes','Dishes'],['places','Places'],['experiences','Experiences']],S.library,k=>{S.library=k;S.query='';S.meal='';S.area='';renderLibrary()}));const filters=el('div','filters'),inp=el('input');inp.type='search';inp.placeholder='Try pho, beef or breakfast';inp.value=S.query;inp.setAttribute('aria-label','Search library');inp.addEventListener('input',()=>{S.query=inp.value;libraryResults()});filters.append(inp);const row=el('div','filter-row');const select=(name,opts,val,fn)=>{const l=el('label','',name),s=el('select');opts.forEach(([k,v])=>s.add(new Option(v,k)));s.value=val;s.addEventListener('change',()=>{fn(s.value);libraryResults()});l.append(s);return l};if(S.library==='dishes')row.append(select('Meal',[['','Any time'],...['breakfast','brunch','lunch','snack','dinner'].map(x=>[x,x])],S.meal,v=>S.meal=v));else if(S.library==='places')row.append(select('Area',[['','All areas'],...Object.entries(labels)],S.area,v=>S.area=v));filters.append(row,button('Clear filters','secondary',()=>{S.query='';S.meal='';S.area='';renderLibrary()}));v.append(filters,el('div','',undefined));v.lastElementChild.id='library-results';libraryResults()}
-function libraryResults(){const r=$('library-results');if(!r)return;r.replaceChildren();if(S.library==='dishes')r.append(grid(S.dishes.filter(d=>(!S.meal||d.mealTimes.includes(S.meal))&&matches(S.query,d)),'list'));else if(S.library==='places'){const ps=S.places.filter(p=>eligiblePlace(p)&&(!S.area||p.area===S.area)&&matches(S.query,p));ps.forEach(p=>r.append(placeRow(p,()=>openDetail('place',p.id))));if(!ps.length)r.append(empty('No matching places.'))}else r.append(empty('Wellness and other experiences will be curated in a later phase.'))}
-function renderSaved(){const v=$('saved');v.replaceChildren(heading('Your shortlist.','Saved on this device, no account needed.'));v.querySelector('h1').tabIndex=-1;const ds=S.dishes.filter(d=>S.saved.has('dish:'+d.id));const ps=S.places.filter(p=>eligiblePlace(p)&&S.saved.has('place:'+p.id));if(!ds.length&&!ps.length){v.append(empty('Save dishes or restaurants as you explore.'));return}if(ds.length)v.append(el('h2','saved-head','Dishes'),grid(ds,'grid'));if(ps.length){v.append(el('h2','saved-head','Places'));ps.forEach(p=>v.append(placeRow(p,()=>openDetail('place',p.id))))}}
-function renderDetail(kind,id,fromMap=false){const dialog=$('detail'),body=$('detail-body'),r=kind==='dish'?dish(id):place(id);if(!r)return;S.detailKind=kind;S.detailFromMap=fromMap;S.detailId=id;if(!dialog.open)S.detailFocus=document.activeElement;body.replaceChildren();$('collapse').hidden=!fromMap;
-if(kind==='dish'){body.append(photo(r),credit(r));}const h=el('h2','',r.name);h.id='detail-title';if(kind==='dish'&&r.region!=='other'||kind==='place'&&r.nameLang==='vi')h.lang='vi';body.append(h,el('p','muted',kind==='dish'?r.englishName:labels[r.area]||r.area),el('p','',r.description));const actions=el('div','actions');const s=saveButton(kind,id);s.className='secondary';actions.append(s);if(kind==='place'){actions.append(link('Directions',directions(r),'primary'));if(mapPosition(r)&&!fromMap)actions.append(button('Show on map','secondary',()=>showPlaceOnMap(id)));}body.append(actions);if(kind==='place'){const distance=hotelDistanceLabel(r);if(distance)body.append(el('p','hotel-distance',distance))}
-if(kind==='dish'){body.append(el('p','cue',mealLabel(r)),el('h3','','Where to try it'));const links=dishPlaces(id);links.forEach(j=>body.append(placeRow(place(j.placeId),()=>openDetail('place',j.placeId))));if(!links.length)body.append(empty('Restaurant recommendations are still being curated.'));body.append(el('h3','','How to enjoy it'),el('p','',r.tip));}
-else{body.append(el('h3','','Address'),el('p','',r.address),el('h3','','What to order'));S.joins.filter(j=>j.placeId===id).forEach(j=>{const d=dish(j.dishId);if(d){const line=el('div','place-row');const b=button('','',()=>openDetail('dish',d.id,fromMap));b.append(el('strong','',d.name),el('p','muted',j.orderNote));line.append(b);body.append(line)}});body.append(el('h3','','Delivery'));if(r.delivery?.length)r.delivery.forEach(d=>body.append(link('Check '+d.platform,d.url,'secondary')));else body.append(el('p','muted','Delivery not verified.'));body.append(el('h3','','Source and verification'),el('p','muted','Researched listing · '+r.verifiedAt+' · Hours, price and exact pin not yet verified.'));r.sources.forEach(s=>body.append(link('Listing source',s.url,'secondary')))}
-if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('close').focus()}
-// Route history is explicit; no delayed popstate may close a newly opened dialog.
-const views=['discover','map','library','saved'];
-let routeReady=false, pendingPop=false, currentRoute=null;
-function parseRoute(hash=location.hash){
-  const a=hash.replace(/^#/,'').split('/').filter(Boolean);
-  if(['dish','place'].includes(a[0])&&a[1])return {view:'discover',kind:a[0],id:a[1]};
-  const r={view:views.includes(a[0])?a[0]:'discover'};
-  let i=1;
-  if(r.view==='map'&&a[i]==='pin'&&a[i+1]){r.pin=a[i+1];i+=2}
-  if(['dish','place'].includes(a[i])&&a[i+1]){r.kind=a[i];r.id=a[i+1]}
-  return r;
+function withIcon(node, name) { node.prepend(icon(name)); return node; }
+let toastTimer;
+function announce(message) {
+  // Native modal dialogs sit above document z-index layers and make outside
+  // live regions inert. Each dialog has its own already-mounted status region.
+  const node = document.querySelector('dialog:modal .toast') || $('toast');
+  clearTimeout(toastTimer);
+  document.querySelectorAll('.toast').forEach(status => { if (status !== node) status.hidden = true; });
+  node.textContent = message; node.hidden = false;
+  toastTimer = setTimeout(() => { node.hidden = true; }, 4200);
 }
-function routeHash(r){return '#'+[r.view,...(r.pin?['pin',r.pin]:[]),...(r.kind?[r.kind,r.id]:[])].join('/')}
-function validRoute(r){
-  const next={view:views.includes(r.view)?r.view:'discover'};
-  if(next.view==='map'&&r.pin&&eligiblePlace(place(r.pin)||{}))next.pin=r.pin;
-  if(r.kind==='dish'&&dish(r.id)||r.kind==='place'&&eligiblePlace(place(r.id)||{})){next.kind=r.kind;next.id=r.id}
-  return next;
+function heading(title, subtitle) {
+  const root = el('div', 'hero'), text = el('div', 'hero-text');
+  const h = el('h1', '', title); h.tabIndex = -1;
+  text.append(h, el('p', 'muted', subtitle)); root.append(text); return root;
 }
-function navigate(r,replace=false,depth=0){
-  if(pendingPop)return;
-  r=validRoute(r);const hash=routeHash(r);
-  if(hash!==location.hash||replace){
-    history[replace?'replaceState':'pushState']({taste:true,depth},'',hash);
+function chips(options, current, action) {
+  const root = el('div', 'chips');
+  options.forEach(([key, label]) => {
+    const node = button(label, 'chip', () => {
+      const viewId = node.closest('.view')?.id; action(key);
+      const replacement = viewId && [...$(viewId).querySelectorAll('.chip')].find(item => item.dataset.chipValue === key);
+      replacement?.focus({ preventScroll: true });
+    });
+    node.dataset.chipValue = key;
+    node.setAttribute('aria-pressed', String(key === current)); root.append(node);
+  });
+  return root;
+}
+function footer() {
+  const root = el('footer', 'guide-footer');
+  root.append(el('span', '', 'A little local knowledge. A lot to enjoy.'), button('About this guide', 'text-button', showAbout));
+  return root;
+}
+let aboutFocus;
+function showAbout() { aboutFocus = document.activeElement; $('about').showModal(); $('about-close').focus(); }
+function closeAbout() { $('about').close(); if (aboutFocus?.isConnected) aboutFocus.focus(); }
+function matches(query, row) {
+  if (row.kind) return GuideCore.matchesPlace(query, row, S.dishes, S.joins, labels[row.area]);
+  const fields = ['name', 'englishName', 'description', 'tip', 'type', 'region', 'mealTimes', 'cuisine', 'area', 'address', 'orderNote'];
+  const values = fields.map(key => row[key]);
+  return GuideCore.matches(query, values);
+}
+function photo(row, options = {}) {
+  const root = el('div', 'photo'), item = S.photos[row.id];
+  const fallback = el('div', 'photo-fallback');
+  fallback.append(el('strong', '', row.name), el('small', '', 'Explore the dish'));
+  root.append(fallback);
+  if (!item?.url && !item?.src960) { root.classList.add('missing'); return root; }
+  const image = el('img'); image.alt = item.alt || row.name + ' — representative dish image';
+  image.loading = options.eager ? 'eager' : 'lazy'; image.decoding = 'async';
+  image.width = item.width || 960; image.height = item.height || 720;
+  image.src = item.src960 || item.url;
+  if (item.src480 && item.src960) {
+    image.srcset = item.src480 + ' 480w, ' + item.src960 + ' 960w';
+    image.sizes = options.hero ? '(min-width: 900px) 900px, 100vw' : '(max-width: 760px) 50vw, (max-width: 1050px) 33vw, 300px';
   }
-  applyRoute(r);
+  image.addEventListener('error', () => { image.remove(); root.classList.add('missing'); fallback.lastElementChild.textContent = 'Image unavailable · dish details still available'; }, { once: true });
+  root.append(image); return root;
 }
-function renderView(v){
-  if(S.view!==v){S.scroll[S.view]=window.scrollY;S.view=v;}
-  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==v);
-  document.querySelectorAll('[data-view]').forEach(b=>b.dataset.view===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(v==='saved')renderSaved();if(v==='map')showMap();if(v==='library')renderLibrary();
+function credit(row) {
+  const root = el('details', 'disclosure'), item = S.photos[row.id];
+  root.append(el('summary', '', 'About this image'));
+  if (!item) { root.append(el('p', '', 'A photograph for this dish is still being selected.')); return root; }
+  if (item.kind === 'generated') {
+    root.append(el('p', '', 'AI-created illustration of this dish. It is representative, and does not show a meal from any of the listed restaurants.'));
+  } else {
+    root.append(el('p', '', 'Representative dish photograph, displayed cropped. It does not show the meal served by a particular restaurant.'));
+    const credits = el('p', 'source-links');
+    if (item.source) credits.append(link(item.creator || 'Original image', item.source));
+    if (item.licenseUrl) credits.append(link(item.license || 'Image licence', item.licenseUrl));
+    root.append(credits);
+  }
+  return root;
 }
-function applyRoute(r){
-  r=validRoute(r);const old=currentRoute;currentRoute=r;
-  const dialog=$('detail'), changedView=!old||old.view!==r.view;
-  if(dialog.open&&(!r.kind||changedView)){dialog.close();if(!changedView&&!r.pin)S.detailFocus?.focus({preventScroll:true})}
-  if(changedView){closeCompact();renderView(r.view);window.scrollTo(0,S.scroll[r.view]||0)}
-  if(r.view==='map'){
-    if(r.pin){if(S.mapArea&&place(r.pin)?.area!==S.mapArea){S.mapArea='';refreshFilter();refreshPlaces()}if(S.selected!==r.pin||$('compact').hidden)renderPin(r.pin,markerRefs.get(r.pin)?.getElement()||$('map-rows')?.querySelector('[data-place="'+r.pin+'"] button'))}
-    else if(S.selected)closeCompact(true);
-  }else if(S.selected)closeCompact();
-  if(r.kind&&(!dialog.open||old?.kind!==r.kind||old?.id!==r.id))renderDetail(r.kind,r.id,!!r.pin);
-  if(old?.kind&&!r.kind&&r.pin)$('compact').querySelector('.compact-text')?.focus({preventScroll:true});
+function updateSavedControls() {
+  document.querySelectorAll('[data-save]').forEach(node => {
+    const active = S.saved.has(node.dataset.save), [kind, id] = node.dataset.save.split(':');
+    const name = (kind === 'dish' ? dish(id) : place(id))?.name || id;
+    node.setAttribute('aria-pressed', String(active)); node.setAttribute('aria-label', (active ? 'Remove from saved: ' : 'Save: ') + name);
+    const word = node.querySelector('.save-word'); if (word) word.textContent = active ? 'Saved' : 'Save';
+  });
+  const count = [...S.saved].filter(key => key.startsWith('dish:') ? dish(key.slice(5)) : eligiblePlace(place(key.slice(6)) || {})).length;
+  $('saved-count').hidden = !count; $('saved-count').textContent = String(count);
 }
-function setView(v){if(currentRoute?.view===v&&!currentRoute.kind&&!currentRoute.pin)return;navigate({view:v})}
-function openDetail(kind,id,fromMap=false){
-  const r={view:S.view,...(fromMap&&S.selected?{pin:S.selected}:{}),kind,id};
-  const already=!!currentRoute?.kind,depth=history.state?.depth||0;
-  navigate(r,already,already?depth:depth+1);
+function saveButton(kind, id, labelled = false) {
+  const key = kind + ':' + id;
+  const node = button('', labelled ? 'secondary save-label' : 'save', () => {
+    const removing = S.saved.has(key);
+    if (removing) S.saved.delete(key); else S.saved.add(key);
+    const persisted = store('taste-saved', JSON.stringify([...S.saved]));
+    updateSavedControls();
+    announce(persisted ? (removing ? 'Removed from your shortlist.' : 'Added to your shortlist.') : 'Saved for this session. This browser is not allowing local storage.');
+    if (S.view === 'saved') {
+      const focusInView = $('saved').contains(document.activeElement);
+      renderSaved();
+      if (focusInView) ($('saved').querySelector('[data-save]') || $('saved').querySelector('h1'))?.focus();
+    }
+  });
+  node.dataset.save = key;
+  node.append(icon('heart'));
+  if (labelled) node.append(el('span', 'save-word', S.saved.has(key) ? 'Saved' : 'Save'));
+  node.setAttribute('aria-pressed', String(S.saved.has(key)));
+  node.setAttribute('aria-label', (S.saved.has(key) ? 'Remove from saved: ' : 'Save: ') + (kind === 'dish' ? dish(id)?.name : place(id)?.name));
+  return node;
 }
-function showPlaceOnMap(id){
-  if(pendingPop)return;
-  // Replace the current detail with Map, then create an ordinary preview step.
-  navigate({view:'map'},true,0);selectPin(id);
+function card(row, layout, index) {
+  const root = el('article', 'card'), open = button('', 'card-open', () => openDetail('dish', row.id));
+  open.setAttribute('aria-label', 'Explore ' + row.name);
+  open.append(photo(row, { eager: index < 4 }));
+  const copy = el('div', 'card-copy'), name = el('h3', '', row.name);
+  if (row.region !== 'other') name.lang = 'vi';
+  copy.append(name, el('p', 'muted', row.englishName), el('p', 'cue', mealLabel(row)));
+  const count = dishPlaces(row.id).length;
+  const places = el('p', 'place-count', count ? count + (count === 1 ? ' place to try' : ' places to try') : 'Get to know the dish');
+  if (count) places.prepend(icon('pin'));
+  copy.append(places);
+  if (layout === 'list' && row.tip) copy.append(el('p', 'muted list-tip', row.tip));
+  open.append(copy); root.append(open, saveButton('dish', row.id)); return root;
 }
-function closeRoute(target,steps){
-  if(pendingPop)return;
-  const depth=history.state?.taste?history.state.depth||0:0;
-  if(steps>0&&depth>=steps){pendingPop=true;history.go(-steps)}
-  else navigate(target,true,0);
+function empty(message, action, label = 'Clear filters') {
+  const root = el('div', 'empty'); root.append(el('h2', '', 'Nothing here just yet.'), el('p', '', message));
+  if (action) root.append(button(label, 'secondary', action)); return root;
 }
-function closeDetail(collapse=false){
-  if(!$('detail').open)return;
-  const r=currentRoute||{view:S.view};
-  const target={view:r.view,...(collapse&&r.pin?{pin:r.pin}:{})};
-  closeRoute(target,r.pin&&!collapse?2:1);
+function grid(rows, layout) {
+  const root = el('div', 'cards' + (layout === 'list' ? ' list' : ''));
+  rows.forEach((row, index) => root.append(card(row, layout, index)));
+  return root;
 }
-function closePreview(){closeRoute({view:'map'},1)}
-$('close').addEventListener('click',()=>closeDetail());$('collapse').addEventListener('click',()=>closeDetail(true));$('detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
-window.addEventListener('popstate',()=>{pendingPop=false;if(routeReady)applyRoute(parseRoute())});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();setView('discover')});
-async function load(){try{const urls=['../data/dishes.json','../data/places.json','../data/dish-places.json','./photos.json'];const data=await Promise.all(urls.map(async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}));if(!data.slice(0,3).every(Array.isArray))throw Error('bad data');[S.dishes,S.places,S.joins,S.photos]=data;S.dishes=S.dishes.filter(d=>d.status!=='retired');$('load-error').hidden=true;renderDiscover();resetMap();renderLibrary();renderSaved();routeReady=true;const initial=validRoute(parseRoute());history.replaceState({taste:true,depth:0},'',routeHash(initial));currentRoute=null;applyRoute(initial)}catch(e){$('load-error').hidden=false}}
-$('retry').addEventListener('click',load);load();
+const categories = [['All', 'All food'], ['local', 'Local essentials'], ['breakfast', 'Breakfast'], ['dinner', 'Dinner & sharing'], ['snack', 'Small bites'], ['sweet', 'Something sweet'], ['coffee', 'Coffee'], ['asian', 'Beyond Vietnamese']];
+function inCat(row) {
+  switch (S.category) {
+    case 'local': return row.region === 'central-vietnam';
+    case 'breakfast': return row.mealTimes.includes('breakfast');
+    case 'dinner': return row.mealTimes.includes('dinner');
+    case 'snack': return row.mealTimes.includes('snack') && !['drink', 'dessert'].includes(row.type);
+    case 'sweet': return row.type === 'dessert';
+    case 'coffee': return row.type === 'drink';
+    case 'asian': return row.region === 'other';
+    default: return true;
+  }
+}
+function searchField(label, placeholder, value, action) {
+  const root = el('div', 'search-field'), input = el('input');
+  input.type = 'search'; input.placeholder = placeholder; input.value = value; input.setAttribute('aria-label', label); input.autocomplete = 'off';
+  const clear = button('', 'clear-search', () => { input.value = ''; clear.hidden = true; action(''); input.focus(); });
+  clear.setAttribute('aria-label', 'Clear ' + label.toLowerCase()); clear.append(icon('close')); clear.hidden = !value;
+  input.addEventListener('input', () => { clear.hidden = !input.value; action(input.value); });
+  root.append(icon('search'), input, clear); return root;
+}
+function resetDiscover() { S.category = 'All'; S.discoverQuery = ''; renderDiscover(); $('discover').querySelector('input')?.focus(); }
+function chooser() {
+  const root = el('details', 'chooser'), summary = el('summary');
+  summary.setAttribute('aria-label', 'Help me choose'); summary.append(icon('compass'), document.createTextNode('Help me choose'));
+  const options = el('div', 'chooser-options');
+  [['local', 'A local classic', 'leaf'], ['breakfast', 'Breakfast inspiration', 'sun'], ['dinner', 'Dinner to share', 'utensils'], ['coffee', 'A coffee break', 'coffee']].forEach(([key, label, glyph]) => {
+    options.append(withIcon(button(label, '', () => { S.category = key; S.discoverQuery = ''; renderDiscover(); $('discover-title')?.focus(); }), glyph));
+  });
+  options.append(withIcon(button('Somewhere near my hotel', '', () => {
+    root.open = false;
+    if (!hotel) openHotel();
+    else { S.sort = 'distance'; S.area = ''; S.query = ''; S.meal = ''; S.collection = ''; setView('library'); }
+  }), 'bed'));
+  root.append(summary, options); return root;
+}
+function renderDiscover() {
+  const root = $('discover');
+  root.replaceChildren(heading('Find your next good meal.', 'Local dishes, places to try, and a map to make sense of it all.'));
+  const tools = el('div', 'discover-tools');
+  tools.append(searchField('Search dishes', 'What sounds good? Try noodles or bánh mì', S.discoverQuery, value => { S.discoverQuery = value; discoverResults(); }), chooser());
+  root.append(tools, chips(categories, S.category, value => { S.category = value; renderDiscover(); }));
+  const results = el('div'); results.id = 'discover-results'; root.append(results, footer()); discoverResults();
+}
+function discoverResults() {
+  const root = $('discover-results'); if (!root) return;
+  const rows = S.dishes.filter(row => inCat(row) && matches(S.discoverQuery, row));
+  const head = el('div', 'section-head'), title = el('h2', '', S.discoverQuery ? 'Your matches' : S.category === 'All' ? 'Something for every appetite' : categories.find(row => row[0] === S.category)?.[1]);
+  title.id = 'discover-title'; title.tabIndex = -1; title.append(el('span', 'result-count', rows.length + (rows.length === 1 ? ' dish' : ' dishes')));
+  const switches = el('div', 'switches'); switches.setAttribute('aria-label', 'Dish layout');
+  ['grid', 'list'].forEach(layout => {
+    const node = withIcon(button(layout === 'grid' ? 'Grid' : 'List', 'switch', () => { S.layout = layout; store('taste-layout', layout); discoverResults(); $('discover-results').querySelector('.switch[aria-pressed="true"]')?.focus({ preventScroll: true }); }), layout);
+    node.setAttribute('aria-label', layout === 'grid' ? 'Grid view' : 'List view'); node.setAttribute('aria-pressed', String(S.layout === layout)); switches.append(node);
+  });
+  head.append(title, switches); root.replaceChildren(head);
+  if (rows.length) root.append(grid(rows, S.layout));
+  else root.append(empty('Try another dish, a simpler search, or a different category.', resetDiscover));
+}
+function directions(row) {
+  const params = new URLSearchParams({ api: '1', destination: row.name + ', ' + row.address });
+  if (row.googlePlaceId) params.set('destination_place_id', row.googlePlaceId);
+  return 'https://www.google.com/maps/dir/?' + params.toString();
+}
+function recommendationBadge(row) {
+  const root = el('div', 'badges');
+  root.append(el('span', 'badge' + (row.recommendationType === 'personal' ? ' personal' : ''), row.recommendationType === 'personal' ? (row.ownerFavourite ? 'A personal favourite' : 'Personal pick') : 'Researched suggestion'));
+  return root;
+}
+function placeRow(row, action) {
+  const root = el('article', 'place-row'), open = button('', 'place-open', action);
+  open.setAttribute('aria-label', 'Explore ' + row.name);
+  const representative = placeDishes(row.id).find(item => S.photos[item.id]);
+  if (representative) {
+    const thumb = el('div', 'place-thumb'); thumb.append(photo(representative), el('span', 'photo-caption', 'Dish illustration')); open.append(thumb);
+  }
+  const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', row.description));
+  const meta = el('div', 'place-meta'), price = GuideCore.priceLabel(row);
+  if (price) meta.append(el('span', 'price-estimate', price));
+  const distance = hotelDistanceLabel(row); if (distance) meta.append(el('span', 'hotel-distance', distance));
+  if (meta.childNodes.length) info.append(meta);
+  open.append(info);
+  const actions = el('div', 'place-actions');
+  actions.append(link('Directions', directions(row), 'secondary'));
+  if (S.view !== 'map' && mapPosition(row)) actions.append(withIcon(button('Map', 'secondary', () => showPlaceOnMap(row.id)), 'pin'));
+  actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
+}
+function hotelContext() {
+  const root = el('div', 'hotel-context'), copy = el('div', 'hotel-context-copy');
+  root.append(icon('bed'));
+  copy.append(el('strong', '', hotel ? hotel.name : 'Make the city feel a little smaller.'), el('p', '', hotel ? 'Your base for exploring · saved in this browser' : 'Mark your hotel to compare nearby places.'));
+  root.append(copy, button(hotel ? 'Edit hotel' : 'Set my hotel', 'text-button', openHotel)); return root;
+}
+function selectField(label, options, value, action) {
+  const root = el('label', 'filter-label', label), input = el('select');
+  options.forEach(([key, name]) => input.add(new Option(name, key)));
+  input.value = value; input.addEventListener('change', () => action(input.value)); root.append(input); return root;
+}
+function clearPlaceFilters() { S.query = ''; S.area = ''; S.meal = ''; S.collection = ''; S.sort = 'recommended'; renderLibrary(); $('library').querySelector('input')?.focus(); }
+function renderLibrary() {
+  const root = $('library');
+  root.replaceChildren(heading('Places worth finding.', countPlaces() + ' places, from street-side breakfasts to dinner with friends.'), hotelContext());
+  const tools = el('div', 'place-toolbar');
+  tools.append(searchField('Search places', 'Restaurant, dish or neighbourhood', S.query, value => { S.query = value; libraryResults(); }));
+  const near = withIcon(button(S.sort === 'distance' ? 'Nearest to my hotel' : 'Near my hotel', S.sort === 'distance' ? 'primary' : 'secondary', () => {
+    if (!hotel) { openHotel(); return; }
+    S.sort = S.sort === 'distance' ? 'recommended' : 'distance'; renderLibrary(); $('library').querySelector('.place-toolbar [aria-pressed]')?.focus({ preventScroll: true });
+  }), 'bed'); near.setAttribute('aria-pressed', String(S.sort === 'distance')); tools.append(near); root.append(tools);
+  const areas = Object.entries(labels).filter(([key]) => S.places.some(row => eligiblePlace(row) && row.area === key));
+  const filters = el('div', 'place-filters');
+  filters.append(selectField('Neighbourhood', [['', 'All neighbourhoods'], ...areas], S.area, value => { S.area = value; libraryResults(); }),
+    selectField('Good for', [['', 'Any time'], ...Object.entries(mealNames).filter(([key]) => key !== 'late-night')], S.meal, value => { S.meal = value; libraryResults(); }),
+    selectField('Recommendation', [['', 'All places'], ['personal', 'Personal picks'], ['researched', 'Researched suggestions']], S.collection, value => { S.collection = value; libraryResults(); }),
+    button('Reset', 'text-button', clearPlaceFilters));
+  const results = el('div'); results.id = 'library-results'; root.append(filters, results, footer()); libraryResults();
+}
+function libraryResults() {
+  const root = $('library-results'); if (!root) return;
+  const rows = S.places.filter(row => eligiblePlace(row) && (!S.area || row.area === S.area) && (!S.meal || (row.mealTimes || []).includes(S.meal)) && (!S.collection || row.recommendationType === S.collection) && matches(S.query, row));
+  rows.sort((a, b) => {
+    if (S.sort === 'distance' && hotel) return (hotelDistance(a) ?? Infinity) - (hotelDistance(b) ?? Infinity);
+    return Number(!!b.ownerFavourite) - Number(!!a.ownerFavourite) || Number(b.recommendationType === 'personal') - Number(a.recommendationType === 'personal');
+  });
+  const head = el('div', 'section-head'), title = el('h2', '', S.sort === 'distance' && hotel ? 'Around your base' : S.collection === 'personal' ? 'Personal picks' : 'Find your place');
+  title.append(el('span', 'result-count', rows.length + (rows.length === 1 ? ' place' : ' places'))); head.append(title); root.replaceChildren(head);
+  if (S.sort === 'distance' && hotel) root.append(el('p', 'selection-note', 'Distances are straight-line estimates, not walking routes. Places without a map pin appear last.'));
+  if (!rows.length) root.append(empty('Try a different neighbourhood, meal or search. There may be a good option just outside these filters.', clearPlaceFilters));
+  else { const list = el('div', 'place-results'); rows.forEach(row => list.append(placeRow(row, () => openDetail('place', row.id)))); root.append(list); }
+}
+async function copyText(text, success, host) {
+  try {
+    if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text); announce(success);
+  } catch {
+    const old = host.querySelector('.copy-fallback'); if (old) old.remove();
+    const area = el('textarea', 'copy-fallback'); area.value = text; area.readOnly = true; area.setAttribute('aria-label', 'Text to copy');
+    host.append(area); area.focus(); area.select(); announce('Select and copy the text shown.');
+  }
+}
+function renderSaved() {
+  const root = $('saved'); root.replaceChildren(heading('Keep the good ones.', 'Your shortlist for the next breakfast, coffee break or evening out.'));
+  const dishes = S.dishes.filter(row => S.saved.has('dish:' + row.id)), places = S.places.filter(row => eligiblePlace(row) && S.saved.has('place:' + row.id));
+  if (!dishes.length && !places.length) {
+    const blank = empty('Tap the heart on a dish or place to keep it here. No account needed.', () => setView('discover'), 'Find something good');
+    blank.querySelector('h2').textContent = 'A few favourites, all in one place.'; root.append(blank, footer()); return;
+  }
+  const tools = el('div', 'saved-toolbar');
+  tools.append(el('p', '', 'Saved in this browser. Your hotel is never included in a copied shortlist.'), withIcon(button('Copy shortlist', 'secondary', () => {
+    const lines = ['Taste Da Nang — my shortlist'];
+    if (dishes.length) lines.push('', 'Dishes', ...dishes.map(row => row.name + ' — ' + row.englishName));
+    if (places.length) lines.push('', 'Places', ...places.map(row => row.name + '\n' + row.address + '\n' + directions(row)));
+    copyText(lines.join('\n'), 'Shortlist copied.', root);
+  }), 'copy')); root.append(tools);
+  if (dishes.length) root.append(el('h2', 'saved-head', 'On the menu'), grid(dishes, 'grid'));
+  if (places.length) { const list = el('div', 'place-results'); places.forEach(row => list.append(placeRow(row, () => openDetail('place', row.id)))); root.append(el('h2', 'saved-head', 'Places to go'), list); }
+  root.append(footer());
+}
+function section(title, content) { const root = el('section', 'detail-section'); root.append(el('h3', '', title), content); return root; }
+function fact(text, glyph) { const node = el('span', 'fact', text); if (glyph) node.prepend(icon(glyph)); return node; }
+function sourceName(url) {
+  try {
+    const host = new URL(url).hostname;
+    if (host.includes('michelin')) return 'MICHELIN Guide';
+    if (host.includes('foodtourdanang') || host.includes('danangfantasticity')) return 'Da Nang tourism';
+    if (host.includes('google') || host.includes('goo.gl')) return 'Map listing';
+    return host.replace(/^www\./, '');
+  } catch { return 'Source'; }
+}
+function sourcesDisclosure(row) {
+  const root = el('details', 'disclosure'); root.append(el('summary', '', 'Why this place is here'));
+  root.append(el('p', '', row.recommendationType === 'personal' ? 'A personal recommendation from the guide owner. Details supplied by the owner are distinguished from independently researched listings.' : 'A researched suggestion, checked against the linked public sources. This is not a personal visit or a claim of live availability.'));
+  root.append(el('p', '', 'Details checked ' + formatDate(row.verifiedAt) + '. Check current hours and menu before a special trip.'));
+  if (row.coordinates) root.append(el('p', '', row.recommendationType === 'personal' ? 'The location was supplied by the guide owner. Use directions to check the entrance.' : 'The map location comes from a published source. It may locate the building or market rather than an exact entrance.'));
+  else root.append(el('p', '', 'The address is listed, but an exact map pin is still being checked. Directions use the restaurant name and address.'));
+  const links = el('div', 'source-links'), seen = new Set();
+  (row.sources || []).forEach(source => { if (!seen.has(source.url)) { seen.add(source.url); links.append(link(sourceName(source.url), source.url)); } });
+  root.append(links); return root;
+}
+function renderDetail(kind, id, fromMap = false) {
+  const dialog = $('detail'), body = $('detail-body'), actions = $('detail-actions'), row = kind === 'dish' ? dish(id) : place(id);
+  if (!row) return;
+  if (!dialog.open) S.detailFocus = document.activeElement;
+  S.detailKind = kind; S.detailId = id; S.detailFromMap = fromMap;
+  body.replaceChildren(); actions.replaceChildren();
+  $('collapse').hidden = !fromMap; $('detail-back').hidden = !detailTrail.length;
+  $('detail-kind').textContent = kind === 'dish' ? 'The dish guide' : 'A place to try';
+  const intro = el('div', 'detail-intro'), title = el('h2', '', row.name); title.id = 'detail-title';
+  if ((kind === 'dish' && row.region !== 'other') || row.nameLang === 'vi') title.lang = 'vi';
+  if (kind === 'dish') {
+    body.append(photo(row, { eager: true, hero: true }));
+    intro.append(title, el('p', 'muted', row.englishName), el('p', 'description', row.description)); body.append(intro);
+    const facts = el('div', 'detail-facts'); facts.append(fact(mealLabel(row), 'clock'));
+    if (row.region === 'central-vietnam') facts.append(fact('A Central Vietnamese favourite', 'leaf'));
+    body.append(facts);
+    const associations = dishPlaces(id), places = el('div', 'detail-places'); places.id = 'where-to-try';
+    associations.forEach(join => places.append(placeRow(place(join.placeId), () => openDetail('place', join.placeId, fromMap))));
+    if (!associations.length) places.append(el('p', 'muted', 'We’re still choosing a place to recommend for this dish. You can save it now and explore the rest of the guide.'));
+    body.append(section('Where to try it', places));
+    if (row.tip) body.append(section('A little local know-how', el('p', '', row.tip)));
+    const order = el('div', 'order-phrase'), phrase = el('span', '', row.name); phrase.lang = row.region === 'other' ? 'en' : 'vi';
+    order.append(phrase, withIcon(button('Copy name', 'secondary', () => copyText(row.name, 'Dish name copied.', order)), 'copy'));
+    body.append(section('Show or say the name', order), credit(row));
+    actions.append(saveButton('dish', id, true));
+    if (associations.length) actions.append(withIcon(button('Find a place', 'primary', () => {
+      places.scrollIntoView({ behavior: 'smooth', block: 'start' }); places.querySelector('button')?.focus({ preventScroll: true });
+    }), 'pin'));
+    else actions.append(button('Explore more dishes', 'primary', () => { closeDetail(); }));
+  } else {
+    intro.append(recommendationBadge(row), title, el('p', 'muted', labels[row.area] || row.area), el('p', 'description', row.description)); body.append(intro);
+    const address = el('p', 'detail-address', row.address); address.prepend(icon('pin')); body.append(address);
+    const facts = el('div', 'detail-facts'), price = GuideCore.priceLabel(row), distance = hotelDistanceLabel(row);
+    if (row.mealTimes?.length) facts.append(fact(mealLabel(row), 'clock'));
+    if (price) facts.append(fact(price)); if (distance) facts.append(fact(distance, 'bed')); body.append(facts);
+    if (row.priceEstimateVnd) body.append(el('p', 'price-explanation', row.priceEstimateVnd.unit + ' · owner estimate from ' + formatDate(row.priceEstimateVnd.asOf) + ', not a current menu price.'));
+    if (row.orderNote) body.append(section('What to order', el('p', '', row.orderNote)));
+    const orders = el('div', 'order-dishes');
+    S.joins.filter(join => join.placeId === id).forEach(join => {
+      const item = dish(join.dishId); if (!item) return;
+      const node = button('', 'order-item', () => openDetail('dish', item.id, fromMap)), copy = el('div', 'order-copy');
+      node.append(photo(item)); copy.append(el('strong', '', item.name), el('p', '', join.orderNote || item.englishName)); node.append(copy); orders.append(node);
+    });
+    if (orders.children.length) body.append(section(row.orderNote ? 'Get to know the dishes' : 'What to order', orders));
+    if (row.practicalNote) {
+      const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Before you go'), el('p', '', row.practicalNote)); body.append(note);
+    }
+    if (row.allergyNote) body.append(section('Ingredient note', el('p', '', row.allergyNote)));
+    if (row.delivery?.length) { const delivery = el('div', 'actions'); row.delivery.forEach(item => delivery.append(link('Check ' + item.platform, item.url, 'secondary'))); body.append(section('Delivery', delivery)); }
+    body.append(sourcesDisclosure(row));
+    actions.append(saveButton('place', id, true));
+    if (mapPosition(row) && !fromMap) actions.append(withIcon(button('Show on map', 'secondary', () => showPlaceOnMap(id)), 'map'));
+    actions.append(withIcon(link('Directions', directions(row), 'primary'), 'pin'));
+  }
+  if (!dialog.open) dialog.showModal(); body.scrollTop = 0; $('close').focus(); updateSavedControls();
+}
+function renderHeaderHotel() {
+  const node = $('hotel-shortcut'); node.replaceChildren(icon('bed'), el('span', 'hotel-shortcut-name', hotel ? hotel.name : 'My hotel'));
+  node.dataset.set = String(!!hotel); node.setAttribute('aria-label', hotel ? 'My hotel: ' + hotel.name + '. Edit or find directions.' : 'Set my hotel');
+}
+let loadTicket = 0;
+async function load() {
+  const ticket = ++loadTicket, controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  $('loading').hidden = false; $('load-error').hidden = true;
+  try {
+    const embedded = window.TASTE_PREVIEW_DATA;
+    const data = embedded || await Promise.all(['../data/dishes.json', '../data/places.json', '../data/dish-places.json', './photos.json'].map(async (url, index) => {
+      try { const response = await fetch(url, { signal: controller.signal }); if (!response.ok) throw Error('Data unavailable'); return await response.json(); }
+      catch (error) { if (index === 3) return {}; throw error; }
+    }));
+    if (ticket !== loadTicket) return;
+    if (!Array.isArray(data) || !data.slice(0, 3).every(Array.isArray) || !data[3] || typeof data[3] !== 'object') throw Error('Invalid guide data');
+    [S.dishes, S.places, S.joins, S.photos] = data;
+    S.dishes = S.dishes.filter(row => row.status !== 'retired');
+    $('loading').hidden = true; resetMap(); renderHeaderHotel(); updateSavedControls(); startRoutes();
+  } catch {
+    if (ticket !== loadTicket) return;
+    $('loading').hidden = true; $('load-error').hidden = false;
+    document.querySelectorAll('.view').forEach(node => { node.hidden = true; });
+  } finally { clearTimeout(timeout); }
+}
+
+document.querySelectorAll('[data-icon]').forEach(node => node.append(icon(node.dataset.icon)));
+$('close').append(icon('close')); $('about-close').append(icon('close'));
+$('close').addEventListener('click', () => closeDetail());
+$('collapse').addEventListener('click', () => closeDetail(true));
+$('detail-back').addEventListener('click', previousDetail);
+$('detail').addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
+$('about-close').addEventListener('click', closeAbout);
+$('about').addEventListener('cancel', event => { event.preventDefault(); closeAbout(); });
+$('hotel-shortcut').addEventListener('click', () => { if (routeReady) openHotel(); });
+$('retry').addEventListener('click', load);
+document.querySelectorAll('.bottom button[data-view]').forEach(node => node.addEventListener('click', () => { if (routeReady) setView(node.dataset.view); }));
+document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); if (routeReady) setView('discover'); });
+document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); $('main').focus(); $('main').scrollIntoView({ block: 'start', behavior: 'instant' }); });
+window.addEventListener('popstate', syncHistory);
+window.addEventListener('hashchange', syncHistory);
+window.addEventListener('taste:hotel-change', () => {
+  renderHeaderHotel();
+  if (!hotel) S.sort = 'recommended';
+  if (S.view === 'library') renderLibrary();
+  if (S.view === 'saved') renderSaved();
+});
+window.addEventListener('storage', event => {
+  if (event.key === 'taste-saved' || event.key === null) {
+    S.saved = new Set(GuideCore.savedKeys(store('taste-saved'))); updateSavedControls();
+    if (S.view === 'saved') renderSaved();
+  }
+});
+renderHeaderHotel(); load();

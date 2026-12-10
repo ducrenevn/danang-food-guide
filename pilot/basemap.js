@@ -37,9 +37,10 @@ const scriptResource=(url,integrity)=>resource(url,'script',integrity);
 const styleResource=(url,integrity)=>resource(url,'style',integrity);
 let leafletPromise=null;
 function loadLeaflet(){
+  if(window.TASTE_BUNDLED_LEAFLET&&window.L)return Promise.resolve();
   if(!leafletPromise)leafletPromise=Promise.all([
-    styleResource('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),
-    window.L?Promise.resolve():scriptResource('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')
+    styleResource('./vendor/leaflet/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),
+    window.L?Promise.resolve():scriptResource('./vendor/leaflet/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')
   ]).then(()=>{if(!window.L)throw Error('Leaflet unavailable')}).catch(e=>{leafletPromise=null;throw e});
   return leafletPromise;
 }
@@ -83,9 +84,13 @@ function streetLayer(){
 function fallback(reason){
   clearTimeout(mapTimer);
   if(!liveMap)return;
-  tileFailed=false;
-  try{if(!fallbackLayer)fallbackLayer=streetLayer().addTo(liveMap)}
-  catch(e){tileFailed=true;basemapMessage='Street map unavailable · use list and directions';$('map-rows')?.parentElement?.setAttribute('open','')}
+  // Reusing the raster layer does not retry its failed tiles. Keep that known
+  // failure visible when a later vector error sends us back to this layer.
+  if(!fallbackLayer){
+    tileFailed=false;
+    try{fallbackLayer=streetLayer().addTo(liveMap)}
+    catch(e){tileFailed=true;basemapMessage='Street map unavailable · use list and directions';$('map-rows')?.parentElement?.setAttribute('open','')}
+  }
   removeLayer(basemapLayer);basemapLayer=null;
   activeBasemap='street';
   if(fallbackLayer)basemapMessage=reason||'Original street map';
@@ -117,13 +122,21 @@ async function changeBasemap(choice){
   const ticket=++mapGeneration;
   clearTimeout(mapTimer);requestedBasemap=choice;
   removeLayer(basemapLayer);basemapLayer=null;
-  if(choice==='street'){fallback();return}
-  if(!webglAvailable()){fallback('WebGL unavailable · using original map.');return}
+  // A requested basemap change (including Retry map) is a fresh attempt.
+  // Reload visible raster tiles as well, even if vector loading fails again.
   tileFailed=false;
-  basemapMessage='Loading '+BASEMAPS[choice]+'…';renderBasemapStatus();
+  if(fallbackLayer){try{fallbackLayer.redraw()}catch(e){tileFailed=true}}
+  if(choice==='street'){fallback();return}
+  if(!webglAvailable()){fallback('Street map · OpenStreetMap');return}
+  // Put a usable street map on screen while the richer style loads.
+  // Only visible tiles are requested; no prefetch or offline download.
+  if(!fallbackLayer){
+    try{fallbackLayer=streetLayer().addTo(liveMap)}catch(e){tileFailed=true}
+  }
+  basemapMessage='Loading the detailed map…';renderBasemapStatus();
   // The old raster layer, if present, stays visible until the vector style is ready.
   // Use it as automatic fallback if script, style, WebGL or tiles fail.
-  mapTimer=setTimeout(()=>{if(ticket===mapGeneration){mapGeneration++;fallback('Vector map unavailable · using original map.')}},12000);
+  mapTimer=setTimeout(()=>{if(ticket===mapGeneration){mapGeneration++;fallback('Street map · OpenStreetMap')}},12000);
   try{
     const url='https://tiles.openfreemap.org/styles/'+choice;
     const [response]=await Promise.all([fetch(url),loadVector()]);
@@ -145,11 +158,11 @@ async function changeBasemap(choice){
     gl.once('load',ready);
     gl.on('error',()=>{
       if(ticket!==mapGeneration||basemapLayer!==layer)return;
-      if(!loaded){mapGeneration++;fallback('Vector map unavailable · using original map.')}
-      else{mapGeneration++;fallback('Vector tiles unavailable · using original map.')}
+      if(!loaded){mapGeneration++;fallback('Street map · OpenStreetMap')}
+      else{mapGeneration++;fallback('Street map · OpenStreetMap')}
     });
     if(gl.loaded())ready();
   }catch(e){
-    if(ticket===mapGeneration&&liveMap){mapGeneration++;fallback('Vector map unavailable · using original map.')}
+    if(ticket===mapGeneration&&liveMap){mapGeneration++;fallback('Street map · OpenStreetMap')}
   }
 }

@@ -1,10 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Taste Da Nang · Design pilot</title><link rel="stylesheet" href="./pilot.css?v=052"><script defer src="./basemap.js?v=052"></script><script defer src="./map.js?v=052"></script><script defer src="./hotel.js?v=052"></script><script defer src="./pilot.js?v=052"></script></head>
-<body>
-<header class="top"><a href="#discover" class="brand">taste<span>.</span><small>ĐÀ NẴNG</small></a><span class="pilot-label">PILOT 05.2</span><button id="theme" class="icon-button" aria-label="Switch colour theme" title="Switch colour theme">◐</button></header>
-<main id="main"><section id="discover" class="view"></section><section id="map" class="view" hidden></section><section id="library" class="view" hidden></section><section id="saved" class="view" hidden></section><p id="load-error" role="alert" hidden>Unable to load the pilot. <button id="retry">Retry</button></p></main>
-<nav class="bottom" aria-label="Main navigation"><button data-view="discover" aria-current="page"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg></span>Discover</button><button data-view="map"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Map</button><button data-view="library"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 4v16m4-12h5m-5 4h5m-5 4h3"/></svg></span>Library</button><button data-view="saved"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.5c0 4.4-8.8 9.6-8.8 9.6S3.2 12.9 3.2 8.5a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>Saved</button></nav>
-<aside id="compact" class="compact" hidden aria-label="Selected place preview"></aside>
-<dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><button id="collapse" hidden>↓ Collapse</button><button id="close" class="icon-button" aria-label="Close details">×</button></div><div id="detail-body" class="detail-body"></div></dialog>
-<noscript>This interactive pilot requires JavaScript.</noscript>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A local food companion for Da Nang. Discover dishes, find a place to try them, and get your bearings on the map.">
+  <title>Taste Da Nang · Your local food companion</title>
+  <link rel="stylesheet" href="./pilot.css?v=060">
+  <link rel="stylesheet" href="./map.css?v=060">
+  <script defer src="./core.js?v=060"></script>
+  <script defer src="./basemap.js?v=060"></script>
+  <script defer src="./map.js?v=060"></script>
+  <script defer src="./hotel.js?v=060"></script>
+  <script defer src="./navigation.js?v=060"></script>
+  <script defer src="./pilot.js?v=060"></script>
+</head>
+<body data-view="discover">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <a href="#discover" class="brand" aria-label="Taste Da Nang, Discover">taste<span>.</span><small>ĐÀ NẴNG</small></a>
+    <div class="header-context"><span class="edition">A LOCAL FOOD COMPANION</span><span class="preview-label">Preview</span></div>
+    <button id="hotel-shortcut" class="hotel-shortcut" type="button">My hotel</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="loading" class="loading-state" role="status"><span class="loading-mark">taste.</span><p>Finding something good…</p></div>
+    <section id="discover" class="view" hidden></section>
+    <section id="library" class="view" hidden></section>
+    <section id="map" class="view" hidden></section>
+    <section id="saved" class="view" hidden></section>
+    <section id="load-error" class="empty" role="alert" hidden><h1>Let’s try that again.</h1><p>The guide couldn’t finish loading. Check your connection and retry.</p><button id="retry" class="primary">Reload the guide</button></section>
+  </main>
+  <nav class="bottom" aria-label="Main navigation">
+    <button data-view="discover" aria-current="page"><span data-icon="compass"></span><span>Discover</span></button>
+    <button data-view="library"><span data-icon="utensils"></span><span>Places</span></button>
+    <button data-view="map"><span data-icon="map"></span><span>Map</span></button>
+    <button data-view="saved"><span data-icon="heart"></span><span>Saved<span id="saved-count" class="nav-count" hidden></span></span></button>
+  </nav>
+  <aside id="compact" class="compact" hidden aria-label="Selected place preview"></aside>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <div class="detail-top"><button id="detail-back" class="text-button" hidden>Back</button><button id="collapse" class="text-button" hidden>Back to map preview</button><span id="detail-kind" class="eyebrow"></span><button id="close" class="icon-button" aria-label="Close details"></button></div>
+      <div id="detail-body" class="detail-body"></div>
+      <div id="detail-actions" class="detail-actions"></div>
+    </div>
+    <div class="feedback-region" role="status" aria-live="polite" aria-atomic="true"><div id="detail-toast" class="toast" hidden></div></div>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title"><div class="about-content"><button id="about-close" class="icon-button" aria-label="Close about this guide"></button><p class="eyebrow">A little local knowledge</p><h2 id="about-title">Welcome to taste.</h2><p>A small collection to help you enjoy Đà Nẵng: what to eat, where to try it, and how to find your way.</p><h3>Personal picks & researched places</h3><p>Personal picks come from the guide owner. Researched listings have a published source for their address and food. Each place includes its source and check date. Menus, opening times and prices can change; the guide does not claim live availability.</p><h3>About the photography</h3><p>Dish images show what the food can look like. The current collection uses AI-created dish illustrations. They do not show the meal served by a particular restaurant. Individual credits appear in dish details.</p><h3>Your hotel & saved list</h3><p>These are stored in this browser, with no account or cloud sync. Clearing browser data removes them. Map services receive ordinary map requests; directions open Google Maps when you choose to use them. Hotel details are never included in shared dish links or copied shortlists.</p><p class="muted">Guide preview · December 2026</p></div><div class="feedback-region" role="status" aria-live="polite" aria-atomic="true"><div id="about-toast" class="toast" hidden></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <noscript><p class="empty">This guide needs JavaScript for search, maps and saved places.</p></noscript>
+</body>
+</html>

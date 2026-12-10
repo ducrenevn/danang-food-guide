@@ -105,6 +105,18 @@ def validate(root=ROOT):
         check(isinstance(p, dict) and all(type(p.get(k)) is int and p[k] >= 0 for k in ("min", "max"))
               and p["min"] <= p["max"] and string(p.get("unit")), where, "invalid price range/unit")
 
+    def price_estimate(row, where):
+        if "priceEstimateVnd" not in row:
+            return
+        p = row["priceEstimateVnd"]
+        check(isinstance(p, dict)
+              and all(type(p.get(k)) is int and p[k] > 0 for k in ("min", "max"))
+              and p["min"] <= p["max"]
+              and p.get("unit") in ("per person", "per bánh mì")
+              and p.get("basis") == "owner estimate"
+              and day(p.get("asOf")),
+              where, "priceEstimateVnd needs positive integer bounds, unit, owner-estimate basis and ISO asOf date")
+
     def image(row, where):
         if "image" not in row:
             return
@@ -169,6 +181,22 @@ def validate(root=ROOT):
                         return type(value) in (int, float) and math.isfinite(value) and lo <= value <= hi
                     check(isinstance(c, dict) and bound("lat", 15.5, 16.4) and bound("lng", 107.7, 109.0),
                           where, "coordinates outside review bounds")
+                    provenance = row.get("coordinateSource")
+                    check(isinstance(provenance, dict) and https(provenance.get("url"))
+                          and day(provenance.get("checkedAt")) and string(provenance.get("note")),
+                          where, "coordinateSource needs HTTPS URL, ISO date and provenance note")
+                if "mapsUrl" in row:
+                    check(https(row["mapsUrl"], {"google.com", "www.google.com", "maps.google.com", "maps.app.goo.gl"}),
+                          where, "mapsUrl must be a Google Maps HTTPS URL")
+                meals = row.get("mealTimes")
+                check(isinstance(meals, list) and bool(meals) and all(
+                    isinstance(m, str) and m in enums["mealTimes"] for m in meals),
+                    where, "invalid mealTimes")
+                for k in ("orderNote", "practicalNote", "allergyNote", "mealTimesBasis"):
+                    if k in row:
+                        check(string(row[k]), where + "." + k, "must be nonempty text")
+                if "ownerFavourite" in row:
+                    check(type(row["ownerFavourite"]) is bool, where, "ownerFavourite must be boolean")
                 check("navigationUrl" not in row and "deliveryLinks" not in row, where, "obsolete URL fields")
                 delivery = row.get("delivery", [])
                 if check(isinstance(delivery, list), where, "delivery must be list"):
@@ -180,6 +208,7 @@ def validate(root=ROOT):
                         check(isinstance(hosts, list) and https(d.get("url"), hosts) and day(d.get("checkedAt")),
                               where, "invalid delivery platform/host/date")
                 price(row, where)
+                price_estimate(row, where)
         indexes[name] = index
 
     pairs = set()

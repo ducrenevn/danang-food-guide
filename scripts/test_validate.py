@@ -31,7 +31,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(validate(self.root))
 
     def test_unverified_sources(self):
-        self.mutate("dishes", lambda d: d[0].update(status="verified"))
+        self.mutate("dishes", lambda d: d[0].update(status="verified", sources=[]))
         self.assertTrue(validate(self.root))
 
     def test_non_nfc(self):
@@ -51,6 +51,44 @@ class ValidationTests(unittest.TestCase):
     def test_missing_link_fields(self):
         self.mutate("dish-places", lambda d: d.append({}))
         self.assertTrue(validate(self.root))
+
+    def test_pin_without_provenance_is_rejected(self):
+        self.mutate("places", lambda d: d[0].pop("coordinateSource", None))
+        self.assertTrue(any("coordinateSource" in e for e in validate(self.root)))
+
+    def test_pin_with_invalid_source_or_date_is_rejected(self):
+        for provenance in (
+            {"url":"javascript:alert(1)", "checkedAt":"2026-12-10", "note":"Map pin"},
+            {"url":"https://example.com/map", "checkedAt":"2026-02-30", "note":"Map pin"},
+            {"url":"https://example.com/map", "checkedAt":"2026-12-10", "note":""},
+        ):
+            with self.subTest(provenance=provenance):
+                self.mutate("places", lambda d: d[0].update(coordinateSource=provenance))
+                self.assertTrue(any("coordinateSource" in e for e in validate(self.root)))
+
+    def test_price_estimate_cannot_look_like_a_verified_price(self):
+        estimate = {"min":25000, "max":25000, "unit":"per bánh mì",
+                    "basis":"owner estimate", "asOf":"2026-11-30"}
+        for field, value in (("min",0), ("min",True), ("max",24000),
+                             ("max",25000.5), ("unit",""), ("basis","verified"),
+                             ("asOf","yesterday")):
+            with self.subTest(field=field, value=value):
+                bad = dict(estimate, **{field:value})
+                self.mutate("places", lambda d: d[0].update(priceEstimateVnd=bad))
+                self.assertTrue(any("priceEstimateVnd" in e for e in validate(self.root)))
+
+    def test_draft_research_candidates_stay_distinct(self):
+        places = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))
+        by_id = {p["id"]:p for p in places}
+        for slug in ("bo-ne-lan-huong", "bun-cha-thai-phien"):
+            self.assertEqual(by_id[slug]["status"], "draft")
+            self.assertNotIn("coordinates", by_id[slug])
+
+    def test_estimates_retain_owner_basis_and_date(self):
+        places = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))
+        estimates = [p["priceEstimateVnd"] for p in places if "priceEstimateVnd" in p]
+        self.assertEqual(len(estimates), 5)
+        self.assertTrue(all(p["basis"] == "owner estimate" and p["asOf"] == "2026-11-30" for p in estimates))
 
 
 if __name__ == "__main__":

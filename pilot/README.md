@@ -1,20 +1,33 @@
-# Integrated UX pilot
-Visit /pilot/ on a Pages branch or http://localhost:8000/pilot/ when serving the repository root.
-Explicit design preview, not visitor launch. 13 draft dish concepts, 6 researched venues, 6 associations. Draft dish content is visible only in this separate pilot; normal foundation still defaults to verified-only. The map uses Leaflet 1.9.4 (pinned CDN resources with integrity hashes) and real OpenStreetMap street tiles, subdued with CSS. Six approximate neighbourhood test positions live separately in map.js and have dashed pins and explicit warning labels. They are NOT verified restaurant coordinates. Valid canonical coordinates override test pins when supplied. Directions use Google Maps URL parameters with name + address and optional Google Place ID, never the test position. The map is created lazily and retained across sheet and view changes. Tile or library failures leave list and directions available. OSM attribution is visible. No tile prefetch/offline download. Geolocation remains deferred. Review provider if usage grows. Replace demo pins with verified coordinates before visitor launch.
-Photos: ten licensed Wikimedia Commons reference photographs loaded remotely in this pilot with attribution/license links in dish details; no venue images; some dishes have placeholders. Network loading not yet verified. Replace with optimised local editorial files or generated illustrative photos after selection. No copied restaurant images. No personal hotel reference.
-Two palettes via top-right theme switch, Discover grid/list, category pills, Library search/meal/area controls, local Saved, map pin/list compact preview and expanded native dialog with X, Escape, Back and collapse. No gesture-only interaction. Review with Claude and Antigravity. Browser/runtime tests pending; test mobile 320/390/430 and desktop, map sheet replacement/close, local storage, image failure, keyboard focus, and navigation. No Pages settings change or merge implied.
+# Integrated food guide · version 0.6
 
-## Basemap comparison
-Default: OpenFreeMap Liberty, with POI/house-number symbol layers removed and subdued buildings. Positron provides a second minimal style. Original OpenStreetMap remains selectable and is automatic fallback if vector resources or WebGL fail during startup. MapLibre GL JS 5.24.1 and Leaflet bridge 0.1.4 are loaded lazily from pinned CDN URLs. Vector style JSON is fetched from OpenFreeMap, adapted in memory; no API key. Attribution retained. The existing Leaflet map, markers, filters, sheet and Google Maps links are unchanged. Selection persists locally. Verify on mobile, including style switching, pan/zoom, marker selection and fallback. Demo pins remain approximate; no venue data changes. Runtime acceptance pending.
+## Visitor journeys
 
-## Pilot 04: owner-selected Liberty and restrained interface polish
-Liberty is the default; the comparison selector is retired, original OSM remains automatic fallback. Minor transport labels are deferred to zoom 16 where layer names identify them, buildings further muted. The four tabs use inline vector icons with labels and a subtle active tint. Map markers use anchored food/experience glyphs with dashed outlines for approximate test pins. Desktop >=950px uses centered top navigation, wider max-width, map/list columns, and centered detail dialog. Mobile retains fixed bottom navigation and sheets. No changes to content, coordinates, directions or colour palettes. Browser acceptance pending.
+Discover is a compact dish-first view with search, food categories, grid/list options, and optional suggestions for breakfast, dinner, local specialties, coffee or places near a hotel. Places supports restaurant/dish/neighbourhood search, meal filters, personal picks and distance sorting. Saved holds a local shortlist and can copy its food/place content without hotel details.
 
-## Pilot 04.2 / 05.0
-Owner approved bottom navigation at all widths (desktop floating and centred). Pilot 05.0 begins Claude review corrections: Leaflet now loads only upon opening Map, with bounded resource loading; WebGL preflight and guarded fallback cleanup; Enter/Space pin activation; non-colour selected marker cue; visible illustrative dish thumbnail label; explicit vector attribution and reduced-motion map options. All changes pending independent runtime regression. H3/history and remaining product findings are not yet addressed.
+Dish and place details use one native dialog with a persistent action footer. Links between dishes and places stay inside that dialog and offer an explicit Back action. Close, Escape, browser Back and map-preview collapse have separate route behavior. Old `#dish/id` and `#place/id` links remain supported. Direct map/detail links get an owned base history step; reloading does not grow that history.
 
-## Pilot 05.1
-Hash-based view, pin and detail routes; explicit history navigation and direct detail links; dish place counts and earlier restaurant links; Show on map; visitor-friendly areas and dinner filter; explicit searchable fields; selected pin overlap adjustment; saved focus and photo failure text; short landscape and contrast polish. Unverified Cô Sáu delivery link removed pending branch verification. Browser regression pending.
+## Map
 
-## Pilot 05.2 — My hotel
-Device-local optional accommodation name and coordinates, entered manually or copied from map centre; yellow bed marker, centre action, external directions, edit/remove, and straight-line distance for verified coordinates only. No geolocation permission, geocoder, backend, public data or URL persistence. Hotel included in reset-map bounds. Browser checks pending.
+The canonical dataset has 21 visible venues and 20 sourced positions. Unmapped venues stay in the list. Every coordinate has provenance; neighbourhood demo positions have been removed. Directions use Google Maps name/address parameters and an optional Place ID, not an invented coordinate.
+
+Leaflet 1.9.4 JavaScript and CSS are served locally, with upstream integrity checks and license retained. MapLibre GL JS 5.24.1 and its Leaflet bridge 0.1.4 load lazily for OpenFreeMap Liberty. The style removes competing commercial POI and house-number symbols while retaining streets, geography and neighbourhoods. OpenStreetMap tiles appear during vector loading and remain the automatic fallback if WebGL, style or renderer fails. Library/tile failures leave the place list and directions usable. Attribution stays visible; there is no tile prefetch or offline map download.
+
+Numbered map pins match the list. Selected pins have a size/outline cue, and Enter/Space activation is supported. Filter choices preserve keyboard focus. The map retains its viewport between compact preview and details, with selected-pin overlap adjustment.
+
+## My hotel
+
+Open the hotel shortcut from any view. Enter an optional name and choose a point with the map crosshair. Alternatively request current location or paste a full Google Maps coordinate link. Short links without embedded coordinates are not resolved by a server. Camera-centre URLs are explicitly distinguished from place-pin URLs.
+
+Saving uses browser-local `taste-hotel` storage and verifies the complete saved record. Blocked storage is reported as session-only. Edit/remove and changes from another tab update marker and distances. Geolocation is never requested automatically. Hotel values are treated as text, kept out of shared links, and omitted from copied shortlists.
+
+Distances are straight-line estimates from sourced place positions. They are not walking times or routes. Places without positions sort last. A hotel location is an orientation reference and does not imply a user is currently there.
+
+## Photography
+
+All 20 dishes have local responsive WebP imagery. Four selected images remain owner-approved: Mì Quảng v1, Bánh xèo v2, Bò né v1 and Cà phê muối v2. Sixteen new images are proposed for review. Images are representative AI-generated dish illustrations, never restaurant-specific photography. The complete image set is approximately 2.97 MiB; the 480 px set is approximately 771 KiB. Cards lazy-load after the first row; dimensions reserve layout space and failed images retain useful text.
+
+## Verification and release scope
+
+`npm test` checks data integrity and regression behavior for search, routing helpers, coordinate provenance, hotel persistence and map filtering. `npm run test:browser` runs 13 scenarios across Chromium, Firefox and WebKit, including 320/390/768/1366 px views. The GitHub Actions workflow retains screenshots and its HTML report.
+
+This branch is a review deliverable. No merge, Pages configuration or Cloudflare deployment is implied. Current verification results are recorded in `docs/REDESIGN-REVIEW.md`.
