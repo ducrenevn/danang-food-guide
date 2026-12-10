@@ -733,8 +733,8 @@
   {
     "id": "com-tam",
     "name": "Cơm tấm",
-    "englishName": "Broken rice with grilled pork",
-    "description": "Southern-style broken rice served with savoury grilled pork and optional toppings such as shredded pork skin, steamed egg meatloaf or a fried egg. Pickles, scallion oil and sweet-savoury fish sauce complete many plates.",
+    "englishName": "Broken rice with your choice of toppings",
+    "description": "A Southern Vietnamese rice plate built around broken rice, often with a grilled pork chop. Choose from grilled or braised meats and optional toppings such as shredded pork skin, steamed egg meatloaf or fried egg. Pickles, scallion oil and sweet-savoury fish sauce balance the meal.",
     "type": "rice",
     "region": "southern-vietnam",
     "mealTimes": [
@@ -743,7 +743,7 @@
       "dinner"
     ],
     "status": "verified",
-    "tip": "Start with sườn bì chả for the classic combination, or choose just grilled pork and egg.",
+    "tip": "Choose a main topping and any extras. Sườn bì chả is a classic combination; sườn ốp la is a simpler choice.",
     "sources": [
       {
         "url": "https://guide.michelin.com/vn/en/article/dining-out/what-is-com-tam-com-tam-ba-ghien",
@@ -756,19 +756,34 @@
         "note": "Southern Vietnamese broken rice tradition and common toppings; meal times in HCMC, not a Da Nang opening-hours claim."
       },
       {
+        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      },
+      {
+        "url": "https://hochiminh.nssc.gov.vn/com-tam-sai-gon/",
+        "checkedAt": "2026-12-11",
+        "note": "Culinary background: pork chop, shredded skin, steamed egg-and-pork loaf, scallion oil and pickles."
+      },
+      {
+        "url": "https://vnexpress.net/doi-song-cooking-com-tam-suon-bi-cha-sai-gon-4719668.html",
+        "checkedAt": "2026-12-11",
+        "note": "General preparation and texture; not a local merchant menu."
+      },
+      {
+        "url": "https://www.comtamanhchiem.com/thuc-don.html",
+        "checkedAt": "2026-12-11",
+        "note": "Example menu illustrating different grilled meat cuts, chicken, braised dishes and optional sides; not a Da Nang listing."
+      },
+      {
         "url": "https://www.comtamngondanang.com/",
         "checkedAt": "2026-12-11",
-        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+        "note": "Trinh operator confirms local branch and classic combinations, ribs, and other rice meals including fried chicken."
       },
       {
         "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
         "checkedAt": "2026-12-11",
-        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
-      },
-      {
-        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
-        "checkedAt": "2026-12-11",
-        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+        "note": "Detailed local menu transcription supports mixed toppings, braised dishes, extras and portion sizes; no current price guarantee."
       }
     ],
     "verifiedAt": "2026-12-11"
@@ -809,5 +824,38 @@
       }
     ],
     "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "banh-cuon-tay-son",
+    "name": "Bánh cuốn Tây Sơn",
+    "englishName": "Bình Định-style rice-paper rolls",
+    "description": "A hearty roll from Tây Sơn in the historic Bình Định region: softened rice paper filled with grilled meat, herbs, cucumber, crisp chả ram, boiled egg and other additions such as tofu or Vietnamese pork loaf. Served with a savoury dipping sauce, often peanut-based.",
+    "type": "other",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Choose a ready-made roll for a quick meal or a self-roll platter to share, if offered.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://tuoitre.vn/nld/tu-mon-an-cua-nghia-quan-tay-son-thanh-dac-san-dat-vo-binh-dinh-196250124121228922.htm",
+        "checkedAt": "2026-12-11",
+        "note": "Regional report describes the large rice-paper roll, crisp inner layer and fillings; recipes vary."
+      },
+      {
+        "url": "https://dantri.com.vn/du-lich/bi-mat-quan-banh-cuon-o-binh-dinh-ba-chu-ban-veo-ca-nghin-cai-ngay-20210118235319112.htm",
+        "checkedAt": "2026-12-11",
+        "note": "Regional report describes grilled meat, fried ram, boiled egg, tofu, greens and dipping sauce."
+      },
+      {
+        "url": "https://banhcuonbinhdinh.vn/menu/banh-cuon-tay-son",
+        "checkedAt": "2026-12-11",
+        "note": "Example specialist menu distinguishes pre-rolled pork/beef fillings and self-roll platters; not a Da Nang merchant."
+      }
+    ]
   }
 ]
