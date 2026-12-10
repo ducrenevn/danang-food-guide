@@ -25,29 +25,39 @@
     "id": "bo-ne",
     "name": "Bò né",
     "englishName": "Sizzling beef & egg",
-    "description": "Beef, fried egg and often pâté, served on a hot plate with baguette.",
+    "description": "A sizzling plate of beef and fried egg, often with pâté or a meatball, served with a crusty baguette.",
     "type": "meat",
     "region": "vietnam",
     "mealTimes": [
       "breakfast",
       "brunch"
     ],
-    "status": "draft",
-    "tip": "A hearty breakfast; split a plate if you are planning another stop.",
+    "status": "verified",
+    "tip": "Go for a filling breakfast. The iron plate stays hot; use the bread to mop up the juices.",
     "sources": [
       {
         "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
-        "checkedAt": "2026-12-10",
-        "note": "Local guide supports the dish description; venue is still a research candidate."
+        "checkedAt": "2026-12-11",
+        "note": "Local editorial description of the hot plate, egg and pâté; reported price not a current menu."
+      },
+      {
+        "url": "https://ghiendanang.com/bo-ne-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates the named branch and morning service."
+      },
+      {
+        "url": "https://daivietourist.vn/quan-bo-ne-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address, bread, egg and xíu mại; price differs from other reports."
       }
     ],
-    "verifiedAt": "2026-12-10"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "banh-xeo",
     "name": "Bánh xèo",
     "englishName": "Crispy savoury pancakes",
-    "description": "Golden rice-flour pancakes with fillings, fresh herbs, rice paper and dipping sauce.",
+    "description": "Crisp, savoury rice-flour pancakes with fillings, herbs, rice paper and dipping sauce. Central Vietnamese versions are often small; fillings and dips differ by region.",
     "type": "pancakes",
     "region": "central-vietnam",
     "mealTimes": [
@@ -55,21 +65,31 @@
       "dinner"
     ],
     "status": "verified",
-    "tip": "Order a plate for the table and assemble your own wraps.",
+    "tip": "Share a plate while the pancakes are crisp; wrap them with herbs and dip.",
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
         "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-tom-nhay-co-ba",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin identifies the address, Bình Định-style shrimp pancakes and dips."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism page corroborates branch, dining occasions and facilities; its published hours differ slightly."
       }
     ],
-    "verifiedAt": "2026-12-10"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "pho-bo",
-    "name": "Phở bò",
-    "englishName": "Beef noodle soup",
-    "description": "Rice noodles in fragrant beef broth with beef, herbs and optional chilli.",
+    "name": "Phở",
+    "englishName": "Vietnamese noodle soup",
+    "description": "Flat rice noodles in a fragrant broth, most commonly with beef (phở bò) or chicken (phở gà). Cuts, broth and garnishes vary by shop.",
     "type": "noodles",
     "region": "northern-vietnam",
     "mealTimes": [
@@ -77,15 +97,30 @@
       "lunch"
     ],
     "status": "verified",
-    "tip": "A comforting first breakfast. Ask for chilli on the side if you prefer mild food.",
+    "tip": "Start with beef or chicken, then choose your preferred cut. Ask which toppings are in a house special.",
     "sources": [
       {
         "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
-        "checkedAt": "2026-12-10",
-        "note": "National tourism introduction checked for the dish description."
+        "checkedAt": "2026-12-11",
+        "note": "National tourism introduction recognizes beef and chicken phở."
+      },
+      {
+        "url": "https://phoguide.com/pho/menu-guide/",
+        "checkedAt": "2026-12-11",
+        "note": "General terms and combinations, not a merchant menu."
+      },
+      {
+        "url": "https://www.phoguide.com/pho/cuts/",
+        "checkedAt": "2026-12-11",
+        "note": "General beef-cut textures; translations vary by shop."
+      },
+      {
+        "url": "https://www.pho168.vn/danh-muc/thuc-don",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnamese restaurant menu lists breast and thigh chicken phở; general vocabulary evidence only."
       }
     ],
-    "verifiedAt": "2026-12-10"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "banh-mi",
@@ -136,7 +171,7 @@
     "id": "cao-lau",
     "name": "Cao lầu",
     "englishName": "Hội An-style noodles",
-    "description": "Chewy noodles with pork, greens, crispy toppings and a little sauce.",
+    "description": "Thick, chewy rice noodles from Hội An, with sliced pork, herbs, crunchy toppings and a little savoury sauce rather than a bowlful of broth.",
     "type": "noodles",
     "region": "central-vietnam",
     "mealTimes": [
@@ -144,15 +179,25 @@
       "dinner"
     ],
     "status": "verified",
-    "tip": "Especially worth trying in Hội An. A specific restaurant recommendation is still being researched.",
+    "tip": "Try it in Đà Nẵng, or seek it out in Hội An's old town for a regional food experience.",
     "sources": [
       {
         "url": "https://vietnam.travel/things-to-do/explore-food-hoi-an/",
         "checkedAt": "2026-12-10",
         "note": "National tourism introduction checked for the dish description; no local venue recommended yet."
+      },
+      {
+        "url": "https://hoianheritage.danang.gov.vn/vi/trao-doi-chuyen-nganh/chuyen-de-nghien-cuu-trao-doi/cao-lau-pho-hoi-1137.html",
+        "checkedAt": "2026-12-11",
+        "note": "Hội An heritage centre documents the dish's historical association with the old town."
+      },
+      {
+        "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Regional dish overview and Đà Nẵng venues."
       }
     ],
-    "verifiedAt": "2026-12-10"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "banh-beo",
