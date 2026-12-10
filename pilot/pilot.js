@@ -449,7 +449,7 @@ async function load() {
   try {
     const embedded = window.TASTE_PREVIEW_DATA;
     const data = embedded || await Promise.all(['../data/dishes.json', '../data/places.json', '../data/dish-places.json', './photos.json'].map(async (url, index) => {
-      try { const response = await fetch(url, { signal: controller.signal }); if (!response.ok) throw Error('Data unavailable'); return await response.json(); }
+      try { const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' }); if (!response.ok) throw Error('Data unavailable'); return await response.json(); }
       catch (error) { if (index === 3) return {}; throw error; }
     }));
     if (ticket !== loadTicket) return;
