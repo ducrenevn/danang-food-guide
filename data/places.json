@@ -171,12 +171,27 @@
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
-    "verifiedAt": "2026-12-10",
+    "verifiedAt": "2026-12-11",
     "sources": [
       {
         "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
         "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/ba-be-banh-beo",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant delivery listing corroborates 100 Hoàng Văn Thụ; displayed range does not establish current item prices."
+      },
+      {
+        "url": "https://tripmap.vn/news-10_000_dong_mot_khay_7_chen_banh_beo_ba_be_va_3_quan-ae32f55e.html",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 30 November 2026 identifies exact address and assorted rice-cake offerings. Do not treat article price as guaranteed."
       }
     ],
     "coordinates": {
@@ -193,9 +208,10 @@
       "lunch",
       "snack"
     ],
-    "orderNote": "Try a selection of bánh bèo and other steamed rice cakes.",
-    "practicalNote": "A casual rice-cake stop. Published opening hours differ; check before going.",
-    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
+    "orderNote": "Try a small selection of bánh bèo, bánh nậm and bánh bột lọc.",
+    "practicalNote": "Casual rice-cake shop; visit in the morning or for an afternoon snack. Published hours differ; check before going.",
+    "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status.",
+    "googlePlaceId": "ChIJM6OXQ8sZQjERjJKObRcdxEE"
   },
   {
     "id": "pho-thin",
@@ -1162,5 +1178,340 @@
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Try cơm gà xé bóp (shredded chicken dressed with herbs and aromatics); roast and steamed options are also described by Michelin.",
     "practicalNote": "Avoid peak meal times if possible; source hours differ, so check before travelling far."
+  },
+  {
+    "id": "banh-loc-hue-ba-van",
+    "name": "Bánh Lọc Huế Bà Vân (Đà Nẵng)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A dedicated Huế rice-cake shop on the east side of the river; an alternative to a city-centre snack stop.",
+    "area": "son-tra",
+    "address": "17 An Cư 2, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://banhlochuebavan.com/lien-he/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+      },
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/378087858727373/B%E1%BA%BFp-B%C3%A0-V%C3%A2n---%E1%BA%A8m-Th%E1%BB%B1c-Hu%E1%BA%BF-t%E1%BA%A1i-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of operator social posts identifies the branch and distinguishes cooked dine-in cakes from uncooked takeaway; April 2026 update announced resumption of dine-in in May. Current service should be confirmed."
+      },
+      {
+        "url": "https://danang.plus/banh-bot-loc/",
+        "checkedAt": "2026-12-11",
+        "note": "Local article lists branch, customer feedback and reported 10:00–20:00 hours; original publication older, no current price inferred."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Ask for a small assortment of bánh bột lọc and bánh nậm, cooked and ready to eat.",
+    "practicalNote": "Operator posts distinguish hot dine-in cakes from uncooked takeaway. Confirm current dine-in arrangements and cooking status if buying to go."
+  },
+  {
+    "id": "banh-cuon-nong-hoa",
+    "name": "Bánh Cuốn Nóng Hoa",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "An everyday morning shop where rice rolls are steamed as customers order.",
+    "area": "ngu-hanh-son",
+    "address": "4 Nguyễn Duy Cung, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thinhadventures.com/vi/banh-cuon-ngon-o-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide identifies Hoa at 04 Nguyễn Duy Cung, hot made-to-order rolls, minced pork and wood ear mushrooms, chả quế and morning hours."
+      },
+      {
+        "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "brunch"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Start with bánh cuốn nóng with minced pork and mushrooms, sausage and dipping sauce; ask about egg options.",
+    "practicalNote": "In southern Ngũ Hành Sơn, away from the main beach hotel streets. A useful nearby stop rather than a must-do detour. Made-to-order service may involve waiting.",
+    "openingHours": "Reported daily 05:00–12:30; check before visiting.",
+    "googlePlaceId": "ChIJm7fioxMRQjERuYjiYyXtwgo"
+  },
+  {
+    "id": "com-tam-trinh-nguyen-van-thoai",
+    "name": "Cơm Tấm Sườn Cây Trinh Sài Gòn",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A broken-rice specialist near the beach corridor, with both simple pork-and-egg plates and more substantial rib combinations.",
+    "area": "an-thuong",
+    "address": "179/1 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
+      },
+      {
+        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Try cơm tấm sườn bì chả ốp la, or sườn cây if you prefer pork ribs. Check portion and price before adding toppings.",
+    "practicalNote": "Casual open dining space, useful when you want an everyday rice meal rather than a long sit-down dinner.",
+    "openingHours": "Reported daily 07:30–22:00; check before visiting."
+  },
+  {
+    "id": "pho-bi-beo",
+    "name": "Phở Bi Béo",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A small local phở shop with both beef and chicken bowls, useful for east-bank visitors.",
+    "area": "son-tra",
+    "address": "809 Ngô Quyền, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/pho-bi-beo-quan-rds5xhv2cdte",
+        "checkedAt": "2026-12-11",
+        "note": "Address, reported split service with Sunday morning only, customer accounts of beef and chicken phở; recent reviews note modest warm seating."
+      },
+      {
+        "url": "https://restaurantguru.com/PHo-BI-BEO-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner mentions beef and chicken phở and owner response; corroborates address, split hours and reported cash-only service."
+      },
+      {
+        "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g298085-d34145772-Reviews-Ph_Bi_Beo-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Unclaimed venue listing independently corroborates address and Sunday morning-only schedule; no price claim."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Ask for phở gà or phở bò; chicken and beef bowls are described by diners.",
+    "practicalNote": "Simple dining space that can be warm. Published sources report morning service every day and evening service Monday–Saturday; bring cash as a fallback.",
+    "openingHours": "Reported Mon–Sat 05:30–13:00 and 17:00–21:00; Sun 05:30–13:00. Check before going."
+  },
+  {
+    "id": "pho-ga-trang-an-fpt",
+    "name": "Phở Gà Tràng An",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A chicken-phở specialist in the southern FPT City neighbourhood, rather than a general beef-phở shop.",
+    "area": "ngu-hanh-son",
+    "address": "102 Trần Quốc Vượng, Khu đô thị FPT City, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/pho-ga-trang-an-quan-rvnryp9dif8q",
+        "checkedAt": "2026-12-11",
+        "note": "Address in FPT City and recent direct diner reports of chicken phở, breast meat and broth. Reports vary on chicken texture."
+      },
+      {
+        "url": "https://foodreview.vn/da-nang/phuong-ngu-hanh-son/pho",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 directory listing reports 06:00–13:30 daily; same publisher, not independent cross-check. Separate structured business result corroborates branch and chicken specialty."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Try phở gà; ask which chicken cuts are offered. Diners mention breast meat and fried dough.",
+    "practicalNote": "Best considered if you are already in the FPT City area. Not a beach-centre location; reports vary on meat texture.",
+    "openingHours": "Reported daily 06:00–13:30; check before visiting.",
+    "googlePlaceId": "ChIJbzrKnsERQjERVNryp9Dif8Q"
+  },
+  {
+    "id": "bep-cua-ngoai-le-quang-dao",
+    "name": "Bếp Của Ngoại (Lê Quang Đạo)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "Vietnamese home-style cooking near the beach, with a mix of individually ordered dishes for the table.",
+    "area": "an-thuong",
+    "address": "165–167 Lê Quang Đạo, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/126825792452312/B%E1%BA%BFp-c%E1%BB%A7a-Ngo%E1%BA%A1i---50-%C4%91%C6%B0%E1%BB%9Dng-2-9%2C-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of dated operator posts through 31 October 2026 lists four official addresses including 165–167 Lê Quang Đạo, and shared rice, braised dishes, greens and soup. Brand-level menu context; not today's branch menu."
+      },
+      {
+        "url": "https://restaurantguru.com/Bep-Cua-Ngoai-Da-Nang-4/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific diner menu uploads and identity at 165 Lê Quang Đạo; menu images not independently transcribed."
+      },
+      {
+        "url": "https://daivietourist.vn/tiem-com-bep-cua-ngoai-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review describes separately ordered dishes and beach branch; other branch addresses are outdated and not adopted."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Build a meal around white rice, a braised fish or meat dish, greens and soup; ask what is available today.",
+    "practicalNote": "A useful sit-down alternative to street food, especially for couples or families. This is one of four official addresses reported by the brand; other branches need their own records and verification.",
+    "googlePlaceId": "ChIJN9fqd78ZQjERMptERn2o1gQ"
+  },
+  {
+    "id": "bep-hue-nguyen-van-thoai",
+    "name": "Bếp Huế (Nguyễn Văn Thoại)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A family-meal restaurant emphasizing Central Vietnamese home cooking.",
+    "area": "an-thuong",
+    "address": "185 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.momo.vn/page/9850494",
+        "checkedAt": "2026-12-11",
+        "note": "Merchant-verified listing confirms 185 Nguyễn Văn Thoại, family dining, takeaway and reported 09:00–20:00 schedule; average price is not a current menu."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Look for cá kho tộ (braised fish), canh chua (sour soup), rau muống xào tỏi and rice; ask about today's shared meals.",
+    "practicalNote": "Useful for a relaxed Vietnamese meal near the beach corridor. Merchant listing describes takeaway and family dining; verify the current menu before relying on particular set meals.",
+    "openingHours": "Merchant listing reports daily 09:00–20:00; check before visiting."
+  },
+  {
+    "id": "madame-lan-bach-dang",
+    "name": "Madame Lân",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A polished riverside restaurant where groups can sample several regional Vietnamese dishes in one sitting.",
+    "area": "hai-chau",
+    "address": "4 Bạch Đằng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://madamelan.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms address, regional menu concept and daily 06:30–21:30 hours."
+      },
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/madame-lan",
+        "checkedAt": "2026-12-11",
+        "note": "Search-indexed Michelin listing confirms name, address, indoor/outdoor seating, family/group suitability, fried fish summer rolls and sautéed beef with lá é. Direct page fetch blocked by JavaScript challenge."
+      },
+      {
+        "url": "https://www.madamelan.com/en/news/madamelan-a-vietnamese-culinary-journey-in-da-nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Operator article describes bánh xèo, bánh bèo, Mì Quảng, cao lầu and other regional food; historical menu descriptions, not guarantee of current availability."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Try a selection of Central Vietnamese specialties; Michelin highlights fried fish summer rolls and sautéed beef with lá é.",
+    "practicalNote": "Indoor and outdoor seating, suitable for groups and visitors who want a more comfortable shared meal. A different experience from a specialist street-food stall; check the current menu and consider booking.",
+    "openingHours": "Operator reports daily 06:30–21:30."
+  },
+  {
+    "id": "ctao-hai-chau",
+    "name": "C.Tao Chinese Restaurant",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A more polished Hong Kong-style Chinese restaurant, with handmade dim sum and noodle dishes.",
+    "area": "hai-chau",
+    "address": "A15–A16, đường 2 Tháng 9, Đà Nẵng",
+    "cuisine": "chinese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://ctao.com.vn/en/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu landing page identifies Da Nang A15–A16, 2 Tháng 9 and split lunch/dinner service."
+      },
+      {
+        "url": "https://ctao.com.vn/kham-pha-am-thuc-trung-hoa-tai-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator's 30 June 2026 branch-specific article confirms har gow, siu mai, xiao long bao, custard buns and other dim sum."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/c-tao-chinese-restaurant-a16-d-2-thang-9/",
+        "checkedAt": "2026-12-11",
+        "note": "Local branch review provides dish descriptions and plate-size examples; no current price inferred."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
+    "orderNote": "Share shrimp har gow, shrimp-and-pork siu mai and xiao long bao; check the current menu for other choices.",
+    "practicalNote": "A sit-down alternative to a casual meal, especially for a group. Split service: arrive well before lunch closing if ordering several plates.",
+    "openingHours": "Operator reports daily 10:00–14:00 and 17:00–22:00.",
+    "googlePlaceId": "ChIJzbeIESoZQjERrRjZlUpA9YU"
   }
 ]
