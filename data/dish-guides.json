@@ -249,6 +249,74 @@
       "vi": "xíu mại",
       "en": "meatball",
       "note": "Often a soft pork meatball; recipe varies."
+    },
+    "nuoc": {
+      "vi": "nước",
+      "en": "in broth / soup",
+      "note": "On noodle menus, served with broth in the same bowl."
+    },
+    "kho": {
+      "vi": "khô",
+      "en": "dry / sauce-tossed",
+      "note": "Noodles served without a bowlful of broth; a separate cup of soup is often supplied."
+    },
+    "gan-heo": {
+      "vi": "gan",
+      "en": "liver",
+      "note": "In hủ tiếu Nam Vang, usually sliced pork liver. Do not confuse it with gân, tendon."
+    },
+    "trung-cut": {
+      "vi": "trứng cút",
+      "en": "quail egg"
+    },
+    "ca-loc": {
+      "vi": "cá lóc",
+      "en": "snakehead fish",
+      "note": "A freshwater fish; ask about bones."
+    },
+    "quay-banh": {
+      "vi": "quẩy",
+      "en": "fried dough stick",
+      "note": "A crisp wheat-flour accompaniment."
+    },
+    "heo-quay": {
+      "vi": "heo quay",
+      "en": "roast pork",
+      "note": "Often with crisp skin and a fatty layer."
+    },
+    "thit-luoc": {
+      "vi": "thịt luộc",
+      "en": "boiled meat",
+      "note": "In regional pork noodle dishes, generally sliced boiled pork."
+    },
+    "nem-chua": {
+      "vi": "nem chua",
+      "en": "fermented pork sausage",
+      "note": "Tangy cured pork, often served without further cooking; skip if you avoid uncooked meat."
+    },
+    "cha-bo": {
+      "vi": "chả bò",
+      "en": "Vietnamese beef loaf / sausage"
+    },
+    "ga-xe": {
+      "vi": "gà xé",
+      "en": "shredded chicken",
+      "note": "Pulled pieces, often mixed with onions or herbs; skin may be included."
+    },
+    "ga-xe-bop": {
+      "vi": "gà xé bóp",
+      "en": "shredded chicken tossed with dressing",
+      "note": "Chicken mixed with herbs, onions and seasoning; exact recipe varies."
+    },
+    "ga-quay": {
+      "vi": "gà quay",
+      "en": "roasted chicken",
+      "note": "Usually served in pieces; skin and bones may be present."
+    },
+    "ga-hap": {
+      "vi": "gà hấp",
+      "en": "steamed chicken",
+      "note": "Often bone-in, with skin."
     }
   },
   "dishes": {
@@ -327,7 +395,7 @@
         "Flavour": "Rich, savoury beef and egg",
         "Texture": "Sizzling meat, soft egg and crisp bread"
       },
-      "discoveryNote": "A hearty morning meal; some plates come with pâté or a meatball, not all. The iron plate stays hot.",
+      "discoveryNote": "A hearty morning meal rather than a light snack. Many specialists serve breakfast and close before lunchtime; check the individual shop. Some plates include pâté or a meatball. The iron plate stays hot.",
       "sources": [
         {
           "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
@@ -446,15 +514,15 @@
             ]
           },
           {
-            "label": "Phở nạm",
-            "termIds": [
-              "nam"
-            ]
-          },
-          {
             "label": "Phở bò viên",
             "termIds": [
               "bo-vien"
+            ]
+          },
+          {
+            "label": "Phở nạm",
+            "termIds": [
+              "nam"
             ]
           },
           {
@@ -626,7 +694,8 @@
           "url": "https://vietnam.travel/things-to-do/banh-mi-in-vietnam/",
           "checkedAt": "2026-12-10"
         }
-      ]
+      ],
+      "discoveryNote": "A quick breakfast or snack. A busy neighbourhood bakery or roadside stall is often just as useful as a named destination; see Where to eat if you want a specific starting point."
     },
     "bun-cha": {
       "facts": {
@@ -1083,6 +1152,257 @@
         {
           "url": "https://vietnam.travel/things-to-do/da-nang-eat-play-relax-your-ultimate-coastal-escape/",
           "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "hu-tieu": {
+      "facts": {
+        "Flavour": "Savoury-sweet broth or concentrated dressing",
+        "Texture": "Thin, springy noodles",
+        "Serving": "Soup or dry noodles with broth alongside"
+      },
+      "discoveryNote": "A great casual evening meal in Đà Nẵng. Look for neighbourhood hủ tiếu shops later in the day, although some specialize in breakfast. If you want a specific spot, see Where to eat.",
+      "ingredientNote": "Nam Vang versions often contain pork, shrimp and egg; liver or blood curd may also be offered. The broth can contain pork or seafood even when toppings are removed.",
+      "menu": {
+        "options": [
+          {
+            "label": "Hủ tiếu Nam Vang nước",
+            "termIds": [
+              "nuoc"
+            ]
+          },
+          {
+            "label": "Hủ tiếu Nam Vang khô",
+            "termIds": [
+              "kho"
+            ]
+          },
+          {
+            "label": "Hủ tiếu mực",
+            "termIds": [
+              "muc"
+            ]
+          },
+          {
+            "label": "Hủ tiếu thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "tom",
+          "thit-heo",
+          "gan-heo",
+          "trung-cut",
+          "huyet"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi hủ tiếu khô, được không?",
+            "en": "Could I have dry hủ tiếu?"
+          },
+          {
+            "vi": "Cho tôi không gan, không huyết, được không?",
+            "en": "Could I have it without liver or blood curd?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+          "checkedAt": "2026-12-11",
+          "note": "General Nam Vang preparation and dry/soup options; southern origins, not a Da Nang venue."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/eating-local-hcmc/",
+          "checkedAt": "2026-12-11",
+          "note": "General southern Vietnamese hủ tiếu family and toppings."
+        },
+        {
+          "url": "https://khamphadanang.vn/10-quan-hu-tieu-nam-vang-da-nang-danh-gia-cao/",
+          "checkedAt": "2026-12-11",
+          "note": "Local listing supports a range of morning, daytime and evening service; owner's evening observation is editorial context, not a universal rule."
+        }
+      ]
+    },
+    "banh-canh": {
+      "facts": {
+        "Texture": "Thick, soft-chewy noodles",
+        "Flavour": "Broth varies from light fish stock to richer seafood or pork stock",
+        "Serving": "Hot individual bowl"
+      },
+      "discoveryNote": "A good alternative when you want a noodle soup with a different texture. Look for the noodle and broth style you prefer; local shops often specialize in one preparation.",
+      "ingredientNote": "Noodle flour varies. Fish, shellfish, pork or wheat-based fried dough may be present; do not assume a fish topping makes the broth pork-free.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh canh cá lóc",
+            "termIds": [
+              "ca-loc"
+            ]
+          },
+          {
+            "label": "Bánh canh chả cá",
+            "termIds": [
+              "cha-ca"
+            ]
+          },
+          {
+            "label": "Bánh canh chả cua",
+            "termIds": [
+              "cha-cua"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "trung-cut",
+          "quay-banh"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi thêm trứng cút, được không?",
+            "en": "Could I have extra quail eggs?"
+          },
+          {
+            "vi": "Nước dùng có thịt heo không?",
+            "en": "Does the broth contain pork?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/banh-canh-yen",
+          "checkedAt": "2026-12-11",
+          "note": "Thick noodles, fish and pork stock, fish/crab cakes, quail egg and fried dough; branch and reported hours."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/banh-canh-yen",
+          "checkedAt": "2026-12-11",
+          "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+        }
+      ]
+    },
+    "bun-mam-nem": {
+      "facts": {
+        "Flavour": "Strong fermented fish sauce, fresh herbs and savoury meat",
+        "Texture": "Soft vermicelli, crunchy vegetables and optional crisp roast pork",
+        "Serving": "Dressed noodle bowl, not a soup"
+      },
+      "discoveryNote": "A particularly rewarding Central Vietnamese specialty if you enjoy strong, savoury flavours. The fermented sauce is what makes it different from ordinary bún thịt nướng.",
+      "ingredientNote": "Mắm nêm is fish-based. Peanuts, pork and cured pork may be present; ask before ordering if these matter to you.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bún mắm heo quay",
+            "termIds": [
+              "heo-quay"
+            ]
+          },
+          {
+            "label": "Bún mắm thịt luộc",
+            "termIds": [
+              "thit-luoc"
+            ]
+          },
+          {
+            "label": "Bún mắm thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "mam-nem",
+          "nem-chua",
+          "cha-bo"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi mắm nêm riêng, được không?",
+            "en": "Could I have the fermented fish sauce on the side?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+          "checkedAt": "2026-12-11",
+          "note": "Family sauce recipe, roast pork and mixed topping options, address."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+          "checkedAt": "2026-12-11",
+          "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+        },
+        {
+          "url": "https://vinpearl.com/vi/bun-mam-nem-da-nang-top-7-quan-dinh-cua-chop-nen-thu",
+          "checkedAt": "2026-12-11",
+          "note": "Regional dish and typical roast/boiled pork, herbs and other toppings; do not rely on historic prices or branch details."
+        }
+      ]
+    },
+    "com-ga": {
+      "facts": {
+        "Serving": "Individual rice plate with chicken and accompaniments",
+        "Flavour": "Savoury chicken and aromatic rice",
+        "Texture": "Varies between shredded meat and whole chicken cuts"
+      },
+      "discoveryNote": "Chicken rice is a useful everyday lunch or dinner. In Hội An and parts of Central Vietnam, look for the fragrant yellow rice and shredded-chicken style; not every cơm gà shop serves it.",
+      "ingredientNote": "Chicken skin and bones may be present; rice may be cooked in chicken stock. Accompanying sauces vary.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cơm gà xé",
+            "termIds": [
+              "ga-xe"
+            ]
+          },
+          {
+            "label": "Cơm gà xé bóp",
+            "termIds": [
+              "ga-xe-bop"
+            ]
+          },
+          {
+            "label": "Cơm gà quay",
+            "termIds": [
+              "ga-quay"
+            ]
+          },
+          {
+            "label": "Cơm gà hấp",
+            "termIds": [
+              "ga-hap"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "uc-ga",
+          "dui-ga"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi thịt gà không xương, được không?",
+            "en": "Could I have chicken without bones?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/com-ga-lan",
+          "checkedAt": "2026-12-11",
+          "note": "Branch, roast/steamed/shredded chicken and the shredded chicken recommendation."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/com-ga-lan",
+          "checkedAt": "2026-12-11",
+          "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/4-must-try-dishes-in-hoi-an/",
+          "checkedAt": "2026-12-11",
+          "note": "Hội An regional shredded chicken rice, turmeric and chicken broth; not a description of every cơm gà variation."
         }
       ]
     }
