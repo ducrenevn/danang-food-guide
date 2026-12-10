@@ -2283,7 +2283,7 @@
         "Texture": "Crisp fried roll against fresh peppery greens",
         "Serving": "Small shared or individual snack"
       },
-      "discoveryNote": "Especially enjoyable from afternoon into the evening. Look for little ram stalls around the city; if you want a particular starting point, see Where to eat.",
+      "discoveryNote": "Especially enjoyable from afternoon into the evening. Try the street-food cluster at the eastern foot of Trần Thị Lý Bridge, around Bùi Thị Xuân and Bằng Lăng, where small stalls serve ram alongside salted yogurt, snails and other snacks. Explore the stalls rather than feeling obliged to visit one particular shop. For specific restaurant suggestions, see Where to eat.",
       "ingredientNote": "Fillings often contain pork and may contain shrimp. The dip commonly contains fish sauce; ask about peanuts and other ingredients.",
       "howTo": [
         "Lay a leaf of mustard greens on a piece of rice paper if supplied; otherwise use the greens directly.",
@@ -2300,6 +2300,21 @@
           "url": "https://danang.digital/ram-cuon-da-nang",
           "checkedAt": "2026-12-11",
           "note": "Local guide corroborates Dì Hoa's alley address and afternoon/evening service; reference 10,000–25,000 VND, not a current menu."
+        },
+        {
+          "url": "https://foodtourdanang.vn/pho-yaourt-bang-lang",
+          "checkedAt": "2026-12-11",
+          "note": "City food-tourism listing confirms the food street beneath the bridge, ram, salted yogurt and snails, and reported evening service 17:00–23:00; not an individual vendor's hours."
+        },
+        {
+          "url": "https://vnexpress.net/cam-nang-du-lich-da-nang-4470111.html",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates the Bùi Thị Xuân street-food area and young jackfruit salad."
+        },
+        {
+          "url": "https://chilldanang.com/an-vat-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local guide identifies Bằng Lăng and nearby Bùi Thị Xuân snack stalls."
         }
       ]
     },
@@ -2610,7 +2625,7 @@
         "Serving": "Hot or chilled sweet dessert",
         "Flavour": "Ranges from light and fruity to rich coconut and durian"
       },
-      "discoveryNote": "A great afternoon or after-dinner treat. Look for a dessert shop with several displayed ingredients and ask what goes into the bowl. Try a smaller serving or share if you are exploring several flavours.",
+      "discoveryNote": "A great afternoon or after-dinner treat. Châu Thị Vĩnh Tế in Mỹ An is a useful street to explore for local dessert shops, with hot and chilled chè available at different shops. Look for displayed ingredients and ask what goes into the bowl. Try a smaller serving or share if exploring several flavours.",
       "ingredientNote": "Many preparations use coconut milk; some contain condensed milk, dairy, peanuts, sesame or other ingredients. Ask about the specific dessert rather than assuming it is vegan.",
       "menu": {
         "options": [
@@ -2690,6 +2705,16 @@
           "url": "https://khamphadanang.vn/dia-diem/quan-che-lien-da-nang/",
           "checkedAt": "2026-12-11",
           "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
+        },
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-che-noi-tieng-o-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "Describes hot and cold chè at Chè Phước Trang, 116 Châu Thị Vĩnh Tế."
+        },
+        {
+          "url": "https://chekhongngot.com/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator confirms another dessert shop at 150 Châu Thị Vĩnh Tế; no owner endorsement implied."
         }
       ]
     }
