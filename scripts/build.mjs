@@ -16,7 +16,7 @@ const dishes = (await read('dishes')).filter(d => d.status !== 'retired');
 const places = (await read('places')).filter(p => p.status === 'verified');
 const dishIds = new Set(dishes.map(d => d.id)), placeIds = new Set(places.map(p => p.id));
 const joins = (await read('dish-places')).filter(j => dishIds.has(j.dishId) && placeIds.has(j.placeId));
-for (const [name, value] of Object.entries({ dishes, places, 'dish-places': joins, taxonomy: await read('taxonomy') })) {
+for (const [name, value] of Object.entries({ dishes, places, 'dish-places': joins, taxonomy: await read('taxonomy'), 'dish-guides': await read('dish-guides') })) {
   await fs.writeFile(path.join(out, 'data', name + '.json'), JSON.stringify(value, null, 2) + '\n');
 }
 await fs.writeFile(path.join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
