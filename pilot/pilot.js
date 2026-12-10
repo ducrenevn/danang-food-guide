@@ -477,7 +477,7 @@ function howToPanel(guide) {
   }
   root.append(guidanceSources(guide)); return root;
 }
-function dishDiscoverPanel(row, guide, associations) {
+function dishDiscoverPanel(row, guide) {
   const root = el('div', 'dish-overview');
   if (guide.facts && Object.keys(guide.facts).length) {
     const facts = el('dl', 'dish-expect');
@@ -491,7 +491,6 @@ function dishDiscoverPanel(row, guide, associations) {
   if (guide.ingredientNote) {
     const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Ingredient note'), el('p', '', guide.ingredientNote)); root.append(note);
   }
-  if (!associations.length) root.append(el('p', 'selection-note no-dish-places', 'We’re still choosing a place to recommend for this dish.'));
   const order = el('div', 'order-phrase'), phrase = el('span', '', row.name); phrase.lang = row.region === 'other' ? 'en' : 'vi';
   order.append(phrase, withIcon(button('Copy name', 'secondary', () => copyText(row.name, 'Dish name copied.', order)), 'copy'));
   root.append(section('Show or say the name', order));
@@ -500,7 +499,14 @@ function dishDiscoverPanel(row, guide, associations) {
 }
 function dishPlacesPanel(row, associations, fromMap) {
   const root = el('div', 'dish-places-panel'), places = el('div', 'detail-places'); places.id = 'where-to-try';
-  const title = el('h3', '', 'Where to try ' + row.name); root.append(title, el('p', 'selection-note', associations.length + (associations.length === 1 ? ' place' : ' places') + ' · Personal picks and researched suggestions are labelled separately.'));
+  const title = el('h3', '', 'Where to try ' + row.name); root.append(title);
+  if (!associations.length) {
+    const pending = el('div', 'dish-places-pending');
+    pending.append(icon('pin'), el('strong', '', 'Recommendations coming soon'), el('p', 'muted', 'We’re still choosing a place to recommend for this dish. Save it for your next food adventure, or show its Vietnamese name when ordering.'));
+    root.append(pending);
+    return root;
+  }
+  root.append(el('p', 'selection-note', associations.length + (associations.length === 1 ? ' place' : ' places') + ' · Personal picks and researched suggestions are labelled separately.'));
   let order = 'recommended', limit = 6;
   const render = () => {
     const sorted = [...associations].sort((a, b) => {
@@ -527,14 +533,24 @@ function dishPlacesPanel(row, associations, fromMap) {
 function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   const anchor = el('div', 'dish-tab-anchor'), tabs = el('div', 'dish-tabs');
   tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Dish guide sections');
-  const configs = [['discover','Discover',() => dishDiscoverPanel(row, guide, associations)]];
-  if (associations.length) configs.push(['places','Where to eat (' + associations.length + ')',() => dishPlacesPanel(row, associations, fromMap)]);
+  // Discover and Where to eat are the standard pair, even while the
+  // restaurant selection is being researched. Only the extra tabs are optional.
+  const configs = [
+    ['discover','Discover',() => dishDiscoverPanel(row, guide)],
+    ['places',associations.length ? 'Where to eat (' + associations.length + ')' : 'Where to eat',() => dishPlacesPanel(row, associations, fromMap)]
+  ];
   if (guide.menu && (guide.menu.options?.length || guide.menu.vocabulary?.length || guide.menu.phrases?.length)) configs.push(['menu','Menu guide',() => menuPanel(row, guide)]);
   if (guide.howTo?.length) configs.push(['eat','How to eat',() => howToPanel(guide)]);
+  // A single section needs no tab navigation (defensive fallback for future
+  // detail types that do not offer another section).
+  if (configs.length === 1) {
+    const standalone = el('div', 'dish-panel'); standalone.append(configs[0][2]()); body.append(standalone);
+    actions.append(saveButton('dish', row.id, true), button('Explore more dishes', 'primary', () => closeDetail()));
+    return;
+  }
   const keys = configs.map(c => c[0]), buttons = new Map(), panels = new Map(), container = el('div', 'dish-panels');
   let selected = ownsHistory(currentRoute) && keys.includes(history.state?.dishTab) ? history.state.dishTab : 'discover';
   const primary = withIcon(button('', 'primary', () => {
-    if (!associations.length) { closeDetail(); return; }
     activate(selected === 'places' ? 'discover' : 'places', true, true);
   }), 'pin');
   const primaryText = el('span'); primary.append(primaryText);
@@ -544,7 +560,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     selected = key;
     buttons.forEach((node, id) => { node.setAttribute('aria-selected', String(id === key)); node.tabIndex = id === key ? 0 : -1; });
     panels.forEach((node, id) => { node.hidden = id !== key; });
-    primaryText.textContent = !associations.length ? 'Explore more dishes' : key === 'places' ? 'About the dish' : 'Find a place';
+    primaryText.textContent = key === 'places' ? 'About the dish' : associations.length ? 'Find a place' : 'Where to eat';
     if (remember && ownsHistory(currentRoute)) history.replaceState({ ...history.state, dishTab: key }, '', location.hash);
     if (reveal || body.scrollTop > anchorTop) body.scrollTop = Math.max(0, anchorTop);
     if (focus) buttons.get(key).focus({ preventScroll: true });

@@ -62,13 +62,29 @@ for (const width of [320,390,768,1366]) {
     await expect(page.locator('#detail-actions .primary')).toBeInViewport();
   });
 }
-test('simple dish and unlisted dish have only useful sections', async ({page}) => {
+test('every dish has the two standard tabs; optional tabs require guidance', async ({page}) => {
   await open(page,'kem-bo');
   await expect(page.locator('#detail [role=tab]')).toHaveCount(2);
+  await expect(page.locator('#dish-tab-places')).toHaveText('Where to eat (1)');
   await page.goto('/pilot/#dish/cao-lau');
   await expect(page.locator('#detail-title')).toHaveText('Cao lầu');
-  await expect(page.locator('#dish-tab-places')).toHaveCount(0);
-  await expect(page.locator('#dish-panel-discover')).toContainText('still choosing a place');
+  await expect(page.locator('#detail [role=tab]')).toHaveCount(2);
+  await expect(page.locator('#dish-tab-places')).toHaveText('Where to eat');
+  await expect(page.locator('#dish-panel-discover')).not.toContainText('still choosing a place');
+  await page.locator('#detail-actions .primary').click();
+  await expect(page.locator('#dish-tab-places')).toBeFocused();
+  await expect(page.locator('#dish-panel-places')).toContainText('Recommendations coming soon');
+  await expect(page.locator('#dish-panel-places .place-row')).toHaveCount(0);
+  await expect(page.locator('#detail-actions .primary')).toHaveText('About the dish');
+  await page.locator('#detail-actions .primary').click();
+  await expect(page.locator('#dish-tab-discover')).toHaveAttribute('aria-selected','true');
+});
+test('unlisted dish keeps the standard pair without optional guidance', async ({page}) => {
+  await page.route('**/data/dish-guides.json', route => route.abort());
+  await open(page,'cao-lau');
+  await expect(page.locator('#detail [role=tab]')).toHaveCount(2);
+  await page.locator('#dish-tab-places').click();
+  await expect(page.locator('#dish-panel-places .dish-places-pending')).toBeVisible();
 });
 test('unavailable optional guidance leaves the original guide usable', async ({page}) => {
   await page.route('**/data/dish-guides.json', route => route.abort());
