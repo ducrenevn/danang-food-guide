@@ -703,23 +703,23 @@
   {
     "dishId": "com-tam",
     "placeId": "com-tam-trinh-nguyen-van-thoai",
-    "orderNote": "Operator lists cơm tấm sườn ốp la and sườn bì chả ốp la, plus sườn cây options.",
+    "orderNote": "Choose sườn ốp la for a simple plate, or sườn bì chả ốp la for the full combination. Sườn cây is a bone-in rib. A local menu transcription also lists sườn non rim, xíu mại and braised fish; check the day's menu and extra-topping prices.",
     "verifiedAt": "2026-12-11",
     "sources": [
-      {
-        "url": "https://www.comtamngondanang.com/",
-        "checkedAt": "2026-12-11",
-        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
-      },
-      {
-        "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
-        "checkedAt": "2026-12-11",
-        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
-      },
       {
         "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
         "checkedAt": "2026-12-11",
         "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      },
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Trinh operator confirms local branch and classic combinations, ribs, and other rice meals including fried chicken."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+        "checkedAt": "2026-12-11",
+        "note": "Detailed local menu transcription supports mixed toppings, braised dishes, extras and portion sizes; no current price guarantee."
       }
     ]
   },
@@ -933,6 +933,60 @@
         "url": "https://khamphadanang.vn/dia-diem/c-tao-chinese-restaurant-a16-d-2-thang-9/",
         "checkedAt": "2026-12-11",
         "note": "Local branch review provides dish descriptions and plate-size examples; no current price inferred."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-cuon-tay-son",
+    "placeId": "nic-food-ngu-hanh-son",
+    "orderNote": "Try bánh cuốn Tây Sơn. Published diner feedback describes self-roll platters; ask which fillings and sauces are offered.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/banh-cuon-tay-son-nic-food-282-ngu-hanh-son",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing confirms 282 Ngũ Hành Sơn and Tây Sơn rolls; hours differ from other listings."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/g_ChIJ4-LDGZQXQjERKQV1dxdQpQY-banh-cuon-tay-son-nic-food",
+        "checkedAt": "2026-12-11",
+        "note": "Address and review-summary support made rolls and self-roll platters; summary is secondary, not first-hand evidence by guide."
+      },
+      {
+        "url": "https://www.foody.vn/da-nang/banh-cuon-tay-son-nic-food",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and afternoon/evening service; hours conflict with delivery and business listings."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-cuon-tay-son",
+    "placeId": "tay-son-cuon-2-thang-9",
+    "orderNote": "Try a house roll and ask about its filling. Diners highlight a crisp layer inside and peanut sauce.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/tay-son-cuon-banh-cuon-binh-dinh-quan-jermzcwtzgso",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner accounts describe large rolls, crisp inner layer, peanut dipping sauce and busy service; address and reported schedule corroborated by structured business listing."
+      }
+    ]
+  },
+  {
+    "dishId": "mi-quang",
+    "placeId": "vietnom-local-eatery-da-nang",
+    "orderNote": "Choose this for a deliberately modern interpretation, such as tossed or wok-fried Mì Quảng. It is not the traditional small-broth bowl.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://vietnom.kitchen/en",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms Đà Nẵng ground-floor location, central Vietnamese roots, majority sign-language communication and written/pointing ordering. Hội An branch separate."
+      },
+      {
+        "url": "https://vietnom.kitchen/en/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Current published menu includes Mì Quảng Trộn, Wok Fried Mì Quảng, Bánh Cuốn Lasagna and Bánh Xèo Nachos. Shared online menu; verify availability at visit."
       }
     ]
   }
