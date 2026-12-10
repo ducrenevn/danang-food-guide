@@ -135,21 +135,6 @@ function photo(row, options = {}) {
   image.addEventListener('error', () => { image.remove(); root.classList.add('missing'); fallback.lastElementChild.textContent = 'Image unavailable · dish details still available'; }, { once: true });
   root.append(image); return root;
 }
-function credit(row) {
-  const root = el('details', 'disclosure'), item = S.photos[row.id];
-  root.append(el('summary', '', 'About this image'));
-  if (!item) { root.append(el('p', '', 'A photograph for this dish is still being selected.')); return root; }
-  if (item.kind === 'generated') {
-    root.append(el('p', '', 'AI-created illustration of this dish. It is representative, and does not show a meal from any of the listed restaurants.'));
-  } else {
-    root.append(el('p', '', 'Representative dish photograph. It does not show the meal served by a particular restaurant.'));
-    const credits = el('p', 'source-links');
-    if (item.source) credits.append(link(item.creator || 'Original image', item.source));
-    if (item.licenseUrl) credits.append(link(item.license || 'Image licence', item.licenseUrl));
-    root.append(credits);
-  }
-  return root;
-}
 function updateSavedControls() {
   document.querySelectorAll('[data-save]').forEach(node => {
     const active = S.saved.has(node.dataset.save), [kind, id] = node.dataset.save.split(':');
@@ -376,15 +361,28 @@ function sourceName(url) {
     return host.replace(/^www\./, '');
   } catch { return 'Source'; }
 }
+function notesDisclosure() {
+  const root = el('details', 'disclosure sources-notes'), summary = el('summary', '');
+  summary.append(icon('info'), el('span', '', 'Sources and notes'));
+  root.append(summary); return root;
+}
+function appendReferences(root, sources) {
+  const links = el('div', 'source-links'), seen = new Set();
+  (sources || []).forEach(source => {
+    if (!GuideCore.safeUrl(source.url) || seen.has(source.url)) return;
+    seen.add(source.url);
+    const reference = link(sourceName(source.url), source.url);
+    reference.title = source.url; links.append(reference);
+  });
+  if (links.childNodes.length) root.append(el('p', 'notes-reference-label', 'References'), links);
+}
 function sourcesDisclosure(row) {
-  const root = el('details', 'disclosure'); root.append(el('summary', '', 'Why this place is here'));
+  const root = notesDisclosure();
   root.append(el('p', '', row.recommendationType === 'personal' ? 'A personal recommendation from the guide owner. Details supplied by the owner are distinguished from independently researched listings.' : 'A researched suggestion, checked against the linked public sources. This is not a personal visit or a claim of live availability.'));
   root.append(el('p', '', 'Details checked ' + formatDate(row.verifiedAt) + '. Check current hours and menu before a special trip.'));
   if (row.coordinates) root.append(el('p', '', row.recommendationType === 'personal' ? 'The location was supplied by the guide owner. Use directions to check the entrance.' : 'The map location comes from a published source. It may locate the building or market rather than an exact entrance.'));
   else root.append(el('p', '', 'The address is listed, but an exact map pin is still being checked. Directions use the restaurant name and address.'));
-  const links = el('div', 'source-links'), seen = new Set();
-  (row.sources || []).forEach(source => { if (!seen.has(source.url)) { seen.add(source.url); links.append(link(sourceName(source.url), source.url)); } });
-  root.append(links); return root;
+  appendReferences(root, row.sources); return root;
 }
 function updateDetailNavigation() {
   const back = $('detail-back'), collapse = $('collapse');
@@ -395,6 +393,42 @@ function updateDetailNavigation() {
   else back.removeAttribute('aria-description');
   collapse.hidden = !currentRoute?.pin; collapse.textContent = 'Map preview';
   collapse.setAttribute('aria-description', 'Collapse the details to the selected place preview.');
+}
+// A small, labelled disclosure on the image keeps provenance visible without
+// repeating the full credit in the scrolling content or changing the photo.
+function dismissImageCredit(restoreFocus = false) {
+  const control = $('detail-body').querySelector('.image-credit-button[aria-expanded="true"]');
+  if (!control) return false;
+  control.setAttribute('aria-expanded', 'false');
+  const popup = $('hero-image-credit');
+  if (popup) popup.hidden = true;
+  if (restoreFocus) control.focus({ preventScroll: true });
+  return true;
+}
+function imageCredit(representative, item, kind) {
+  const caption = el('figcaption', 'image-credit');
+  const generated = item.kind === 'generated';
+  const label = generated ? 'AI illustration' : 'Image credit';
+  const control = button('', 'image-credit-button', () => {
+    if (control.getAttribute('aria-expanded') === 'true') { dismissImageCredit(); return; }
+    control.setAttribute('aria-expanded', 'true'); popup.hidden = false;
+  });
+  control.setAttribute('aria-label', 'Image credit' + (generated ? ': AI dish illustration' : ''));
+  control.setAttribute('aria-expanded', 'false');
+  control.setAttribute('aria-controls', 'hero-image-credit');
+  const mark = el('span', 'image-credit-mark'); mark.append(icon('info'), el('span', '', label)); control.append(mark);
+  const popup = el('div', 'image-credit-popup'); popup.id = 'hero-image-credit'; popup.hidden = true;
+  popup.setAttribute('role', 'region'); popup.setAttribute('aria-label', 'Image credit details'); popup.tabIndex = 0;
+  popup.append(el('strong', '', generated ? 'Representative AI dish illustration' : 'Representative dish photograph'));
+  popup.append(el('p', '', kind === 'place' ? 'This depicts ' + representative.name + ', not a photo of this restaurant or its actual serving.' : 'This depicts the dish, not a meal from a particular restaurant.'));
+  if (item.creator) popup.append(el('p', 'image-credit-byline', item.creator));
+  if (!generated) {
+    const refs = el('div', 'source-links');
+    if (GuideCore.safeUrl(item.source)) refs.append(link('Original image', item.source));
+    if (GuideCore.safeUrl(item.licenseUrl)) refs.append(link(item.license || 'Image licence', item.licenseUrl));
+    if (refs.childNodes.length) popup.append(refs);
+  }
+  caption.append(control, popup); return caption;
 }
 // Reuse the guide's existing dish imagery, never imply a restaurant photo.
 function detailHero(intro, representative, kind) {
@@ -407,9 +441,7 @@ function detailHero(intro, representative, kind) {
   }
   const figure = el('figure', 'detail-hero-media');
   const image = photo(representative, { eager: true, hero: true });
-  const disclosure = item.kind === 'generated' ? 'Representative AI dish illustration' : 'Representative dish photograph';
-  const caption = el('figcaption', 'photo-caption-detail', disclosure +
-    (kind === 'place' ? ' · ' + representative.name + ' · not a photo of this restaurant' : ''));
+  const caption = imageCredit(representative, item, kind);
   image.querySelector('img')?.addEventListener('error', () => { caption.hidden = true; }, { once: true });
   figure.append(image, caption);
   hero.append(figure);
@@ -417,14 +449,10 @@ function detailHero(intro, representative, kind) {
 }
 
 
-function guidanceSources(guide) {
-  const root = el('details', 'disclosure');
-  root.append(el('summary', '', 'About this guidance'));
+function guidanceSources(row, guide) {
+  const root = notesDisclosure();
   root.append(el('p', '', 'General culinary and menu guidance, not a verified menu for any particular place. Recipes, cuts and available toppings vary. Confirm ingredients with the restaurant.'));
-  const links = el('div', 'source-links');
-  (guide.sources || []).forEach(source => { if (GuideCore.safeUrl(source.url)) links.append(link(sourceName(source.url), source.url)); });
-  if (links.childNodes.length) root.append(links);
-  return root;
+  appendReferences(root, [...(guide.sources || []), ...(row.sources || [])]); return root;
 }
 function copyableTerm(vi, en, explanation) {
   const item = el('div', 'menu-term'), copy = el('div', 'menu-term-copy'), name = el('strong', '', vi);
@@ -463,7 +491,6 @@ function menuPanel(row, guide) {
   if (guide.ingredientNote) {
     const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Ingredient note'), el('p', '', guide.ingredientNote)); root.append(note);
   }
-  root.append(guidanceSources(guide));
   return root;
 }
 function howToPanel(guide) {
@@ -475,7 +502,7 @@ function howToPanel(guide) {
   if (guide.ingredientNote) {
     const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Good to know'), el('p', '', guide.ingredientNote)); root.append(note);
   }
-  root.append(guidanceSources(guide)); return root;
+  return root;
 }
 function dishDiscoverPanel(row, guide) {
   const root = el('div', 'dish-overview');
@@ -494,8 +521,7 @@ function dishDiscoverPanel(row, guide) {
   const order = el('div', 'order-phrase'), phrase = el('span', '', row.name); phrase.lang = row.region === 'other' ? 'en' : 'vi';
   order.append(phrase, withIcon(button('Copy name', 'secondary', () => copyText(row.name, 'Dish name copied.', order)), 'copy'));
   root.append(section('Show or say the name', order));
-  if (guide.sources?.length) root.append(guidanceSources(guide));
-  root.append(credit(row)); return root;
+  return root;
 }
 function dishPlacesPanel(row, associations, fromMap) {
   const root = el('div', 'dish-places-panel'), places = el('div', 'detail-places'); places.id = 'where-to-try';
@@ -544,7 +570,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   // A single section needs no tab navigation (defensive fallback for future
   // detail types that do not offer another section).
   if (configs.length === 1) {
-    const standalone = el('div', 'dish-panel'); standalone.append(configs[0][2]()); body.append(standalone);
+    const standalone = el('div', 'dish-panel'); standalone.append(configs[0][2]()); body.append(standalone, guidanceSources(row, guide));
     actions.append(saveButton('dish', row.id, true), button('Explore more dishes', 'primary', () => closeDetail()));
     return;
   }
@@ -556,6 +582,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   const primaryText = el('span'); primary.append(primaryText);
   function activate(key, focus = false, reveal = false, remember = true) {
     if (!keys.includes(key)) return;
+    dismissImageCredit();
     const anchorTop = body.scrollTop + anchor.getBoundingClientRect().top - body.getBoundingClientRect().top;
     selected = key;
     buttons.forEach((node, id) => { node.setAttribute('aria-selected', String(id === key)); node.tabIndex = id === key ? 0 : -1; });
@@ -578,7 +605,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     if (next) { event.preventDefault(); activate(next, true, false); }
   });
   tabs.style.setProperty('--tab-count', String(keys.length));
-  body.append(anchor, tabs, container); actions.append(saveButton('dish', row.id, true), primary);
+  body.append(anchor, tabs, container, guidanceSources(row, guide)); actions.append(saveButton('dish', row.id, true), primary);
   activate(selected, false, false, false);
 }
 
@@ -665,7 +692,13 @@ $('close').append(icon('close')); $('about-close').append(icon('close'));
 $('close').addEventListener('click', () => closeDetail());
 $('collapse').addEventListener('click', () => closeDetail(true));
 $('detail-back').addEventListener('click', previousDetail);
-$('detail').addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
+$('detail').addEventListener('cancel', event => {
+  event.preventDefault();
+  if (!dismissImageCredit(true)) closeDetail();
+});
+$('detail').addEventListener('pointerdown', event => {
+  if (!event.target.closest('.image-credit-button, .image-credit-popup')) dismissImageCredit();
+});
 $('about-close').addEventListener('click', closeAbout);
 $('about').addEventListener('cancel', event => { event.preventDefault(); closeAbout(); });
 document.addEventListener('keydown', event => {

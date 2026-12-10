@@ -33,7 +33,7 @@ async function checkHeroLayout(page, width) {
   expect(await page.locator('#detail-body').evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
   await expect(page.locator('#detail-actions .primary')).toBeInViewport();
   await expect(page.locator('#detail-title')).toBeVisible();
-  await expect(page.locator('#detail .photo-caption-detail')).toBeVisible();
+  await expect(page.locator('#detail .image-credit-button')).toBeVisible();
 }
 for (const width of [320,390,768,1366]) {
   test('balanced hero preserves the original image and responsive composition at ' + width, async ({page}) => {
@@ -44,7 +44,8 @@ for (const width of [320,390,768,1366]) {
     await expect(page.locator('#detail .detail-hero')).toContainText(row.englishName);
     await expect(page.locator('#detail .detail-hero')).toContainText(row.description);
     await expect(page.locator('#detail .detail-facts')).toContainText('Breakfast · Lunch');
-    await expect(page.locator('#detail .photo-caption-detail')).toHaveText('Representative AI dish illustration');
+    await expect(page.locator('#detail .image-credit-button')).toHaveText('AI illustration');
+    await expect(page.locator('#hero-image-credit')).toBeHidden();
     await checkOriginalPhoto(page, 'mi-quang');
     await checkHeroLayout(page, width);
     await expect(page.locator('#dish-tab-discover')).toHaveAttribute('aria-selected', 'true');
@@ -56,7 +57,8 @@ for (const width of [320,390,768,1366]) {
     await expect(page.locator('#detail-title')).toHaveText(place.name);
     await expect(page.locator('#detail .detail-hero')).toContainText(place.address);
     await expect(page.locator('#detail .detail-hero')).toContainText('Researched suggestion');
-    await expect(page.locator('#detail .photo-caption-detail')).toContainText('not a photo of this restaurant');
+    await expect(page.locator('#detail .image-credit-button')).toHaveText('AI illustration');
+    await expect(page.locator('#hero-image-credit')).toContainText('not a photo of this restaurant');
     await checkOriginalPhoto(page, 'mi-quang');
     await checkHeroLayout(page, width);
     await page.locator('#detail-back').click();
@@ -79,7 +81,7 @@ test('a missing image does not hide the detail text or the primary action', asyn
   await page.route('**/images/food/mi-quang-*.webp', route => route.abort());
   await open(page, '#discover/dish/mi-quang');
   await expect(page.locator('#detail .detail-hero-media .photo')).toHaveClass(/missing/);
-  await expect(page.locator('#detail .detail-hero-media .photo-caption-detail')).toBeHidden();
+  await expect(page.locator('#detail .detail-hero-media .image-credit')).toBeHidden();
   await expect(page.locator('#detail-title')).toHaveText('Mì Quảng');
   await expect(page.locator('#detail-actions .primary')).toBeInViewport();
 });
