@@ -184,6 +184,7 @@ function saveButton(kind, id, labelled = false) {
 function card(row, layout, index) {
   const root = el('article', 'card'), open = button('', 'card-open', () => openDetail('dish', row.id));
   open.setAttribute('aria-label', 'Explore ' + row.name);
+  open.dataset.openKind = 'dish'; open.dataset.openId = row.id;
   open.append(photo(row, { eager: index < 4 }));
   const copy = el('div', 'card-copy'), name = el('h3', '', row.name);
   if (row.region !== 'other') name.lang = 'vi';
@@ -219,6 +220,7 @@ function inCat(row) {
 }
 function searchField(label, placeholder, value, action) {
   const root = el('div', 'search-field'), input = el('input');
+  input.id = input.name = norm(label).replace(/[^a-z0-9]+/g, '-');
   input.type = 'search'; input.placeholder = placeholder; input.value = value; input.setAttribute('aria-label', label); input.autocomplete = 'off';
   const clear = button('', 'clear-search', () => { input.value = ''; clear.hidden = true; action(''); input.focus(); });
   clear.setAttribute('aria-label', 'Clear ' + label.toLowerCase()); clear.append(icon('close')); clear.hidden = !value;
@@ -275,6 +277,7 @@ function recommendationBadge(row) {
 function placeRow(row, action) {
   const root = el('article', 'place-row'), open = button('', 'place-open', action);
   open.setAttribute('aria-label', 'Explore ' + row.name);
+  open.dataset.openKind = 'place'; open.dataset.openId = row.id;
   const representative = placeDishes(row.id).find(item => S.photos[item.id]);
   if (representative) {
     const thumb = el('div', 'place-thumb'); thumb.append(photo(representative), el('span', 'photo-caption', 'Dish illustration')); open.append(thumb);
@@ -287,7 +290,7 @@ function placeRow(row, action) {
   open.append(info);
   const actions = el('div', 'place-actions');
   actions.append(link('Directions', directions(row), 'secondary'));
-  if (S.view !== 'map' && mapPosition(row)) actions.append(withIcon(button('Map', 'secondary', () => showPlaceOnMap(row.id)), 'pin'));
+  if (mapPosition(row) && currentRoute?.pin !== row.id) actions.append(withIcon(button('Map', 'secondary', () => showPlaceOnMap(row.id)), 'pin'));
   actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
 }
 function hotelContext() {
@@ -298,6 +301,7 @@ function hotelContext() {
 }
 function selectField(label, options, value, action) {
   const root = el('label', 'filter-label', label), input = el('select');
+  input.id = input.name = 'places-filter-' + norm(label).replace(/[^a-z0-9]+/g, '-');
   options.forEach(([key, name]) => input.add(new Option(name, key)));
   input.value = value; input.addEventListener('change', () => action(input.value)); root.append(input); return root;
 }
@@ -381,18 +385,29 @@ function sourcesDisclosure(row) {
   (row.sources || []).forEach(source => { if (!seen.has(source.url)) { seen.add(source.url); links.append(link(sourceName(source.url), source.url)); } });
   root.append(links); return root;
 }
+function updateDetailNavigation() {
+  const back = $('detail-back'), collapse = $('collapse');
+  back.hidden = !detailTrail.length; back.textContent = 'Back';
+  const previous = detailTrail.at(-1);
+  const previousItem = previous && (previous.kind === 'dish' ? dish(previous.id) : place(previous.id));
+  if (previousItem) back.setAttribute('aria-description', 'Return to ' + previousItem.name + '.');
+  else back.removeAttribute('aria-description');
+  collapse.hidden = !currentRoute?.pin; collapse.textContent = 'Map preview';
+  collapse.setAttribute('aria-description', 'Collapse the details to the selected place preview.');
+}
 function renderDetail(kind, id, fromMap = false) {
   const dialog = $('detail'), body = $('detail-body'), actions = $('detail-actions'), row = kind === 'dish' ? dish(id) : place(id);
   if (!row) return;
   if (!dialog.open) S.detailFocus = document.activeElement;
   S.detailKind = kind; S.detailId = id; S.detailFromMap = fromMap;
   body.replaceChildren(); actions.replaceChildren();
-  $('collapse').hidden = !fromMap; $('detail-back').hidden = !detailTrail.length;
+  updateDetailNavigation();
   $('detail-kind').textContent = kind === 'dish' ? 'The dish guide' : 'A place to try';
   const intro = el('div', 'detail-intro'), title = el('h2', '', row.name); title.id = 'detail-title';
   if ((kind === 'dish' && row.region !== 'other') || row.nameLang === 'vi') title.lang = 'vi';
   if (kind === 'dish') {
     body.append(photo(row, { eager: true, hero: true }));
+    if (S.photos[row.id]?.kind === 'generated') body.append(el('p', 'photo-caption-detail', 'Representative AI dish illustration'));
     intro.append(title, el('p', 'muted', row.englishName), el('p', 'description', row.description)); body.append(intro);
     const facts = el('div', 'detail-facts'); facts.append(fact(mealLabel(row), 'clock'));
     if (row.region === 'central-vietnam') facts.append(fact('A Central Vietnamese favourite', 'leaf'));
@@ -432,7 +447,7 @@ function renderDetail(kind, id, fromMap = false) {
     if (row.delivery?.length) { const delivery = el('div', 'actions'); row.delivery.forEach(item => delivery.append(link('Check ' + item.platform, item.url, 'secondary'))); body.append(section('Delivery', delivery)); }
     body.append(sourcesDisclosure(row));
     actions.append(saveButton('place', id, true));
-    if (mapPosition(row) && !fromMap) actions.append(withIcon(button('Show on map', 'secondary', () => showPlaceOnMap(id)), 'map'));
+    if (mapPosition(row) && (!fromMap || currentRoute?.pin !== id)) actions.append(withIcon(button('Show on map', 'secondary', () => showPlaceOnMap(id)), 'map'));
     actions.append(withIcon(link('Directions', directions(row), 'primary'), 'pin'));
   }
   if (!dialog.open) dialog.showModal(); body.scrollTop = 0; $('close').focus(); updateSavedControls();
@@ -472,6 +487,10 @@ $('detail-back').addEventListener('click', previousDetail);
 $('detail').addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
 $('about-close').addEventListener('click', closeAbout);
 $('about').addEventListener('cancel', event => { event.preventDefault(); closeAbout(); });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || hotelPlacement || document.querySelector('dialog[open]')) return;
+  if (routeReady && currentRoute?.pin && !$('compact').hidden) { event.preventDefault(); closePreview(); }
+});
 $('hotel-shortcut').addEventListener('click', () => { if (routeReady) openHotel(); });
 $('retry').addEventListener('click', load);
 document.querySelectorAll('.bottom button[data-view]').forEach(node => node.addEventListener('click', () => { if (routeReady) setView(node.dataset.view); }));

@@ -162,14 +162,14 @@ function renderHotelControls() {
   top.append(symbol, label);
   if (hotel) {
     const center = button('Centre', 'hotel-centre', () => {
-      if (!liveMap) { hotelControlMessage('The map is unavailable. Directions back still work.'); return; }
+      if (!liveMap) { hotelControlMessage('The map is unavailable. Directions still work.'); return; }
       liveMap.setView([hotel.lat, hotel.lng], 16, {animate: false});
       $('street-map').scrollIntoView({block: 'center', behavior: 'instant'});
       hotelMarker?.openTooltip();
     });
     center.setAttribute('aria-label', 'Centre map on my hotel');
-    const back = link('Go back', hotelDirections(), 'hotel-back');
-    back.setAttribute('aria-label', 'Directions back to my hotel in Google Maps');
+    const back = link('Directions', hotelDirections(), 'hotel-back');
+    back.setAttribute('aria-label', 'Directions to my hotel in Google Maps');
     top.append(center, back);
   }
   top.append(action);
@@ -184,7 +184,7 @@ function renderHotelControls() {
 function openHotel() {
   if (S.view !== 'map') setView('map');
   if (!mapBuilt) buildMap();
-  if (currentRoute?.pin || currentRoute?.kind) navigate({view: 'map'}, true, 0);
+  if (currentRoute?.pin || currentRoute?.kind) navigate({view: 'map'}, true);
   if (hotelEditor) { $('hotel-name-input')?.focus(); return; }
   hotelEditor = {location: hotel ? {lat: hotel.lat, lng: hotel.lng} : null, message: ''};
   const root = $('hotel-controls');
@@ -199,6 +199,7 @@ function openHotel() {
   const label = el('label', 'hotel-name-field', 'Name (optional)');
   const name = el('input');
   name.id = 'hotel-name-input';
+  name.name = 'hotel-name';
   name.type = 'text'; name.maxLength = 100; name.autocomplete = 'off';
   name.placeholder = 'My hotel'; name.value = hotel?.name || '';
   label.append(name);
@@ -215,6 +216,7 @@ function openHotel() {
   const pasteLabel = el('label', '', 'Map link or latitude, longitude');
   const paste = el('input');
   paste.id = 'hotel-location-input';
+  paste.name = 'hotel-location';
   paste.type = 'text'; paste.inputMode = 'text';
   paste.placeholder = '16.06, 108.24'; paste.autocomplete = 'off';
   pasteLabel.append(paste);
@@ -345,8 +347,18 @@ function stopHotelPlacement(restoreFocus = true) {
   if ($('hotel-crosshair')) $('hotel-crosshair').hidden = true;
   syncHotelDraftMarker();
   renderHotelEditorStatus();
-  if (restoreFocus) $('hotel-choose-map')?.focus({preventScroll: true});
+  if (restoreFocus) {
+    const control = $('hotel-choose-map');
+    control?.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    control?.focus({preventScroll: true});
+  }
 }
+
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || !hotelPlacement || document.querySelector('dialog[open]')) return;
+  event.preventDefault(); event.stopPropagation();
+  stopHotelPlacement();
+});
 
 function finishHotelEdit() {
   hotelEditor = null;
