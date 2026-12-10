@@ -485,5 +485,131 @@
       }
     ],
     "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "hu-tieu",
+    "name": "Hủ tiếu",
+    "englishName": "Vietnamese rice-noodle soup",
+    "description": "Thin, often pleasantly chewy noodles with a savoury-sweet broth or a dry sauce. Nam Vang-style bowls commonly include pork, shrimp, quail egg and fresh greens.",
+    "type": "noodles",
+    "region": "southern-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Choose noodles in broth (nước) or served dry with broth alongside (khô).",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+        "checkedAt": "2026-12-11",
+        "note": "General Nam Vang preparation and dry/soup options; southern origins, not a Da Nang venue."
+      },
+      {
+        "url": "https://vietnam.travel/things-to-do/eating-local-hcmc/",
+        "checkedAt": "2026-12-11",
+        "note": "General southern Vietnamese hủ tiếu family and toppings."
+      },
+      {
+        "url": "https://khamphadanang.vn/10-quan-hu-tieu-nam-vang-da-nang-danh-gia-cao/",
+        "checkedAt": "2026-12-11",
+        "note": "Local listing supports a range of morning, daytime and evening service; owner's evening observation is editorial context, not a universal rule."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "banh-canh",
+    "name": "Bánh canh",
+    "englishName": "Thick noodle soup",
+    "description": "A comforting soup with thick, slippery, chewy noodles made from rice flour, tapioca starch or a blend. In Central Vietnam, fish-based versions and fishcake toppings are common.",
+    "type": "noodles",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Try a fish-based bowl and add a crisp fried dough stick if offered.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "Thick noodles, fish and pork stock, fish/crab cakes, quail egg and fried dough; branch and reported hours."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "bun-mam-nem",
+    "name": "Bún mắm nêm",
+    "englishName": "Vermicelli with fermented anchovy sauce",
+    "description": "Rice vermicelli mixed with herbs, vegetables, pork and a fragrant, salty fermented fish dressing. Roast pork, boiled pork and mixed toppings are common choices.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Start with a little mắm nêm if it is served separately; its flavour is stronger than ordinary fish sauce.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+        "checkedAt": "2026-12-11",
+        "note": "Family sauce recipe, roast pork and mixed topping options, address."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+      },
+      {
+        "url": "https://vinpearl.com/vi/bun-mam-nem-da-nang-top-7-quan-dinh-cua-chop-nen-thu",
+        "checkedAt": "2026-12-11",
+        "note": "Regional dish and typical roast/boiled pork, herbs and other toppings; do not rely on historic prices or branch details."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "com-ga",
+    "name": "Cơm gà",
+    "englishName": "Vietnamese chicken rice",
+    "description": "Chicken served with rice, often cooked in chicken stock, alongside vegetables, pickles or a small bowl of soup. Central Vietnamese versions can feature shredded chicken, while other shops serve whole cuts.",
+    "type": "rice",
+    "region": "vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Choose your preferred chicken preparation; ask about bones, skin and which cuts are available.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "Branch, roast/steamed/shredded chicken and the shredded chicken recommendation."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+      },
+      {
+        "url": "https://vietnam.travel/things-to-do/4-must-try-dishes-in-hoi-an/",
+        "checkedAt": "2026-12-11",
+        "note": "Hội An regional shredded chicken rice, turmeric and chicken broth; not a description of every cơm gà variation."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
   }
 ]
