@@ -343,14 +343,14 @@
       "en": "cinnamon-seasoned Vietnamese pork loaf"
     },
     "suon": {
-      "vi": "sườn",
-      "en": "pork rib / chop",
-      "note": "Often a grilled bone-in chop on cơm tấm menus."
+      "vi": "sườn / sườn nướng",
+      "en": "grilled pork chop",
+      "note": "In cơm tấm, usually a marinated chop, sometimes with a bone or fatty edge. In other contexts sườn can mean ribs."
     },
     "suon-cay": {
       "vi": "sườn cây",
       "en": "pork rib",
-      "note": "Usually a larger bone-in rib portion; cut and size vary."
+      "note": "Typically a larger bone-in rib; fat, cartilage and portion size vary."
     },
     "bi": {
       "vi": "bì",
@@ -360,7 +360,7 @@
     "cha-trung": {
       "vi": "chả trứng",
       "en": "steamed egg-and-meat loaf",
-      "note": "Often minced pork, egg and glass noodles; also called chả hấp."
+      "note": "Also called chả hấp; often minced pork, egg, glass noodles and mushrooms. Soft texture, distinct from sliced chả lụa."
     },
     "lap-xuong": {
       "vi": "lạp xưởng",
@@ -423,6 +423,100 @@
       "vi": "bánh bao kim sa",
       "en": "salted-egg custard bun",
       "note": "Rich, sweet-savoury filling can be very hot."
+    },
+    "cot-let": {
+      "vi": "sườn cốt lết",
+      "en": "pork loin chop",
+      "note": "Typically grilled, often with a small bone or fatty edge."
+    },
+    "suon-non-rim": {
+      "vi": "sườn non rim",
+      "en": "small pork ribs braised in sauce",
+      "note": "Often bone-in with some fat or cartilage."
+    },
+    "trung-rim": {
+      "vi": "trứng rim",
+      "en": "egg simmered in a seasoned sauce"
+    },
+    "thit-kho-tau": {
+      "vi": "thịt kho tàu",
+      "en": "braised pork, often with egg",
+      "note": "Often pork belly with visible fat or skin."
+    },
+    "ga-nuong": {
+      "vi": "gà nướng",
+      "en": "grilled chicken",
+      "note": "Skin and bones may be present."
+    },
+    "ga-xoi-mo": {
+      "vi": "gà xối mỡ",
+      "en": "crisp-skinned fried chicken",
+      "note": "Often served as a separate chicken rice meal."
+    },
+    "tom-rim": {
+      "vi": "tôm rim",
+      "en": "shrimp simmered in a savoury sauce",
+      "note": "Shells may be left on."
+    },
+    "mo-hanh": {
+      "vi": "mỡ hành",
+      "en": "scallion oil",
+      "note": "May be made with animal fat."
+    },
+    "do-chua": {
+      "vi": "đồ chua",
+      "en": "pickled vegetables"
+    },
+    "nuoc-mam": {
+      "vi": "nước mắm",
+      "en": "fish sauce",
+      "note": "For cơm tấm often sweetened and diluted."
+    },
+    "mon-them": {
+      "vi": "món thêm",
+      "en": "extra toppings / side dishes"
+    },
+    "com-them": {
+      "vi": "cơm thêm",
+      "en": "extra rice"
+    },
+    "cha-ram": {
+      "vi": "chả ram",
+      "en": "small crisp fried rice-paper roll",
+      "note": "Fillings vary; may include shrimp or pork."
+    },
+    "cha-lua": {
+      "vi": "chả lụa",
+      "en": "Vietnamese pork loaf",
+      "note": "Smooth, springy steamed pork sausage."
+    },
+    "dau-hu": {
+      "vi": "đậu hũ / đậu khuôn",
+      "en": "tofu",
+      "note": "Often fried in Tây Sơn rolls."
+    },
+    "trung-luoc": {
+      "vi": "trứng luộc",
+      "en": "boiled egg"
+    },
+    "cuon-san": {
+      "vi": "cuốn sẵn",
+      "en": "pre-rolled",
+      "note": "Served already wrapped."
+    },
+    "tu-cuon": {
+      "vi": "tự cuốn",
+      "en": "roll it yourself"
+    },
+    "met": {
+      "vi": "mẹt",
+      "en": "shared platter / tray",
+      "note": "Fillings and wrappers may be served separately."
+    },
+    "nem-nuong": {
+      "vi": "nem nướng",
+      "en": "grilled seasoned pork",
+      "note": "Often minced or shaped pork."
     }
   },
   "dishes": {
@@ -1662,7 +1756,7 @@
         "Flavour": "Gentle savoury filling and seasoned fish sauce",
         "Serving": "A light breakfast or brunch plate"
       },
-      "discoveryNote": "Look for bánh cuốn nóng in the morning, especially at shops where you can see the rice sheets being steamed. Try a nearby stall rather than travelling far for an ordinary breakfast.",
+      "discoveryNote": "Look for bánh cuốn nóng in the morning, especially at shops where you can see the rice sheets being steamed. Try a nearby stall rather than travelling far for an ordinary breakfast. Northern-style steamed bánh cuốn is different from bánh cuốn Tây Sơn, a hearty rice-paper roll from Bình Định.",
       "ingredientNote": "Pork, fish sauce and sometimes shrimp or egg may be present. Ask before ordering if you avoid any of these.",
       "menu": {
         "vocabulary": [
@@ -1697,17 +1791,27 @@
           "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
           "checkedAt": "2026-12-11",
           "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+        },
+        {
+          "url": "https://tuoitre.vn/nld/tu-mon-an-cua-nghia-quan-tay-son-thanh-dac-san-dat-vo-binh-dinh-196250124121228922.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional food reporting supports the rice-paper wrap and traditional fillings."
+        },
+        {
+          "url": "https://dantri.com.vn/du-lich/bi-mat-quan-banh-cuon-o-binh-dinh-ba-chu-ban-veo-ca-nghin-cai-ngay-20210118235319112.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional report describes mixed fillings, herbs and sauce."
         }
       ]
     },
     "com-tam": {
       "facts": {
-        "Flavour": "Smoky grilled pork and sweet-savoury fish sauce",
-        "Texture": "Small grains of rice with varied toppings",
-        "Serving": "Individual rice plate"
+        "Flavour": "Smoky grilled meat or savoury braised dishes, sweet-savoury fish sauce",
+        "Texture": "Small rice grains with toppings ranging from chewy bì to soft chả",
+        "Serving": "An individual rice plate with your chosen toppings"
       },
-      "discoveryNote": "A satisfying everyday meal, not something you need to cross the city to try. Look for a busy cơm tấm shop around mealtimes; if you want a specific starting point, see Where to eat.",
-      "ingredientNote": "Sườn is generally bone-in pork; bì is pork skin, chả may contain egg and pork, and the dressing often contains fish sauce. Choose toppings based on preference but ask about the preparation.",
+      "discoveryNote": "A satisfying everyday meal. Look for a busy cơm tấm shop around mealtimes. At many local shops, the cooked dishes are displayed in a glass-fronted cart or counter: simply point to the things you want with your rice. You can choose several meats, an egg or other extras, rather than order a fixed combination. Ask about the price if it is not marked. For a specific starting point, see Where to eat.",
+      "ingredientNote": "Sườn and sườn cây may be bone-in; bì includes pork skin, and chả hấp usually contains pork and egg. Fish sauce and animal fat may be used in accompaniments. Ask about cuts and ingredients.",
       "menu": {
         "options": [
           {
@@ -1732,9 +1836,75 @@
             ]
           },
           {
+            "label": "Cơm tấm sườn bì chả ốp la",
+            "termIds": [
+              "suon",
+              "bi",
+              "cha-trung",
+              "op-la"
+            ]
+          },
+          {
             "label": "Cơm tấm sườn cây",
             "termIds": [
               "suon-cay"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn bì",
+            "termIds": [
+              "suon",
+              "bi"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn chả hấp",
+            "termIds": [
+              "suon",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm bì chả",
+            "termIds": [
+              "bi",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn non rim",
+            "termIds": [
+              "suon-non-rim"
+            ]
+          },
+          {
+            "label": "Cơm tấm thịt kho tàu",
+            "termIds": [
+              "thit-kho-tau"
+            ]
+          },
+          {
+            "label": "Cơm tấm xíu mại",
+            "termIds": [
+              "xiu-mai"
+            ]
+          },
+          {
+            "label": "Cơm tấm cá kho tộ",
+            "termIds": [
+              "ca-kho"
+            ]
+          },
+          {
+            "label": "Cơm tấm tôm rim",
+            "termIds": [
+              "tom-rim"
             ]
           },
           {
@@ -1745,12 +1915,38 @@
           }
         ],
         "vocabulary": [
-          "lap-xuong"
+          "cot-let",
+          "cha-trung",
+          "trung-rim",
+          "lap-xuong",
+          "ga-nuong",
+          "ga-xoi-mo",
+          "mo-hanh",
+          "do-chua",
+          "nuoc-mam",
+          "mon-them",
+          "com-them"
         ],
         "phrases": [
           {
-            "vi": "Cho tôi cơm tấm sườn, không bì, được không?",
-            "en": "Could I have broken rice with grilled pork, without shredded skin?"
+            "vi": "Cho tôi cơm với món này và món này, được không?",
+            "en": "Could I have rice with this and this, please?"
+          },
+          {
+            "vi": "Phần này bao nhiêu tiền?",
+            "en": "How much is this portion?"
+          },
+          {
+            "vi": "Thêm món này bao nhiêu tiền?",
+            "en": "How much extra is this topping?"
+          },
+          {
+            "vi": "Có thịt nạc không xương không?",
+            "en": "Do you have lean boneless meat?"
+          },
+          {
+            "vi": "Cho tôi trứng chín kỹ, được không?",
+            "en": "Could I have the egg fully cooked?"
           },
           {
             "vi": "Phần đặc biệt gồm những gì?",
@@ -1770,19 +1966,19 @@
           "note": "Southern Vietnamese broken rice tradition and common toppings; meal times in HCMC, not a Da Nang opening-hours claim."
         },
         {
+          "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+          "checkedAt": "2026-12-11",
+          "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+        },
+        {
           "url": "https://www.comtamngondanang.com/",
           "checkedAt": "2026-12-11",
-          "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+          "note": "Operator menu confirms classic combos, fried chicken, braised pork and additional dishes; does not give prices."
         },
         {
           "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
           "checkedAt": "2026-12-11",
-          "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
-        },
-        {
-          "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
-          "checkedAt": "2026-12-11",
-          "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+          "note": "Local venue profile describes dishes displayed in a glass cabinet and a menu of individually priced mains, combinations and extras. Local point-and-choose advice also reflects guide owner's observation; not all shops use this service model."
         }
       ]
     },
@@ -1841,6 +2037,87 @@
           "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
           "checkedAt": "2026-12-11",
           "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
+        }
+      ]
+    },
+    "banh-cuon-tay-son": {
+      "facts": {
+        "Origin": "Tây Sơn, historic Bình Định region",
+        "Texture": "Soft rice-paper wrapper, crisp fried roll and varied fillings",
+        "Serving": "Substantial pre-rolled wrap or a self-roll platter"
+      },
+      "discoveryNote": "Despite the similar name, this is different from thin steamed northern bánh cuốn. It is a filling Central Vietnamese wrap, good for lunch, an afternoon snack or an evening meal. Look for a neighbourhood specialist or see Where to eat.",
+      "ingredientNote": "The dipping sauce often contains peanuts. Fillings may contain pork, beef, egg, tofu, shrimp or fermented pork. Ask about specific fillings and sauce; a tofu option is not necessarily vegetarian.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cuốn sẵn",
+            "termIds": [
+              "cuon-san"
+            ]
+          },
+          {
+            "label": "Mẹt tự cuốn",
+            "termIds": [
+              "met",
+              "tu-cuon"
+            ]
+          },
+          {
+            "label": "Cuốn thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Cuốn đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "cha-ram",
+          "cha-lua",
+          "nem-chua",
+          "nem-nuong",
+          "trung-luoc",
+          "dau-hu"
+        ],
+        "phrases": [
+          {
+            "vi": "Cuốn này có những gì?",
+            "en": "What is in this roll?"
+          },
+          {
+            "vi": "Cho tôi một cuốn sẵn, được không?",
+            "en": "Could I have one pre-rolled wrap?"
+          },
+          {
+            "vi": "Nước chấm có đậu phộng không?",
+            "en": "Does the dipping sauce contain peanuts?"
+          }
+        ]
+      },
+      "howTo": [
+        "If served ready-rolled, dip the end into the sauce and eat in manageable bites.",
+        "For a self-roll platter, follow the shop's instructions for softening the rice paper, add a little of each filling, and roll it firmly."
+      ],
+      "sources": [
+        {
+          "url": "https://tuoitre.vn/nld/tu-mon-an-cua-nghia-quan-tay-son-thanh-dac-san-dat-vo-binh-dinh-196250124121228922.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional food reporting supports the rice-paper wrap and traditional fillings."
+        },
+        {
+          "url": "https://dantri.com.vn/du-lich/bi-mat-quan-banh-cuon-o-binh-dinh-ba-chu-ban-veo-ca-nghin-cai-ngay-20210118235319112.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional report describes mixed fillings, herbs and sauce."
+        },
+        {
+          "url": "https://shopeefood.vn/da-nang/banh-cuon-tay-son-nic-food-282-ngu-hanh-son",
+          "checkedAt": "2026-12-11",
+          "note": "Local restaurant listing; does not establish every menu option."
         }
       ]
     }
