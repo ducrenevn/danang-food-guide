@@ -1028,5 +1028,139 @@
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Ask about the seafood selection; Michelin highlights lobster with garlic butter.",
     "practicalNote": "Good for a shared meal. Ask for the price by weight and total preparation cost; consider booking ahead."
+  },
+  {
+    "id": "hu-tieu-co-ut",
+    "name": "Hủ Tiếu Nam Vang Cô Út",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A neighbourhood noodle shop on the east side of the river, particularly useful for a casual evening meal.",
+    "area": "son-tra",
+    "address": "5 An Nhơn 14, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/hu-tieu-nam-vang-co-ut-quan-rmbdbefdo0ik",
+        "checkedAt": "2026-12-11",
+        "note": "Address and reported 11:00–23:30 service, recent customer accounts mention mixed toppings and takeaway; not a merchant-confirmed price."
+      },
+      {
+        "url": "https://ghiendanang.com/quan-hu-tieu-nam-vang-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates address, dry and soup versions and reported hours."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
+    "orderNote": "Choose hủ tiếu Nam Vang khô (dry) or nước (soup). Recent diners describe pork, shrimp and quail egg toppings.",
+    "practicalNote": "Small neighbourhood shop; published listings indicate service into the evening. Check before going late.",
+    "openingHours": "Reported daily 11:00–23:30; check before visiting."
+  },
+  {
+    "id": "banh-canh-yen",
+    "name": "Bánh Canh Yến (Hải Châu)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A casual specialist for thick noodles in a fish-and-pork broth.",
+    "area": "hai-chau",
+    "address": "253 Nguyễn Hoàng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "Thick noodles, fish and pork stock, fish/crab cakes, quail egg and fried dough; branch and reported hours."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/banh-canh-yen",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
+    "orderNote": "Choose bánh canh cá lóc or fishcake; Michelin describes additional crab cake, quail egg and fried dough.",
+    "practicalNote": "Useful across several meal times. Bring cash as a fallback: payment information differs across sources.",
+    "openingHours": "Reported daily 06:00–22:00; check before visiting."
+  },
+  {
+    "id": "bun-mam-ba-dong",
+    "name": "Bún Mắm Bà Đông",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A regional noodle specialist with a family-recipe fermented fish sauce and several pork toppings.",
+    "area": "hai-chau",
+    "address": "145 Huỳnh Thúc Kháng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+        "checkedAt": "2026-12-11",
+        "note": "Family sauce recipe, roast pork and mixed topping options, address."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
+    "orderNote": "Try bún mắm heo quay (crispy roast pork), or ask about the mixed toppings.",
+    "practicalNote": "A good daytime choice for trying a strong Central Vietnamese flavour. Published closing hours disagree; bring cash.",
+    "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces."
+  },
+  {
+    "id": "com-ga-lan",
+    "name": "Cơm Gà Lan",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A busy chicken-rice specialist where the poultry preparation is the main choice.",
+    "area": "hai-chau",
+    "address": "520 Trưng Nữ Vương, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "Branch, roast/steamed/shredded chicken and the shredded chicken recommendation."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/com-ga-lan",
+        "checkedAt": "2026-12-11",
+        "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
+    "orderNote": "Try cơm gà xé bóp (shredded chicken dressed with herbs and aromatics); roast and steamed options are also described by Michelin.",
+    "practicalNote": "Avoid peak meal times if possible; source hours differ, so check before travelling far."
   }
 ]
