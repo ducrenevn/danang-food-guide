@@ -47,9 +47,10 @@ for (const width of [320,390,768,1366]) {
     await expect(page.locator('#detail .photo-caption-detail')).toHaveText('Representative AI dish illustration');
     await checkOriginalPhoto(page, 'mi-quang');
     await checkHeroLayout(page, width);
-    if (width === 1366) {
-      await expect(page.locator('#where-to-try .place-row').first()).toBeInViewport();
-    }
+    await expect(page.locator('#dish-tab-discover')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#where-to-try')).toBeHidden();
+    await page.locator('#detail-actions .primary').click();
+    if (width === 1366) await expect(page.locator('#where-to-try .place-row').first()).toBeInViewport();
     await page.locator('#where-to-try [data-open-id="co-sau"]').click();
     const place = places.find(row => row.id === 'co-sau');
     await expect(page.locator('#detail-title')).toHaveText(place.name);

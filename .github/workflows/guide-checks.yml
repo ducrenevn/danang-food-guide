@@ -1,7 +1,7 @@
 name: Food guide checks
 on:
   push:
-    branches: [feat/guide-redesign-20261210, fix/guide-usability-20261210, feat/modal-hero-20261210]
+    branches: [feat/guide-redesign-20261210, fix/guide-usability-20261210, feat/modal-hero-20261210, feat/dish-intentions-20261210]
   pull_request:
     branches: [main]
 permissions:

@@ -10,6 +10,7 @@ async function openGuide(page, hash = '#discover') {
 }
 async function dishToPlace(page) {
   await page.getByRole('button', { name: 'Explore Mì Quảng', exact: true }).click();
+  await page.locator('#detail-actions .primary').click();
   await page.locator('#detail [data-open-kind="place"][data-open-id="co-sau"]').click();
   await expect(page).toHaveURL(/#discover\/place\/co-sau$/);
 }
@@ -159,6 +160,7 @@ test('map-origin dish exploration can map an alternative place and collapse back
   await page.locator('[data-pin="mi-quang-1a"]').press('Enter');
   await page.locator('#compact').getByRole('button', { name: 'Details', exact: true }).click();
   await page.locator('#detail .order-item').filter({ hasText: 'Mì Quảng' }).click();
+  await page.locator('#detail-actions .primary').click();
   const alternative = page.locator('#where-to-try .place-row').filter({ has: page.locator('[data-open-id="co-sau"]') });
   await expect(alternative.getByRole('button', { name: 'Map', exact: true })).toBeVisible();
   await alternative.locator('[data-open-id="co-sau"]').click();

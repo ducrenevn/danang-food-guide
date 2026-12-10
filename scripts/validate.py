@@ -211,6 +211,65 @@ def validate(root=ROOT):
                 price_estimate(row, where)
         indexes[name] = index
 
+    guidance = read("dish-guides", dict)
+    nfc(guidance, "dish-guides")
+    check(guidance.get("version") == 1, "dish-guides.version", "expected schema version 1")
+    terms = guidance.get("terms")
+    if not check(isinstance(terms, dict), "dish-guides.terms", "must be an object"):
+        terms = {}
+    for key, term in terms.items():
+        where = "dish-guides.terms." + key
+        check(bool(SLUG.fullmatch(key)), where, "invalid term id")
+        if check(isinstance(term, dict), where, "must be an object"):
+            check(string(term.get("vi")) and string(term.get("en")), where, "Vietnamese term and English translation required")
+            if "note" in term:
+                check(string(term["note"]), where, "invalid explanation")
+    guides = guidance.get("dishes")
+    if not check(isinstance(guides, dict), "dish-guides.dishes", "must be an object"):
+        guides = {}
+    def term_refs(values, where):
+        return check(isinstance(values, list) and bool(values) and all(isinstance(v, str) and v in terms for v in values)
+                     and len(set(values)) == len(values), where, "invalid or duplicate vocabulary reference")
+    for key, guide in guides.items():
+        where = "dish-guides.dishes." + key
+        check(key in indexes["dishes"], where, "unknown dish")
+        if not check(isinstance(guide, dict), where, "must be an object"):
+            continue
+        if "facts" in guide:
+            f = guide["facts"]
+            check(isinstance(f, dict) and bool(f) and len(f) <= 5 and all(string(k) and string(v) for k,v in f.items()), where, "expected up to five meaningful facts")
+        for k in ("discoveryNote", "ingredientNote"):
+            if k in guide:
+                check(string(guide[k]), where + "." + k, "must be nonempty text")
+        if "howTo" in guide:
+            steps = guide["howTo"]
+            check(isinstance(steps, list) and 2 <= len(steps) <= 6 and all(string(s) for s in steps), where + ".howTo", "expected 2–6 practical steps or omit")
+        if "menu" in guide:
+            menu = guide["menu"]
+            if check(isinstance(menu, dict) and any(menu.get(k) for k in ("options","vocabulary","phrases")), where + ".menu", "empty or invalid menu"):
+                if "vocabulary" in menu:
+                    term_refs(menu["vocabulary"], where + ".menu.vocabulary")
+                if "options" in menu:
+                    options = menu["options"]
+                    if check(isinstance(options, list) and bool(options), where + ".menu.options", "expected nonempty options"):
+                        seen = set()
+                        for option in options:
+                            if not check(isinstance(option, dict) and string(option.get("label")), where, "invalid menu label"):
+                                continue
+                            label = option["label"].casefold()
+                            check(label not in seen, where, "duplicate menu label")
+                            seen.add(label)
+                            term_refs(option.get("termIds"), where + ".menu.options")
+                            if "note" in option:
+                                check(string(option["note"]), where, "invalid menu explanation")
+                if "phrases" in menu:
+                    phrases = menu["phrases"]
+                    check(isinstance(phrases, list) and bool(phrases) and all(isinstance(p, dict) and string(p.get("vi")) and string(p.get("en")) for p in phrases),
+                          where + ".menu.phrases", "expected translated phrases")
+        refs = guide.get("sources")
+        check(isinstance(refs, list) and bool(refs) and all(isinstance(r, dict) and https(r.get("url")) and day(r.get("checkedAt")) for r in refs),
+              where + ".sources", "guidance requires source URLs and review dates")
+
     pairs = set()
     for i, row in enumerate(read("dish-places", list)):
         where = f"dish-places[{i}]"

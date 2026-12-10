@@ -15,6 +15,7 @@ const places = (await json('data/places.json')).filter(row => row.status === 've
 const dishIds = new Set(dishes.map(row => row.id)), placeIds = new Set(places.map(row => row.id));
 const joins = (await json('data/dish-places.json')).filter(row => dishIds.has(row.dishId) && placeIds.has(row.placeId));
 const photos = await json('pilot/photos.json');
+const guides = await json('data/dish-guides.json');
 const imageRecords = [];
 for (const [id, photo] of Object.entries(photos)) {
   imageRecords.push([id, await embed(path.join('pilot', photo.src960), 'image/webp')]);
@@ -33,7 +34,7 @@ const styles = '<style>' + leafletCss + '\n' + await read('pilot/pilot.css') + '
 // Embedded content is literal data. Replacement strings interpret $&, $` and
 // $' as substitution tokens, which can silently alter CSS or break JavaScript.
 html = html.replace('</head>', () => styles + '</head>');
-const data = `window.TASTE_PREVIEW_DATA=${JSON.stringify([dishes, places, joins, photos])};\nfor(const [id,url] of ${JSON.stringify(imageRecords)}){Object.assign(window.TASTE_PREVIEW_DATA[3][id],{url,src480:url,src960:url})}\nwindow.TASTE_BUNDLED_LEAFLET=true;`;
+const data = `window.TASTE_PREVIEW_DATA=${JSON.stringify([dishes, places, joins, photos, guides])};\nfor(const [id,url] of ${JSON.stringify(imageRecords)}){Object.assign(window.TASTE_PREVIEW_DATA[3][id],{url,src480:url,src960:url})}\nwindow.TASTE_BUNDLED_LEAFLET=true;`;
 let scripts = '<script>' + safeScript(data) + '</script>\n';
 for (const name of ['vendor/leaflet/leaflet.js', 'core.js', 'basemap.js', 'map.js', 'hotel.js', 'navigation.js', 'pilot.js']) {
   scripts += '<script>' + safeScript(await read('pilot/' + name)) + '</script>\n';

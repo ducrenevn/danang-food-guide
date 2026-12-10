@@ -30,7 +30,7 @@ const S = {
   mapArea: '', mapQuery: '', mapDish: '', mapSort: 'recommended', selected: null,
   detailKind: null, returnFocus: null, scroll: {},
   saved: new Set(GuideCore.savedKeys(store('taste-saved'))),
-  dishes: [], places: [], joins: [], photos: {}
+  dishes: [], places: [], joins: [], photos: {}, guides: { dishes: {}, terms: {} }
 };
 restoreHotel();
 const labels = {
@@ -274,17 +274,18 @@ function recommendationBadge(row) {
   root.append(el('span', 'badge' + (row.recommendationType === 'personal' ? ' personal' : ''), row.recommendationType === 'personal' ? (row.ownerFavourite ? 'A personal favourite' : 'Personal pick') : 'Researched suggestion'));
   return root;
 }
-function placeRow(row, action) {
+function placeRow(row, action, options = {}) {
   const root = el('article', 'place-row'), open = button('', 'place-open', action);
   open.setAttribute('aria-label', 'Explore ' + row.name);
   open.dataset.openKind = 'place'; open.dataset.openId = row.id;
   const representative = placeDishes(row.id).find(item => S.photos[item.id]);
-  if (representative) {
+  if (representative && !options.compact) {
     const thumb = el('div', 'place-thumb'); thumb.append(photo(representative), el('span', 'photo-caption', 'Dish illustration')); open.append(thumb);
   }
-  const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', row.description));
+  const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', options.orderNote || row.description));
+  if (options.compact) root.classList.add('dish-place-row');
   const meta = el('div', 'place-meta'), price = GuideCore.priceLabel(row);
-  if (price) meta.append(el('span', 'price-estimate', price));
+  if (price) meta.append(el('span', 'price-estimate', price + (options.compact && row.priceEstimateVnd ? ' · ' + row.priceEstimateVnd.unit + ' · owner estimate' : '')));
   const distance = hotelDistanceLabel(row); if (distance) meta.append(el('span', 'hotel-distance', distance));
   if (meta.childNodes.length) info.append(meta);
   open.append(info);
@@ -415,6 +416,156 @@ function detailHero(intro, representative, kind) {
   return hero;
 }
 
+
+function guidanceSources(guide) {
+  const root = el('details', 'disclosure');
+  root.append(el('summary', '', 'About this guidance'));
+  root.append(el('p', '', 'General culinary and menu guidance, not a verified menu for any particular place. Recipes, cuts and available toppings vary. Confirm ingredients with the restaurant.'));
+  const links = el('div', 'source-links');
+  (guide.sources || []).forEach(source => { if (GuideCore.safeUrl(source.url)) links.append(link(sourceName(source.url), source.url)); });
+  if (links.childNodes.length) root.append(links);
+  return root;
+}
+function copyableTerm(vi, en, explanation) {
+  const item = el('div', 'menu-term'), copy = el('div', 'menu-term-copy'), name = el('strong', '', vi);
+  name.lang = 'vi'; copy.append(name, el('p', 'menu-translation', en));
+  if (explanation) copy.append(el('p', 'muted', explanation));
+  const control = withIcon(button('', 'icon-button', () => copyText(vi, 'Vietnamese text copied.', item)), 'copy');
+  control.setAttribute('aria-label', 'Copy ' + vi); item.append(copy, control); return item;
+}
+function menuPanel(row, guide) {
+  const root = el('div', 'menu-guide'), menu = guide.menu;
+  root.append(el('p', 'selection-note', 'Look for these words when ordering. Not every place offers every option; the special and mixed bowls vary.'));
+  if (menu.options?.length) {
+    const list = el('div', 'menu-terms');
+    const make = option => {
+      const ts = option.termIds.map(id => S.guides.terms[id]).filter(Boolean);
+      return copyableTerm(option.label, ts.map(t => t.en).join(' + '), option.note || ts.map(t => t.note).filter(Boolean).join(' '));
+    };
+    menu.options.slice(0, 5).forEach(option => list.append(make(option)));
+    root.append(section('Common menu options', list));
+    if (menu.options.length > 5) {
+      const more = el('details', 'menu-more');
+      more.append(el('summary', '', 'More menu options (' + (menu.options.length - 5) + ')'));
+      const rest = el('div', 'menu-terms'); menu.options.slice(5).forEach(option => rest.append(make(option))); more.append(rest); root.append(more);
+    }
+  }
+  if (menu.vocabulary?.length) {
+    const list = el('div', 'menu-terms');
+    menu.vocabulary.forEach(id => { const t = S.guides.terms[id]; if (t) list.append(copyableTerm(t.vi, t.en, t.note)); });
+    if (list.childNodes.length) root.append(section('Useful menu words', list));
+  }
+  if (menu.phrases?.length) {
+    const list = el('div', 'menu-terms');
+    menu.phrases.forEach(p => list.append(copyableTerm(p.vi, p.en)));
+    root.append(section('Show or say this', list));
+  }
+  if (guide.ingredientNote) {
+    const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Ingredient note'), el('p', '', guide.ingredientNote)); root.append(note);
+  }
+  root.append(guidanceSources(guide));
+  return root;
+}
+function howToPanel(guide) {
+  const root = el('div', 'how-to-guide');
+  root.append(el('p', 'selection-note', 'A typical way to enjoy it. Follow the serving style at your restaurant.'));
+  const steps = el('ol', 'how-to-steps');
+  guide.howTo.forEach(step => steps.append(el('li', '', step)));
+  root.append(section('How to eat it', steps));
+  if (guide.ingredientNote) {
+    const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Good to know'), el('p', '', guide.ingredientNote)); root.append(note);
+  }
+  root.append(guidanceSources(guide)); return root;
+}
+function dishDiscoverPanel(row, guide, associations) {
+  const root = el('div', 'dish-overview');
+  if (guide.facts && Object.keys(guide.facts).length) {
+    const facts = el('dl', 'dish-expect');
+    Object.entries(guide.facts).forEach(([label, value]) => {
+      const item = el('div', 'dish-expect-item'); item.append(el('dt', '', label), el('dd', '', value)); facts.append(item);
+    });
+    root.append(section('What to expect', facts));
+  }
+  if (guide.discoveryNote) root.append(section('A little local knowledge', el('p', '', guide.discoveryNote)));
+  if (row.tip && !guide.howTo?.length && row.tip !== guide.discoveryNote) root.append(section('Good to know', el('p', '', row.tip)));
+  if (guide.ingredientNote) {
+    const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Ingredient note'), el('p', '', guide.ingredientNote)); root.append(note);
+  }
+  if (!associations.length) root.append(el('p', 'selection-note no-dish-places', 'We’re still choosing a place to recommend for this dish.'));
+  const order = el('div', 'order-phrase'), phrase = el('span', '', row.name); phrase.lang = row.region === 'other' ? 'en' : 'vi';
+  order.append(phrase, withIcon(button('Copy name', 'secondary', () => copyText(row.name, 'Dish name copied.', order)), 'copy'));
+  root.append(section('Show or say the name', order));
+  if (guide.sources?.length) root.append(guidanceSources(guide));
+  root.append(credit(row)); return root;
+}
+function dishPlacesPanel(row, associations, fromMap) {
+  const root = el('div', 'dish-places-panel'), places = el('div', 'detail-places'); places.id = 'where-to-try';
+  const title = el('h3', '', 'Where to try ' + row.name); root.append(title, el('p', 'selection-note', associations.length + (associations.length === 1 ? ' place' : ' places') + ' · Personal picks and researched suggestions are labelled separately.'));
+  let order = 'recommended', limit = 6;
+  const render = () => {
+    const sorted = [...associations].sort((a, b) => {
+      const x = place(a.placeId), y = place(b.placeId);
+      if (order === 'distance' && hotel) return (hotelDistance(x) ?? Infinity) - (hotelDistance(y) ?? Infinity);
+      return Number(!!y.ownerFavourite) - Number(!!x.ownerFavourite) || Number(y.recommendationType === 'personal') - Number(x.recommendationType === 'personal');
+    });
+    places.replaceChildren();
+    sorted.slice(0, limit).forEach(join => places.append(placeRow(place(join.placeId), () => openDetail('place', join.placeId, fromMap), { compact: true, orderNote: join.orderNote })));
+    if (sorted.length > limit) places.append(button('Show more places (' + (sorted.length - limit) + ')', 'secondary more-dish-places', () => {
+      const prior = limit; limit += 6; render(); places.querySelectorAll('.place-open')[prior]?.focus();
+    }));
+    updateSavedControls();
+  };
+  if (hotel && associations.length > 1) {
+    const label = el('label', 'filter-label dish-place-sort', 'Sort places'), select = el('select');
+    select.id = select.name = 'dish-place-sort';
+    [['recommended','Recommended order'],['distance','Near my hotel']].forEach(([value, name]) => { const option = el('option', '', name); option.value = value; select.append(option); });
+    select.addEventListener('change', () => { order = select.value; limit = 6; render(); });
+    label.append(select); root.append(label, el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
+  }
+  root.append(places); render(); return root;
+}
+function renderDishTabs(row, guide, associations, body, actions, fromMap) {
+  const anchor = el('div', 'dish-tab-anchor'), tabs = el('div', 'dish-tabs');
+  tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Dish guide sections');
+  const configs = [['discover','Discover',() => dishDiscoverPanel(row, guide, associations)]];
+  if (associations.length) configs.push(['places','Where to eat (' + associations.length + ')',() => dishPlacesPanel(row, associations, fromMap)]);
+  if (guide.menu && (guide.menu.options?.length || guide.menu.vocabulary?.length || guide.menu.phrases?.length)) configs.push(['menu','Menu guide',() => menuPanel(row, guide)]);
+  if (guide.howTo?.length) configs.push(['eat','How to eat',() => howToPanel(guide)]);
+  const keys = configs.map(c => c[0]), buttons = new Map(), panels = new Map(), container = el('div', 'dish-panels');
+  let selected = ownsHistory(currentRoute) && keys.includes(history.state?.dishTab) ? history.state.dishTab : 'discover';
+  const primary = withIcon(button('', 'primary', () => {
+    if (!associations.length) { closeDetail(); return; }
+    activate(selected === 'places' ? 'discover' : 'places', true, true);
+  }), 'pin');
+  const primaryText = el('span'); primary.append(primaryText);
+  function activate(key, focus = false, reveal = false, remember = true) {
+    if (!keys.includes(key)) return;
+    const anchorTop = body.scrollTop + anchor.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    selected = key;
+    buttons.forEach((node, id) => { node.setAttribute('aria-selected', String(id === key)); node.tabIndex = id === key ? 0 : -1; });
+    panels.forEach((node, id) => { node.hidden = id !== key; });
+    primaryText.textContent = !associations.length ? 'Explore more dishes' : key === 'places' ? 'About the dish' : 'Find a place';
+    if (remember && ownsHistory(currentRoute)) history.replaceState({ ...history.state, dishTab: key }, '', location.hash);
+    if (reveal || body.scrollTop > anchorTop) body.scrollTop = Math.max(0, anchorTop);
+    if (focus) buttons.get(key).focus({ preventScroll: true });
+  }
+  configs.forEach(([key, label, build]) => {
+    const tab = button(label, 'dish-tab', () => activate(key, true, false)); tab.id = 'dish-tab-' + key; tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'dish-panel-' + key);
+    const panel = el('div', 'dish-panel'); panel.id = 'dish-panel-' + key; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id); panel.tabIndex = 0;
+    panel.append(build()); panels.set(key, panel); buttons.set(key, tab); tabs.append(tab); container.append(panel);
+  });
+  tabs.addEventListener('keydown', event => {
+    const current = [...buttons].find(([, node]) => node === event.target)?.[0];
+    if (!current) return;
+    const i = keys.indexOf(current), next = event.key === 'ArrowRight' ? keys[(i+1)%keys.length] : event.key === 'ArrowLeft' ? keys[(i+keys.length-1)%keys.length] : event.key === 'Home' ? keys[0] : event.key === 'End' ? keys[keys.length-1] : null;
+    if (next) { event.preventDefault(); activate(next, true, false); }
+  });
+  tabs.style.setProperty('--tab-count', String(keys.length));
+  body.append(anchor, tabs, container); actions.append(saveButton('dish', row.id, true), primary);
+  activate(selected, false, false, false);
+}
+
 function renderDetail(kind, id, fromMap = false) {
   const dialog = $('detail'), body = $('detail-body'), actions = $('detail-actions'), row = kind === 'dish' ? dish(id) : place(id);
   if (!row) return;
@@ -433,19 +584,8 @@ function renderDetail(kind, id, fromMap = false) {
     if (row.region === 'central-vietnam') facts.append(fact('A Central Vietnamese favourite', 'leaf'));
     if (facts.children.length) intro.append(facts);
     body.append(detailHero(intro, row, kind));
-    const associations = dishPlaces(id), places = el('div', 'detail-places'); places.id = 'where-to-try';
-    associations.forEach(join => places.append(placeRow(place(join.placeId), () => openDetail('place', join.placeId, fromMap))));
-    if (!associations.length) places.append(el('p', 'muted', 'We’re still choosing a place to recommend for this dish. You can save it now and explore the rest of the guide.'));
-    body.append(section('Where to try it', places));
-    if (row.tip) body.append(section('A little local know-how', el('p', '', row.tip)));
-    const order = el('div', 'order-phrase'), phrase = el('span', '', row.name); phrase.lang = row.region === 'other' ? 'en' : 'vi';
-    order.append(phrase, withIcon(button('Copy name', 'secondary', () => copyText(row.name, 'Dish name copied.', order)), 'copy'));
-    body.append(section('Show or say the name', order), credit(row));
-    actions.append(saveButton('dish', id, true));
-    if (associations.length) actions.append(withIcon(button('Find a place', 'primary', () => {
-      places.scrollIntoView({ behavior: 'smooth', block: 'start' }); places.querySelector('button')?.focus({ preventScroll: true });
-    }), 'pin'));
-    else actions.append(button('Explore more dishes', 'primary', () => { closeDetail(); }));
+    const associations = dishPlaces(id), guide = S.guides.dishes[row.id] || {};
+    renderDishTabs(row, guide, associations, body, actions, fromMap);
   } else {
     intro.append(recommendationBadge(row), title, el('p', 'muted detail-subtitle', labels[row.area] || row.area), el('p', 'description', row.description));
     const address = el('p', 'detail-address', row.address); address.prepend(icon('pin')); intro.append(address);
@@ -487,13 +627,14 @@ async function load() {
   $('loading').hidden = false; $('load-error').hidden = true;
   try {
     const embedded = window.TASTE_PREVIEW_DATA;
-    const data = embedded || await Promise.all(['../data/dishes.json', '../data/places.json', '../data/dish-places.json', './photos.json'].map(async (url, index) => {
+    const data = embedded || await Promise.all(['../data/dishes.json', '../data/places.json', '../data/dish-places.json', './photos.json', '../data/dish-guides.json'].map(async (url, index) => {
       try { const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' }); if (!response.ok) throw Error('Data unavailable'); return await response.json(); }
-      catch (error) { if (index === 3) return {}; throw error; }
+      catch (error) { if (index >= 3) return {}; throw error; }
     }));
     if (ticket !== loadTicket) return;
     if (!Array.isArray(data) || !data.slice(0, 3).every(Array.isArray) || !data[3] || typeof data[3] !== 'object') throw Error('Invalid guide data');
     [S.dishes, S.places, S.joins, S.photos] = data;
+    S.guides = data[4]?.version === 1 && data[4].dishes && data[4].terms ? data[4] : { dishes: {}, terms: {} };
     S.dishes = S.dishes.filter(row => row.status !== 'retired');
     $('loading').hidden = true; resetMap(); renderHeaderHotel(); updateSavedControls(); startRoutes();
   } catch {

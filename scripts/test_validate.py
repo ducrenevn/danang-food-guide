@@ -22,6 +22,17 @@ class ValidationTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(validate(self.root), [])
 
+    def test_guidance_rejects_unknown_terms_and_empty_sections(self):
+        for patch in (
+            {"menu":{"options":[{"label":"Test","termIds":["not-a-term"]}]}},
+            {"menu":{}},
+            {"howTo":["Only one step"]},
+            {"sources":[]},
+        ):
+            with self.subTest(patch=patch):
+                self.mutate("dish-guides", lambda d: d["dishes"]["mi-quang"].update(patch))
+                self.assertTrue(any("dish-guides" in e for e in validate(self.root)))
+
     def test_bad_slug(self):
         self.mutate("dishes", lambda d: d[0].update(id="Bò né"))
         self.assertTrue(validate(self.root))

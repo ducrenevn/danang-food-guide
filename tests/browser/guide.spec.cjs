@@ -37,6 +37,7 @@ test('dish search, filters and detail-to-place journey are usable', async ({ pag
   await page.getByRole('button', { name: 'Explore Bánh mì', exact: true }).click();
   await expect(page.locator('#detail')).toBeVisible();
   await expect(page.locator('#detail-title')).toHaveText('Bánh mì');
+  await page.locator('#detail-actions .primary').click();
   await page.locator('#detail').getByRole('button', { name: /Explore Ba Hưng Bakery/ }).click();
   await expect(page.locator('#detail-title')).toContainText('Ba Hưng');
   await expect(page.locator('#detail-body')).toContainText('owner estimate');
