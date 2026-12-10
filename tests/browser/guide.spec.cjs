@@ -5,6 +5,19 @@ async function openGuide(page, hash = '') {
   await expect(page.locator('#loading')).toBeHidden();
   await expect(page.locator('#load-error')).toBeHidden();
 }
+async function captureReviewScreenshot(page, options) {
+  try {
+    return await page.screenshot(options);
+  } catch (error) {
+    // Hosted Chromium has intermittently rejected the first capture with this
+    // protocol error. Retry only that failure once after a new paint;
+    // screenshot failures and every usability assertion still fail the test.
+    if (!String(error).includes('Protocol error (Page.captureScreenshot): Unable to capture screenshot')) throw error;
+    console.warn('Retrying one screenshot after a Chromium capture protocol error.');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    return page.screenshot(options);
+  }
+}
 async function nav(page, name) { await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: new RegExp('^' + name) }).click(); }
 async function openHotelManual(page, name = 'Test accommodation', coordinates = '16.065, 108.24') {
   await page.locator('#hotel-shortcut').click();
@@ -261,18 +274,18 @@ for (const width of [320, 390, 768, 1366]) {
     await openGuide(page);
     await expect(page.locator('#discover .card').first().locator('img')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: testInfo.outputPath(`discover-${width}.png`), fullPage: false });
+    await captureReviewScreenshot(page, { path: testInfo.outputPath(`discover-${width}.png`), fullPage: false });
     await page.getByRole('button', { name: 'Explore Mì Quảng', exact: true }).click();
     await expect(page.locator('#detail-actions .primary')).toBeInViewport();
     expect(await page.locator('#detail').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    await page.screenshot({ path: testInfo.outputPath(`dish-${width}.png`), fullPage: false });
+    await captureReviewScreenshot(page, { path: testInfo.outputPath(`dish-${width}.png`), fullPage: false });
     await page.locator('#close').click();
     await nav(page, 'Places');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: testInfo.outputPath(`places-${width}.png`), fullPage: false });
+    await captureReviewScreenshot(page, { path: testInfo.outputPath(`places-${width}.png`), fullPage: false });
     await nav(page, 'Map');
     await expect(page.locator('.guide-marker')).toHaveCount(20);
-    await page.screenshot({ path: testInfo.outputPath(`map-${width}.png`), fullPage: false });
+    await captureReviewScreenshot(page, { path: testInfo.outputPath(`map-${width}.png`), fullPage: false });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
