@@ -18,3 +18,86 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
 .card>.save,.list .card>.save,.place-actions .save{width:44px;height:44px;min-width:44px;padding:10px}
 .list .card-copy{padding-right:56px}
 .place-actions .secondary{min-height:44px}
+
+/* Balanced detail hero: a single editorial composition, not a wide crop.
+   The image is the original catalogue asset at its intrinsic aspect ratio. */
+.detail-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  align-items:center;
+  gap:22px;
+  margin:18px 0 0;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(115deg,#f3f1e7 0%,#faf8f2 65%,var(--card) 100%);
+}
+.detail-hero--text-only{grid-template-columns:minmax(0,1fr)}
+.detail-hero .detail-intro{min-width:0}
+.detail-hero .detail-intro h2{
+  font-size:clamp(1.95rem,3.1vw,2.65rem);
+  line-height:1.1;
+  margin:0 0 9px;
+  overflow-wrap:anywhere;
+}
+.detail-hero--place .detail-intro h2{font-size:clamp(1.75rem,2.6vw,2.25rem)}
+.detail-hero .detail-intro>.detail-subtitle{
+  font-size:.94rem;
+  line-height:1.4;
+  font-weight:600;
+  color:var(--jade);
+  margin-bottom:12px;
+}
+.detail-hero .detail-intro>.description{font-size:.98rem;line-height:1.55}
+.detail-hero .detail-intro .badges{margin:0 0 9px}
+.detail-hero .detail-facts{gap:7px;margin:15px 0 0}
+.detail-hero .fact{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 10px;
+  line-height:1.4;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.detail-hero .fact svg{color:var(--jade)}
+.detail-hero .detail-address{margin:13px 0 0;font-size:.86rem;line-height:1.45}
+.detail-hero .price-explanation{margin:8px 0 0;line-height:1.4}
+.detail-hero-media{margin:0;min-width:0;display:grid;gap:7px;justify-items:center;align-self:center}
+.detail-hero-media>.photo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:auto;
+  width:100%;
+  background:transparent;
+  border-radius:12px;
+}
+.detail-hero-media>.photo>img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:252px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:12px;
+}
+.detail-hero-media>.photo.missing{min-height:140px;background:var(--soft)}
+.detail-hero-media>.photo-caption-detail{margin:0;text-align:center;font-size:.72rem;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
+.detail-hero + .detail-section{margin-top:20px}
+@media(max-width:760px){
+  .detail-hero{display:flex;flex-direction:column-reverse;align-items:stretch;gap:16px;margin-top:12px;padding:14px;border-radius:14px}
+  .detail-hero--text-only{display:block}
+  .detail-hero .detail-intro h2{font-size:1.9rem}
+  .detail-hero--place .detail-intro h2{font-size:1.7rem}
+  .detail-hero .detail-intro>.detail-subtitle{font-size:.88rem;margin-bottom:10px}
+  .detail-hero .detail-intro>.description{font-size:.94rem;line-height:1.55}
+  .detail-hero .detail-facts{margin-top:12px}
+  .detail-hero .fact{font-size:.75rem;padding:5px 9px}
+  .detail-hero-media{width:100%}
+  .detail-hero-media>.photo>img{max-height:245px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .detail-hero-media>.photo>img{max-height:190px}
+}
