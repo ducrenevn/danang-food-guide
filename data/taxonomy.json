@@ -29,7 +29,8 @@
   ],
   "placeKinds": [
     "food",
-    "experience"
+    "experience",
+    "drinks"
   ],
   "cuisines": [
     "vietnamese",

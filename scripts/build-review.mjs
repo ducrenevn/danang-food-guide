@@ -1,21 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readPublicCatalogue } from './public-catalogue.mjs';
 
 // A self-contained review copy. No server or deployment is created.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'review-output');
 await fs.mkdir(out, { recursive: true });
 const read = name => fs.readFile(path.join(root, name), 'utf8');
-const json = async name => JSON.parse(await read(name));
 const safeScript = source => source.replace(/<\/script/gi, '<\\/script');
 const embed = async (name, type) => 'data:' + type + ';base64,' + (await fs.readFile(path.join(root, name))).toString('base64');
-const dishes = (await json('data/dishes.json')).filter(row => row.status !== 'retired');
-const places = (await json('data/places.json')).filter(row => row.status === 'verified');
-const dishIds = new Set(dishes.map(row => row.id)), placeIds = new Set(places.map(row => row.id));
-const joins = (await json('data/dish-places.json')).filter(row => dishIds.has(row.dishId) && placeIds.has(row.placeId));
-const photos = await json('pilot/photos.json');
-const guides = await json('data/dish-guides.json');
+const { dishes, places, joins, photos, guides } = await readPublicCatalogue(root);
 const imageRecords = [];
 for (const [id, photo] of Object.entries(photos)) {
   imageRecords.push([id, await embed(path.join('pilot', photo.src960), 'image/webp')]);

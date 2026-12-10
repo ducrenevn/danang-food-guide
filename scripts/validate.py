@@ -75,7 +75,7 @@ def validate(root=ROOT):
         check(valid and len(set(values)) == len(values), "taxonomy." + key, "invalid or duplicate enum")
         enums[key] = set(values) if valid else set()
     check(enums["statuses"] == {"draft", "verified", "retired"}, "taxonomy", "invalid statuses")
-    check(enums["placeKinds"] == {"food", "experience"}, "taxonomy", "invalid place kinds")
+    check(enums["placeKinds"] == {"food", "experience", "drinks"}, "taxonomy", "invalid place kinds")
     delivery_hosts = taxonomy.get("deliveryHosts")
     if not check(isinstance(delivery_hosts, dict), "taxonomy", "deliveryHosts must be object"):
         delivery_hosts = {}
@@ -134,6 +134,7 @@ def validate(root=ROOT):
             check(https(img["sourceUrl"]), where, "invalid image source URL")
 
     indexes = {}
+    brands = {}
     for name in ("dishes", "places"):
         index = {}
         for i, row in enumerate(read(name, list)):
@@ -151,6 +152,10 @@ def validate(root=ROOT):
             verified = row.get("status") == "verified"
             sources(row, where, verified)
             image(row, where)
+            if "aliases" in row:
+                aliases = row["aliases"]
+                check(isinstance(aliases, list) and bool(aliases) and all(string(a) for a in aliases),
+                      where + ".aliases", "expected nonempty text list or omit")
             if name == "dishes":
                 check(string(row.get("englishName")), where, "englishName required")
                 enum(row, "type", "dishTypes", where)
@@ -163,6 +168,19 @@ def validate(root=ROOT):
                 enum(row, "kind", "placeKinds", where)
                 enum(row, "area", "areas", where)
                 enum(row, "recommendationType", "recommendationTypes", where)
+                if verified:
+                    check(row.get("recommendationType") in ("personal", "researched"), where,
+                          "verified places require personal or researched provenance")
+                if "brandGroup" in row:
+                    group = row["brandGroup"]
+                    gw = where + ".brandGroup"
+                    if check(isinstance(group, dict) and set(group) == {"id", "name"}, gw, "expected id and name"):
+                        gid, gname = group.get("id"), group.get("name")
+                        if check(isinstance(gid, str) and bool(SLUG.fullmatch(gid)) and string(gname), gw,
+                                 "invalid group id or name"):
+                            check(row.get("kind") in ("food", "drinks"), gw, "only dining/drinks concepts may be grouped")
+                            identity = (gname, row.get("kind"))
+                            check(brands.setdefault(gid, identity) == identity, gw, "inconsistent group name or kind")
                 if row.get("kind") == "food":
                     enum(row, "cuisine", "cuisines", where)
                 if row.get("kind") == "experience":
@@ -281,11 +299,15 @@ def validate(root=ROOT):
             continue
         check(dish in indexes["dishes"], where, "unknown dish")
         p = indexes["places"].get(place, {})
-        check(p.get("kind") == "food", where, "unknown or non-food place")
+        check(p.get("kind") == "food" or
+              (p.get("kind") == "drinks" and indexes["dishes"].get(dish, {}).get("type") == "drink"),
+              where, "joins require food places or drink dishes at drinks venues")
         pair = (dish, place)
         check(pair not in pairs, where, "duplicate pair")
         pairs.add(pair)
-        sources(row, where, indexes["dishes"].get(dish, {}).get("status") == "verified" and p.get("status") == "verified")
+        d = indexes["dishes"].get(dish, {})
+        public_dish = d.get("status") == "verified" or (dish == "bo-ne" and d.get("status") == "draft")
+        sources(row, where, public_dish and p.get("status") == "verified")
         price(row, where)
     return errors
 

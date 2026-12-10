@@ -11,16 +11,88 @@ const GuideCore = (() => {
     const haystack = words(values.flat(Infinity).filter(Boolean).join(' '));
     return words(query).every(word => haystack.some(value => value.startsWith(word)));
   }
-  function matchesPlace(query, row, dishes, joins, areaLabel = '') {
-    // A complete dish name means places where that dish is actually linked.
-    // Do not accidentally assemble “bánh mì” from “bánh tráng” and “mì Quảng”.
-    const phrase = value => words(value).join(' ');
-    const exact = dishes.filter(d => [d.name, d.englishName, d.id].some(value => phrase(value) === phrase(query)));
-    const linked = joins.filter(j => j.placeId === row.id).map(j => dishes.find(d => d.id === j.dishId)).filter(Boolean);
-    if (phrase(query) && exact.length) return linked.some(d => exact.some(match => match.id === d.id));
-    return matches(query, [row.name, row.description, row.address, row.orderNote, row.area, row.cuisine, row.mealTimes, areaLabel,
-      row.recommendationType === 'personal' ? 'personal pick favourite' : 'researched',
-      linked.map(d => [d.name, d.englishName, d.description])]);
+  const phrase = value => words(value).join(' ');
+  const eligibleDish = row => row?.status === 'verified' ||
+    (row?.id === 'bo-ne' && row.status === 'draft');
+  const eligiblePlace = row => row?.status === 'verified';
+  // Bò né was already accepted as visible in the pilot. This is a single
+  // transitional exception, not a general draft-preview mode. Remove it
+  // after the culinary batch's promotion is independently accepted.
+  function publicCatalogue(dishes, places, joins, photos = {}, guides = {}) {
+    const ds = dishes.filter(eligibleDish), ps = places.filter(eligiblePlace);
+    const dishIds = new Set(ds.map(d => d.id)), placeIds = new Set(ps.map(p => p.id));
+    const links = joins.filter(j => dishIds.has(j.dishId) && placeIds.has(j.placeId) &&
+      Array.isArray(j.sources) && j.sources.length > 0 && typeof j.verifiedAt === 'string');
+    const publicPhotos = Object.fromEntries(Object.entries(photos || {}).filter(([id]) => dishIds.has(id)));
+    const guideRows = guides?.version === 1 && guides.dishes && guides.terms ?
+      Object.fromEntries(Object.entries(guides.dishes).filter(([id]) => dishIds.has(id))) : {};
+    const usedTerms = new Set(Object.values(guideRows).flatMap(g => [
+      ...(g.menu?.vocabulary || []), ...(g.menu?.options || []).flatMap(o => o.termIds || [])
+    ]));
+    const terms = Object.fromEntries(Object.entries(guides?.terms || {}).filter(([id]) => usedTerms.has(id)));
+    return { dishes: ds, places: ps, joins: links, photos: publicPhotos,
+      guides: { version: 1, dishes: guideRows, terms } };
+  }
+  function matchesDish(query, row, guides = {}) {
+    const values = [row.name, row.englishName, row.description, row.tip, row.type, row.region, row.mealTimes, row.aliases];
+    if (matches(query, values)) return true;
+    if (phrase(query) === phrase(row.id)) return true;
+    return (guides.dishes?.[row.id]?.menu?.options || []).some(o =>
+      matches(query, [o.label, (o.termIds || []).map(id => guides.terms?.[id]?.en)]));
+  }
+  function matchesPlace(query, row, dishes, joins, areaLabel = '', guides = {}) {
+    const q = phrase(query);
+    const linkedJoins = joins.filter(j => j.placeId === row.id);
+    const linked = linkedJoins.map(j => dishes.find(d => d.id === j.dishId)).filter(Boolean);
+    const family = dishes.filter(d => [d.name, d.englishName, ...(d.aliases || [])].some(value => phrase(value) === q));
+    if (q && family.length) return linked.some(d => family.some(match => match.id === d.id));
+    const branchText = [row.name, row.aliases, row.description, row.orderNote, linkedJoins.map(j => j.orderNote)];
+    // General menu knowledge is not merchant availability.
+    const variants = dishes.filter(d => q.startsWith(phrase(d.name) + ' ') &&
+      (guides.dishes?.[d.id]?.menu?.options || []).some(o => phrase(o.label) === q));
+    if (q && variants.length) return linked.some(d => variants.some(v => v.id === d.id)) &&
+      branchText.flat(Infinity).some(value => (' ' + phrase(value) + ' ').includes(' ' + q + ' '));
+    const byId = dishes.filter(d => phrase(d.id) === q);
+    if (q && byId.length) return linked.some(d => byId.some(match => match.id === d.id));
+    return matches(query, [branchText, row.address, row.area, row.cuisine, row.kind, row.brandGroup?.name, row.mealTimes, areaLabel,
+      row.kind === 'drinks' ? 'drinks beverages' : '',
+      row.recommendationType === 'personal' ? 'personal pick favourite' : row.recommendationType === 'researched' ? 'researched' : '',
+      linked.map(d => [d.name, d.englishName])]);
+  }
+  function recommendationOrder(a, b) {
+    return Number(!!b.ownerFavourite) - Number(!!a.ownerFavourite) ||
+      Number(b.recommendationType === 'personal') - Number(a.recommendationType === 'personal');
+  }
+  function distanceOrder(a, b, distanceFor) {
+    const x = distanceFor(a), y = distanceFor(b);
+    const knownX = Number.isFinite(x), knownY = Number.isFinite(y);
+    return knownX && knownY ? x - y : Number(knownY) - Number(knownX);
+  }
+  // Filter and sort physical records first. Never derive groups by names.
+  function groupPlaces(rows) {
+    const groups = new Map();
+    for (const row of rows) {
+      const group = row.brandGroup;
+      const grouped = group && typeof group.id === 'string' && !!group.id &&
+        typeof group.name === 'string' && !!group.name;
+      const key = grouped ? 'brand:' + group.id : 'place:' + row.id;
+      if (!groups.has(key)) groups.set(key, { key, name: grouped ? group.name : row.name, rows: [] });
+      groups.get(key).rows.push(row);
+    }
+    return [...groups.values()];
+  }
+  function closestMapped(rows, distanceFor) {
+    let nearest = null, distance = Infinity;
+    for (const row of rows) {
+      const d = distanceFor(row);
+      if (Number.isFinite(d) && d < distance) { nearest = row; distance = d; }
+    }
+    return nearest;
+  }
+  function venueKindOptions(rows) {
+    if (!rows.some(p => eligiblePlace(p) && p.kind === 'drinks')) return [];
+    const kinds = [['food', 'Food'], ['drinks', 'Drinks'], ['experience', 'Experiences']];
+    return [['', 'All places'], ...kinds.filter(([key]) => rows.some(p => eligiblePlace(p) && p.kind === key))];
   }
   function coordinates(value) {
     return !!value && typeof value.lat === 'number' && typeof value.lng === 'number'
@@ -64,6 +136,6 @@ const GuideCore = (() => {
       return Array.isArray(values) ? values.filter(v => typeof v === 'string' && /^(dish|place):[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) : [];
     } catch { return []; }
   }
-  return { normalize, matches, matchesPlace, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
+  return { normalize, matches, matchesDish, matchesPlace, eligibleDish, eligiblePlace, publicCatalogue, recommendationOrder, distanceOrder, groupPlaces, closestMapped, venueKindOptions, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = GuideCore;

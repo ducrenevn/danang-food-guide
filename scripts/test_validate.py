@@ -33,6 +33,38 @@ class ValidationTests(unittest.TestCase):
                 self.mutate("dish-guides", lambda d: d["dishes"]["mi-quang"].update(patch))
                 self.assertTrue(any("dish-guides" in e for e in validate(self.root)))
 
+    def test_brand_group_optional_and_consistent(self):
+        self.mutate("places", lambda rows: [r.update(brandGroup={"id":"test-brand","name":"Test brand"}) for r in rows[:2]])
+        self.assertEqual(validate(self.root), [])
+        self.mutate("places", lambda rows: rows[1]["brandGroup"].update(name="Different concept"))
+        self.assertTrue(any("brandGroup" in e for e in validate(self.root)))
+
+    def test_invalid_brand_group(self):
+        for value in (None, {"id":"Bad slug","name":"Brand"}, {"id":"brand","name":""},
+                      {"id":"brand","name":"Brand","personal":True}):
+            with self.subTest(value=value):
+                self.mutate("places", lambda rows: rows[0].update(brandGroup=value))
+                self.assertTrue(any("brandGroup" in e for e in validate(self.root)))
+
+    def test_drinks_venue_without_join_and_drink_join(self):
+        def add(rows):
+            rows.append({"id":"test-drinks","name":"Synthetic drinks venue","description":"Test only",
+                         "kind":"drinks","area":"my-khe","status":"verified","recommendationType":"researched",
+                         "address":"Synthetic address","mealTimes":["late-night"],"openingHours":"Reported test schedule",
+                         "verifiedAt":"2026-12-11","sources":[{"url":"https://example.com/drinks","checkedAt":"2026-12-11"}]})
+        self.mutate("places", add)
+        self.assertEqual(validate(self.root), [])
+        self.mutate("dish-places", lambda rows: rows.append({
+            "dishId":"ca-phe-muoi","placeId":"test-drinks","verifiedAt":"2026-12-11",
+            "sources":[{"url":"https://example.com/menu","checkedAt":"2026-12-11"}]}))
+        self.assertEqual(validate(self.root), [])
+        self.mutate("dish-places", lambda rows: rows[-1].update(dishId="mi-quang"))
+        self.assertTrue(any("drink dishes" in e for e in validate(self.root)))
+
+    def test_verified_provenance_cannot_be_editorial_purpose(self):
+        self.mutate("places", lambda rows: rows[0].update(recommendationType="convenient"))
+        self.assertTrue(any("provenance" in e for e in validate(self.root)))
+
     def test_bad_slug(self):
         self.mutate("dishes", lambda d: d[0].update(id="Bò né"))
         self.assertTrue(validate(self.root))
