@@ -8,6 +8,10 @@ let markerRefs = new Map();
 let mapBuilt = false;
 let tileFailed = false;
 let mapSearchTimer = null;
+let pendingMapLocation = null;
+let compactLayoutFrame = null;
+let compactGeometryChanged = false;
+let compactResizeObserver = null;
 
 function validMapCoordinates(c) {
   return !!c && Number.isFinite(c.lat) && Number.isFinite(c.lng) &&
@@ -43,6 +47,9 @@ function mapList() {
 
 function resetMap() {
   clearTimeout(mapSearchTimer);
+  pendingMapLocation = null;
+  compactResizeObserver?.disconnect();
+  compactResizeObserver = null;
   cancelHotelEdit(false);
   disposeBasemap();
   if (liveMap) {
@@ -119,6 +126,10 @@ function buildMap() {
   layout.append(frame, list);
   root.append(layout);
   mapBuilt = true;
+  if (typeof ResizeObserver !== 'undefined') {
+    compactResizeObserver = new ResizeObserver(() => scheduleCompactLayout(true));
+    [$('compact'), canvas, document.querySelector('.bottom')].filter(Boolean).forEach(node => compactResizeObserver.observe(node));
+  }
   refreshFilter();
   refreshPlaces();
 }
@@ -140,6 +151,7 @@ async function initStreetMap() {
       fadeAnimation: !reduce, markerZoomAnimation: !reduce,
     }).setView(MAP_DEFAULT, 14);
     markerGroup = L.layerGroup().addTo(liveMap);
+    canvas.querySelectorAll('.leaflet-control').forEach(node => compactResizeObserver?.observe(node));
     liveMap.on('click', event => {
       if (hotelPlacement) liveMap.setView(event.latlng, liveMap.getZoom(), {animate: false});
     });
@@ -148,7 +160,8 @@ async function initStreetMap() {
     syncHotelMarker();
     refreshPlaces();
     fitPins();
-    if (S.selected) requestAnimationFrame(() => keepPinVisible(S.selected));
+    if (pendingMapLocation && pendingMapLocation === S.selected) showPlaceLocation(pendingMapLocation);
+    else if (S.selected) requestAnimationFrame(() => keepPinVisible(S.selected));
     changeBasemap(preferredBasemap());
     if (hotelEditor) renderHotelEditorStatus();
   } catch (_) {
@@ -174,7 +187,7 @@ function retryMap() {
 
 function changeMapFilter(field, value, rebuild = false) {
   S[field] = value;
-  if (currentRoute?.pin && !mapList().some(p => p.id === currentRoute.pin)) navigate({view: 'map'}, true, 0);
+  if (currentRoute?.pin && !mapList().some(p => p.id === currentRoute.pin)) navigate({view: 'map'}, true, {restoreFocus: false});
   if (rebuild) refreshFilter();
   refreshPlaces();
   fitPins();
@@ -183,6 +196,8 @@ function changeMapFilter(field, value, rebuild = false) {
 function mapSelect(labelText, options, value, onChange) {
   const label = el('label', 'map-select-label', labelText);
   const select = el('select');
+  select.id = 'map-filter-' + norm(labelText).replace(/[^a-z0-9]+/g, '-');
+  select.name = select.id;
   options.forEach(([value, text]) => select.add(new Option(text, value)));
   select.value = value || '';
   select.addEventListener('change', () => onChange(select.value));
@@ -194,13 +209,15 @@ function refreshFilter() {
   const root = $('map-filter');
   if (!root) return;
   const input = el('input', 'map-search');
+  input.id = 'map-search';
+  input.name = 'map-search';
   input.type = 'search';
   input.placeholder = 'Find a place or dish';
   input.setAttribute('aria-label', 'Search map places');
   input.value = S.mapQuery || '';
   input.addEventListener('input', () => {
     S.mapQuery = input.value;
-    if (currentRoute?.pin && !mapList().some(p => p.id === currentRoute.pin)) navigate({view: 'map'}, true, 0);
+    if (currentRoute?.pin && !mapList().some(p => p.id === currentRoute.pin)) navigate({view: 'map'}, true, {restoreFocus: false});
     refreshPlaces();
     clearTimeout(mapSearchTimer);
     mapSearchTimer = setTimeout(fitPins, 220);
@@ -256,11 +273,14 @@ function isCafe(p) {
   return /ca phe|coffee|cafe/.test(norm(p.name)) || S.joins.some(j => j.placeId === p.id && dish(j.dishId)?.type === 'drink');
 }
 
-function mapPlaceRow(p, index) {
+function mapPlaceRow(p, pinNumber) {
   const row = el('article', 'map-place-row');
   row.dataset.place = p.id;
   const select = button('', 'map-place-open', () => selectPin(p.id, select));
-  const number = el('span', 'map-row-number' + (isCafe(p) ? ' cafe-number' : ''), String(index + 1));
+  const number = pinNumber
+    ? el('span', 'map-row-number' + (isCafe(p) ? ' cafe-number' : ''), String(pinNumber))
+    : el('span', 'map-row-unpinned');
+  if (!pinNumber) number.append(icon('info'));
   number.setAttribute('aria-hidden', 'true');
   const copy = el('span', 'map-row-copy');
   copy.append(el('strong', '', p.name));
@@ -269,11 +289,11 @@ function mapPlaceRow(p, index) {
   copy.append(el('span', 'map-row-area', labels[p.area] || p.area));
   const distance = hotelDistanceLabel(p);
   if (distance) copy.append(el('span', 'hotel-distance', distance));
-  if (!mapPosition(p)) copy.append(el('span', 'map-row-note', 'Address available · map pin not confirmed'));
+  if (!pinNumber) copy.append(el('span', 'map-row-note', 'Address only · map pin not confirmed'));
   select.append(number, copy);
   select.setAttribute('aria-label', 'View ' + p.name);
   const actions = el('div', 'map-row-actions');
-  const badge = el('span', 'map-row-source', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched');
+  const badge = el('span', 'map-row-source', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion');
   const go = link('Directions', directions(p), 'map-directions');
   go.setAttribute('aria-label', 'Directions to ' + p.name);
   actions.append(badge, go);
@@ -289,13 +309,15 @@ function refreshPlaces() {
   markerGroup?.clearLayers();
   markerRefs.clear();
   const items = mapList();
-  items.forEach((p, i) => {
-    rows.append(mapPlaceRow(p, i));
+  let pinNumber = 0;
+  items.forEach(p => {
     const position = mapPosition(p);
+    const number = position ? ++pinNumber : null;
+    rows.append(mapPlaceRow(p, number));
     if (!position || !markerGroup) return;
     const icon = L.divIcon({
       className: 'guide-marker' + (isCafe(p) ? ' cafe-marker' : ''),
-      html: '<span class="marker-head">' + (i + 1) + '</span><span class="marker-tail"></span>',
+      html: '<span class="marker-head">' + number + '</span><span class="marker-tail"></span>',
       iconSize: [44, 49], iconAnchor: [22, 46],
     });
     const marker = L.marker(position.latlng, {icon, keyboard: true, title: p.name, riseOnHover: true}).addTo(markerGroup);
@@ -330,6 +352,7 @@ function refreshPlaces() {
   $('map-list-summary').textContent = 'Browse ' + items.length + (items.length === 1 ? ' place' : ' places');
   updateMapStatus();
   highlight();
+  if (S.selected) revealPlaceRow(S.selected);
 }
 
 function fitPins() {
@@ -362,7 +385,7 @@ function selectPin(id, focus) {
   const selected = place(id);
   if (!selected || !eligiblePlace(selected)) return;
   const already = !!currentRoute?.pin;
-  navigate({view: 'map', pin: id}, already, already ? (history.state?.depth || 0) : 1);
+  navigate({view: 'map', pin: id}, already);
   if (focus?.isConnected) S.returnFocus = focus;
 }
 
@@ -372,6 +395,7 @@ function renderPin(id, focus) {
   // A Back/deep-link transition to a restaurant ends hotel placement first,
   // so its preview cannot sit over the active crosshair or capture its taps.
   if (hotelPlacement) cancelHotelEdit(false);
+  if (pendingMapLocation && pendingMapLocation !== id) pendingMapLocation = null;
   S.selected = id;
   if (focus?.isConnected) S.returnFocus = focus;
   highlight();
@@ -388,7 +412,7 @@ function renderPin(id, focus) {
     head.append(thumb);
   }
   const text = button('', 'compact-text', () => openDetail('place', id, true));
-  text.append(el('p', 'compact-kicker', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched place'), el('h3', '', p.name));
+  text.append(el('p', 'compact-kicker', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion'), el('h3', '', p.name));
   const order = S.joins.filter(j => j.placeId === id).map(j => dish(j.dishId)?.name).filter(Boolean);
   text.append(el('p', 'muted', order.length ? order.slice(0, 3).join(' · ') : labels[p.area] || p.area));
   const close = button('×', 'icon-button', closePreview);
@@ -402,6 +426,8 @@ function renderPin(id, focus) {
   root.append(actions);
   root.hidden = false;
   document.body.classList.add('map-place-selected');
+  updateCompactLayout();
+  revealPlaceRow(id);
   requestAnimationFrame(() => keepPinVisible(id));
 }
 
@@ -410,42 +436,151 @@ function closeCompact(restore = false) {
   document.body.classList.remove('map-place-selected');
   const id = S.selected;
   S.selected = null;
+  updateCompactLayout();
   highlight();
-  if (restore) {
-    const focus = S.returnFocus?.isConnected ? S.returnFocus : markerRefs.get(id)?.getElement();
-    focus?.focus({preventScroll: true});
+  if (restore) focusByPlace(id);
+}
+
+function revealPlaceRow(id) {
+  const rows = $('map-rows'), list = rows?.parentElement;
+  const row = rows?.querySelector('[data-place="' + id + '"]');
+  if (!row || !list?.open || window.innerWidth < 950) return false;
+  const frame = list.getBoundingClientRect(), item = row.getBoundingClientRect();
+  const nav = document.querySelector('.bottom')?.getBoundingClientRect();
+  const navOverlaps = nav && nav.left < frame.right && nav.right > frame.left;
+  const top = Math.max(0, frame.top + ($('map-list-summary')?.getBoundingClientRect().height || 0)) + 8;
+  const bottom = Math.min(frame.bottom, window.innerHeight, navOverlaps ? nav.top : Infinity) - 8;
+  if (item.top < top) list.scrollTop += item.top - top;
+  else if (item.bottom > bottom) list.scrollTop += item.bottom - bottom;
+  return true;
+}
+
+function focusByPlace(id) {
+  if (!id || S.view !== 'map') return false;
+  const pin = markerRefs.get(id)?.getElement();
+  if (pin?.isConnected) {
+    const rect = pin.getBoundingClientRect(), canvas = $('street-map')?.getBoundingClientRect();
+    const nav = document.querySelector('.bottom')?.getBoundingClientRect();
+    const blockers = [...$('street-map').querySelectorAll('.leaflet-control,.maplibregl-ctrl-attrib'),
+      $('map-frame')?.querySelector('.map-floating-tools'), $('map-filter')?.querySelector('.map-extra-controls'),
+      !$('compact').hidden ? $('compact') : null].filter(Boolean).map(node => node.getBoundingClientRect());
+    const covered = blockers.some(box => box.width && box.height && rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top);
+    if (!covered && canvas && rect.width && rect.height && rect.top >= Math.max(canvas.top, 0) && rect.bottom <= Math.min(canvas.bottom, window.innerHeight, nav ? nav.top : Infinity) && rect.left >= canvas.left && rect.right <= canvas.right) {
+      pin.focus({preventScroll: true}); return true;
+    }
+  }
+  const row = $('map-rows')?.querySelector('[data-place="' + id + '"]');
+  const control = row?.querySelector('button');
+  if (!control) return false;
+  const list = $('map-rows').parentElement;
+  list.open = true;
+  if (window.innerWidth >= 950) revealPlaceRow(id);
+  const rect = row.getBoundingClientRect(), nav = document.querySelector('.bottom')?.getBoundingClientRect();
+  if (rect.top < 8 || rect.bottom > (nav ? nav.top : window.innerHeight) - 8) row.scrollIntoView({block: 'center', behavior: 'instant'});
+  control.focus({preventScroll: true}); return true;
+}
+
+function showPlaceLocation(id) {
+  const position = mapPosition(place(id));
+  if (!position || S.selected !== id) return false;
+  if (!liveMap) { pendingMapLocation = id; return false; }
+  pendingMapLocation = null;
+  if (liveMap.getZoom() < 16) liveMap.setView(position.latlng, 16, {animate: false});
+  keepPinVisible(id);
+  return true;
+}
+
+function scheduleCompactLayout(ensurePin = false) {
+  if (ensurePin === true) compactGeometryChanged = true;
+  if (compactLayoutFrame !== null) return;
+  compactLayoutFrame = requestAnimationFrame(() => {
+    compactLayoutFrame = null;
+    const ensureVisible = compactGeometryChanged;
+    compactGeometryChanged = false;
+    updateCompactLayout();
+    if (ensureVisible && typeof S !== 'undefined' && S.selected) keepPinVisible(S.selected);
+  });
+}
+
+function updateCompactLayout() {
+  const sheet = $('compact'), canvas = $('street-map');
+  if (!sheet || sheet.hidden || typeof S === 'undefined' || S.view !== 'map' || !canvas) {
+    document.documentElement.style.removeProperty('--map-preview-clearance');
+    return;
+  }
+  const nav = document.querySelector('.bottom')?.getBoundingClientRect();
+  if (window.innerWidth >= 950) {
+    const frame = canvas.getBoundingClientRect();
+    const attributionHeight = Math.max(0, ...[...canvas.querySelectorAll('.leaflet-control-attribution,.maplibregl-ctrl-attrib')].map(node => node.getBoundingClientRect().height));
+    const reserve = attributionHeight + 14;
+    sheet.style.bottom = 'auto';
+    sheet.style.left = frame.left + 12 + 'px';
+    sheet.style.width = Math.min(410, frame.width - 24) + 'px';
+    sheet.style.maxHeight = Math.max(120, frame.height - reserve - 24) + 'px';
+    const bottom = Math.min(frame.bottom - reserve, nav ? nav.top - 12 : window.innerHeight - 12);
+    sheet.style.top = Math.max(frame.top + 12, bottom - sheet.getBoundingClientRect().height) + 'px';
+    document.documentElement.style.removeProperty('--map-preview-clearance');
+  } else {
+    ['top', 'left', 'width', 'max-height'].forEach(key => sheet.style.removeProperty(key));
+    sheet.style.bottom = Math.max(0, nav ? window.innerHeight - nav.top : 68) + 'px';
+    const clearance = Math.ceil(window.innerHeight - sheet.getBoundingClientRect().top);
+    document.documentElement.style.setProperty('--map-preview-clearance', Math.max(0, clearance) + 'px');
   }
 }
 
-function keepPinVisible(id) {
+// Find the nearest legal marker anchor, preserving it exactly when already
+// visible. Obstacle rectangles are expanded by the marker size and padding.
+function pinVisibilityTarget(point, bounds, obstacles) {
+  if (bounds.left > bounds.right || bounds.top > bounds.bottom) return null;
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const xs = [clamp(point.x, bounds.left, bounds.right), bounds.left, bounds.right];
+  const ys = [clamp(point.y, bounds.top, bounds.bottom), bounds.top, bounds.bottom];
+  obstacles.forEach(rect => {
+    xs.push(clamp(rect.left - .5, bounds.left, bounds.right), clamp(rect.right + .5, bounds.left, bounds.right));
+    ys.push(clamp(rect.top - .5, bounds.top, bounds.bottom), clamp(rect.bottom + .5, bounds.top, bounds.bottom));
+  });
+  let target = null, best = Infinity;
+  xs.forEach(x => ys.forEach(y => {
+    if (obstacles.some(rect => x > rect.left && x < rect.right && y > rect.top && y < rect.bottom)) return;
+    const distance = (point.x - x) ** 2 + (point.y - y) ** 2;
+    if (distance < best) { target = {x, y}; best = distance; }
+  }));
+  return target;
+}
+
+function keepPinVisible(id, allowScroll = true) {
   if (!liveMap || S.selected !== id || hotelPlacement) return;
   const position = mapPosition(place(id));
   if (!position) return;
   const canvas = $('street-map');
+  updateCompactLayout();
   const sheet = $('compact');
   const frame = canvas.getBoundingClientRect();
-  const panel = !sheet.hidden ? sheet.getBoundingClientRect() : null;
   const nav = document.querySelector('.bottom')?.getBoundingClientRect();
-  let top = Math.max(frame.top + 62, 12);
-  let bottom = Math.min(frame.bottom - 26, window.innerHeight - 18, nav ? nav.top - 14 : Infinity);
+  const gap = 12;
+  const bounds = {
+    left: Math.max(frame.left, 0) + 22 + gap,
+    right: Math.min(frame.right, window.innerWidth) - 22 - gap,
+    top: Math.max(frame.top, 0) + 46 + gap,
+    bottom: Math.min(frame.bottom, window.innerHeight, nav ? nav.top : Infinity) - 3 - gap,
+  };
+  const controls = [...canvas.querySelectorAll('.leaflet-control,.maplibregl-ctrl-attrib'),
+    $('map-frame')?.querySelector('.map-floating-tools'),
+    $('map-filter')?.querySelector('.map-extra-controls'), !sheet.hidden ? sheet : null].filter(Boolean);
+  const obstacles = controls.map(node => node.getBoundingClientRect()).filter(rect => rect.width && rect.height)
+    .map(rect => ({left: rect.left - 22 - gap, right: rect.right + 22 + gap, top: rect.top - 3 - gap, bottom: rect.bottom + 46 + gap}));
   const point = liveMap.latLngToContainerPoint(position.latlng);
-  const x = point.x + frame.left;
-  const y = point.y + frame.top;
-  if (panel && x > panel.left - 24 && x < panel.right + 24 && panel.top < bottom && panel.bottom > top) bottom = panel.top - 22;
-  if (bottom - top < 70) {
+  const anchor = {x: point.x + frame.left, y: point.y + frame.top};
+  const target = pinVisibilityTarget(anchor, bounds, obstacles);
+  if (!target && allowScroll) {
     canvas.scrollIntoView({block: 'start', behavior: 'instant'});
-    requestAnimationFrame(() => {
-      if (!liveMap || S.selected !== id || sheet.hidden) return;
-      const r = canvas.getBoundingClientRect();
-      const h = Math.max(90, Math.min(r.height - 90, sheet.getBoundingClientRect().top - r.top - 45));
-      const p = liveMap.latLngToContainerPoint(position.latlng);
-      liveMap.panBy([p.x - r.width / 2, p.y - h / 2 - 40], {animate: false});
-    });
+    requestAnimationFrame(() => keepPinVisible(id, false));
     return;
   }
-  const left = Math.max(frame.left + 30, 16);
-  const right = Math.min(frame.right - 30, window.innerWidth - 16);
-  const dx = x < left ? x - left : x > right ? x - right : 0;
-  const dy = y < top ? y - top : y > bottom ? y - bottom : 0;
-  if (dx || dy) liveMap.panBy([dx, dy], {animate: false});
+  if (!target) return;
+  const dx = anchor.x - target.x, dy = anchor.y - target.y;
+  if (Math.abs(dx) > .5 || Math.abs(dy) > .5) liveMap.panBy([dx, dy], {animate: false});
 }
+
+window.addEventListener('scroll', scheduleCompactLayout, {passive: true});
+window.addEventListener('resize', () => scheduleCompactLayout(true));
