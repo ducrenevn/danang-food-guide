@@ -41,10 +41,10 @@ test('place search matches dishes, personal picks and meal corrections', async (
   await page.getByRole('searchbox', { name: 'Search places', exact: true }).fill('banh mi');
   await expect(page.locator('#library .place-row')).toHaveCount(4);
   await page.getByRole('button', { name: 'Clear search places' }).click();
-  await page.getByLabel('Recommendation', { exact: true }).selectOption('personal');
+  await page.getByRole('combobox', { name: 'Recommendation', exact: true }).selectOption('personal');
   await expect(page.locator('#library .place-row')).toHaveCount(5);
-  await page.getByLabel('Recommendation', { exact: true }).selectOption('');
-  await page.getByLabel('Good for', { exact: true }).selectOption('lunch');
+  await page.getByRole('combobox', { name: 'Recommendation', exact: true }).selectOption('');
+  await page.getByRole('combobox', { name: 'Good for', exact: true }).selectOption('lunch');
   await expect(page.locator('#library')).not.toContainText('Bún Bò Huế Bà Thương');
   await expect(page.locator('#library')).not.toContainText('Bánh Bèo – Bánh Đập');
   await page.getByRole('searchbox', { name: 'Search places', exact: true }).fill('zzzzzz');

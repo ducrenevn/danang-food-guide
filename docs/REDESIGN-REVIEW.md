@@ -29,7 +29,8 @@ The imagery illustrates dishes. It is not evidence of restaurant presentation. N
 - The continuation recovered the existing local redesign commits rather than rebuilding the app. Review corrected map retry state, feedback hidden behind native dialogs, Enter activation for restaurant and hotel map markers, and a standalone-export substitution that corrupted an embedded regular expression.
 - The original direct browser launch was unavailable. A supported managed preview now provides browser inspection. Desktop discovery, dish/place/map navigation, modal feedback, saved-list persistence, hotel save/reload/removal, nearest-hotel sorting, and 320/390-pixel layouts have been inspected in Chromium.
 - The standalone exported HTML was opened separately in the browser; its search, dish details, embedded images, map and keyboard pin selection work after the export correction.
-- Chromium, Firefox and WebKit automated browser scenarios are prepared for the repository CI runner. Results and screenshots will be recorded after the run.
+- The automated browser suite covers Chromium, Firefox and WebKit, including 320, 390, 768 and 1366-pixel layouts. Latest run outcomes, reports and screenshots are recorded in [draft PR #2](https://github.com/ducrenevn/danang-food-guide/pull/2).
+- The first CI run exposed an exact-label locator mismatch caused by option text inside a wrapping label. The test now targets each native combobox by its exact accessible name; valid source markup and all result assertions are preserved.
 - Static build and single-file review export complete successfully.
 
 ## Remaining review points
