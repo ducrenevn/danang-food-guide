@@ -1265,19 +1265,19 @@
     "verifiedAt": "2026-12-11",
     "sources": [
       {
+        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      },
+      {
         "url": "https://www.comtamngondanang.com/",
         "checkedAt": "2026-12-11",
-        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+        "note": "Trinh operator confirms local branch and classic combinations, ribs, and other rice meals including fried chicken."
       },
       {
         "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
         "checkedAt": "2026-12-11",
-        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
-      },
-      {
-        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
-        "checkedAt": "2026-12-11",
-        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+        "note": "Detailed local menu transcription supports mixed toppings, braised dishes, extras and portion sizes; no current price guarantee."
       }
     ],
     "mealTimes": [
@@ -1286,7 +1286,7 @@
       "dinner"
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
-    "orderNote": "Try cơm tấm sườn bì chả ốp la, or sườn cây if you prefer pork ribs. Check portion and price before adding toppings.",
+    "orderNote": "Choose sườn ốp la for a simple plate, or sườn bì chả ốp la for the full combination. Sườn cây is a bone-in rib. A local menu transcription also lists sườn non rim, xíu mại and braised fish; check the day's menu and extra-topping prices.",
     "practicalNote": "Casual open dining space, useful when you want an everyday rice meal rather than a long sit-down dinner.",
     "openingHours": "Reported daily 07:30–22:00; check before visiting."
   },
@@ -1513,5 +1513,119 @@
     "practicalNote": "A sit-down alternative to a casual meal, especially for a group. Split service: arrive well before lunch closing if ordering several plates.",
     "openingHours": "Operator reports daily 10:00–14:00 and 17:00–22:00.",
     "googlePlaceId": "ChIJzbeIESoZQjERrRjZlUpA9YU"
+  },
+  {
+    "id": "nic-food-ngu-hanh-son",
+    "name": "Bánh Cuốn Tây Sơn – Nic Food (Ngũ Hành Sơn)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A casual Bình Định-style roll shop near Mỹ An; useful for a quick meal or sharing a platter.",
+    "area": "ngu-hanh-son",
+    "address": "282 Ngũ Hành Sơn, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/banh-cuon-tay-son-nic-food-282-ngu-hanh-son",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing confirms 282 Ngũ Hành Sơn and Tây Sơn rolls; hours differ from other listings."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/g_ChIJ4-LDGZQXQjERKQV1dxdQpQY-banh-cuon-tay-son-nic-food",
+        "checkedAt": "2026-12-11",
+        "note": "Address and review-summary support made rolls and self-roll platters; summary is secondary, not first-hand evidence by guide."
+      },
+      {
+        "url": "https://www.foody.vn/da-nang/banh-cuon-tay-son-nic-food",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and afternoon/evening service; hours conflict with delivery and business listings."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions, not live opening status.",
+    "orderNote": "Try bánh cuốn Tây Sơn. Published diner feedback describes self-roll platters; ask which fillings and sauces are offered.",
+    "practicalNote": "Small casual seating; published hours disagree, so check before making a special trip.",
+    "googlePlaceId": "ChIJ4-LDGZQXQjERKQV1dxdQpQY"
+  },
+  {
+    "id": "tay-son-cuon-2-thang-9",
+    "name": "Tây Sơn Cuốn (2 Tháng 9)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A local specialist for substantial Bình Định-style rolls with a nutty dipping sauce.",
+    "area": "hai-chau",
+    "address": "536 đường 2 Tháng 9, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/tay-son-cuon-banh-cuon-binh-dinh-quan-jermzcwtzgso",
+        "checkedAt": "2026-12-11",
+        "note": "Recent diner accounts describe large rolls, crisp inner layer, peanut dipping sauce and busy service; address and reported schedule corroborated by structured business listing."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions, not live opening status.",
+    "orderNote": "Try a house roll and ask about its filling. Diners highlight a crisp layer inside and peanut sauce.",
+    "practicalNote": "A casual Hòa Cường stop that can get busy. Reported hours 06:30–21:30; verify before visiting.",
+    "googlePlaceId": "ChIJG-WQsjwZQjERMzcWT_ZGS_o",
+    "allergyNote": "Diners describe a peanut-based dipping sauce; confirm ingredients and cross-contact."
+  },
+  {
+    "id": "vietnom-local-eatery-da-nang",
+    "name": "Vietnom Local Eatery",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "An owner-recommended restaurant celebrating Central Vietnamese food through inventive contemporary preparations. The inclusive team includes Deaf and hard-of-hearing staff and many communicate using sign language.",
+    "area": "an-thuong",
+    "address": "95–97–99 Mai Thúc Lân, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "personal",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://vietnom.kitchen/en",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms Đà Nẵng ground-floor location, central Vietnamese roots, majority sign-language communication and written/pointing ordering. Hội An branch separate."
+      },
+      {
+        "url": "https://vietnom.kitchen/en/about",
+        "checkedAt": "2026-12-11",
+        "note": "Operator describes traditional and modern Vietnamese cooking and explicitly prefers not to call its concept fusion."
+      },
+      {
+        "url": "https://vietnom.kitchen/en/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Current published menu includes Mì Quảng Trộn, Wok Fried Mì Quảng, Bánh Cuốn Lasagna and Bánh Xèo Nachos. Shared online menu; verify availability at visit."
+      },
+      {
+        "url": "https://vietnamnet.vn/en/inside-da-nang-s-unique-silent-restaurant-inspiring-foreign-visitors-2515778.html",
+        "checkedAt": "2026-12-11",
+        "note": "Interview with owner documents inclusive employment of deaf and hard-of-hearing staff and service adaptations; avoid treating staff as an attraction."
+      }
+    ],
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions, not live opening status.",
+    "orderNote": "Try Mì Quảng Trộn or Wok Fried Mì Quảng; the menu also lists playful Bánh Cuốn Lasagna and Bánh Xèo Nachos. These are modern interpretations, not traditional street-food preparations.",
+    "practicalNote": "Point to the menu, write a note or use gestures when ordering. There is no requirement to stay silent; the restaurant intentionally keeps music off. A lovely choice for a relaxed meal and a different perspective on Vietnamese cooking. The Hội An location is separate.",
+    "googlePlaceId": "ChIJ48QjrbsXQjERrcjkjA6kd5Y"
   }
 ]
