@@ -12,6 +12,7 @@ for (const width of [320,1366]) {
     await control.click();
     await expect(control).toHaveAttribute('aria-expanded','true');
     await expect(popup).toBeVisible();
+    await expect(control).toBeFocused();
     await expect(popup).toContainText('Representative AI dish illustration');
     await expect(popup).toContainText('not a meal from a particular restaurant');
     const rect = await popup.boundingBox(), media = await page.locator('.detail-hero-media').boundingBox();
@@ -37,11 +38,23 @@ for (const width of [320,1366]) {
     await page.locator('#detail-actions .primary').click();
     await page.locator('#where-to-try [data-open-id="co-sau"]').click();
     await expect(page.locator('#detail-title')).toHaveText('Mỳ Quảng Cô Sáu');
-    await page.getByRole('button',{name:'Image credit: AI dish illustration'}).click();
-    await expect(page.locator('#hero-image-credit')).toContainText('not a photo of this restaurant');
+    const restaurantRoute = page.url();
+    await control.click();
+    await expect(control).toHaveAttribute('aria-expanded','true');
+    await expect(control).toBeFocused();
+    await expect(popup).toBeVisible();
+    await expect(popup).toContainText('not a photo of this restaurant');
     await expect(page.locator('#detail-body .sources-notes summary')).toHaveText('Sources and notes');
+    // Test Escape from within the disclosure, not just its opener.
+    await popup.focus();
+    await expect(popup).toBeFocused();
     await page.keyboard.press('Escape');
+    await expect(popup).toBeHidden();
+    await expect(control).toHaveAttribute('aria-expanded','false');
+    await expect(control).toBeFocused();
     await expect(page.locator('#detail')).toBeVisible();
+    await expect(page).toHaveURL(restaurantRoute);
+    // The second distinct Escape still closes the whole detail.
     await page.keyboard.press('Escape');
     await expect(page.locator('#detail')).toBeHidden();
   });

@@ -412,6 +412,9 @@ function imageCredit(representative, item, kind) {
   const control = button('', 'image-credit-button', () => {
     if (control.getAttribute('aria-expanded') === 'true') { dismissImageCredit(); return; }
     control.setAttribute('aria-expanded', 'true'); popup.hidden = false;
+    // Safari does not always focus buttons on pointer activation. Establish
+    // the disclosure's focus owner explicitly, including in a reused dialog.
+    control.focus({ preventScroll: true });
   });
   control.setAttribute('aria-label', 'Image credit' + (generated ? ': AI dish illustration' : ''));
   control.setAttribute('aria-expanded', 'false');
@@ -692,9 +695,26 @@ $('close').append(icon('close')); $('about-close').append(icon('close'));
 $('close').addEventListener('click', () => closeDetail());
 $('collapse').addEventListener('click', () => closeDetail(true));
 $('detail-back').addEventListener('click', previousDetail);
+// Handle nested Escape at the keyboard event, before the native dialog's
+// cancel default action. In WebKit a reused dialog can otherwise close while
+// dismissing its image-credit disclosure. Retain cancel for non-key requests.
+let imageCreditEscape = false;
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !$('detail').open) return;
+  if (!event.repeat) imageCreditEscape = false;
+  if (imageCreditEscape || dismissImageCredit(true)) {
+    imageCreditEscape = true;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+document.addEventListener('keyup', event => {
+  if (event.key === 'Escape') imageCreditEscape = false;
+}, true);
+window.addEventListener('blur', () => { imageCreditEscape = false; });
 $('detail').addEventListener('cancel', event => {
   event.preventDefault();
-  if (!dismissImageCredit(true)) closeDetail();
+  if (!imageCreditEscape && !dismissImageCredit(true)) closeDetail();
 });
 $('detail').addEventListener('pointerdown', event => {
   if (!event.target.closest('.image-credit-button, .image-credit-popup')) dismissImageCredit();
