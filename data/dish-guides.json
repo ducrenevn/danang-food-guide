@@ -317,6 +317,112 @@
       "vi": "gà hấp",
       "en": "steamed chicken",
       "note": "Often bone-in, with skin."
+    },
+    "loc-la": {
+      "vi": "lọc lá",
+      "en": "leaf-wrapped tapioca dumpling",
+      "note": "Peel away the leaf before eating."
+    },
+    "loc-tran": {
+      "vi": "lọc trần",
+      "en": "unwrapped tapioca dumpling",
+      "note": "Served without the leaf parcel."
+    },
+    "nhan-thit": {
+      "vi": "nhân thịt",
+      "en": "meat filling",
+      "note": "In bánh cuốn usually minced pork; ask if unsure."
+    },
+    "moc-nhi": {
+      "vi": "mộc nhĩ",
+      "en": "wood ear mushroom",
+      "note": "Dark, slightly springy mushroom; also called nấm mèo."
+    },
+    "cha-que": {
+      "vi": "chả quế",
+      "en": "cinnamon-seasoned Vietnamese pork loaf"
+    },
+    "suon": {
+      "vi": "sườn",
+      "en": "pork rib / chop",
+      "note": "Often a grilled bone-in chop on cơm tấm menus."
+    },
+    "suon-cay": {
+      "vi": "sườn cây",
+      "en": "pork rib",
+      "note": "Usually a larger bone-in rib portion; cut and size vary."
+    },
+    "bi": {
+      "vi": "bì",
+      "en": "shredded pork skin",
+      "note": "Often mixed with shredded pork and toasted rice powder; lightly chewy."
+    },
+    "cha-trung": {
+      "vi": "chả trứng",
+      "en": "steamed egg-and-meat loaf",
+      "note": "Often minced pork, egg and glass noodles; also called chả hấp."
+    },
+    "lap-xuong": {
+      "vi": "lạp xưởng",
+      "en": "Chinese-style sausage",
+      "note": "Often sweet and fatty pork sausage."
+    },
+    "com-trang": {
+      "vi": "cơm trắng",
+      "en": "plain steamed rice"
+    },
+    "mon-kho": {
+      "vi": "món kho",
+      "en": "braised dish",
+      "note": "Slow-cooked savoury fish or meat in a seasoned sauce."
+    },
+    "mon-xao": {
+      "vi": "món xào",
+      "en": "stir-fried dish"
+    },
+    "canh": {
+      "vi": "canh",
+      "en": "soup for sharing",
+      "note": "Often a light soup eaten alongside rice and savoury dishes."
+    },
+    "rau-luoc": {
+      "vi": "rau luộc",
+      "en": "boiled vegetables"
+    },
+    "ca-kho": {
+      "vi": "cá kho",
+      "en": "braised fish",
+      "note": "Fish may contain bones."
+    },
+    "canh-chua": {
+      "vi": "canh chua",
+      "en": "sour soup",
+      "note": "Often cooked with fish or shrimp; ingredients vary."
+    },
+    "rau-muong-xao-toi": {
+      "vi": "rau muống xào tỏi",
+      "en": "water spinach stir-fried with garlic",
+      "note": "Ask about fish sauce or oyster sauce if relevant."
+    },
+    "ha-cao": {
+      "vi": "há cảo",
+      "en": "har gow / steamed dumpling",
+      "note": "Often shrimp in a translucent wrapper; fillings vary."
+    },
+    "xiu-mai-dim-sum": {
+      "vi": "xíu mại",
+      "en": "siu mai (open-topped dumpling)",
+      "note": "In dim sum, usually pork and/or shrimp in a thin wrapper; distinct from Vietnamese xíu mại meatballs."
+    },
+    "banh-bao-thuong-hai": {
+      "vi": "bánh bao Thượng Hải",
+      "en": "xiao long bao / soup dumpling",
+      "note": "May contain hot broth inside; let it cool briefly."
+    },
+    "banh-bao-kim-sa": {
+      "vi": "bánh bao kim sa",
+      "en": "salted-egg custard bun",
+      "note": "Rich, sweet-savoury filling can be very hot."
     }
   },
   "dishes": {
@@ -753,8 +859,19 @@
         {
           "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
         }
-      ]
+      ],
+      "discoveryNote": "A great small-plate snack. In Đà Nẵng, rice-cake shops often also serve bánh nậm and bánh bột lọc; try them together in the morning or afternoon."
     },
     "kem-bo": {
       "facts": {
@@ -833,8 +950,48 @@
         {
           "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://ctao.com.vn/kham-pha-am-thuc-trung-hoa-tai-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator's 30 June 2026 branch-specific article confirms har gow, siu mai, xiao long bao, custard buns and other dim sum."
         }
-      ]
+      ],
+      "menu": {
+        "options": [
+          {
+            "label": "Há cảo",
+            "termIds": [
+              "ha-cao"
+            ]
+          },
+          {
+            "label": "Xíu mại",
+            "termIds": [
+              "xiu-mai-dim-sum"
+            ]
+          },
+          {
+            "label": "Bánh bao Thượng Hải",
+            "termIds": [
+              "banh-bao-thuong-hai"
+            ]
+          },
+          {
+            "label": "Bánh bao kim sa",
+            "termIds": [
+              "banh-bao-kim-sa"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Một phần có mấy cái?",
+            "en": "How many pieces come in one portion?"
+          }
+        ]
+      },
+      "ingredientNote": "Fillings often include shrimp, pork, wheat, egg or other ingredients; ask about individual dumplings rather than assuming a whole platter is suitable."
     },
     "bun-cha-ca": {
       "facts": {
@@ -1403,6 +1560,287 @@
           "url": "https://vietnam.travel/things-to-do/4-must-try-dishes-in-hoi-an/",
           "checkedAt": "2026-12-11",
           "note": "Hội An regional shredded chicken rice, turmeric and chicken broth; not a description of every cơm gà variation."
+        }
+      ]
+    },
+    "banh-nam": {
+      "facts": {
+        "Texture": "Very soft, thin rice cake",
+        "Flavour": "Delicate savoury shrimp topping",
+        "Serving": "Small leaf parcel; usually a snack"
+      },
+      "discoveryNote": "Often found at shops selling bánh bèo and bánh bột lọc. Order a few different cakes to discover the contrast in texture; there is no need to find a separate restaurant for each one.",
+      "ingredientNote": "Common versions contain shrimp and sometimes pork. The sauce is often fish-based; vegetarian versions exist but are not universal.",
+      "howTo": [
+        "Open the leaf parcel flat on the plate.",
+        "Add a little dipping sauce if offered.",
+        "Lift the soft cake away from the leaf with a spoon or chopsticks; do not eat the leaf."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://hue.nssc.gov.vn/banh-nam-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Huế source describes thin rice batter, shrimp and pork topping, leaf parcels and vegetarian variations."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+        },
+        {
+          "url": "https://banhlochuebavan.com/lien-he/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+        }
+      ]
+    },
+    "banh-bot-loc": {
+      "facts": {
+        "Texture": "Translucent, springy and chewy",
+        "Flavour": "Savoury shrimp and pork with fish sauce",
+        "Serving": "Small dumplings, wrapped or unwrapped"
+      },
+      "discoveryNote": "Look for small Huế-cake shops or vendors offering lọc together with bèo and nậm. If you want a specific spot, see Where to eat.",
+      "ingredientNote": "Common fillings include shrimp and pork; the sauce is usually fish-based. Tapioca dough alone does not make the finished dish suitable for allergies or vegetarian diets.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh lọc lá",
+            "termIds": [
+              "loc-la"
+            ]
+          },
+          {
+            "label": "Bánh lọc trần",
+            "termIds": [
+              "loc-tran"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi bánh đã hấp chín, ăn ngay được không?",
+            "en": "Could I have cooked cakes that are ready to eat?"
+          }
+        ]
+      },
+      "howTo": [
+        "If wrapped, peel away the leaf and place the dumpling on your plate.",
+        "Dip lightly into the accompanying sauce and enjoy the chewy texture."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://www.vietnamtourism.com/vi/banh-bot-loc-mon-banh-tom-dai-ngon-cua-mien-trung",
+          "checkedAt": "2026-12-11",
+          "note": "General wrapped/unwrapped preparations."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+        },
+        {
+          "url": "https://banhlochuebavan.com/lien-he/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+        }
+      ]
+    },
+    "banh-cuon": {
+      "facts": {
+        "Texture": "Silky, thin steamed rice sheets",
+        "Flavour": "Gentle savoury filling and seasoned fish sauce",
+        "Serving": "A light breakfast or brunch plate"
+      },
+      "discoveryNote": "Look for bánh cuốn nóng in the morning, especially at shops where you can see the rice sheets being steamed. Try a nearby stall rather than travelling far for an ordinary breakfast.",
+      "ingredientNote": "Pork, fish sauce and sometimes shrimp or egg may be present. Ask before ordering if you avoid any of these.",
+      "menu": {
+        "vocabulary": [
+          "nhan-thit",
+          "moc-nhi",
+          "cha-que",
+          "trung"
+        ],
+        "phrases": [
+          {
+            "vi": "Bánh cuốn này có nhân gì?",
+            "en": "What filling is in these rice rolls?"
+          },
+          {
+            "vi": "Cho tôi một phần bánh cuốn nóng, được không?",
+            "en": "Could I have a portion of hot steamed rice rolls?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism introduction describes northern-style steamed rice sheets, pork, wood ear mushrooms, shallots, sausage and fish sauce."
+        },
+        {
+          "url": "https://thinhadventures.com/vi/banh-cuon-ngon-o-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Recent local guide identifies Hoa at 04 Nguyễn Duy Cung, hot made-to-order rolls, minced pork and wood ear mushrooms, chả quế and morning hours."
+        },
+        {
+          "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
+          "checkedAt": "2026-12-11",
+          "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+        }
+      ]
+    },
+    "com-tam": {
+      "facts": {
+        "Flavour": "Smoky grilled pork and sweet-savoury fish sauce",
+        "Texture": "Small grains of rice with varied toppings",
+        "Serving": "Individual rice plate"
+      },
+      "discoveryNote": "A satisfying everyday meal, not something you need to cross the city to try. Look for a busy cơm tấm shop around mealtimes; if you want a specific starting point, see Where to eat.",
+      "ingredientNote": "Sườn is generally bone-in pork; bì is pork skin, chả may contain egg and pork, and the dressing often contains fish sauce. Choose toppings based on preference but ask about the preparation.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cơm tấm sườn",
+            "termIds": [
+              "suon"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn ốp la",
+            "termIds": [
+              "suon",
+              "op-la"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn bì chả",
+            "termIds": [
+              "suon",
+              "bi",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn cây",
+            "termIds": [
+              "suon-cay"
+            ]
+          },
+          {
+            "label": "Cơm tấm đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "lap-xuong"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cơm tấm sườn, không bì, được không?",
+            "en": "Could I have broken rice with grilled pork, without shredded skin?"
+          },
+          {
+            "vi": "Phần đặc biệt gồm những gì?",
+            "en": "What does the special plate include?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/vn/en/article/dining-out/what-is-com-tam-com-tam-ba-ghien",
+          "checkedAt": "2026-12-11",
+          "note": "General culinary background for classic sườn–bì–chả combination; not a Da Nang venue."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/explore-delicious-dishes-ho-chi-minh-city/",
+          "checkedAt": "2026-12-11",
+          "note": "Southern Vietnamese broken rice tradition and common toppings; meal times in HCMC, not a Da Nang opening-hours claim."
+        },
+        {
+          "url": "https://www.comtamngondanang.com/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+          "checkedAt": "2026-12-11",
+          "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
+        },
+        {
+          "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+          "checkedAt": "2026-12-11",
+          "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+        }
+      ]
+    },
+    "com-nha": {
+      "facts": {
+        "Serving": "Rice plus shared dishes for the table",
+        "Flavour": "Choose a balance of savoury braises, greens and soup",
+        "Occasion": "Relaxed lunch or dinner, especially for two or more"
+      },
+      "discoveryNote": "If you are staying in Đà Nẵng for a while, try a family-style rice meal instead of another noodle bowl. Look for signs saying cơm nhà or cơm gia đình. Order a handful of dishes to share rather than a separate main course each.",
+      "ingredientNote": "Braised fish can contain bones; pork cuts may include skin or fat. Vegetable dishes and soups may still contain fish sauce, oyster sauce, meat or seafood. Ask about the specific preparation.",
+      "menu": {
+        "vocabulary": [
+          "com-trang",
+          "mon-kho",
+          "mon-xao",
+          "canh",
+          "rau-luoc",
+          "ca-kho",
+          "canh-chua",
+          "rau-muong-xao-toi"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho hai người ăn chung, nên gọi mấy món?",
+            "en": "How many dishes should two people order to share?"
+          },
+          {
+            "vi": "Món rau này có nước mắm hoặc dầu hào không?",
+            "en": "Does this vegetable dish contain fish sauce or oyster sauce?"
+          }
+        ]
+      },
+      "howTo": [
+        "Order rice for the table or individual rice bowls, plus a few dishes to share.",
+        "Start with one savoury main, one vegetable dish and one soup; add more if needed.",
+        "Serve small portions into your own bowl and enjoy them with the rice. Use serving utensils if provided."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/what-are-vietnamese-like/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism overview describes shared Vietnamese family meals."
+        },
+        {
+          "url": "https://vietnam.travel/node/1767",
+          "checkedAt": "2026-12-11",
+          "note": "Da Nang family-meal article describes rice, braises, greens and soup on a shared tray; sponsored venue example is not a recommendation here."
+        },
+        {
+          "url": "https://www.findglocal.com/VN/Da-Nang/126825792452312/B%E1%BA%BFp-c%E1%BB%A7a-Ngo%E1%BA%A1i---50-%C4%91%C6%B0%E1%BB%9Dng-2-9%2C-%C4%90%C3%A0-N%E1%BA%B5ng",
+          "checkedAt": "2026-12-11",
+          "note": "Mirror of dated operator posts through 31 October 2026 lists four official addresses including 165–167 Lê Quang Đạo, and shared rice, braised dishes, greens and soup. Brand-level menu context; not today's branch menu."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
         }
       ]
     }
