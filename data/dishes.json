@@ -207,8 +207,9 @@
     "type": "dumplings",
     "region": "central-vietnam",
     "mealTimes": [
-      "snack",
-      "lunch"
+      "breakfast",
+      "lunch",
+      "snack"
     ],
     "status": "verified",
     "tip": "Order several little dishes and share them.",
@@ -217,9 +218,19 @@
         "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
         "checkedAt": "2026-12-10",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
       }
     ],
-    "verifiedAt": "2026-12-10"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "kem-bo",
@@ -608,6 +619,193 @@
         "url": "https://vietnam.travel/things-to-do/4-must-try-dishes-in-hoi-an/",
         "checkedAt": "2026-12-11",
         "note": "Hội An regional shredded chicken rice, turmeric and chicken broth; not a description of every cơm gà variation."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "banh-nam",
+    "name": "Bánh nậm",
+    "englishName": "Steamed flat rice cakes",
+    "description": "A very thin, soft rice-flour cake topped with finely seasoned shrimp, often with pork, folded into a leaf parcel and steamed. A delicate Huế specialty found at Central Vietnamese rice-cake shops.",
+    "type": "dumplings",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Try a few alongside bánh bèo or bánh bột lọc.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+      },
+      {
+        "url": "https://hue.nssc.gov.vn/banh-nam-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Huế source describes thin rice batter, shrimp and pork topping, leaf parcels and vegetarian variations."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://banhlochuebavan.com/lien-he/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "banh-bot-loc",
+    "name": "Bánh bột lọc",
+    "englishName": "Chewy tapioca dumplings",
+    "description": "Small translucent, elastic dumplings, commonly filled with shrimp and pork. Some are steamed in leaf parcels and others are served unwrapped, with a savoury dipping sauce.",
+    "type": "dumplings",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Peel off the leaf if wrapped; try a little dipping sauce first.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+      },
+      {
+        "url": "https://www.vietnamtourism.com/vi/banh-bot-loc-mon-banh-tom-dai-ngon-cua-mien-trung",
+        "checkedAt": "2026-12-11",
+        "note": "General comparison of tapioca dumplings, leaf-wrapped and unwrapped forms, not local price evidence."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+        "checkedAt": "2026-12-11",
+        "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+      },
+      {
+        "url": "https://banhlochuebavan.com/lien-he/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "banh-cuon",
+    "name": "Bánh cuốn",
+    "englishName": "Steamed rice rolls",
+    "description": "Thin, silky steamed rice sheets, usually rolled around minced pork and wood ear mushrooms, then served with fried shallots, sausage and seasoned fish sauce. A northern specialty enjoyed throughout Vietnam.",
+    "type": "dumplings",
+    "region": "northern-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "Look for bánh cuốn nóng if you want rolls freshly steamed to order.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+        "checkedAt": "2026-12-11",
+        "note": "National tourism introduction describes northern-style steamed rice sheets, pork, wood ear mushrooms, shallots, sausage and fish sauce."
+      },
+      {
+        "url": "https://thinhadventures.com/vi/banh-cuon-ngon-o-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide identifies Hoa at 04 Nguyễn Duy Cung, hot made-to-order rolls, minced pork and wood ear mushrooms, chả quế and morning hours."
+      },
+      {
+        "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "com-tam",
+    "name": "Cơm tấm",
+    "englishName": "Broken rice with grilled pork",
+    "description": "Southern-style broken rice served with savoury grilled pork and optional toppings such as shredded pork skin, steamed egg meatloaf or a fried egg. Pickles, scallion oil and sweet-savoury fish sauce complete many plates.",
+    "type": "rice",
+    "region": "southern-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Start with sườn bì chả for the classic combination, or choose just grilled pork and egg.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/vn/en/article/dining-out/what-is-com-tam-com-tam-ba-ghien",
+        "checkedAt": "2026-12-11",
+        "note": "General culinary background for classic sườn–bì–chả combination; not a Da Nang venue."
+      },
+      {
+        "url": "https://vietnam.travel/things-to-do/explore-delicious-dishes-ho-chi-minh-city/",
+        "checkedAt": "2026-12-11",
+        "note": "Southern Vietnamese broken rice tradition and common toppings; meal times in HCMC, not a Da Nang opening-hours claim."
+      },
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator website confirms 179/1 Nguyễn Văn Thoại and named combinations including sườn, bì, chả, ốp la and sườn cây."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review includes detailed menu transcription; prices are secondary and not treated as verified current."
+      },
+      {
+        "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "com-nha",
+    "name": "Cơm nhà / Cơm gia đình",
+    "englishName": "Vietnamese family-style rice meal",
+    "description": "Not a single fixed recipe, but a shared meal: steamed rice with several dishes such as braised fish or meat, a vegetable plate and soup. A lovely way to experience the food Vietnamese families eat at home.",
+    "type": "rice",
+    "region": "vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Order a few dishes for the table rather than one rice plate for each person.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/what-are-vietnamese-like/",
+        "checkedAt": "2026-12-11",
+        "note": "National tourism overview describes shared Vietnamese family meals."
+      },
+      {
+        "url": "https://vietnam.travel/node/1767",
+        "checkedAt": "2026-12-11",
+        "note": "Da Nang family-meal article describes rice, braises, greens and soup on a shared tray; sponsored venue example is not a recommendation here."
+      },
+      {
+        "url": "https://www.findglocal.com/VN/Da-Nang/126825792452312/B%E1%BA%BFp-c%E1%BB%A7a-Ngo%E1%BA%A1i---50-%C4%91%C6%B0%E1%BB%9Dng-2-9%2C-%C4%90%C3%A0-N%E1%BA%B5ng",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of dated operator posts through 31 October 2026 lists four official addresses including 165–167 Lê Quang Đạo, and shared rice, braised dishes, greens and soup. Brand-level menu context; not today's branch menu."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+        "checkedAt": "2026-12-11",
+        "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
       }
     ],
     "verifiedAt": "2026-12-11"
