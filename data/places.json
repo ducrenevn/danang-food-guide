@@ -1967,5 +1967,734 @@
     "practicalNote": "Casual dessert stop. Local menu transcription lists many chè choices around 15,000–25,000 VND; confirm current menu. Other branches are separate locations.",
     "googlePlaceId": "ChIJJRvF6kkYQjERxtXYO1fCZCY",
     "openingHours": "City tourism listing reports daily 08:00–23:00; check before visiting."
+  },
+  {
+    "id": "irini-greek-ngo-thi-si",
+    "name": "Irini – Greek Restaurant",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "41 Ngô Thì Sĩ, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "other",
+    "description": "Greek and Mediterranean food in the beach-side neighbourhood, from breakfast to shared grilled plates.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://foodreview.vn/restaurant/irini-quan-rvhn2hcvnejg",
+        "checkedAt": "2026-12-11",
+        "note": "Recent reviews mention chicken gyros, dips and baklava; current branch and reported hours match business lookup."
+      },
+      {
+        "url": "https://masothue.com/0402279947-cong-ty-tnhh-irini-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "October 2026 business registration corroborates 41 Ngô Thì Sĩ; registration alone is not evidence of service."
+      }
+    ],
+    "orderNote": "Try chicken gyros, Greek dips and pita, or baklava. Vegetarian choices are available.",
+    "practicalNote": "A comfortable change from Vietnamese food. Ask about shared portions and current menu prices.",
+    "googlePlaceId": "ChIJGejjVs4XQjERvhN2hcVnEjg",
+    "openingHours": "Reported daily 08:00–23:30; check before visiting."
+  },
+  {
+    "id": "adobo-mexican-grill",
+    "name": "Adobo Mexican Grill",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "23 An Thượng 2, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "other",
+    "description": "Casual Mexican-style dining with customizable burritos, tacos and bowls.",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g298085-d23881617-Reviews-Adobo_Mexican_Grill-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Claimed listing confirms branch and build-your-own format; Vietnamese version lists 11:00–22:45."
+      },
+      {
+        "url": "https://monandanang.vn/en/restaurant/g_ChIJtz9HNHoXQjERvfNM9mKz--c-adobo-mexican-grill",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and burrito format; review summary is AI-derived."
+      }
+    ],
+    "orderNote": "Choose a burrito, tacos, bowl or salad and select your fillings and toppings.",
+    "practicalNote": "Useful for a casual international meal with mixed dietary preferences; ask about vegetarian and gluten-free ingredients.",
+    "googlePlaceId": "ChIJtz9HNHoXQjERvfNM9mKz--c",
+    "openingHours": "Reported daily 11:00–22:45; check before visiting."
+  },
+  {
+    "id": "roots-plant-based-tran-bach-dang",
+    "name": "ROOTS Plant-based Café",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "266 Trần Bạch Đằng, Đà Nẵng",
+    "area": "my-khe",
+    "cuisine": "other",
+    "description": "A contemporary plant-based brunch café near the beach, with smoothie bowls, grain bowls and fresh juices.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://rootsplantbasedcafe.com/da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms branch, hours, plant-based breakfast and juice offerings."
+      },
+      {
+        "url": "https://lifeofdanang.com/places/roots",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address, bowls and brunch plates."
+      },
+      {
+        "url": "https://rootsplantbasedcafe.com/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator indicates Đà Nẵng menu coming soon; do not import Saigon prices."
+      }
+    ],
+    "orderNote": "Try an açaí or smoothie bowl, falafel bowl or toast.",
+    "practicalNote": "Operator describes sourcing Vietnamese produce and growing herbs. Not a traditional cơm chay shop. The current online dine-in menu is incomplete for Đà Nẵng; delivery prices may differ.",
+    "openingHours": "Operator reports daily 07:30–22:30."
+  },
+  {
+    "id": "two-ladies-kitchen",
+    "name": "2 Ladies Kitchen – Bánh mì & Coffee",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "28 An Thượng 4, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "vietnamese",
+    "description": "A sit-down bánh mì shop preparing sandwiches to order, with a broad selection of fillings and Vietnamese coffee.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://2ladieskitchen.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms branch, made-to-order sandwiches and coffee options."
+      },
+      {
+        "url": "https://2ladieskitchen.com/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu landing page."
+      },
+      {
+        "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g298085-d25219212-Reviews-2_Ladies_Kitchen_Banh_Mi_Coffee-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Lists sample 35–50k VND sandwich prices and reported opening hours; menu date unknown."
+      }
+    ],
+    "orderNote": "Choose grilled pork, pork loaf, chicken, tuna or a vegetarian bánh mì. Try egg, coconut or salt coffee if you like.",
+    "practicalNote": "Different from a roadside preassembled sandwich. The operator lists around 30 choices; a claimed listing quotes example sandwiches at 35–50k VND each, not a guaranteed current range.",
+    "googlePlaceId": "ChIJY85vJ38XQjERH_adasSZ7Ts",
+    "openingHours": "Reported daily 07:30–22:30; check before visiting."
+  },
+  {
+    "id": "epic-vietnamese-bistro",
+    "name": "Epic Vietnamese Bistro",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "10 An Thượng 5, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "vietnamese",
+    "description": "A comfortable Vietnamese bistro whose operator describes Halal preparation standards, with beef and chicken noodle soups.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://epicvietnamesebistro.vn/?src=google",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms address, 10:00–22:00, air conditioning, Halal preparation claims and sample menu prices per dish."
+      },
+      {
+        "url": "https://halalcentralvietnam.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      }
+    ],
+    "orderNote": "Try phở gà (85k VND), phở bò (95k) or bún bò Huế (95k), as listed on the operator’s online menu.",
+    "practicalNote": "Air-conditioned seating. A regional Halal registry lists certification checked July 2026; visitors with strict requirements should confirm current certificate and preparation with the restaurant.",
+    "openingHours": "Operator reports daily 10:00–22:00."
+  },
+  {
+    "id": "kurumi-my-da-dong",
+    "name": "KURUMI – Healthy Vegan Food & Desserts",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "17/22 Mỹ Đa Đông 12, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "other",
+    "description": "An all-plant-based café for breakfast, brunch, international plates and desserts.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://kurumi.vn/en/locations/danang",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms branch, all-plant-based food and opening hours."
+      },
+      {
+        "url": "https://kurumi.vn/en/locations/danang/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific official menu supports named dishes and prices."
+      }
+    ],
+    "orderNote": "Try chickpea omelette (99k VND), burrito bowl (120k), mushroom Alfredo (120k) or raw tiramisu (70k).",
+    "practicalNote": "Branch-specific operator menu has ingredient descriptions; many dishes use nuts or soy. Prices are examples per item checked 11 Dec 2026, not a per-person estimate.",
+    "openingHours": "Operator reports daily 08:00–21:30."
+  },
+  {
+    "id": "la-vegan-an-thuong-24",
+    "name": "La’Vegan & Vegetarian Restaurant",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "48 An Thượng 24, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "vietnamese",
+    "description": "A small all-you-can-eat vegan buffet emphasizing Vietnamese homestyle cooking.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.danang.plus/vegan-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Nov 22, 2026 article quotes 109k VND/person and lunch/dinner windows from dated operator posts; direct page open failed but search excerpt was available."
+      },
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://spinach.guide/venues/la-vegan-vegetarian-restaurant-da-nang-192205/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates branch, buffet style and variable closing time."
+      }
+    ],
+    "orderNote": "Try a selection of tofu, mushrooms, vegetables and changing cooked dishes.",
+    "practicalNote": "Recent guides cite 109k VND per person for the buffet, based on October and November 2026 operator posts. Arrive early in a buffet session; confirm today's price and closing time.",
+    "openingHours": "Reported buffet 11:00–14:00 and 17:30–20:30; some sources report later closing."
+  },
+  {
+    "id": "soul-savor-nguyen-van-thoai",
+    "name": "Soul & Savor – Coffee & Vegetarian Kitchen",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "72/21 Nguyễn Văn Thoại, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "other",
+    "description": "A vegetarian café tucked down a side street, suited to a quiet breakfast or brunch.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://restaurantguru.com/Soul-and-Savor-Coffee-and-Vegetarian-Kitchen-Vietnam",
+        "checkedAt": "2026-12-11",
+        "note": "Reviews and listing support vegetarian breakfast, address and daytime service."
+      },
+      {
+        "url": "https://www.brothasandsistasdn.com/items/soul-%26-savor",
+        "checkedAt": "2026-12-11",
+        "note": "Local directory corroborates address and vegetarian classification."
+      }
+    ],
+    "orderNote": "Choose a vegetarian breakfast plate or ask about the plant-based options and drinks.",
+    "practicalNote": "Not assumed to be exclusively vegan. Published listings describe daytime hours; check before visiting."
+  },
+  {
+    "id": "loving-vegan-le-quang-dao",
+    "name": "Loving Vegan",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "61 Lê Quang Đạo, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "vietnamese",
+    "description": "A vegan restaurant combining plant-based Vietnamese classics with international comfort food.",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/da-nang-vegetarian-restaurants",
+        "checkedAt": "2026-12-11",
+        "note": "Airline guide confirms address, vegan phở and bánh xèo, reported hours and reference price range."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/loving-vegan-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and Vietnamese/Western menu."
+      },
+      {
+        "url": "https://danangoi.com/living/vegan-vegetarian-halal-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent guide corroborates vegan phở and branch."
+      }
+    ],
+    "orderNote": "Try vegan phở, mì Quảng or bánh xèo; Western options include burritos and pizza.",
+    "practicalNote": "A useful option for groups with different food preferences. Airline guide quotes 40–105k VND per dish as a reference; confirm current menu.",
+    "openingHours": "Reported daily 09:00–21:00; check before visiting."
+  },
+  {
+    "id": "khong-vegan-phan-ton",
+    "name": "KHONG Vegan Kitchen",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "81 Phan Tôn, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "vietnamese",
+    "description": "A contemporary vegan kitchen with meat-free versions of Vietnamese noodles and creative international dishes.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://vietnammm.com/quan-chay-ngon-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide corroborates vegan dining concepts, addresses and menu examples; conflicting hours noted."
+      }
+    ],
+    "orderNote": "Try mushroom phở, bánh canh or mushroom bánh mì; ask about the current menu.",
+    "practicalNote": "Use the Phan Tôn location rather than the older An Thượng 29 listing. Published hours and prices differ."
+  },
+  {
+    "id": "nomad-kitchen-an-thuong-32",
+    "name": "The Nomad Kitchen",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "21–23 An Thượng 32, Đà Nẵng",
+    "area": "an-thuong",
+    "cuisine": "other",
+    "description": "A sit-down Mediterranean-influenced restaurant for a more substantial international meal.",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://restaurantguru.com/The-Nomad-Kitchen-Da-Nang",
+        "checkedAt": "2026-12-11",
+        "note": "Recent listing and reviews corroborate address, Spanish/Mediterranean cuisine and dishes; prices vary by order."
+      }
+    ],
+    "orderNote": "Ask about sandwiches, grilled dishes and changing specials; recent guests mention the Wagyu Reuben.",
+    "practicalNote": "A more considered meal than a quick street-food stop. Check current menu prices and consider sharing plates.",
+    "openingHours": "Reported daily 09:00–22:00; check before visiting."
+  },
+  {
+    "id": "thia-go-phan-thuc-duyen",
+    "name": "Thìa Gỗ Restaurant",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "53 Phan Thúc Duyện, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "vietnamese",
+    "description": "A garden-style Vietnamese restaurant with southern specialities and a comfortable setting.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/thia-go%C2%A0",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms address, southern-style phở, mixed beef cuts and bánh xèo miền Tây."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/thia-go-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and southern menu; quoted prices are guide references."
+      }
+    ],
+    "orderNote": "Try southern-style phở with mixed beef cuts or bánh xèo miền Tây. A local guide also lists fermented-fish hotpot.",
+    "practicalNote": "Michelin describes outdoor seating and air conditioning. Do not confuse the larger southern pancake with smaller local Đà Nẵng versions; no current Halal certification is asserted.",
+    "openingHours": "Michelin reports daily 10:00–21:45; other listing closes 22:00."
+  },
+  {
+    "id": "jeremys-kitchen-panoma",
+    "name": "Jeremy’s Kitchen – Bakery & Café",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "Shophouse P101-03, Panoma 1 Tower, Ngũ Hành Sơn, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "other",
+    "description": "An American-style bakery and café with cakes, cookies, bagels, sandwiches and coffee.",
+    "mealTimes": [
+      "breakfast",
+      "brunch",
+      "lunch",
+      "snack"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.jeremyskitchenvn.com/home",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies Panoma bakery/café and separates other sales locations."
+      },
+      {
+        "url": "https://www.jeremyskitchenvn.com/sandwich",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu identifies Panoma and bagel price."
+      },
+      {
+        "url": "https://www.jeremyskitchenvn.com/drink",
+        "checkedAt": "2026-12-11",
+        "note": "Panoma beverage menu lists malted salt coffee 50k."
+      }
+    ],
+    "orderNote": "Try a bacon, egg and cheese bagel (80k VND) or malted salt coffee (50k); choose from the bakery display.",
+    "practicalNote": "This is the Panoma retail café, not the Nại Nam production/takeaway location. Sample prices are per item from operator menus checked 11 Dec 2026."
+  },
+  {
+    "id": "com-tam-kim-ngan-2",
+    "name": "Cơm Tấm Kim Ngân 2",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "10 Châu Thị Vĩnh Tế, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "vietnamese",
+    "description": "A neighbourhood rice shop offering grilled pork, chicken and other cooked dishes with rice.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/com-tam-kim-ngan-chau-thi-vinh-te",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing confirms address, branch and 28–70k reference range."
+      },
+      {
+        "url": "https://hanamihotel.com/tong-hop-24-quan-an-chau-thi-vinh-te-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide describes multiple grilled pork and chicken rice choices at exact address; historical prices not adopted."
+      },
+      {
+        "url": "https://www.foody.vn/da-nang/com-tam-kim-ngan-chau-thi-vinh-te/thuc-don",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and split service; current business lookup reports variable hours."
+      }
+    ],
+    "orderNote": "Choose a grilled pork chop or chicken and point to additional dishes or an egg if available.",
+    "practicalNote": "Ask the total before adding several items; diner feedback on pricing is mixed. Delivery listing quotes 28–70k VND, not a guaranteed dine-in price. Service hours differ by listing.",
+    "googlePlaceId": "ChIJ0XX2_j8XQjER71YDSLAOYAM"
+  },
+  {
+    "id": "gypsy-rooftop-dong-da",
+    "name": "Gypsy Rooftop Restaurant & Bar",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "20 Đống Đa, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "other",
+    "description": "Modern Mediterranean restaurant with rooftop city views and seasonal French- and Italian-influenced cooking.",
+    "mealTimes": [
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thegypsydng.com/en/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 20 Đống Đa, rooftop Mediterranean dining and menu categories."
+      }
+    ],
+    "orderNote": "Check the current food menu for seasonal starters and mains.",
+    "practicalNote": "Choose for a special dinner and city views, not an everyday street-food meal; reserve and confirm menu prices."
+  },
+  {
+    "id": "lu-noodle-nguyen-chi-thanh",
+    "name": "Lũ Noodle",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "261–263 Nguyễn Chí Thanh, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "chinese",
+    "description": "A Chinese-influenced noodle restaurant with wontons, char siu and seafood options.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://khamphadanang.vn/dia-diem/lu-noodle/",
+        "checkedAt": "2026-12-11",
+        "note": "Local menu transcription supports noodles, hủ tiếu and per-bowl prices."
+      },
+      {
+        "url": "https://thanhpho.danang.vn/?p=49835",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide describes dim sum at 70 Phan Châu Trinh and confirms Lũ Noodle at 261–263 Nguyễn Chí Thanh."
+      }
+    ],
+    "orderNote": "Try char siu wonton noodles or hủ tiếu served dry or in broth; ask about dim sum plates.",
+    "practicalNote": "A local menu transcription lists char siu wonton noodles at 68k VND and house hủ tiếu at 85k per bowl; menu date unclear, so confirm."
+  },
+  {
+    "id": "vinh-hanh-hong-kong",
+    "name": "Tiệm Ăn HK Vinh Hạnh",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "92 Phan Châu Trinh, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "chinese",
+    "description": "A Hong Kong-style roast-meat restaurant, useful for rice meals and shared roasted dishes.",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://monandanang.vn/en/restaurant/g_ChIJBzWoYDMYQjER-c3HFLJOg1k-vinh-hanh-hong-kong-style-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "Identifies address and roast-meat concept; menu suggestions derive from a clearly labeled AI review summary and require independent menu acceptance."
+      }
+    ],
+    "orderNote": "Ask about roasted duck and pork; confirm which cuts and portions are available.",
+    "practicalNote": "Current local listing corroborates the branch; review summaries report mixed service, so check kitchen hours. No current price inferred.",
+    "googlePlaceId": "ChIJBzWoYDMYQjER-c3HFLJOg1k"
+  },
+  {
+    "id": "dimsum-a-duc-phan-chau-trinh",
+    "name": "Dimsum A Dục",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "70 Phan Châu Trinh, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "chinese",
+    "description": "A casual dim sum shop for ordering several small plates.",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thanhpho.danang.vn/?p=49835",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide describes dim sum at 70 Phan Châu Trinh and confirms Lũ Noodle at 261–263 Nguyễn Chí Thanh."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/dimsum-a-duc-cn-da-nang?source_url=foody_ordernow_mobile",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing corroborates current address and reported service."
+      },
+      {
+        "url": "https://queolua.vn/dia-diem/dimsum-a-duc?lang=vi",
+        "checkedAt": "2026-12-11",
+        "note": "Branch identity and address corroboration."
+      }
+    ],
+    "orderNote": "Try shrimp or scallop dumplings and xíu mại; ask how many pieces come on a plate.",
+    "practicalNote": "A less formal alternative to hotel dim sum. Delivery listing reports 07:30–21:45; other sources give slightly different hours."
+  },
+  {
+    "id": "pho-thin-tran-quoc-toan",
+    "name": "Phở Thìn – Trần Quốc Toản",
+    "kind": "food",
+    "nameLang": "vi",
+    "address": "68 Trần Quốc Toản, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "vietnamese",
+    "description": "A central-city phở stop, separate from the guide’s Nguyễn Văn Thoại location.",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://queolua.vn/dia-diem/pho-thin-tran-quoc-toan",
+        "checkedAt": "2026-12-11",
+        "note": "Confirms exact street address and phở venue."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/pho-thin-tran-quoc-toan-ntp65a",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address; AI review summary mentions quẩy, not a merchant menu."
+      }
+    ],
+    "orderNote": "Try phở and ask about the available toppings; diners mention quẩy.",
+    "practicalNote": "Use the full street address. Do not assume this is the same operating brand or menu as the other Phở Thìn location."
+  },
+  {
+    "id": "pizza-4ps-indochina",
+    "name": "Pizza 4P’s Indochina Đà Nẵng",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "Indochina Riverside Building, 74 Bạch Đằng, Đà Nẵng",
+    "area": "hai-chau",
+    "cuisine": "other",
+    "description": "Japanese-influenced pizza restaurant with house-made cheese and Italian-style sharing dishes.",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://pizza4ps.com/vn/location/944/?lang=english",
+        "checkedAt": "2026-12-11",
+        "note": "Current English operator page confirms address and hours."
+      },
+      {
+        "url": "https://en.danang.plus/pizza-4ps-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Dec 7, 2026 guide corroborates both physical branches and current English floor description."
+      }
+    ],
+    "orderNote": "Choose pizzas to share and ask about cheese and topping options.",
+    "practicalNote": "The official English branch page lists ground and first floors; an older Vietnamese page says level 2, so follow current venue signage. Reserve at peak times. Another city branch is at 8 Hoàng Văn Thụ, not this record.",
+    "openingHours": "Operator reports Mon–Fri 11:00–22:00, Sat–Sun 10:00–22:00; last order 21:30."
+  },
+  {
+    "id": "si-dining-giang-chau",
+    "name": "Si Dining Restaurant",
+    "kind": "food",
+    "nameLang": "en",
+    "address": "1 Giang Châu 2, Đà Nẵng",
+    "area": "ngu-hanh-son",
+    "cuisine": "other",
+    "description": "Contemporary Italian cooking shaped by seasonal Vietnamese ingredients, suited to a special dinner.",
+    "mealTimes": [
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested dining occasions from reviewed venue information; not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://sidiningdanang.com/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms address, daily changing menu and seafood/pasta approach."
+      },
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/si-dining",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin corroborates address, dinner service and set/à la carte format."
+      }
+    ],
+    "orderNote": "Ask about the day's seafood, handmade pasta and tasting or à la carte options.",
+    "practicalNote": "Menu changes daily. Reserve and confirm prices, dietary requirements and set inclusions in advance.",
+    "openingHours": "Michelin reports daily 17:30–21:30."
   }
 ]
