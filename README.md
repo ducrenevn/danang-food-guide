@@ -1,16 +1,28 @@
 # Taste Da Nang
 
-A compact English-language food companion for Đà Nẵng. Discover local dishes, choose a researched place, save a shortlist, and mark a hotel as a private point of reference.
+A compact English-first food companion for Đà Nẵng. Discover and understand local dishes, learn how to choose and order, find a curated place, save a shortlist and use a private hotel reference.
 
-## Current development preview
+## Start here
 
-The 10 December 2026 redesign is on `feat/guide-redesign-20261210`, based on `feat/guide-foundation`. The root opens the integrated guide in `pilot/`. This is a review build; creating the branch does not merge or deploy it.
+**[Product principles, editorial standard and reviewer guide](docs/PRODUCT-PRINCIPLES.md)** is the consolidated entry point for contributors, development and independent reviewers. It records the local-friend concept, four dish intentions, individualized menu guidance, authenticity and evidence rules, branch grouping, privacy, simplicity and review criteria.
 
-- 20 dish guides and 21 visible places, including five personal recommendations.
-- 20 source-backed map positions. A listing without a sourced position remains available in the list and directions.
-- 40 optimized local WebP assets: 480 and 960 pixels for each dish. Four owner-approved selections are retained; sixteen new illustrative images await owner review.
-- Browser-local hotel and saved list, optional geolocation on request, and straight-line hotel distances.
-- Search, meal and neighbourhood filters, optional guided suggestions, and accessible map/list/detail journeys.
+- [Current data contract](docs/DATA-CONTRACT.md)
+- [Selective menu organization](docs/MENU-GUIDE-ORGANIZATION-2026-12-11.md)
+- [Media policy and venue sourcing](docs/MEDIA-POLICY-AND-VENUE-SOURCING-2026-12-11.md)
+- [Content quality and contributions](docs/CULINARY-CONTENT-QUALITY-AND-CONTRIBUTIONS.md)
+- [Runtime guide](pilot/README.md)
+
+## Working edition
+
+The integrated working edition uses `feat/guide-foundation`; the current entry point opens `pilot/`. At the documentation baseline (11 December 2026, commit `442c5c3dc26d829a5c030fa910c07e8021c88bdc`):
+
+- 43 dish records, 90 physical place records including three drinks venues, and 107 dish-place associations.
+- Optional branch grouping with independent location evidence, directions and saved state. 20 place records have coordinates; address-only listings remain useful without invented pins.
+- Discover, Places, Map, Saved, optional hotel reference, search and meal/neighbourhood filters, and adaptive dish intentions.
+- Five longer menus use dish-specific expandable groups; all 52 existing options across those menus were retained. Short menus stay simple.
+- 20 representative dish illustrations in the previous photography checkpoint (four owner-approved; 16 preview-reviewed, pending final approval); 23 missing. Venue cards/details use text-only presentation unless authentic rights-cleared branch media is ready.
+
+These are dated source/checkpoint counts, not independent editorial acceptance or a live-health assertion. Check the actual release ref, Actions, deployment and hosted app separately. The latest menu commit's CI was in progress at this documentation inspection. Earlier review and architecture reports are retained as historical records, not current release instructions.
 
 ## Run and review
 
@@ -31,36 +43,27 @@ npm run test:browser
 npm run review
 ```
 
-`build` writes a static review site to `dist/`. Only verified place listings and their associations are included. Dish editorial content and newly generated imagery are still owner-review material. `review` creates `review-output/Taste_Da_Nang_Review.html`, a self-contained copy with embedded data, dish images and the Leaflet runtime. It needs internet for map tiles and external directions. Its saved list is scoped to the browser/file origin and does not sync with a hosted copy.
+`build` writes a static site to `dist/`. Browser, static build and standalone review use the shared public catalogue projection (see the contract for the narrow compatibility exception). `review` creates `review-output/Taste_Da_Nang_Review.html`, a self-contained review copy with embedded public data, referenced dish images and the Leaflet runtime. Internet is needed for map tiles and external directions; saved data is browser/file-origin scoped and not synced.
 
 ## Project structure
 
 - `pilot/`: current application, CSS, navigation and map/hotel behavior.
-- `data/`: canonical taxonomy, dishes, places and dish-place links; drafts remain in source for further research.
-- `images/food/`: optimized, local representative dish images.
-- `docs/RESTAURANT-RESEARCH.md`: source checks, exclusions and coordinate precision.
-- `docs/PHOTO-MANIFEST.json`: image prompts, provenance, approval state and checksums.
+- `data/`: canonical taxonomy, dishes, places, dish-place links and reusable dish guidance.
+- `images/food/`: optimized local representative dish images.
+- `docs/`: product principles, data contract, research/quality notes, architecture and historical review evidence.
 - `tests/` and `scripts/`: data validation, browser regression tests, build/review export.
-- `css/` and `js/`: retained foundation files; the current entry point uses `pilot/`.
+- `css/` and `js/`: retained foundation files; current entry point uses `pilot/`.
 
-## Data and privacy
+## Data, privacy and imagery
 
-Places distinguish personal picks from researched suggestions. Source dates are shown in details. Prices are optional; owner estimates are labelled, and the app makes no open-now or live-price claim. Map coordinates need separate provenance. No invented neighbourhood demo pins are used.
+Place records distinguish personal and researched provenance. Source dates are shown in details; estimates and reported hours are not live prices or open-now claims. Coordinates require separate evidence. Hotel names/coordinates stay in browser-local storage and are excluded from copied shortlists and shared links. Geolocation only on explicit request. No account, analytics or backend. Map providers receive normal map requests; directions open Google Maps when selected.
 
-Hotel names and coordinates remain in local browser storage, are not added to public data, and are excluded from shared route links and copied shortlists. Map providers receive normal map requests. Directions open Google Maps only when selected. There is no account, analytics or backend.
+The repository is public, including development branches. Private collection and friend contributions stay outside Git and are not automatically synchronized or published. Do not commit private intake details, spreadsheet identifiers or visitor data.
 
-The owner intake spreadsheet is a separate editorial source. This app does not expose its ID, request its contents from visitors, or claim automatic live synchronisation.
+Representative AI dish illustrations may be used selectively and disclosed. Venue presentation must use authentic exact-branch rights-cleared imagery or no imagery; no generated restaurant scenes or restaurant-specific serving substitutes. See the media policy. Third-party assets retain their own licences; no open-source licence for project content or code is granted at present.
 
-## Map and image attribution
+Leaflet is vendored with its licence; OpenFreeMap Liberty with OpenStreetMap fallback is the current map approach. Keep attribution visible. See the runtime guide.
 
-Leaflet 1.9.4 is vendored with its license. OpenFreeMap Liberty is the preferred visual map, with OpenStreetMap raster fallback; provider attribution remains visible. Only visible tiles are requested. See `pilot/README.md` for runtime details.
+## Review and changes
 
-Dish images are AI-generated representative illustrations, not photographs of meals served by the listed restaurants. Individual image disclosures are available in dish details. No open-source license for project content or code is granted at present; third-party assets retain their own licenses.
-
-## Culinary architecture development
-
-The architecture work is isolated on feat/culinary-architecture-20261211. See docs/CULINARY-ARCHITECTURE-IMPLEMENTATION-2026-12-11.md and docs/DATA-CONTRACT.md. Current live and culinary branches remain independent. The generated dist/ and standalone review use the same public catalogue projection; the Git repository itself is public. No private research intake belongs in Git. No deployment or hosting configuration changes are part of this architecture branch.
-
-## Integrated culinary review — 11 December 2026
-
-Review branch only. Combines the culinary architecture checkpoint and working catalogue: 43 dishes, 87 physical places, 107 associations. Confirmed chain candidates have explicit grouping metadata (Yen, Kin Kin, Thai Market); no inherited branch evidence or prices. Restaurant cards and details are text-only, including dish-guide links, until authentic licensed branch imagery is supported. Food imagery remains on dish pages with disclosure. Twenty image records, four owner-approved; 23 missing. New content and grouping metadata still require independent acceptance. Run npm test, npm run build, npm run test:browser and npm run review. No production merge or deployment.
+Prefer incremental changes and stable IDs; use content before changing the architecture. Review against the [product principles checklist](docs/PRODUCT-PRINCIPLES.md#11-reviewer-checklist-review-method-not-additional-feature-requirements), validate evidence and test affected journeys. Preserve rollback and distinguish build/CI success, editorial acceptance and actual deployment. A review branch or documentation commit does not itself authorize release or hosting changes.
