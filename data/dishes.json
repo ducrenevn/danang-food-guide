@@ -574,19 +574,24 @@
     "tip": "Start with a little mắm nêm if it is served separately; its flavour is stronger than ordinary fish sauce.",
     "sources": [
       {
-        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
-        "checkedAt": "2026-12-11",
-        "note": "Family sauce recipe, roast pork and mixed topping options, address."
-      },
-      {
-        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
-        "checkedAt": "2026-12-11",
-        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
-      },
-      {
         "url": "https://vinpearl.com/vi/bun-mam-nem-da-nang-top-7-quan-dinh-cua-chop-nen-thu",
         "checkedAt": "2026-12-11",
         "note": "Regional dish and typical roast/boiled pork, herbs and other toppings; do not rely on historic prices or branch details."
+      },
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
+      },
+      {
+        "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "22 Oct 2026 article documents disagreement between Michelin's 145 Huỳnh Thúc Kháng and city's alternate 141 Lê Duẩn listing, and inconsistent hours/older prices. Independent current branch confirmation remains necessary."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
       }
     ],
     "verifiedAt": "2026-12-11"
