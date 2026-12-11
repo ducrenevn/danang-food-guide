@@ -59,7 +59,7 @@ test('expanded catalogue retains physical places and source-backed map counts', 
   expect(places.every(p=>!p.image)).toBe(true);
   await open(page,'#map');
   await expect(page.locator('#map-rows .map-place-row')).toHaveCount(90);
-  await expect(page.locator('.guide-marker')).toHaveCount(20);
+  await expect(page.locator('.guide-marker')).toHaveCount(places.filter(p => p.coordinates).length);
 });
 
 test('actual drinks venues are discoverable without artificial dish links', async ({page}) => {
@@ -76,7 +76,7 @@ test('actual drinks venues are discoverable without artificial dish links', asyn
   await expect(page.locator('#detail-body img')).toHaveCount(0);
   await expect(page.locator('#detail-body')).toContainText('Third floor');
   await expect(page.locator('#detail-body')).toContainText('Reported opening hours');
-  await expect(page.locator('#detail-body')).toContainText('90k');
+  await expect(page.locator('#detail-body')).toContainText('80k');
   await expect(page.locator('#detail-body .order-dishes')).toHaveCount(0);
 });
 

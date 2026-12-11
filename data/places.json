@@ -715,7 +715,8 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Try the signature cà phê muối.",
-    "practicalNote": "Match the 254 Trần Phú address; other cafés use similar names."
+    "practicalNote": "Match the 254 Trần Phú address; other cafés use similar names.",
+    "openingHours": "Operator branch list reports the 254 Trần Phú branch open morning–22:00 daily."
   },
   {
     "id": "bac-my-an-market",
@@ -1012,7 +1013,16 @@
     "orderNote": "Try bánh xèo tôm nhảy, with fish sauce or peanut dip according to preference.",
     "practicalNote": "A regional contrast to Bà Dưỡng. Tourism listing indicates dine-in and family facilities; check details if important. City tourism reference range is 35–100k VND, without a specified serving unit; ask how many pancakes come with each order.",
     "allergyNote": "Shrimp and peanut sauce are offered; ask about other ingredients and cross-contact.",
-    "openingHours": "City tourism lists 09:30–21:30; confirm before travelling."
+    "openingHours": "City tourism lists 09:30–21:30; confirm before travelling.",
+    "coordinates": {
+      "lat": 16.0545392,
+      "lng": 108.2197591
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/6469566385",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Banh xeo Co Ba\" on Trưng Nữ Vương; the city tourism page confirms 248–250 Trưng Nữ Vương. OSM has no house-number tag, so the pin is the mapped restaurant, not a numbered address point. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "moc-quan-seafood",
@@ -1050,7 +1060,16 @@
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Ask about the seafood selection; Michelin highlights lobster with garlic butter.",
     "practicalNote": "Good for a shared meal. Ask for the seafood price by weight and total preparation cost. Book ahead, especially at peak times; the operator separates last orders from closing time.",
-    "openingHours": "Operator reports daily 10:30–23:45, with last orders at 22:30. Michelin lists 10:30–22:30; confirm before arriving late."
+    "openingHours": "Operator reports daily 10:30–23:45, with last orders at 22:30. Michelin lists 10:30–22:30; confirm before arriving late.",
+    "coordinates": {
+      "lat": 16.0639457,
+      "lng": 108.2414873
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/7064981285",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Mộc Quán\", address 26 Tô Hiến Thành, cuisine=seafood, phone +84 905 665 058. Operator contact page independently confirms CS1 at 26 Tô Hiến Thành. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "hu-tieu-co-ut",
@@ -1162,7 +1181,16 @@
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Try bún mắm heo quay (crispy roast pork) or thập cẩm (mixed toppings). Michelin also mentions fresh sugarcane juice as an accompaniment; ask whether it is available.",
     "practicalNote": "A daytime specialist; Michelin and local review identify 145 Huỳnh Thúc Kháng, but a separate city listing reportedly gives 141 Lê Duẩn. Confirm the exact branch before travelling. Hours and older menu prices differ; bring cash.",
-    "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces."
+    "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces.",
+    "coordinates": {
+      "lat": 16.0574457,
+      "lng": 108.2181871
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/6147117085",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Bun Mam Ba Dong\" on Huỳnh Thúc Kháng, matching the catalogue street. Published addresses conflict between 145 Huỳnh Thúc Kháng and another listing; this pin is the mapped business, not proof of the numbered door. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "com-ga-lan",
@@ -1417,7 +1445,16 @@
     "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
     "orderNote": "Build a meal around white rice, a braised fish or meat dish, greens and soup; ask what is available today.",
     "practicalNote": "A useful sit-down alternative to street food, especially for couples or families. This is one of four official addresses reported by the brand; other branches need their own records and verification.",
-    "googlePlaceId": "ChIJN9fqd78ZQjERMptERn2o1gQ"
+    "googlePlaceId": "ChIJN9fqd78ZQjERMptERn2o1gQ",
+    "coordinates": {
+      "lat": 16.0507437,
+      "lng": 108.2454772
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/12372807901",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Bếp Của Ngoại\" on Lê Quang Đạo, cuisine=vietnamese. A separate OSM address point for 165 Lê Quang Đạo is about 7 m away; the catalogue address is 165–167. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "bep-hue-nguyen-van-thoai",
@@ -1479,6 +1516,11 @@
         "url": "https://www.madamelan.com/en/news/madamelan-a-vietnamese-culinary-journey-in-da-nang.html",
         "checkedAt": "2026-12-11",
         "note": "Operator article describes bánh xèo, bánh bèo, Mì Quảng, cao lầu and other regional food; historical menu descriptions, not guarantee of current availability."
+      },
+      {
+        "url": "https://www.madamalan.vn/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator site confirms address 04 Bạch Đằng, Hải Châu."
       }
     ],
     "mealTimes": [
@@ -1490,7 +1532,16 @@
     "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
     "orderNote": "Try a selection of Central Vietnamese specialties; Michelin highlights fried fish summer rolls and sautéed beef with lá é.",
     "practicalNote": "Indoor and outdoor seating, suitable for groups and visitors who want a more comfortable shared meal. A different experience from a specialist street-food stall; check the current menu and consider booking.",
-    "openingHours": "Operator reports daily 06:30–21:30."
+    "openingHours": "Operator reports daily 06:30–21:30.",
+    "coordinates": {
+      "lat": 16.0813554,
+      "lng": 108.2229668
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/4352309392",
+      "checkedAt": "2026-12-11",
+      "note": "OSM restaurant node named \"Madame Lan\" (last edited 2025-07-04). The operator confirms 04 Bạch Đằng; the node sits at the Bạch Đằng/Trần Phú corner about 40 m from the Bạch Đằng carriageway. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "ctao-hai-chau",
@@ -1643,7 +1694,16 @@
     "mealTimesBasis": "Suggested dining occasions, not live opening status.",
     "orderNote": "Try Mì Quảng Trộn or Wok Fried Mì Quảng; the menu also lists playful Bánh Cuốn Lasagna and Bánh Xèo Nachos. These are modern interpretations, not traditional street-food preparations.",
     "practicalNote": "Point to the menu, write a note or use gestures when ordering. There is no requirement to stay silent; the restaurant intentionally keeps music off. A lovely choice for a relaxed meal and a different perspective on Vietnamese cooking. The Hội An location is separate.",
-    "googlePlaceId": "ChIJ48QjrbsXQjERrcjkjA6kd5Y"
+    "googlePlaceId": "ChIJ48QjrbsXQjERrcjkjA6kd5Y",
+    "coordinates": {
+      "lat": 16.047867,
+      "lng": 108.2438751
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/13165190395",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Vietnom Local Eatery\" at 97 Mai Thúc Lân, matching the operator's 95–97–99 Mai Thúc Lân address and website. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "ram-cuon-cai-di-hoa",
@@ -1677,7 +1737,16 @@
     "orderNote": "Order freshly fried ram with cải xanh, herbs, rice paper and dipping sauce.",
     "practicalNote": "Simple seating. Published guides quote about 10,000–25,000 VND per portion; confirm portion size and today's price.",
     "googlePlaceId": "ChIJZTUxHxIZQjERgcUzY-Ito5U",
-    "openingHours": "Reported daily 16:00–21:00; check before visiting."
+    "openingHours": "Reported daily 16:00–21:00; check before visiting.",
+    "coordinates": {
+      "lat": 16.0686844,
+      "lng": 108.2091895
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/6152681085",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Ram cuốn cải Dì Hoả\" at K232/10 Lê Duẩn. A local listing gives K231/10 Lê Duẩn; the business name and alley match, but the alley number is inconsistent, so retain the discrepancy. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "ram-cuon-cai-ba-thanh",
@@ -1778,7 +1847,16 @@
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Try cháo vịt; share poached duck or gỏi vịt if you want a larger meal.",
     "practicalNote": "Ask whether meat is included with the bowl or ordered separately; bring cash. Reported closing times differ.",
-    "googlePlaceId": "ChIJT2L_Uq4XQjERMwFOZEbQGuw"
+    "googlePlaceId": "ChIJT2L_Uq4XQjERMwFOZEbQGuw",
+    "coordinates": {
+      "lat": 16.0462457,
+      "lng": 108.2455441
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/12606953537",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Quán Nhân\", address 83 Phan Tứ, cuisine=vietnamese, phone +84 899 860 495. Matches the catalogue address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "chao-ngheu-o-hoen",
@@ -1918,7 +1996,16 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Try vegetarian chicken-style rice, tofu seaweed rolls or mushroom noodles; ask about today's menu.",
-    "practicalNote": "Useful for a relaxed plant-based meal. Airline guide quotes 30,000–65,000 VND per dish as a reference, not a guaranteed current price. Hours vary across listings."
+    "practicalNote": "Useful for a relaxed plant-based meal. Airline guide quotes 30,000–65,000 VND per dish as a reference, not a guaranteed current price. Hours vary across listings.",
+    "coordinates": {
+      "lat": 16.1006667,
+      "lng": 108.2541354
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/10777150405",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Quán chay Tỉnh Quán\", address 11 Trần Nhật Duật. Matches the catalogue address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "chay-an-lac-an-tu-cong-chua",
@@ -2023,12 +2110,26 @@
         "url": "https://masothue.com/0402279947-cong-ty-tnhh-irini-restaurant",
         "checkedAt": "2026-12-11",
         "note": "October 2026 business registration corroborates 41 Ngô Thì Sĩ; registration alone is not evidence of service."
+      },
+      {
+        "url": "https://irini.vn/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator site confirms the 41 Ngô Thì Sĩ address and Greek restaurant identity."
       }
     ],
     "orderNote": "Try chicken gyros, Greek dips and pita, or baklava. Vegetarian choices are available.",
     "practicalNote": "A comfortable change from Vietnamese food. Ask about shared portions and current menu prices.",
     "googlePlaceId": "ChIJGejjVs4XQjERvhN2hcVnEjg",
-    "openingHours": "Reported daily 08:00–23:30; check before visiting."
+    "openingHours": "Reported daily 08:00–23:30; check before visiting.",
+    "coordinates": {
+      "lat": 16.0472955,
+      "lng": 108.2432861
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/11659403469",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Irini\", cuisine=greek, near the Ngô Thì Sĩ/An Thượng 10 corner. The operator page confirms 41 Ngô Thì Sĩ. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "adobo-mexican-grill",
@@ -2064,7 +2165,16 @@
     "orderNote": "Choose a burrito, tacos, bowl or salad and select your fillings and toppings.",
     "practicalNote": "Useful for a casual international meal with mixed dietary preferences; ask about vegetarian and gluten-free ingredients.",
     "googlePlaceId": "ChIJtz9HNHoXQjERvfNM9mKz--c",
-    "openingHours": "Reported daily 11:00–22:45; check before visiting."
+    "openingHours": "Reported daily 11:00–22:45; check before visiting.",
+    "coordinates": {
+      "lat": 16.0492816,
+      "lng": 108.247395
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/12177771169",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Adobo\", cuisine=mexican, on An Thượng 2. Matches the catalogue address 23 An Thượng 2. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "roots-plant-based-tran-bach-dang",
@@ -2105,7 +2215,16 @@
     ],
     "orderNote": "Try an açaí or smoothie bowl, falafel bowl or toast; the branch also serves cold-pressed juices.",
     "practicalNote": "Operator describes sourcing Vietnamese produce and growing herbs. Not a traditional cơm chay shop. The current online dine-in menu is incomplete for Đà Nẵng; delivery prices may differ.",
-    "openingHours": "Operator reports daily 07:30–22:30."
+    "openingHours": "Operator reports daily 07:30–22:30.",
+    "coordinates": {
+      "lat": 16.0486599,
+      "lng": 108.2478755
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/10749874405",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Roots Plant-Based Café\" with the operator website and phone on Trần Bạch Đằng. OSM's address tag says 27, while the operator currently gives 266 Trần Bạch Đằng; identity is supported by name, website and phone, but the OSM address tag conflicts with the current operator address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "two-ladies-kitchen",
@@ -2236,7 +2355,16 @@
     ],
     "orderNote": "Try a burrito bowl or mushroom Alfredo (120k VND each), or raw tiramisu (70k). The branch menu also lists plant-based salty coffee (60k), iced coconut coffee (50k), passion-fruit juice (45k) and lime juice (30k). Published examples per item, checked 11 Dec 2026.",
     "practicalNote": "Branch-specific menu has ingredient descriptions; many dishes use nuts or soy. Use the current operator address at 17/22 Mỹ Đa Đông 12 rather than an older listing on An Thượng 37. Prices are examples per item, not a per-person estimate.",
-    "openingHours": "Operator reports daily 08:00–21:30."
+    "openingHours": "Operator reports daily 08:00–21:30.",
+    "coordinates": {
+      "lat": 16.0457151,
+      "lng": 108.2478678
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/10310109109",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node matching the operator name, address 17/22 Mỹ Đa Đông 12, phone, website and published hours; OSM check date 2026-11-21. The older An Thượng 37 node is tagged disused/old_name and was not used. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "la-vegan-an-thuong-24",
@@ -2347,7 +2475,16 @@
     ],
     "orderNote": "Try vegan phở, mì Quảng or bánh xèo; Western options include burritos and pizza.",
     "practicalNote": "A useful option for groups with different food preferences. Airline guide quotes 40–105k VND per dish as a reference; confirm current menu.",
-    "openingHours": "Reported daily 09:00–21:00; check before visiting."
+    "openingHours": "Reported daily 09:00–21:00; check before visiting.",
+    "coordinates": {
+      "lat": 16.0538574,
+      "lng": 108.24453
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/way/1208690134",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named way \"Loving Vegan\" with the operator phone and Facebook page on Lê Quang Đạo. Matches the catalogue branch address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "khong-vegan-phan-ton",
@@ -2379,7 +2516,16 @@
       }
     ],
     "orderNote": "Try mushroom phở, bánh canh or mushroom bánh mì; ask about the current menu.",
-    "practicalNote": "Use the Phan Tôn location rather than the older An Thượng 29 listing. Published hours and prices differ."
+    "practicalNote": "Use the Phan Tôn location rather than the older An Thượng 29 listing. Published hours and prices differ.",
+    "coordinates": {
+      "lat": 16.0520249,
+      "lng": 108.2439139
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/11521146169",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Khong Vegan Kitchen\", address 81 Phan Tôn. Matches the catalogue address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "nomad-kitchen-an-thuong-32",
@@ -2544,7 +2690,16 @@
       }
     ],
     "orderNote": "Check the current food menu for seasonal starters and mains.",
-    "practicalNote": "Choose for a special dinner and city views, not an everyday street-food meal; reserve and confirm menu prices."
+    "practicalNote": "Choose for a special dinner and city views, not an everyday street-food meal; reserve and confirm menu prices.",
+    "coordinates": {
+      "lat": 16.0825866,
+      "lng": 108.2214313
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/6518732280",
+      "checkedAt": "2026-12-11",
+      "note": "OSM address point for 20 Đống Đa (New Orient Hotel building), matching the operator's published address. The venue is a rooftop restaurant/bar; the pin identifies the building entrance, not the rooftop. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "lu-noodle-nguyen-chi-thanh",
@@ -2724,7 +2879,16 @@
     ],
     "orderNote": "Choose pizzas to share and ask about cheese and topping options.",
     "practicalNote": "The current localized English and Vietnamese operator pages both list ground and first floors; the older unlocalized operator page still says level 2. Follow current signage and confirm when booking. Another city branch is at 8 Hoàng Văn Thụ, not this record.",
-    "openingHours": "Operator reports Mon–Fri 11:00–22:00, Sat–Sun 10:00–22:00; last order 21:30."
+    "openingHours": "Operator reports Mon–Fri 11:00–22:00, Sat–Sun 10:00–22:00; last order 21:30.",
+    "coordinates": {
+      "lat": 16.0698498,
+      "lng": 108.2248855
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/11434545361",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Pizza 4P's\", cuisine=pizza, in the Indochina Riverside Building block at 74 Bạch Đằng; reverse geocoding gives Bạch Đằng 74. The pin identifies the building/restaurant entrance, not a table. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "si-dining-giang-chau",
@@ -2756,7 +2920,16 @@
     ],
     "orderNote": "Ask about the day's seafood, handmade pasta and tasting or à la carte options.",
     "practicalNote": "Menu changes daily. Reserve and confirm prices, dietary requirements and set inclusions in advance.",
-    "openingHours": "Michelin reports daily 17:30–21:30."
+    "openingHours": "Michelin reports daily 17:30–21:30.",
+    "coordinates": {
+      "lat": 16.0302522,
+      "lng": 108.2379864
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/13306417601",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Si Dining\", address 1 Giang Châu 2. Matches the catalogue address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "ca-phe-long-le-loi",
@@ -2794,7 +2967,16 @@
     "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
     "orderNote": "Try iced milk coffee (20k VND), iced black coffee (18k), or iced bạc xỉu (25k).",
     "practicalNote": "Go in the morning for the neighbourhood atmosphere. Prices per drink are from a November 2026 menu transcription; confirm at the counter.",
-    "openingHours": "Operator reports daily 05:00–19:00."
+    "openingHours": "Operator reports daily 05:00–19:00.",
+    "coordinates": {
+      "lat": 16.0749597,
+      "lng": 108.219974
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/729406734",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Cà Phê Long\", address 123 Lê Lợi, cuisine=coffee_shop. Matches the catalogue address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "cong-ca-phe-bach-dang",
@@ -2803,7 +2985,7 @@
     "nameLang": "vi",
     "description": "A nostalgic Vietnamese café overlooking the river, particularly known for blended coconut drinks.",
     "area": "hai-chau",
-    "address": "96–98 Bạch Đằng, Đà Nẵng",
+    "address": "96 Bạch Đằng, Đà Nẵng",
     "cuisine": "vietnamese",
     "status": "verified",
     "recommendationType": "researched",
@@ -2833,7 +3015,16 @@
     "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
     "orderNote": "Try coconut coffee (59–69k VND), or the simpler Hanoi-style condensed milk coffee (35–39k). Prices are per drink from a November 2026 branch menu transcription.",
     "practicalNote": "Choose a river-facing seat if available; this is a higher-priced café experience than a basic street coffee. Menu prices per drink; confirm size and current price.",
-    "openingHours": "Reported daily 07:00–23:30."
+    "openingHours": "Reported daily 07:00–23:30.",
+    "coordinates": {
+      "lat": 16.0690255,
+      "lng": 108.2249712
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/4352240896",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Cộng Cà Phê\" on Bạch Đằng, matching the operator's 96 Bạch Đằng branch. The operator store page publishes lat/lng near the beach that conflict with the address and were not used. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "namto-house-bach-dang",
@@ -2944,6 +3135,15 @@
     "brandGroup": {
       "id": "yen-yakiniku",
       "name": "Yen Yakiniku"
+    },
+    "coordinates": {
+      "lat": 16.0554313,
+      "lng": 108.2429757
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/12167898650",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Yen Yakiniku\", cuisine=japanese, near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 191 Nguyễn Văn Thoại; OSM has no house-number tag, so branch identity is inferred from name, street and location. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3057,6 +3257,15 @@
     "brandGroup": {
       "id": "kin-kin-thai-food",
       "name": "Kin Kin Thai Food"
+    },
+    "coordinates": {
+      "lat": 16.043404,
+      "lng": 108.24418
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/13373374201",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Kin Kin Thai Food\" on Bà Huyện Thanh Quan, cuisine=thai and hours 11:00–14:00/16:30–21:30. OSM has no house number; the catalogue branch address is 59 Bà Huyện Thanh Quan. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3170,6 +3379,15 @@
     "brandGroup": {
       "id": "thai-market",
       "name": "Thai Market"
+    },
+    "coordinates": {
+      "lat": 16.0661423,
+      "lng": 108.2242408
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/5429167110",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Thai Market\", address 4 Trần Quốc Toản, website thaimarket.vn. The operator branch list confirms 04 Trần Quốc Toản. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3216,6 +3434,15 @@
     "brandGroup": {
       "id": "thai-market",
       "name": "Thai Market"
+    },
+    "coordinates": {
+      "lat": 16.0553408,
+      "lng": 108.242657
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/12169278141",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Thai Market\" near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 183 Nguyễn Văn Thoại; OSM has no address tag, so branch identity is inferred from the brand, location and elimination of the three other mapped Da Nang branches. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3262,6 +3489,15 @@
     "brandGroup": {
       "id": "thai-market",
       "name": "Thai Market"
+    },
+    "coordinates": {
+      "lat": 16.0552391,
+      "lng": 108.2227388
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/node/6617189371",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named node \"Thai Market\", address 43 Bình Minh 5, cuisine=thai. The operator branch list confirms 43 Bình Minh 5, Hải Châu. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3296,7 +3532,16 @@
         "note": "Recent indexed local guide corroborates 1A Võ Nguyên Giáp, terrace, tasting board and food; reports differing hours."
       }
     ],
-    "mapsUrl": "https://maps.app.goo.gl/7aVjLdkCr6hy7qHk9"
+    "mapsUrl": "https://maps.app.goo.gl/7aVjLdkCr6hy7qHk9",
+    "coordinates": {
+      "lat": 16.0675915,
+      "lng": 108.2460579
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/way/1387129802",
+      "checkedAt": "2026-12-11",
+      "note": "OSM named way \"East West Brewing\", address 1A Võ Nguyên Giáp. Matches the catalogue branch address. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "the-roof-da-nang",
@@ -3340,7 +3585,16 @@
         "note": "Local guide corroborates separate venue and address; weekend closing time differs."
       }
     ],
-    "mapsUrl": "https://maps.app.goo.gl/6bmA1WeE7QkpCcR89"
+    "mapsUrl": "https://maps.app.goo.gl/6bmA1WeE7QkpCcR89",
+    "coordinates": {
+      "lat": 16.0675915,
+      "lng": 108.2460579
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/way/1387129802",
+      "checkedAt": "2026-12-11",
+      "note": "Building-level pin for 1A Võ Nguyên Giáp, shared with East West Brewing. The operator states The Roof is on the 3rd floor above East West; the pin identifies the building entrance, not the rooftop table. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "bar-do-yeu-hoang-van-thu",
