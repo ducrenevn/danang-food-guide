@@ -48,13 +48,13 @@
     },
     "nam": {
       "vi": "nạm",
-      "en": "beef flank / brisket",
-      "note": "Usually a cooked cut with a firmer bite; exact cut and fat vary."
+      "en": "cooked beef flank / brisket",
+      "note": "Usually a simmered cut with a firmer, sometimes slightly fatty bite; regional butchery terms and trimming vary."
     },
     "gau": {
       "vi": "gầu",
       "en": "fatty beef brisket",
-      "note": "A richer, often fatty cut."
+      "note": "Rich, fatty brisket; expect visible fat and softer connective tissue."
     },
     "gan": {
       "vi": "gân",
@@ -111,7 +111,8 @@
     },
     "bo": {
       "vi": "bò",
-      "en": "beef"
+      "en": "beef",
+      "note": "Beef; specific cuts vary by dish."
     },
     "bap-bo": {
       "vi": "bắp bò",
@@ -228,6 +229,539 @@
       "vi": "chay",
       "en": "vegetarian",
       "note": "Ask whether the broth and sauces are vegetarian too."
+    },
+    "uc-ga": {
+      "vi": "ức gà",
+      "en": "chicken breast",
+      "note": "Leaner white meat; ask whether skin and bones are removed."
+    },
+    "dui-ga": {
+      "vi": "đùi gà",
+      "en": "chicken thigh / leg",
+      "note": "Juicier dark meat, often served with skin or bone; ask if you prefer boneless."
+    },
+    "op-la": {
+      "vi": "ốp la",
+      "en": "fried egg",
+      "note": "Often served with a soft yolk; ask for it fully cooked if preferred."
+    },
+    "xiu-mai": {
+      "vi": "xíu mại",
+      "en": "meatball",
+      "note": "Often a soft pork meatball; recipe varies."
+    },
+    "nuoc": {
+      "vi": "nước",
+      "en": "in broth / soup",
+      "note": "On noodle menus, served with broth in the same bowl."
+    },
+    "kho": {
+      "vi": "khô",
+      "en": "dry / sauce-tossed",
+      "note": "Noodles served without a bowlful of broth; a separate cup of soup is often supplied."
+    },
+    "gan-heo": {
+      "vi": "gan",
+      "en": "liver",
+      "note": "In hủ tiếu Nam Vang, usually sliced pork liver. Do not confuse it with gân, tendon."
+    },
+    "trung-cut": {
+      "vi": "trứng cút",
+      "en": "quail egg"
+    },
+    "ca-loc": {
+      "vi": "cá lóc",
+      "en": "snakehead fish",
+      "note": "A freshwater fish; ask about bones."
+    },
+    "quay-banh": {
+      "vi": "quẩy",
+      "en": "fried dough stick",
+      "note": "A crisp wheat-flour accompaniment."
+    },
+    "heo-quay": {
+      "vi": "heo quay",
+      "en": "roast pork",
+      "note": "Often with crisp skin and a fatty layer."
+    },
+    "thit-luoc": {
+      "vi": "thịt luộc",
+      "en": "boiled meat",
+      "note": "In regional pork noodle dishes, generally sliced boiled pork."
+    },
+    "nem-chua": {
+      "vi": "nem chua",
+      "en": "fermented pork sausage",
+      "note": "Tangy cured pork, often served without further cooking; skip if you avoid uncooked meat."
+    },
+    "cha-bo": {
+      "vi": "chả bò",
+      "en": "Vietnamese beef loaf / sausage"
+    },
+    "ga-xe": {
+      "vi": "gà xé",
+      "en": "shredded chicken",
+      "note": "Pulled pieces, often mixed with onions or herbs; skin may be included."
+    },
+    "ga-xe-bop": {
+      "vi": "gà xé bóp",
+      "en": "shredded chicken tossed with dressing",
+      "note": "Chicken mixed with herbs, onions and seasoning; exact recipe varies."
+    },
+    "ga-quay": {
+      "vi": "gà quay",
+      "en": "roasted chicken",
+      "note": "Usually served in pieces; skin and bones may be present."
+    },
+    "ga-hap": {
+      "vi": "gà hấp",
+      "en": "steamed chicken",
+      "note": "Often bone-in, with skin."
+    },
+    "loc-la": {
+      "vi": "lọc lá",
+      "en": "leaf-wrapped tapioca dumpling",
+      "note": "Peel away the leaf before eating."
+    },
+    "loc-tran": {
+      "vi": "lọc trần",
+      "en": "unwrapped tapioca dumpling",
+      "note": "Served without the leaf parcel."
+    },
+    "nhan-thit": {
+      "vi": "nhân thịt",
+      "en": "meat filling",
+      "note": "In bánh cuốn usually minced pork; ask if unsure."
+    },
+    "moc-nhi": {
+      "vi": "mộc nhĩ",
+      "en": "wood ear mushroom",
+      "note": "Dark, slightly springy mushroom; also called nấm mèo."
+    },
+    "cha-que": {
+      "vi": "chả quế",
+      "en": "cinnamon-seasoned Vietnamese pork loaf"
+    },
+    "suon": {
+      "vi": "sườn / sườn nướng",
+      "en": "grilled pork chop",
+      "note": "In cơm tấm, usually a marinated chop, sometimes with a bone or fatty edge. In other contexts sườn can mean ribs."
+    },
+    "suon-cay": {
+      "vi": "sườn cây",
+      "en": "pork rib",
+      "note": "Typically a larger bone-in rib; fat, cartilage and portion size vary."
+    },
+    "bi": {
+      "vi": "bì",
+      "en": "shredded pork skin",
+      "note": "Often mixed with shredded pork and toasted rice powder; lightly chewy."
+    },
+    "cha-trung": {
+      "vi": "chả trứng",
+      "en": "steamed egg-and-meat loaf",
+      "note": "Also called chả hấp; often minced pork, egg, glass noodles and mushrooms. Soft texture, distinct from sliced chả lụa."
+    },
+    "lap-xuong": {
+      "vi": "lạp xưởng",
+      "en": "Chinese-style sausage",
+      "note": "Often sweet and fatty pork sausage."
+    },
+    "com-trang": {
+      "vi": "cơm trắng",
+      "en": "plain steamed rice"
+    },
+    "mon-kho": {
+      "vi": "món kho",
+      "en": "braised dish",
+      "note": "Slow-cooked savoury fish or meat in a seasoned sauce."
+    },
+    "mon-xao": {
+      "vi": "món xào",
+      "en": "stir-fried dish"
+    },
+    "canh": {
+      "vi": "canh",
+      "en": "soup for sharing",
+      "note": "Often a light soup eaten alongside rice and savoury dishes."
+    },
+    "rau-luoc": {
+      "vi": "rau luộc",
+      "en": "boiled vegetables"
+    },
+    "ca-kho": {
+      "vi": "cá kho",
+      "en": "braised fish",
+      "note": "Fish may contain bones."
+    },
+    "canh-chua": {
+      "vi": "canh chua",
+      "en": "sour soup",
+      "note": "Often cooked with fish or shrimp; ingredients vary."
+    },
+    "rau-muong-xao-toi": {
+      "vi": "rau muống xào tỏi",
+      "en": "water spinach stir-fried with garlic",
+      "note": "Ask about fish sauce or oyster sauce if relevant."
+    },
+    "ha-cao": {
+      "vi": "há cảo",
+      "en": "har gow / steamed dumpling",
+      "note": "Often shrimp in a translucent wrapper; fillings vary."
+    },
+    "xiu-mai-dim-sum": {
+      "vi": "xíu mại",
+      "en": "siu mai (open-topped dumpling)",
+      "note": "In dim sum, usually pork and/or shrimp in a thin wrapper; distinct from Vietnamese xíu mại meatballs."
+    },
+    "banh-bao-thuong-hai": {
+      "vi": "bánh bao Thượng Hải",
+      "en": "xiao long bao / soup dumpling",
+      "note": "May contain hot broth inside; let it cool briefly."
+    },
+    "banh-bao-kim-sa": {
+      "vi": "bánh bao kim sa",
+      "en": "salted-egg custard bun",
+      "note": "Rich, sweet-savoury filling can be very hot."
+    },
+    "cot-let": {
+      "vi": "sườn cốt lết",
+      "en": "pork loin chop",
+      "note": "Typically grilled, often with a small bone or fatty edge."
+    },
+    "suon-non-rim": {
+      "vi": "sườn non rim",
+      "en": "small pork ribs braised in sauce",
+      "note": "Often bone-in with some fat or cartilage."
+    },
+    "trung-rim": {
+      "vi": "trứng rim",
+      "en": "egg simmered in a seasoned sauce"
+    },
+    "thit-kho-tau": {
+      "vi": "thịt kho tàu",
+      "en": "braised pork, often with egg",
+      "note": "Often pork belly with visible fat or skin."
+    },
+    "ga-nuong": {
+      "vi": "gà nướng",
+      "en": "grilled chicken",
+      "note": "Skin and bones may be present."
+    },
+    "ga-xoi-mo": {
+      "vi": "gà xối mỡ",
+      "en": "crisp-skinned fried chicken",
+      "note": "Often served as a separate chicken rice meal."
+    },
+    "tom-rim": {
+      "vi": "tôm rim",
+      "en": "shrimp simmered in a savoury sauce",
+      "note": "Shells may be left on."
+    },
+    "mo-hanh": {
+      "vi": "mỡ hành",
+      "en": "scallion oil",
+      "note": "May be made with animal fat."
+    },
+    "do-chua": {
+      "vi": "đồ chua",
+      "en": "pickled vegetables"
+    },
+    "nuoc-mam": {
+      "vi": "nước mắm",
+      "en": "fish sauce",
+      "note": "For cơm tấm often sweetened and diluted."
+    },
+    "mon-them": {
+      "vi": "món thêm",
+      "en": "extra toppings / side dishes"
+    },
+    "com-them": {
+      "vi": "cơm thêm",
+      "en": "extra rice"
+    },
+    "cha-ram": {
+      "vi": "chả ram",
+      "en": "small crisp fried rice-paper roll",
+      "note": "Fillings vary; may include shrimp or pork."
+    },
+    "cha-lua": {
+      "vi": "chả lụa",
+      "en": "Vietnamese pork loaf",
+      "note": "Smooth, springy steamed pork sausage."
+    },
+    "dau-hu": {
+      "vi": "đậu hũ / đậu khuôn",
+      "en": "tofu",
+      "note": "Often fried in Tây Sơn rolls."
+    },
+    "trung-luoc": {
+      "vi": "trứng luộc",
+      "en": "boiled egg"
+    },
+    "cuon-san": {
+      "vi": "cuốn sẵn",
+      "en": "pre-rolled",
+      "note": "Served already wrapped."
+    },
+    "tu-cuon": {
+      "vi": "tự cuốn",
+      "en": "roll it yourself"
+    },
+    "met": {
+      "vi": "mẹt",
+      "en": "shared platter / tray",
+      "note": "Fillings and wrappers may be served separately."
+    },
+    "nem-nuong": {
+      "vi": "nem nướng",
+      "en": "grilled seasoned pork",
+      "note": "Often minced or shaped pork."
+    },
+    "cai-xanh": {
+      "vi": "cải xanh",
+      "en": "mustard greens",
+      "note": "Peppery leafy greens used to wrap fried ram."
+    },
+    "banh-trang": {
+      "vi": "bánh tráng",
+      "en": "rice paper",
+      "note": "Dry or softened wrappers; preparation depends on the dish."
+    },
+    "dau-phong": {
+      "vi": "đậu phộng",
+      "en": "peanuts",
+      "note": "Also called lạc; may be ground into sauce."
+    },
+    "cha-gio": {
+      "vi": "chả giò",
+      "en": "fried spring roll",
+      "note": "Often pork, shrimp or vegetables; also called nem rán in northern Vietnam."
+    },
+    "vit": {
+      "vi": "vịt",
+      "en": "duck",
+      "note": "May be served bone-in with skin."
+    },
+    "long": {
+      "vi": "lòng",
+      "en": "offal / organ meats",
+      "note": "May include intestines, liver or other organs."
+    },
+    "luon": {
+      "vi": "lươn",
+      "en": "eel"
+    },
+    "chao-trang": {
+      "vi": "cháo trắng",
+      "en": "plain rice porridge",
+      "note": "Ask about the broth; plain toppings do not guarantee vegetarian preparation."
+    },
+    "goi-vit": {
+      "vi": "gỏi vịt",
+      "en": "duck salad",
+      "note": "May include bone-in duck pieces, fresh herbs and fish sauce."
+    },
+    "nuoc-lau": {
+      "vi": "nước lẩu",
+      "en": "hotpot broth"
+    },
+    "lau-thai": {
+      "vi": "lẩu Thái",
+      "en": "Thai-style sour-spicy hotpot"
+    },
+    "lau-hai-san": {
+      "vi": "lẩu hải sản",
+      "en": "seafood hotpot"
+    },
+    "lau-bo": {
+      "vi": "lẩu bò",
+      "en": "beef hotpot"
+    },
+    "lau-ga": {
+      "vi": "lẩu gà",
+      "en": "chicken hotpot"
+    },
+    "lau-nam": {
+      "vi": "lẩu nấm",
+      "en": "mushroom hotpot",
+      "note": "Not necessarily vegetarian; ask about the stock."
+    },
+    "lau-chay": {
+      "vi": "lẩu chay",
+      "en": "vegetarian hotpot"
+    },
+    "rau": {
+      "vi": "rau",
+      "en": "vegetables / greens"
+    },
+    "nam-an": {
+      "vi": "nấm",
+      "en": "mushrooms",
+      "note": "Different from nạm, beef flank."
+    },
+    "bun": {
+      "vi": "bún",
+      "en": "round rice vermicelli"
+    },
+    "mi": {
+      "vi": "mì",
+      "en": "noodles",
+      "note": "May contain wheat or egg; ask if needed."
+    },
+    "phan": {
+      "vi": "phần",
+      "en": "portion / serving"
+    },
+    "dau-hu-sa-ot": {
+      "vi": "đậu hũ sả ớt",
+      "en": "tofu with lemongrass and chilli"
+    },
+    "com-phan": {
+      "vi": "cơm phần",
+      "en": "individual rice meal"
+    },
+    "thuan-chay": {
+      "vi": "thuần chay",
+      "en": "vegan / strictly plant-based",
+      "note": "Confirm ingredients and preparation with the kitchen."
+    },
+    "nuoc-tuong": {
+      "vi": "nước tương",
+      "en": "soy sauce"
+    },
+    "sau-rieng": {
+      "vi": "sầu riêng",
+      "en": "durian",
+      "note": "Strong aroma and creamy texture."
+    },
+    "che-thai": {
+      "vi": "chè Thái",
+      "en": "Thai-style fruit and jelly dessert",
+      "note": "Vietnamese dessert style, often with coconut milk and durian."
+    },
+    "che-ba-mau": {
+      "vi": "chè ba màu",
+      "en": "three-colour sweet dessert",
+      "note": "Typically layered beans and jelly."
+    },
+    "dau-xanh": {
+      "vi": "đậu xanh",
+      "en": "mung beans"
+    },
+    "dau-do": {
+      "vi": "đậu đỏ",
+      "en": "red beans"
+    },
+    "me-den": {
+      "vi": "mè đen",
+      "en": "black sesame"
+    },
+    "rau-cau": {
+      "vi": "rau câu",
+      "en": "jelly, usually agar-based"
+    },
+    "nuoc-cot-dua": {
+      "vi": "nước cốt dừa",
+      "en": "coconut milk / cream"
+    },
+    "tau-hu": {
+      "vi": "tàu hũ",
+      "en": "soft tofu pudding",
+      "note": "In dessert context, silken sweet tofu."
+    },
+    "it-ngot": {
+      "vi": "ít ngọt",
+      "en": "less sweet",
+      "note": "Some desserts are prepared in advance and cannot be adjusted."
+    },
+    "phin": {
+      "vi": "phin",
+      "en": "Vietnamese drip filter",
+      "note": "A small metal filter placed over the cup."
+    },
+    "sua-dac": {
+      "vi": "sữa đặc",
+      "en": "sweetened condensed milk"
+    },
+    "sua-tuoi": {
+      "vi": "sữa tươi",
+      "en": "fresh milk"
+    },
+    "it-duong": {
+      "vi": "ít đường",
+      "en": "less sugar"
+    },
+    "khong-duong": {
+      "vi": "không đường",
+      "en": "no added sugar",
+      "note": "Does not remove sugar already in condensed milk or premixed ingredients."
+    },
+    "it-da": {
+      "vi": "ít đá",
+      "en": "less ice"
+    },
+    "ca-phe-den": {
+      "vi": "cà phê đen",
+      "en": "black coffee"
+    },
+    "ca-phe-sua": {
+      "vi": "cà phê sữa",
+      "en": "coffee with milk, often condensed"
+    },
+    "ca-phe-dua": {
+      "vi": "cà phê dừa / cốt dừa cà phê",
+      "en": "coconut coffee"
+    },
+    "ca-phe-trung": {
+      "vi": "cà phê trứng",
+      "en": "egg coffee"
+    },
+    "kem-muoi": {
+      "vi": "kem muối",
+      "en": "salted cream topping"
+    },
+    "da-xay": {
+      "vi": "đá xay",
+      "en": "ice blended / frozen drink"
+    },
+    "mang-di": {
+      "vi": "mang đi",
+      "en": "to take away"
+    },
+    "ba-chi-bo": {
+      "vi": "ba chỉ bò",
+      "en": "beef belly / short plate",
+      "note": "Usually fatty, thinly sliced."
+    },
+    "luoi-bo": {
+      "vi": "lưỡi bò",
+      "en": "beef tongue"
+    },
+    "than-bo": {
+      "vi": "thăn bò",
+      "en": "beef loin / tender cuts",
+      "note": "Exact cut and marbling depend on menu."
+    },
+    "buffet": {
+      "vi": "buffet",
+      "en": "all-you-can-eat course"
+    },
+    "goi-mon": {
+      "vi": "gọi món",
+      "en": "à la carte ordering"
+    },
+    "khong-cay": {
+      "vi": "không cay",
+      "en": "not spicy"
+    },
+    "it-cay": {
+      "vi": "ít cay",
+      "en": "less spicy"
+    },
+    "gia-do": {
+      "vi": "giá đỗ",
+      "en": "bean sprouts"
     }
   },
   "dishes": {
@@ -302,16 +836,47 @@
     },
     "bo-ne": {
       "facts": {
-        "Serving": "A sizzling hot plate with bread",
-        "Flavour": "Rich, savoury beef and egg"
+        "Serving": "Hot iron plate with bread",
+        "Flavour": "Rich, savoury beef and egg",
+        "Texture": "Sizzling meat, soft egg and crisp bread"
       },
-      "discoveryNote": "A hearty breakfast rather than a light snack. Be careful around the hot plate.",
+      "discoveryNote": "A hearty morning meal rather than a light snack. Many specialists serve breakfast and close before lunchtime; check the individual shop. Some plates include pâté or a meatball. The iron plate stays hot.",
       "sources": [
         {
           "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "Local editorial description of the hot plate, egg and pâté; reported price not a current menu."
+        },
+        {
+          "url": "https://ghiendanang.com/bo-ne-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates the named branch and morning service."
+        },
+        {
+          "url": "https://daivietourist.vn/quan-bo-ne-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates address, bread, egg and xíu mại; price differs from other reports."
         }
-      ]
+      ],
+      "menu": {
+        "vocabulary": [
+          "bo",
+          "op-la",
+          "pate",
+          "xiu-mai"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi trứng chín kỹ, được không?",
+            "en": "Could I have the egg fully cooked?"
+          },
+          {
+            "vi": "Phần này có pa-tê không?",
+            "en": "Does this portion include pâté?"
+          }
+        ]
+      },
+      "ingredientNote": "Egg and wheat bread are usual; pâté or meatballs may contain pork and other ingredients."
     },
     "banh-xeo": {
       "facts": {
@@ -348,17 +913,39 @@
         {
           "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-tom-nhay-co-ba",
+          "checkedAt": "2026-12-11",
+          "note": "Michelin identifies the address, Bình Định-style shrimp pancakes and dips."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
+          "checkedAt": "2026-12-11",
+          "note": "City tourism page corroborates branch, dining occasions and facilities; its published hours differ slightly."
         }
       ]
     },
     "pho-bo": {
       "facts": {
-        "Flavour": "Aromatic beef broth",
-        "Texture": "Soft flat rice noodles",
-        "Serving": "Individual soup bowl"
+        "Flavour": "Fragrant broth; beef and chicken versions taste different",
+        "Texture": "Soft flat rice noodles, with toppings from lean slices to springy meatballs",
+        "Serving": "Individual noodle soup"
       },
       "menu": {
         "options": [
+          {
+            "label": "Phở bò",
+            "termIds": [
+              "bo"
+            ]
+          },
+          {
+            "label": "Phở gà",
+            "termIds": [
+              "ga"
+            ]
+          },
           {
             "label": "Phở tái",
             "termIds": [
@@ -372,9 +959,22 @@
             ]
           },
           {
+            "label": "Phở bò viên",
+            "termIds": [
+              "bo-vien"
+            ]
+          },
+          {
             "label": "Phở nạm",
             "termIds": [
               "nam"
+            ]
+          },
+          {
+            "label": "Phở tái chín",
+            "termIds": [
+              "tai",
+              "chin"
             ]
           },
           {
@@ -403,26 +1003,40 @@
             ]
           },
           {
-            "label": "Phở bò viên",
-            "termIds": [
-              "bo-vien"
-            ]
-          },
-          {
             "label": "Phở đặc biệt",
             "termIds": [
               "dac-biet"
+            ]
+          },
+          {
+            "label": "Phở ức gà",
+            "termIds": [
+              "uc-ga"
+            ]
+          },
+          {
+            "label": "Phở đùi gà",
+            "termIds": [
+              "dui-ga"
             ]
           }
         ],
         "phrases": [
           {
-            "vi": "Cho tôi phở chín, không gân, được không?",
-            "en": "Could I have well-done beef pho without tendon?"
+            "vi": "Cho tôi một tô phở gà, được không?",
+            "en": "Could I have a bowl of chicken phở?"
           },
           {
-            "vi": "Cho tôi phần thịt nạc, không mỡ, được không?",
-            "en": "Could I have lean meat without fat, please?"
+            "vi": "Cho tôi phở chín, không gân, được không?",
+            "en": "Could I have fully cooked beef phở without tendon?"
+          },
+          {
+            "vi": "Phở đặc biệt gồm những gì?",
+            "en": "What comes in the house special?"
+          },
+          {
+            "vi": "Cho tôi thịt gà không da, không xương, được không?",
+            "en": "Could I have chicken without skin or bones?"
           },
           {
             "vi": "Cho tôi không ớt, được không?",
@@ -430,21 +1044,30 @@
           }
         ]
       },
-      "discoveryNote": "The broth is the constant; the cuts of beef make the bowls quite different.",
+      "discoveryNote": "Phở bò and phở gà are different preparations, often with different stocks. Some shops specialize in only one. The illustration shows beef phở.",
       "sources": [
         {
           "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "National tourism introduction recognizes beef and chicken phở."
         },
         {
           "url": "https://phoguide.com/pho/menu-guide/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "General terms and combinations, not a merchant menu."
         },
         {
           "url": "https://www.phoguide.com/pho/cuts/",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11",
+          "note": "General beef-cut textures; translations vary by shop."
+        },
+        {
+          "url": "https://www.pho168.vn/danh-muc/thuc-don",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnamese restaurant menu lists breast and thigh chicken phở; general vocabulary evidence only."
         }
-      ]
+      ],
+      "ingredientNote": "Broth and garnishes vary; selecting chicken or leaving off a topping does not establish that the broth is free of other meats or allergens. Ask the kitchen."
     },
     "banh-mi": {
       "facts": {
@@ -516,7 +1139,8 @@
           "url": "https://vietnam.travel/things-to-do/banh-mi-in-vietnam/",
           "checkedAt": "2026-12-10"
         }
-      ]
+      ],
+      "discoveryNote": "A quick breakfast or snack. A busy neighbourhood bakery or roadside stall is often just as useful as a named destination; see Where to eat if you want a specific starting point."
     },
     "bun-cha": {
       "facts": {
@@ -537,17 +1161,24 @@
     },
     "cao-lau": {
       "facts": {
-        "Texture": "Chewy noodles with crisp toppings",
-        "Serving": "A lightly sauced noodle bowl",
-        "Origin": "Hội An"
+        "Texture": "Thick, chewy noodles with crisp toppings",
+        "Serving": "A lightly sauced bowl, not noodle soup",
+        "Origin": "Hội An, Central Vietnam"
       },
-      "discoveryNote": "Different from a noodle soup: the small amount of sauce coats the noodles.",
+      "discoveryNote": "Try the texture contrast of chewy noodles, pork, fresh greens and crunchy topping. The dish is closely associated with Hội An; a Da Nang shop is a convenient alternative.",
       "sources": [
         {
-          "url": "https://vietnam.travel/things-to-do/explore-food-hoi-an/",
-          "checkedAt": "2026-12-10"
+          "url": "https://hoianheritage.danang.gov.vn/vi/trao-doi-chuyen-nganh/chuyen-de-nghien-cuu-trao-doi/cao-lau-pho-hoi-1137.html",
+          "checkedAt": "2026-12-11",
+          "note": "Hội An heritage centre documents the dish's historical association with the old town."
+        },
+        {
+          "url": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "General preparation and Đà Nẵng coverage."
         }
-      ]
+      ],
+      "ingredientNote": "Traditionally served with pork; ask about meat, sauces and allergens before ordering."
     },
     "banh-beo": {
       "facts": {
@@ -567,8 +1198,19 @@
         {
           "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
         }
-      ]
+      ],
+      "discoveryNote": "A great small-plate snack. In Đà Nẵng, rice-cake shops often also serve bánh nậm and bánh bột lọc; try them together in the morning or afternoon."
     },
     "kem-bo": {
       "facts": {
@@ -592,9 +1234,9 @@
         "vocabulary": [
           "da",
           "nong",
-          "den",
-          "sua",
-          "bac-xiu"
+          "kem-muoi",
+          "it-ngot",
+          "sua-dac"
         ],
         "phrases": [
           {
@@ -603,7 +1245,7 @@
           }
         ]
       },
-      "discoveryNote": "Other café terms in the menu guide describe related drinks and serving options, not necessarily versions of salt coffee.",
+      "discoveryNote": "Huế-style salt coffee balances coffee bitterness with sweet cream and a light salty note. Compare with cà phê sữa đá (condensed milk), bạc xỉu (more milk), cà phê dừa (coconut), and cà phê trứng (egg foam) when exploring café menus. These are distinct drinks, not necessarily salt-coffee variations.",
       "sources": [
         {
           "url": "https://caphemuoihue.com/",
@@ -612,8 +1254,14 @@
         {
           "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
         }
-      ]
+      ],
+      "ingredientNote": "Traditional salted cream and condensed milk commonly contain dairy. Plant-based interpretations may use coconut cream and tree nuts instead; ask about ingredients."
     },
     "korean-bbq": {
       "facts": {
@@ -647,8 +1295,48 @@
         {
           "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://ctao.com.vn/kham-pha-am-thuc-trung-hoa-tai-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator's 30 June 2026 branch-specific article confirms har gow, siu mai, xiao long bao, custard buns and other dim sum."
         }
-      ]
+      ],
+      "menu": {
+        "options": [
+          {
+            "label": "Há cảo",
+            "termIds": [
+              "ha-cao"
+            ]
+          },
+          {
+            "label": "Xíu mại",
+            "termIds": [
+              "xiu-mai-dim-sum"
+            ]
+          },
+          {
+            "label": "Bánh bao Thượng Hải",
+            "termIds": [
+              "banh-bao-thuong-hai"
+            ]
+          },
+          {
+            "label": "Bánh bao kim sa",
+            "termIds": [
+              "banh-bao-kim-sa"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Một phần có mấy cái?",
+            "en": "How many pieces come in one portion?"
+          }
+        ]
+      },
+      "ingredientNote": "Fillings often include shrimp, pork, wheat, egg or other ingredients; ask about individual dumplings rather than assuming a whole platter is suitable."
     },
     "bun-cha-ca": {
       "facts": {
@@ -966,6 +1654,1595 @@
         {
           "url": "https://vietnam.travel/things-to-do/da-nang-eat-play-relax-your-ultimate-coastal-escape/",
           "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "hu-tieu": {
+      "facts": {
+        "Flavour": "Savoury-sweet broth or concentrated dressing",
+        "Texture": "Thin, springy noodles",
+        "Serving": "Soup or dry noodles with broth alongside"
+      },
+      "discoveryNote": "A great casual evening meal in Đà Nẵng. Look for neighbourhood hủ tiếu shops later in the day, although some specialize in breakfast. If you want a specific spot, see Where to eat.",
+      "ingredientNote": "Nam Vang versions often contain pork, shrimp and egg; liver or blood curd may also be offered. The broth can contain pork or seafood even when toppings are removed.",
+      "menu": {
+        "options": [
+          {
+            "label": "Hủ tiếu Nam Vang nước",
+            "termIds": [
+              "nuoc"
+            ]
+          },
+          {
+            "label": "Hủ tiếu Nam Vang khô",
+            "termIds": [
+              "kho"
+            ]
+          },
+          {
+            "label": "Hủ tiếu mực",
+            "termIds": [
+              "muc"
+            ]
+          },
+          {
+            "label": "Hủ tiếu thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "tom",
+          "thit-heo",
+          "gan-heo",
+          "trung-cut",
+          "huyet"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi hủ tiếu khô, được không?",
+            "en": "Could I have dry hủ tiếu?"
+          },
+          {
+            "vi": "Cho tôi không gan, không huyết, được không?",
+            "en": "Could I have it without liver or blood curd?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+          "checkedAt": "2026-12-11",
+          "note": "General Nam Vang preparation and dry/soup options; southern origins, not a Da Nang venue."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/eating-local-hcmc/",
+          "checkedAt": "2026-12-11",
+          "note": "General southern Vietnamese hủ tiếu family and toppings."
+        },
+        {
+          "url": "https://khamphadanang.vn/10-quan-hu-tieu-nam-vang-da-nang-danh-gia-cao/",
+          "checkedAt": "2026-12-11",
+          "note": "Local listing supports a range of morning, daytime and evening service; owner's evening observation is editorial context, not a universal rule."
+        }
+      ]
+    },
+    "banh-canh": {
+      "facts": {
+        "Texture": "Thick, soft-chewy noodles",
+        "Flavour": "Broth varies from light fish stock to richer seafood or pork stock",
+        "Serving": "Hot individual bowl"
+      },
+      "discoveryNote": "A good alternative when you want a noodle soup with a different texture. Look for the noodle and broth style you prefer; local shops often specialize in one preparation.",
+      "ingredientNote": "Noodle flour varies. Fish, shellfish, pork or wheat-based fried dough may be present; do not assume a fish topping makes the broth pork-free.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh canh cá lóc",
+            "termIds": [
+              "ca-loc"
+            ]
+          },
+          {
+            "label": "Bánh canh chả cá",
+            "termIds": [
+              "cha-ca"
+            ]
+          },
+          {
+            "label": "Bánh canh chả cua",
+            "termIds": [
+              "cha-cua"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "trung-cut",
+          "quay-banh"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi thêm trứng cút, được không?",
+            "en": "Could I have extra quail eggs?"
+          },
+          {
+            "vi": "Nước dùng có thịt heo không?",
+            "en": "Does the broth contain pork?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/banh-canh-yen",
+          "checkedAt": "2026-12-11",
+          "note": "Thick noodles, fish and pork stock, fish/crab cakes, quail egg and fried dough; branch and reported hours."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/banh-canh-yen",
+          "checkedAt": "2026-12-11",
+          "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+        }
+      ]
+    },
+    "bun-mam-nem": {
+      "facts": {
+        "Flavour": "Strong fermented fish sauce, fresh herbs and savoury meat",
+        "Texture": "Soft vermicelli, crunchy vegetables and optional crisp roast pork",
+        "Serving": "Dressed noodle bowl, not a soup"
+      },
+      "discoveryNote": "A particularly rewarding Central Vietnamese specialty if you enjoy strong, savoury flavours. The fermented sauce is what makes it different from ordinary bún thịt nướng.",
+      "ingredientNote": "Mắm nêm is fish-based. Peanuts, pork and cured pork may be present; ask before ordering if these matter to you.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bún mắm heo quay",
+            "termIds": [
+              "heo-quay"
+            ]
+          },
+          {
+            "label": "Bún mắm thịt luộc",
+            "termIds": [
+              "thit-luoc"
+            ]
+          },
+          {
+            "label": "Bún mắm thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "mam-nem",
+          "nem-chua",
+          "cha-bo"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi mắm nêm riêng, được không?",
+            "en": "Could I have the fermented fish sauce on the side?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vinpearl.com/vi/bun-mam-nem-da-nang-top-7-quan-dinh-cua-chop-nen-thu",
+          "checkedAt": "2026-12-11",
+          "note": "Regional dish and typical roast/boiled pork, herbs and other toppings; do not rely on historic prices or branch details."
+        },
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+          "checkedAt": "2026-12-11",
+          "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "22 Oct 2026 article documents disagreement between Michelin's 145 Huỳnh Thúc Kháng and city's alternate 141 Lê Duẩn listing, and inconsistent hours/older prices. Independent current branch confirmation remains necessary."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
+        }
+      ]
+    },
+    "com-ga": {
+      "facts": {
+        "Serving": "Individual rice plate with chicken and accompaniments",
+        "Flavour": "Savoury chicken and aromatic rice",
+        "Texture": "Varies between shredded meat and whole chicken cuts"
+      },
+      "discoveryNote": "Chicken rice is a useful everyday lunch or dinner. In Hội An and parts of Central Vietnam, look for the fragrant yellow rice and shredded-chicken style; not every cơm gà shop serves it.",
+      "ingredientNote": "Chicken skin and bones may be present; rice may be cooked in chicken stock. Accompanying sauces vary.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cơm gà xé",
+            "termIds": [
+              "ga-xe"
+            ]
+          },
+          {
+            "label": "Cơm gà xé bóp",
+            "termIds": [
+              "ga-xe-bop"
+            ]
+          },
+          {
+            "label": "Cơm gà quay",
+            "termIds": [
+              "ga-quay"
+            ]
+          },
+          {
+            "label": "Cơm gà hấp",
+            "termIds": [
+              "ga-hap"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "uc-ga",
+          "dui-ga"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi thịt gà không xương, được không?",
+            "en": "Could I have chicken without bones?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/com-ga-lan",
+          "checkedAt": "2026-12-11",
+          "note": "Branch, roast/steamed/shredded chicken and the shredded chicken recommendation."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/com-ga-lan",
+          "checkedAt": "2026-12-11",
+          "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/4-must-try-dishes-in-hoi-an/",
+          "checkedAt": "2026-12-11",
+          "note": "Hội An regional shredded chicken rice, turmeric and chicken broth; not a description of every cơm gà variation."
+        }
+      ]
+    },
+    "banh-nam": {
+      "facts": {
+        "Texture": "Very soft, thin rice cake",
+        "Flavour": "Delicate savoury shrimp topping",
+        "Serving": "Small leaf parcel; usually a snack"
+      },
+      "discoveryNote": "Often found at shops selling bánh bèo and bánh bột lọc. Order a few different cakes to discover the contrast in texture; there is no need to find a separate restaurant for each one.",
+      "ingredientNote": "Common versions contain shrimp and sometimes pork. The sauce is often fish-based; vegetarian versions exist but are not universal.",
+      "howTo": [
+        "Open the leaf parcel flat on the plate.",
+        "Add a little dipping sauce if offered.",
+        "Lift the soft cake away from the leaf with a spoon or chopsticks; do not eat the leaf."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://hue.nssc.gov.vn/banh-nam-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Huế source describes thin rice batter, shrimp and pork topping, leaf parcels and vegetarian variations."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+        },
+        {
+          "url": "https://banhlochuebavan.com/lien-he/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+        }
+      ]
+    },
+    "banh-bot-loc": {
+      "facts": {
+        "Texture": "Translucent, springy and chewy",
+        "Flavour": "Savoury shrimp and pork with fish sauce",
+        "Serving": "Small dumplings, wrapped or unwrapped"
+      },
+      "discoveryNote": "Look for small Huế-cake shops or vendors offering lọc together with bèo and nậm. If you want a specific spot, see Where to eat.",
+      "ingredientNote": "Common fillings include shrimp and pork; the sauce is usually fish-based. Tapioca dough alone does not make the finished dish suitable for allergies or vegetarian diets.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh lọc lá",
+            "termIds": [
+              "loc-la"
+            ]
+          },
+          {
+            "label": "Bánh lọc trần",
+            "termIds": [
+              "loc-tran"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi bánh đã hấp chín, ăn ngay được không?",
+            "en": "Could I have cooked cakes that are ready to eat?"
+          }
+        ]
+      },
+      "howTo": [
+        "If wrapped, peel away the leaf and place the dumpling on your plate.",
+        "Dip lightly into the accompanying sauce and enjoy the chewy texture."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/how-eat-local-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnam Tourism describes the texture, preparation and ingredients of bánh bèo, bánh nậm, bánh bột lọc and related Huế cakes."
+        },
+        {
+          "url": "https://www.vietnamtourism.com/vi/banh-bot-loc-mon-banh-tom-dai-ngon-cua-mien-trung",
+          "checkedAt": "2026-12-11",
+          "note": "General wrapped/unwrapped preparations."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/top-5-dia-chi-an-banh-loc-da-nang-ngon-re-khong-nen-bo-lo-10973",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide identifies Bà Bé as a shop serving lọc, bèo, nậm and other cakes, with morning/afternoon service."
+        },
+        {
+          "url": "https://banhlochuebavan.com/lien-he/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator contact page explicitly identifies 17 An Cư 2 and bánh lọc, bánh nậm specialties."
+        }
+      ]
+    },
+    "banh-cuon": {
+      "facts": {
+        "Texture": "Silky, thin steamed rice sheets",
+        "Flavour": "Gentle savoury filling and seasoned fish sauce",
+        "Serving": "A light breakfast or brunch plate"
+      },
+      "discoveryNote": "Look for bánh cuốn nóng in the morning, especially at shops where you can see the rice sheets being steamed. Try a nearby stall rather than travelling far for an ordinary breakfast. Northern-style steamed bánh cuốn is different from bánh cuốn Tây Sơn, a hearty rice-paper roll from Bình Định.",
+      "ingredientNote": "Pork, fish sauce and sometimes shrimp or egg may be present. Ask before ordering if you avoid any of these.",
+      "menu": {
+        "vocabulary": [
+          "nhan-thit",
+          "moc-nhi",
+          "cha-que",
+          "trung"
+        ],
+        "phrases": [
+          {
+            "vi": "Bánh cuốn này có nhân gì?",
+            "en": "What filling is in these rice rolls?"
+          },
+          {
+            "vi": "Cho tôi một phần bánh cuốn nóng, được không?",
+            "en": "Could I have a portion of hot steamed rice rolls?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism introduction describes northern-style steamed rice sheets, pork, wood ear mushrooms, shallots, sausage and fish sauce."
+        },
+        {
+          "url": "https://thinhadventures.com/vi/banh-cuon-ngon-o-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Recent local guide identifies Hoa at 04 Nguyễn Duy Cung, hot made-to-order rolls, minced pork and wood ear mushrooms, chả quế and morning hours."
+        },
+        {
+          "url": "https://restaurantguru.com/Banh-cuon-nong-Hoa-Da-Nang",
+          "checkedAt": "2026-12-11",
+          "note": "July 2026 listing confirms branch and morning hours; customer reports and owner replies support made-to-order food and sides. Aggregated reviews not independent visits by guide team."
+        },
+        {
+          "url": "https://tuoitre.vn/nld/tu-mon-an-cua-nghia-quan-tay-son-thanh-dac-san-dat-vo-binh-dinh-196250124121228922.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional food reporting supports the rice-paper wrap and traditional fillings."
+        },
+        {
+          "url": "https://dantri.com.vn/du-lich/bi-mat-quan-banh-cuon-o-binh-dinh-ba-chu-ban-veo-ca-nghin-cai-ngay-20210118235319112.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional report describes mixed fillings, herbs and sauce."
+        }
+      ]
+    },
+    "com-tam": {
+      "facts": {
+        "Flavour": "Smoky grilled meat or savoury braised dishes, sweet-savoury fish sauce",
+        "Texture": "Small rice grains with toppings ranging from chewy bì to soft chả",
+        "Serving": "An individual rice plate with your chosen toppings"
+      },
+      "discoveryNote": "A satisfying everyday meal. Look for a busy cơm tấm shop around mealtimes. At many local shops, the cooked dishes are displayed in a glass-fronted cart or counter: simply point to the things you want with your rice. You can choose several meats, an egg or other extras, rather than order a fixed combination. Ask about the price if it is not marked. For a specific starting point, see Where to eat.",
+      "ingredientNote": "Sườn and sườn cây may be bone-in; bì includes pork skin, and chả hấp usually contains pork and egg. Fish sauce and animal fat may be used in accompaniments. Ask about cuts and ingredients.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cơm tấm sườn",
+            "termIds": [
+              "suon"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn ốp la",
+            "termIds": [
+              "suon",
+              "op-la"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn bì chả",
+            "termIds": [
+              "suon",
+              "bi",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn bì chả ốp la",
+            "termIds": [
+              "suon",
+              "bi",
+              "cha-trung",
+              "op-la"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn cây",
+            "termIds": [
+              "suon-cay"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn bì",
+            "termIds": [
+              "suon",
+              "bi"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn chả hấp",
+            "termIds": [
+              "suon",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm bì chả",
+            "termIds": [
+              "bi",
+              "cha-trung"
+            ]
+          },
+          {
+            "label": "Cơm tấm thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Cơm tấm sườn non rim",
+            "termIds": [
+              "suon-non-rim"
+            ]
+          },
+          {
+            "label": "Cơm tấm thịt kho tàu",
+            "termIds": [
+              "thit-kho-tau"
+            ]
+          },
+          {
+            "label": "Cơm tấm xíu mại",
+            "termIds": [
+              "xiu-mai"
+            ]
+          },
+          {
+            "label": "Cơm tấm cá kho tộ",
+            "termIds": [
+              "ca-kho"
+            ]
+          },
+          {
+            "label": "Cơm tấm tôm rim",
+            "termIds": [
+              "tom-rim"
+            ]
+          },
+          {
+            "label": "Cơm tấm đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "cot-let",
+          "cha-trung",
+          "trung-rim",
+          "lap-xuong",
+          "ga-nuong",
+          "ga-xoi-mo",
+          "mo-hanh",
+          "do-chua",
+          "nuoc-mam",
+          "mon-them",
+          "com-them"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cơm với món này và món này, được không?",
+            "en": "Could I have rice with this and this, please?"
+          },
+          {
+            "vi": "Phần này bao nhiêu tiền?",
+            "en": "How much is this portion?"
+          },
+          {
+            "vi": "Thêm món này bao nhiêu tiền?",
+            "en": "How much extra is this topping?"
+          },
+          {
+            "vi": "Có thịt nạc không xương không?",
+            "en": "Do you have lean boneless meat?"
+          },
+          {
+            "vi": "Cho tôi trứng chín kỹ, được không?",
+            "en": "Could I have the egg fully cooked?"
+          },
+          {
+            "vi": "Phần đặc biệt gồm những gì?",
+            "en": "What does the special plate include?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/vn/en/article/dining-out/what-is-com-tam-com-tam-ba-ghien",
+          "checkedAt": "2026-12-11",
+          "note": "General culinary background for classic sườn–bì–chả combination; not a Da Nang venue."
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/explore-delicious-dishes-ho-chi-minh-city/",
+          "checkedAt": "2026-12-11",
+          "note": "Southern Vietnamese broken rice tradition and common toppings; meal times in HCMC, not a Da Nang opening-hours claim."
+        },
+        {
+          "url": "https://hanatravel.vn/com-tam-da-nang-ngon-chuan-vi/",
+          "checkedAt": "2026-12-11",
+          "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
+        },
+        {
+          "url": "https://www.comtamngondanang.com/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator menu confirms classic combos, fried chicken, braised pork and additional dishes; does not give prices."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
+          "checkedAt": "2026-12-11",
+          "note": "Local venue profile describes dishes displayed in a glass cabinet and a menu of individually priced mains, combinations and extras. Local point-and-choose advice also reflects guide owner's observation; not all shops use this service model."
+        }
+      ]
+    },
+    "com-nha": {
+      "facts": {
+        "Serving": "Rice plus shared dishes for the table",
+        "Flavour": "Choose a balance of savoury braises, greens and soup",
+        "Occasion": "Relaxed lunch or dinner, especially for two or more"
+      },
+      "discoveryNote": "If you are staying in Đà Nẵng for a while, try a family-style rice meal instead of another noodle bowl. Look for signs saying cơm nhà or cơm gia đình. Order a handful of dishes to share rather than a separate main course each.",
+      "ingredientNote": "Braised fish can contain bones; pork cuts may include skin or fat. Vegetable dishes and soups may still contain fish sauce, oyster sauce, meat or seafood. Ask about the specific preparation.",
+      "menu": {
+        "vocabulary": [
+          "com-trang",
+          "mon-kho",
+          "mon-xao",
+          "canh",
+          "rau-luoc",
+          "ca-kho",
+          "canh-chua",
+          "rau-muong-xao-toi"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho hai người ăn chung, nên gọi mấy món?",
+            "en": "How many dishes should two people order to share?"
+          },
+          {
+            "vi": "Món rau này có nước mắm hoặc dầu hào không?",
+            "en": "Does this vegetable dish contain fish sauce or oyster sauce?"
+          }
+        ]
+      },
+      "howTo": [
+        "Order rice for the table or individual rice bowls, plus a few dishes to share.",
+        "Start with one savoury main, one vegetable dish and one soup; add more if needed.",
+        "Serve small portions into your own bowl and enjoy them with the rice. Use serving utensils if provided."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/what-are-vietnamese-like/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism overview describes shared Vietnamese family meals."
+        },
+        {
+          "url": "https://vietnam.travel/node/1767",
+          "checkedAt": "2026-12-11",
+          "note": "Da Nang family-meal article describes rice, braises, greens and soup on a shared tray; sponsored venue example is not a recommendation here."
+        },
+        {
+          "url": "https://www.findglocal.com/VN/Da-Nang/126825792452312/B%E1%BA%BFp-c%E1%BB%A7a-Ngo%E1%BA%A1i---50-%C4%91%C6%B0%E1%BB%9Dng-2-9%2C-%C4%90%C3%A0-N%E1%BA%B5ng",
+          "checkedAt": "2026-12-11",
+          "note": "Mirror of dated operator posts through 31 October 2026 lists four official addresses including 165–167 Lê Quang Đạo, and shared rice, braised dishes, greens and soup. Brand-level menu context; not today's branch menu."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/danh-gia-bep-hue/",
+          "checkedAt": "2026-12-11",
+          "note": "Search-indexed menu transcription lists bánh lọc, braised fish, vegetables, soup, rice and shared combos. Full page inaccessible through browser fetch; verify current options directly before relying on specific items."
+        }
+      ]
+    },
+    "banh-cuon-tay-son": {
+      "facts": {
+        "Origin": "Tây Sơn, historic Bình Định region",
+        "Texture": "Soft rice-paper wrapper, crisp fried roll and varied fillings",
+        "Serving": "Substantial pre-rolled wrap or a self-roll platter"
+      },
+      "discoveryNote": "Despite the similar name, this is different from thin steamed northern bánh cuốn. It is a filling Central Vietnamese wrap, good for lunch, an afternoon snack or an evening meal. Look for a neighbourhood specialist or see Where to eat.",
+      "ingredientNote": "The dipping sauce often contains peanuts. Fillings may contain pork, beef, egg, tofu, shrimp or fermented pork. Ask about specific fillings and sauce; a tofu option is not necessarily vegetarian.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cuốn sẵn",
+            "termIds": [
+              "cuon-san"
+            ]
+          },
+          {
+            "label": "Mẹt tự cuốn",
+            "termIds": [
+              "met",
+              "tu-cuon"
+            ]
+          },
+          {
+            "label": "Cuốn thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Cuốn đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "cha-ram",
+          "cha-lua",
+          "nem-chua",
+          "nem-nuong",
+          "trung-luoc",
+          "dau-hu"
+        ],
+        "phrases": [
+          {
+            "vi": "Cuốn này có những gì?",
+            "en": "What is in this roll?"
+          },
+          {
+            "vi": "Cho tôi một cuốn sẵn, được không?",
+            "en": "Could I have one pre-rolled wrap?"
+          },
+          {
+            "vi": "Nước chấm có đậu phộng không?",
+            "en": "Does the dipping sauce contain peanuts?"
+          }
+        ]
+      },
+      "howTo": [
+        "If served ready-rolled, dip the end into the sauce and eat in manageable bites.",
+        "For a self-roll platter, follow the shop's instructions for softening the rice paper, add a little of each filling, and roll it firmly."
+      ],
+      "sources": [
+        {
+          "url": "https://tuoitre.vn/nld/tu-mon-an-cua-nghia-quan-tay-son-thanh-dac-san-dat-vo-binh-dinh-196250124121228922.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional food reporting supports the rice-paper wrap and traditional fillings."
+        },
+        {
+          "url": "https://dantri.com.vn/du-lich/bi-mat-quan-banh-cuon-o-binh-dinh-ba-chu-ban-veo-ca-nghin-cai-ngay-20210118235319112.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Regional report describes mixed fillings, herbs and sauce."
+        },
+        {
+          "url": "https://shopeefood.vn/da-nang/banh-cuon-tay-son-nic-food-282-ngu-hanh-son",
+          "checkedAt": "2026-12-11",
+          "note": "Local restaurant listing; does not establish every menu option."
+        }
+      ]
+    },
+    "ram-cuon-cai": {
+      "facts": {
+        "Texture": "Crisp fried roll against fresh peppery greens",
+        "Serving": "Small shared or individual snack"
+      },
+      "discoveryNote": "Especially enjoyable from afternoon into the evening. Try the street-food cluster at the eastern foot of Trần Thị Lý Bridge, around Bùi Thị Xuân and Bằng Lăng, where small stalls serve ram alongside salted yogurt, snails and other snacks. Explore the stalls rather than feeling obliged to visit one particular shop. For specific restaurant suggestions, see Where to eat.",
+      "ingredientNote": "Fillings often contain pork and may contain shrimp. The dip commonly contains fish sauce; ask about peanuts and other ingredients.",
+      "howTo": [
+        "Lay a leaf of mustard greens on a piece of rice paper if supplied; otherwise use the greens directly.",
+        "Add one hot fried roll, herbs and a little cucumber or pickle.",
+        "Wrap, dip and eat in manageable bites."
+      ],
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/phat-cuong-voi-top-6-quan-ram-cuon-cai-da-nang-ngon-chuan-vi-10977",
+          "checkedAt": "2026-12-11",
+          "note": "Local tourism guide describes fried rolls with mustard greens, rice paper, vegetables and dipping sauce; Dì Hoa and Bà Thanh addresses, service and reference prices."
+        },
+        {
+          "url": "https://danang.digital/ram-cuon-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "Local guide corroborates Dì Hoa's alley address and afternoon/evening service; reference 10,000–25,000 VND, not a current menu."
+        },
+        {
+          "url": "https://foodtourdanang.vn/pho-yaourt-bang-lang",
+          "checkedAt": "2026-12-11",
+          "note": "City food-tourism listing confirms the food street beneath the bridge, ram, salted yogurt and snails, and reported evening service 17:00–23:00; not an individual vendor's hours."
+        },
+        {
+          "url": "https://vnexpress.net/cam-nang-du-lich-da-nang-4470111.html",
+          "checkedAt": "2026-12-11",
+          "note": "Corroborates the Bùi Thị Xuân street-food area and young jackfruit salad."
+        },
+        {
+          "url": "https://chilldanang.com/an-vat-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local guide identifies Bằng Lăng and nearby Bùi Thị Xuân snack stalls."
+        }
+      ]
+    },
+    "bun-thit-nuong": {
+      "facts": {
+        "Flavour": "Smoky pork with fresh herbs and a savoury dressing",
+        "Texture": "Soft vermicelli with crunchy vegetables",
+        "Serving": "Mixed noodle bowl, not a soup"
+      },
+      "discoveryNote": "A good everyday meal at a neighbourhood noodle shop. In Đà Nẵng, try the local thicker nutty sauce where offered; dressings vary, so it is worth asking what comes with your bowl.",
+      "ingredientNote": "Some dressings contain peanuts, fish sauce or fermented fish. Grilled pork may include fat. Fried rolls can contain pork or shrimp.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bún thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Bún thịt nướng chả giò",
+            "termIds": [
+              "thit-nuong",
+              "cha-gio"
+            ]
+          },
+          {
+            "label": "Bún nem nướng",
+            "termIds": [
+              "nem-nuong"
+            ]
+          },
+          {
+            "label": "Bún thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "dau-phong",
+          "nuoc-mam",
+          "mam-nem"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi nước chấm riêng, được không?",
+            "en": "Could I have the dressing separately?"
+          },
+          {
+            "vi": "Có đậu phộng trong nước chấm không?",
+            "en": "Does the dressing contain peanuts?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://govietnam.travel/en/food/bun-thit-nuong-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Local dish guide describes grilled pork vermicelli, greens, regional sauces and optional fried rolls. Older addresses in article not adopted."
+        },
+        {
+          "url": "https://exotrails.com/routes/bun-thit-nuong-ba-trai",
+          "checkedAt": "2026-12-11",
+          "note": "September 2026 guide describes peanut sauce, grilled pork noodles, nem lụi and bò lá lốt; branch 194 Đống Đa. Used for regional sauce example, not venue endorsement."
+        },
+        {
+          "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
+          "checkedAt": "2026-12-11",
+          "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+        }
+      ]
+    },
+    "chao": {
+      "facts": {
+        "Texture": "Soft cooked rice in a loose or creamy broth",
+        "Serving": "Individual bowl or porridge with separate meat"
+      },
+      "discoveryNote": "Cháo is everyday comfort food. Look for a nearby stall in the morning or evening; some duck and shellfish specialists serve late. You do not need to cross town for an ordinary bowl.",
+      "ingredientNote": "Duck and pork-rib versions can contain small bones. Cháo lòng includes organs; shellfish versions may contain other seafood in the broth. Ask for fully cooked toppings.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cháo gà",
+            "termIds": [
+              "ga"
+            ]
+          },
+          {
+            "label": "Cháo vịt",
+            "termIds": [
+              "vit"
+            ]
+          },
+          {
+            "label": "Cháo sườn",
+            "termIds": [
+              "suon"
+            ]
+          },
+          {
+            "label": "Cháo nghêu",
+            "termIds": [
+              "ngheu"
+            ]
+          },
+          {
+            "label": "Cháo cá",
+            "termIds": [
+              "ca"
+            ]
+          },
+          {
+            "label": "Cháo lòng",
+            "termIds": [
+              "long"
+            ]
+          },
+          {
+            "label": "Cháo lươn",
+            "termIds": [
+              "luon"
+            ]
+          },
+          {
+            "label": "Cháo trắng",
+            "termIds": [
+              "chao-trang"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "quay-banh",
+          "goi-vit"
+        ],
+        "phrases": [
+          {
+            "vi": "Cháo này có lòng không?",
+            "en": "Does this porridge contain offal?"
+          },
+          {
+            "vi": "Thịt có xương không?",
+            "en": "Does the meat have bones?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://enviet.com/en/food/chao/",
+          "checkedAt": "2026-12-11",
+          "note": "General background for plain, chicken, fish, duck and offal rice porridge."
+        },
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/quan-nhan",
+          "checkedAt": "2026-12-11",
+          "note": "Michelin confirms 83 Phan Tứ, duck porridge with rice, mung beans and coix seeds, poached duck and duck salad; cash only."
+        },
+        {
+          "url": "https://foodreview.vn/restaurant/chao-ngheu-o-hoen-quan-rouqrhdk5ujy",
+          "checkedAt": "2026-12-11",
+          "note": "Recent diner reports mention clam, shrimp and pork rib porridge and size options at 8 An Thượng 37. No menu price inferred."
+        }
+      ]
+    },
+    "lau": {
+      "facts": {
+        "Serving": "Shared simmering pot",
+        "Flavour": "Choose mild, sour-spicy or other broth styles",
+        "Occasion": "A relaxed meal for a group"
+      },
+      "discoveryNote": "Hotpot is as much a social occasion as a dish. Take your time and ask whether you are ordering a complete pot, individual ingredients or a buffet. A pot's advertised price may not cover every addition.",
+      "ingredientNote": "Broths may contain meat, seafood, fish sauce or fermented ingredients even when vegetables are ordered. Confirm allergens and ask for a separate pot if needed.",
+      "menu": {
+        "options": [
+          {
+            "label": "Lẩu hải sản",
+            "termIds": [
+              "lau-hai-san"
+            ]
+          },
+          {
+            "label": "Lẩu Thái",
+            "termIds": [
+              "lau-thai"
+            ]
+          },
+          {
+            "label": "Lẩu bò",
+            "termIds": [
+              "lau-bo"
+            ]
+          },
+          {
+            "label": "Lẩu gà",
+            "termIds": [
+              "lau-ga"
+            ]
+          },
+          {
+            "label": "Lẩu nấm",
+            "termIds": [
+              "lau-nam"
+            ]
+          },
+          {
+            "label": "Lẩu chay",
+            "termIds": [
+              "lau-chay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "nuoc-lau",
+          "rau",
+          "nam-an",
+          "bun",
+          "mi",
+          "phan"
+        ],
+        "phrases": [
+          {
+            "vi": "Nồi này cho mấy người ăn?",
+            "en": "How many people does this pot serve?"
+          },
+          {
+            "vi": "Rau và bún có tính thêm tiền không?",
+            "en": "Are vegetables and vermicelli charged separately?"
+          },
+          {
+            "vi": "Có nước lẩu không cay không?",
+            "en": "Is there a non-spicy broth?"
+          }
+        ]
+      },
+      "howTo": [
+        "Choose the broth and a suitable portion or set for your group.",
+        "Let the broth boil, then add small batches of ingredients; cook meat and seafood thoroughly before eating.",
+        "Use separate utensils for raw and cooked food; take cooked pieces into your own bowl and add greens or noodles as desired."
+      ],
+      "sources": [
+        {
+          "url": "https://govietnam.travel/en/food/lau/",
+          "checkedAt": "2026-12-11",
+          "note": "General Vietnamese hotpot description, broth and regional ingredient styles; not evidence of any merchant's menu."
+        },
+        {
+          "url": "https://www.restaurants10.com/VN/Da-Nang/477260555707613/M%E1%BB%8CI---L%E1%BA%A9u-%26-N%C6%B0%E1%BB%9Bng",
+          "checkedAt": "2026-12-11",
+          "note": "Mirror of operator posts dated November 2026 confirms 114 Núi Thành, barbecue/hotpot and afternoon/evening service. Advertised 39–79k unspecified dishes, not a complete hotpot or per-person price."
+        },
+        {
+          "url": "https://vincom.com.vn/brand/thai-market",
+          "checkedAt": "2026-12-11",
+          "note": "Mall operator lists Thai Market at Vincom Plaza Ngô Quyền floor 4, and menu examples including seafood mushroom Tom Yum hotpot. Verify actual branch menu and price."
+        }
+      ]
+    },
+    "com-chay": {
+      "facts": {
+        "Serving": "Rice plate, noodles or shared vegetarian dishes",
+        "Flavour": "Varied savoury tofu, vegetables, mushrooms and plant-based proteins"
+      },
+      "discoveryNote": "Look for signs saying chay, especially around the first and fifteenth days of the lunar month when vegetarian options are more widespread. Dedicated shops are also useful throughout the month. A busy rice counter can be an excellent everyday lunch.",
+      "ingredientNote": "Chay usually indicates vegetarian cooking, but confirm whether dairy, eggs, fish sauce or meat stock are used when requirements are strict. A meat-free topping does not guarantee a vegetarian broth.",
+      "menu": {
+        "vocabulary": [
+          "chay",
+          "thuan-chay",
+          "com-phan",
+          "dau-hu",
+          "dau-hu-sa-ot",
+          "nam-an",
+          "rau",
+          "nuoc-tuong"
+        ],
+        "phrases": [
+          {
+            "vi": "Tôi ăn thuần chay, không trứng, không sữa.",
+            "en": "I eat vegan food, without eggs or dairy."
+          },
+          {
+            "vi": "Nước dùng và nước chấm có hoàn toàn chay không?",
+            "en": "Are the broth and dipping sauce completely vegetarian?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/vegetarian-guide-vietnam/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism overview explains chay vocabulary, vegetarian meals and lunar first/fifteenth eating occasions."
+        },
+        {
+          "url": "https://www.hocthiendanang.com/ve-am-thuc-chay-tinh-quan",
+          "checkedAt": "2026-12-11",
+          "note": "Venue-associated site lists vegetarian chicken-style rice, tofu seaweed rolls, mushroom noodles and turmeric mì Quảng."
+        },
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-chay-o-ngu-hanh-son",
+          "checkedAt": "2026-12-11",
+          "note": "Local guide describes family-run vegetarian restaurant at 12 An Tư Công Chúa, rice plates and morning noodles; business listing corroborates."
+        }
+      ]
+    },
+    "che": {
+      "facts": {
+        "Texture": "Beans, soft pudding, chewy jelly, fruit and crushed ice",
+        "Serving": "Hot or chilled sweet dessert",
+        "Flavour": "Ranges from light and fruity to rich coconut and durian"
+      },
+      "discoveryNote": "A great afternoon or after-dinner treat. Châu Thị Vĩnh Tế in Mỹ An is a useful street to explore for local dessert shops, with hot and chilled chè available at different shops. Look for displayed ingredients and ask what goes into the bowl. Try a smaller serving or share if exploring several flavours.",
+      "ingredientNote": "Many preparations use coconut milk; some contain condensed milk, dairy, peanuts, sesame or other ingredients. Ask about the specific dessert rather than assuming it is vegan.",
+      "menu": {
+        "options": [
+          {
+            "label": "Chè Thái sầu riêng",
+            "termIds": [
+              "che-thai",
+              "sau-rieng"
+            ]
+          },
+          {
+            "label": "Chè Thái không sầu riêng",
+            "termIds": [
+              "che-thai"
+            ]
+          },
+          {
+            "label": "Chè thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          },
+          {
+            "label": "Chè đậu xanh",
+            "termIds": [
+              "dau-xanh"
+            ]
+          },
+          {
+            "label": "Chè đậu đỏ",
+            "termIds": [
+              "dau-do"
+            ]
+          },
+          {
+            "label": "Chè ba màu",
+            "termIds": [
+              "che-ba-mau"
+            ]
+          },
+          {
+            "label": "Chè mè đen",
+            "termIds": [
+              "me-den"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "rau-cau",
+          "nuoc-cot-dua",
+          "tau-hu",
+          "it-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi chè Thái không sầu riêng, được không?",
+            "en": "Could I have Thai-style chè without durian?"
+          },
+          {
+            "vi": "Món này có thể làm ít ngọt không?",
+            "en": "Can this dessert be made less sweet?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism introduction describes chè as a family of hot/cold sweet soups and puddings with beans, jellies, coconut and fruit."
+        },
+        {
+          "url": "https://vietnam.travel//node/1668",
+          "checkedAt": "2026-12-11",
+          "note": "Tourism overview describes three-colour, pomelo, banana, Thai-style and other dessert preparations."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/quan-che-lien-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
+        },
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-che-noi-tieng-o-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "Describes hot and cold chè at Chè Phước Trang, 116 Châu Thị Vĩnh Tế."
+        },
+        {
+          "url": "https://chekhongngot.com/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator confirms another dessert shop at 150 Châu Thị Vĩnh Tế; no owner endorsement implied."
+        }
+      ]
+    },
+    "ca-phe-sua-da": {
+      "facts": {
+        "Flavour": "Bold and sweet with condensed milk",
+        "Strength": "Often concentrated; caffeine varies",
+        "Serving": "Iced, or order the hot milk-coffee version"
+      },
+      "discoveryNote": "Vietnamese café culture is about taking time to sit and talk as much as the drink. A neighbourhood café is often the best starting point. November 2026 branch menus show regular iced milk coffee at Long for 20k VND, Hanoi-style milk coffee at Cộng for 35–39k, and Cộng's Saigon-style milk coffee for 45–49k per drink. These are examples, not citywide prices.",
+      "ingredientNote": "Sweetened condensed milk contains dairy and sugar; asking for less sugar alone may not change the condensed milk.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê sữa đá",
+            "termIds": [
+              "ca-phe-sua",
+              "da"
+            ]
+          },
+          {
+            "label": "Cà phê sữa nóng",
+            "termIds": [
+              "ca-phe-sua",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê phin sữa",
+            "termIds": [
+              "phin",
+              "ca-phe-sua"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "phin",
+          "nong",
+          "da",
+          "it-duong",
+          "it-da",
+          "mang-di",
+          "sua-dac",
+          "sua-tuoi"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cà phê sữa đá ít sữa đặc, được không?",
+            "en": "Could I have iced milk coffee with less condensed milk?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://danangdirectory.com/blog/vietnamese-coffee-guide-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local coffee guide describes black coffee, milk coffee and café culture; use only as general context."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "ca-phe-den": {
+      "facts": {
+        "Flavour": "Concentrated, bitter and roasty",
+        "Serving": "Hot or iced",
+        "Strength": "Recipe and bean blend vary"
+      },
+      "discoveryNote": "A regular morning drink. Try a neighbourhood café rather than making a special trip. Cà Phê Long's November 2026 menu lists 17k hot and 18k iced; Cộng's branch menu lists 35–39k for black coffee.",
+      "ingredientNote": "Black coffee may be sweetened by default. Ask before it is prepared.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê đen đá",
+            "termIds": [
+              "ca-phe-den",
+              "da"
+            ]
+          },
+          {
+            "label": "Cà phê đen nóng",
+            "termIds": [
+              "ca-phe-den",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê đen không đường",
+            "termIds": [
+              "ca-phe-den",
+              "khong-duong"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "phin",
+          "nong",
+          "da",
+          "it-duong",
+          "it-da",
+          "mang-di",
+          "khong-duong"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cà phê đen đá không đường.",
+            "en": "Iced black coffee without added sugar, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://danangdirectory.com/blog/vietnamese-coffee-guide-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local coffee guide describes black coffee, milk coffee and café culture; use only as general context."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "bac-xiu": {
+      "facts": {
+        "Flavour": "Creamy, sweet and milder than ordinary milk coffee",
+        "Serving": "Hot or iced",
+        "Strength": "Usually less coffee in proportion to milk, not necessarily low-caffeine"
+      },
+      "discoveryNote": "A pleasant option if strong coffee is not your preference. The November 2026 menu examples are 25k for iced bạc xỉu at Long and 45–49k at Cộng Bạch Đằng.",
+      "ingredientNote": "Usually includes dairy and condensed milk; some versions contain coconut milk as well.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bạc xỉu đá",
+            "termIds": [
+              "bac-xiu",
+              "da"
+            ]
+          },
+          {
+            "label": "Bạc xỉu nóng",
+            "termIds": [
+              "bac-xiu",
+              "nong"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "sua-dac",
+          "sua-tuoi",
+          "it-ngot",
+          "it-da"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi bạc xỉu ít ngọt, được không?",
+            "en": "Could I have a less sweet bạc xỉu?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "ca-phe-dua": {
+      "facts": {
+        "Flavour": "Creamy coconut against bitter coffee",
+        "Texture": "Often thick and icy, sometimes served as liquid coffee",
+        "Serving": "A cool café treat"
+      },
+      "discoveryNote": "Enjoy it on a warm afternoon. Cộng's November 2026 Bạch Đằng menu lists coconut coffee at 59–69k VND depending on size. Local cafés may offer different preparations and prices.",
+      "ingredientNote": "Coconut milk does not guarantee dairy-free preparation: condensed milk or fresh milk may be added.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê dừa",
+            "termIds": [
+              "ca-phe-dua"
+            ]
+          },
+          {
+            "label": "Cốt dừa cà phê đá xay",
+            "termIds": [
+              "ca-phe-dua",
+              "da-xay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "nuoc-cot-dua",
+          "sua-dac",
+          "it-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Món này có sữa đặc hoặc sữa bò không?",
+            "en": "Does this contain condensed milk or cow's milk?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://congcaphe.com/stores",
+          "checkedAt": "2026-12-11",
+          "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        },
+        {
+          "url": "https://congcaphe.com/thucdon",
+          "checkedAt": "2026-12-11",
+          "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
+        }
+      ]
+    },
+    "ca-phe-trung": {
+      "facts": {
+        "Flavour": "Rich, custard-like topping and strong coffee",
+        "Serving": "Often warm; some cafés offer iced versions",
+        "Texture": "Whipped egg foam or cream"
+      },
+      "discoveryNote": "Try a warm egg coffee when you want a richer café treat. For a riverside stop, Namto House on Bạch Đằng is a locally suggested option; exact egg coffee price is not confirmed.",
+      "ingredientNote": "Contains egg and commonly dairy. Preparation varies; if you need to avoid raw or undercooked egg, ask whether pasteurized egg or a fully cooked preparation is used.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê trứng nóng",
+            "termIds": [
+              "ca-phe-trung",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê trứng đá",
+            "termIds": [
+              "ca-phe-trung",
+              "da"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "trung",
+          "sua-dac",
+          "it-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Cà phê trứng có dùng trứng sống không?",
+            "en": "Does the egg coffee use raw egg?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://di.cafe/danang/namtohousecs",
+          "checkedAt": "2026-12-11",
+          "note": "Branch-specific café listing confirms 68 Bạch Đằng, 07:00–23:00 and 28–55k/item reference; July 2026 social-source context, not verified current menu."
+        },
+        {
+          "url": "https://www.danangcafes.com/cafe/namto-house-coffee-bachdang-bukgp6i",
+          "checkedAt": "2026-12-11",
+          "note": "Branch-specific listing and customer comments corroborate river view, address and egg coffee; menu price not established."
+        }
+      ]
+    },
+    "yakiniku": {
+      "facts": {
+        "Serving": "Tabletop grilling and shared plates",
+        "Texture": "Varies by cut, fat and marbling",
+        "Occasion": "Social lunch or dinner"
+      },
+      "discoveryNote": "A Japanese alternative to Korean BBQ. Choose whether you want to order individual dishes or a buffet; at Yen the advertised buffet tiers are 299k, 349k, 399k and 499k VND/person for at least two guests. Check the branch's current inclusions.",
+      "ingredientNote": "Marinades may contain soy, wheat, sesame or other allergens. Thin slices and lean cuts can be easier to eat; marbling and bone content vary.",
+      "menu": {
+        "vocabulary": [
+          "buffet",
+          "goi-mon",
+          "ba-chi-bo",
+          "than-bo",
+          "luoi-bo",
+          "bo",
+          "tom",
+          "rau"
+        ],
+        "phrases": [
+          {
+            "vi": "Giá buffet đã bao gồm thuế và đồ uống chưa?",
+            "en": "Does the buffet price include tax and drinks?"
+          },
+          {
+            "vi": "Có thịt bò nạc, ít mỡ không?",
+            "en": "Do you have lean beef with less fat?"
+          }
+        ]
+      },
+      "howTo": [
+        "Choose a course or several small plates and ask about the grill.",
+        "Cook small batches, using separate utensils for raw and cooked food; cook pork, poultry and offal thoroughly.",
+        "Dip the cooked pieces in the sauce and order additional plates as needed."
+      ],
+      "sources": [
+        {
+          "url": "https://www.japan.travel/en/ph/guide/yakiniku/",
+          "checkedAt": "2026-12-11",
+          "note": "Japan National Tourism Organization explains tabletop grilling, dipping sauces, meat selections and separate grilling utensils."
+        },
+        {
+          "url": "https://yenyakiniku.vn/chi-nhanh/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+        },
+        {
+          "url": "https://yenyakiniku.vn/menu/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+        }
+      ]
+    },
+    "pad-thai": {
+      "facts": {
+        "Flavour": "Tangy, savoury-sweet tamarind seasoning",
+        "Texture": "Soft stir-fried rice noodles and crunchy sprouts or peanuts",
+        "Serving": "Individual plate or shared dish"
+      },
+      "discoveryNote": "A familiar Thai noodle dish when you want a change from Vietnamese food. A 27 October 2026 Kin Kin post advertised Pad Thai from 60k VND per plate; confirm the current branch menu.",
+      "ingredientNote": "Usually contains egg, peanuts and fish or seafood seasonings. A vegetarian label does not establish allergen safety; ask about sauces and cross-contact.",
+      "menu": {
+        "options": [
+          {
+            "label": "Pad Thai tôm",
+            "termIds": [
+              "tom"
+            ]
+          },
+          {
+            "label": "Pad Thai gà",
+            "termIds": [
+              "ga"
+            ]
+          },
+          {
+            "label": "Pad Thai hải sản",
+            "termIds": [
+              "tom",
+              "muc"
+            ]
+          },
+          {
+            "label": "Pad Thai chay",
+            "termIds": [
+              "chay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "sot-me",
+          "gia-do",
+          "dau-phong",
+          "it-cay",
+          "khong-cay"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi ít cay và đậu phộng riêng, được không?",
+            "en": "Could I have it less spicy, with peanuts on the side?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.doae.go.th/en/pad-thai/",
+          "checkedAt": "2026-12-11",
+          "note": "Thai government agricultural department describes rice noodles, tamarind, egg, tofu, prawns and peanuts."
+        },
+        {
+          "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+          "checkedAt": "2026-12-11",
+          "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+        },
+        {
+          "url": "https://www.order.capichiapp.com/vi/da-nang/phuong-an-hai/restaurant/capichistore23224f",
+          "checkedAt": "2026-12-11",
+          "note": "Vincom-specific delivery menu lists Pad Thai section, vegetarian Pad Thai, hotpot and priced extras; delivery prices may differ from dine-in."
         }
       ]
     }

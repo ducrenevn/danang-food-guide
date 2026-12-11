@@ -270,10 +270,7 @@ function placeRow(row, action, options = {}) {
   const root = el('article', 'place-row'), open = button('', 'place-open', action);
   open.setAttribute('aria-label', 'Explore ' + placeAccessibleName(row));
   open.dataset.openKind = 'place'; open.dataset.openId = row.id;
-  const representative = placeDishes(row.id).find(item => S.photos[item.id]);
-  if (representative && !options.compact) {
-    const thumb = el('div', 'place-thumb'); thumb.append(photo(representative), el('span', 'photo-caption', 'Dish illustration')); open.append(thumb);
-  }
+  // Place cards remain text-only until authentic, rights-cleared branch media is available.
   const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', options.orderNote || row.description));
   if (options.compact) root.classList.add('dish-place-row');
   if (row.brandGroup) {
@@ -502,11 +499,11 @@ function imageCredit(representative, item, kind) {
   }
   caption.append(control, popup); return caption;
 }
-// Reuse the guide's existing dish imagery, never imply a restaurant photo.
+// Representative food imagery belongs to dish guides, not venue heroes.
 function detailHero(intro, representative, kind) {
   const hero = el('div', 'detail-hero detail-hero--' + kind);
   hero.append(intro);
-  const item = representative && S.photos[representative.id];
+  const item = kind === 'dish' && representative && S.photos[representative.id];
   if (!item?.url && !item?.src960) {
     hero.classList.add('detail-hero--text-only');
     return hero;
@@ -720,14 +717,14 @@ function renderDetail(kind, id, fromMap = false) {
     if (price) facts.append(fact(price + (row.priceVnd && !row.priceEstimateVnd ? ' · ' + row.priceVnd.unit : ''))); if (distance) facts.append(fact(distance, 'bed'));
     if (facts.children.length) intro.append(facts);
     if (row.priceEstimateVnd) intro.append(el('p', 'price-explanation', row.priceEstimateVnd.unit + ' · owner estimate from ' + formatDate(row.priceEstimateVnd.asOf) + ', not a current menu price.'));
-    const representative = placeDishes(id).find(item => S.photos[item.id]?.url || S.photos[item.id]?.src960);
-    body.append(detailHero(intro, representative, kind));
+    body.append(detailHero(intro, null, kind));
     if (row.orderNote) body.append(section('What to order', el('p', '', row.orderNote)));
     const orders = el('div', 'order-dishes');
     S.joins.filter(join => join.placeId === id).forEach(join => {
       const item = dish(join.dishId); if (!item) return;
       const node = button('', 'order-item', () => openDetail('dish', item.id, fromMap)), copy = el('div', 'order-copy');
-      node.append(photo(item)); copy.append(el('strong', '', item.name), el('p', '', join.orderNote || item.englishName)); node.append(copy); orders.append(node);
+      // Explicit links open the illustrated dish guide; no image is used on the venue profile.
+      copy.append(el('strong', '', item.name), el('p', '', join.orderNote || item.englishName)); node.append(copy); orders.append(node);
     });
     if (orders.children.length) body.append(section(row.orderNote ? 'Get to know the dishes' : 'What to order', orders));
     if (row.practicalNote) {

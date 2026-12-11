@@ -1,0 +1,973 @@
+{
+  "version": 1,
+  "terms": {
+    "ga": {
+      "vi": "gà",
+      "en": "chicken",
+      "note": "May include skin or bone-in pieces; ask if you prefer boneless meat."
+    },
+    "tom": {
+      "vi": "tôm",
+      "en": "shrimp",
+      "note": "May be served with the shell on."
+    },
+    "thit-heo": {
+      "vi": "thịt heo",
+      "en": "pork",
+      "note": "The cut and amount of fat vary."
+    },
+    "ca": {
+      "vi": "cá",
+      "en": "fish",
+      "note": "Ask which fish is used and whether there are bones."
+    },
+    "ech": {
+      "vi": "ếch",
+      "en": "frog",
+      "note": "Usually served in bone-in pieces."
+    },
+    "dac-biet": {
+      "vi": "đặc biệt",
+      "en": "house special",
+      "note": "Ask which toppings are included; this is not a standard recipe."
+    },
+    "thap-cam": {
+      "vi": "thập cẩm",
+      "en": "mixed toppings",
+      "note": "The combination depends on the kitchen."
+    },
+    "tai": {
+      "vi": "tái",
+      "en": "rare beef",
+      "note": "Thin beef slices may remain pink in the broth. Choose cooked beef if you prefer it fully cooked."
+    },
+    "chin": {
+      "vi": "chín",
+      "en": "well-done beef",
+      "note": "Fully cooked beef; the particular cut can vary."
+    },
+    "nam": {
+      "vi": "nạm",
+      "en": "beef flank / brisket",
+      "note": "Usually a cooked cut with a firmer bite; exact cut and fat vary."
+    },
+    "gau": {
+      "vi": "gầu",
+      "en": "fatty beef brisket",
+      "note": "A richer, often fatty cut."
+    },
+    "gan": {
+      "vi": "gân",
+      "en": "tendon",
+      "note": "Soft or chewy, with a gelatinous texture."
+    },
+    "sach": {
+      "vi": "sách",
+      "en": "tripe",
+      "note": "Beef stomach lining with a textured, chewy bite."
+    },
+    "bo-vien": {
+      "vi": "bò viên",
+      "en": "beef meatballs",
+      "note": "Springy beef balls."
+    },
+    "thit-nuong": {
+      "vi": "thịt nướng",
+      "en": "grilled meat (usually pork)",
+      "note": "In bánh mì it commonly means grilled pork; confirm if needed."
+    },
+    "cha": {
+      "vi": "chả",
+      "en": "Vietnamese meat loaf / sausage",
+      "note": "Often sliced pork loaf in bánh mì; types vary."
+    },
+    "xuc-xich": {
+      "vi": "xúc xích",
+      "en": "sausage",
+      "note": "Usually a Western-style sausage."
+    },
+    "trung": {
+      "vi": "trứng",
+      "en": "egg",
+      "note": "Often fried when used in a bánh mì."
+    },
+    "pate": {
+      "vi": "pa-tê",
+      "en": "pâté",
+      "note": "Usually a savoury liver spread."
+    },
+    "cha-ca": {
+      "vi": "chả cá",
+      "en": "fishcake",
+      "note": "Seasoned fish paste, often fried or cooked in the broth."
+    },
+    "ca-thu": {
+      "vi": "cá thu",
+      "en": "mackerel"
+    },
+    "ca-ngu": {
+      "vi": "cá ngừ",
+      "en": "tuna"
+    },
+    "bo": {
+      "vi": "bò",
+      "en": "beef"
+    },
+    "bap-bo": {
+      "vi": "bắp bò",
+      "en": "beef shank",
+      "note": "Cooked slices can contain seams of tendon."
+    },
+    "gio-heo": {
+      "vi": "giò heo",
+      "en": "pork hock",
+      "note": "Often includes bone, skin and fat."
+    },
+    "cha-cua": {
+      "vi": "chả cua",
+      "en": "crab cake / patty",
+      "note": "May also contain pork or other ingredients."
+    },
+    "huyet": {
+      "vi": "huyết",
+      "en": "cooked blood curd",
+      "note": "A soft, dark cubed topping; also called tiết."
+    },
+    "mam-nem": {
+      "vi": "mắm nêm",
+      "en": "fermented anchovy sauce",
+      "note": "A strong, salty fish-based dip."
+    },
+    "rau-song": {
+      "vi": "rau sống",
+      "en": "fresh raw vegetables and herbs"
+    },
+    "nuoc-cham": {
+      "vi": "nước chấm",
+      "en": "dipping sauce",
+      "note": "Ingredients depend on the dish and restaurant."
+    },
+    "da": {
+      "vi": "đá",
+      "en": "ice / iced"
+    },
+    "nong": {
+      "vi": "nóng",
+      "en": "hot"
+    },
+    "den": {
+      "vi": "đen",
+      "en": "black coffee",
+      "note": "Can still be sweetened; ask for no sugar if desired."
+    },
+    "sua": {
+      "vi": "sữa",
+      "en": "milk",
+      "note": "In Vietnamese coffee, often sweetened condensed milk."
+    },
+    "bac-xiu": {
+      "vi": "bạc xỉu",
+      "en": "milk-heavy coffee",
+      "note": "Sweeter and milkier than ordinary milk coffee."
+    },
+    "cua": {
+      "vi": "cua",
+      "en": "crab"
+    },
+    "ghe": {
+      "vi": "ghẹ",
+      "en": "swimming crab"
+    },
+    "muc": {
+      "vi": "mực",
+      "en": "squid"
+    },
+    "ngheu": {
+      "vi": "nghêu",
+      "en": "clams",
+      "note": "Often also spelled ngao on menus."
+    },
+    "so-diep": {
+      "vi": "sò điệp",
+      "en": "scallops"
+    },
+    "oc": {
+      "vi": "ốc",
+      "en": "snails / sea snails"
+    },
+    "hap": {
+      "vi": "hấp",
+      "en": "steamed"
+    },
+    "nuong": {
+      "vi": "nướng",
+      "en": "grilled"
+    },
+    "hap-sa": {
+      "vi": "hấp sả",
+      "en": "steamed with lemongrass"
+    },
+    "nuong-mo-hanh": {
+      "vi": "nướng mỡ hành",
+      "en": "grilled with scallion oil",
+      "note": "May include peanuts as a garnish."
+    },
+    "rang-muoi": {
+      "vi": "rang muối",
+      "en": "salt-roasted / salt-tossed"
+    },
+    "bo-toi": {
+      "vi": "bơ tỏi",
+      "en": "garlic butter"
+    },
+    "sot-me": {
+      "vi": "sốt me",
+      "en": "tamarind sauce"
+    },
+    "chay": {
+      "vi": "chay",
+      "en": "vegetarian",
+      "note": "Ask whether the broth and sauces are vegetarian too."
+    }
+  },
+  "dishes": {
+    "mi-quang": {
+      "facts": {
+        "Flavour": "Savoury, concentrated broth",
+        "Texture": "Wide noodles, fresh herbs and crisp crackers",
+        "Serving": "A bowl with relatively little broth"
+      },
+      "discoveryNote": "A signature of the Quảng Nam–Đà Nẵng food tradition.",
+      "howTo": [
+        "Add the herbs and greens provided with the bowl.",
+        "Toss the noodles gently with the small amount of broth and toppings.",
+        "Break some crisp rice cracker into the bowl, or enjoy it alongside."
+      ],
+      "menu": {
+        "options": [
+          {
+            "label": "Mì Quảng gà",
+            "termIds": [
+              "ga"
+            ]
+          },
+          {
+            "label": "Mì Quảng tôm thịt",
+            "termIds": [
+              "tom",
+              "thit-heo"
+            ]
+          },
+          {
+            "label": "Mì Quảng cá",
+            "termIds": [
+              "ca"
+            ]
+          },
+          {
+            "label": "Mì Quảng ếch",
+            "termIds": [
+              "ech"
+            ]
+          },
+          {
+            "label": "Mì Quảng đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "ingredientNote": "Peanuts are a common topping; shrimp or other seafood may be in the broth even if you select a different topping.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/mi-quang-ngon-da-nang",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "bo-ne": {
+      "facts": {
+        "Serving": "A sizzling hot plate with bread",
+        "Flavour": "Rich, savoury beef and egg"
+      },
+      "discoveryNote": "A hearty breakfast rather than a light snack. Be careful around the hot plate.",
+      "sources": [
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "banh-xeo": {
+      "facts": {
+        "Flavour": "Savoury with fresh herbs",
+        "Texture": "Crisp pancake and fresh greens",
+        "Serving": "Often shared and assembled at the table"
+      },
+      "howTo": [
+        "Take rice paper or a lettuce leaf, depending on what is served. Moisten rice paper only if the shop provides water for it.",
+        "Break off a manageable piece of pancake and add herbs and vegetables.",
+        "Fold or roll everything into a small wrap.",
+        "Dip a little at a time in the accompanying sauce."
+      ],
+      "menu": {
+        "vocabulary": [
+          "tom",
+          "thit-heo",
+          "chay",
+          "nuoc-cham"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "ingredientNote": "Pancake fillings and sauces vary. Some dipping sauces contain peanuts, fish or shellfish.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "pho-bo": {
+      "facts": {
+        "Flavour": "Aromatic beef broth",
+        "Texture": "Soft flat rice noodles",
+        "Serving": "Individual soup bowl"
+      },
+      "menu": {
+        "options": [
+          {
+            "label": "Phở tái",
+            "termIds": [
+              "tai"
+            ]
+          },
+          {
+            "label": "Phở chín",
+            "termIds": [
+              "chin"
+            ]
+          },
+          {
+            "label": "Phở nạm",
+            "termIds": [
+              "nam"
+            ]
+          },
+          {
+            "label": "Phở tái nạm",
+            "termIds": [
+              "tai",
+              "nam"
+            ]
+          },
+          {
+            "label": "Phở gầu",
+            "termIds": [
+              "gau"
+            ]
+          },
+          {
+            "label": "Phở gân",
+            "termIds": [
+              "gan"
+            ]
+          },
+          {
+            "label": "Phở sách",
+            "termIds": [
+              "sach"
+            ]
+          },
+          {
+            "label": "Phở bò viên",
+            "termIds": [
+              "bo-vien"
+            ]
+          },
+          {
+            "label": "Phở đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi phở chín, không gân, được không?",
+            "en": "Could I have well-done beef pho without tendon?"
+          },
+          {
+            "vi": "Cho tôi phần thịt nạc, không mỡ, được không?",
+            "en": "Could I have lean meat without fat, please?"
+          },
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "discoveryNote": "The broth is the constant; the cuts of beef make the bowls quite different.",
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://phoguide.com/pho/menu-guide/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://www.phoguide.com/pho/cuts/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "banh-mi": {
+      "facts": {
+        "Texture": "Crisp bread, juicy filling and pickled vegetables",
+        "Serving": "Quick meal or takeaway"
+      },
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh mì thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ]
+          },
+          {
+            "label": "Bánh mì chả",
+            "termIds": [
+              "cha"
+            ]
+          },
+          {
+            "label": "Bánh mì trứng",
+            "termIds": [
+              "trung"
+            ]
+          },
+          {
+            "label": "Bánh mì pa-tê",
+            "termIds": [
+              "pate"
+            ]
+          },
+          {
+            "label": "Bánh mì xúc xích",
+            "termIds": [
+              "xuc-xich"
+            ]
+          },
+          {
+            "label": "Bánh mì thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          },
+          {
+            "label": "Bánh mì chả cá",
+            "termIds": [
+              "cha-ca"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          },
+          {
+            "vi": "Không pa-tê, được không?",
+            "en": "Without pâté, please?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/banh-mi-in-vietnam/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "bun-cha": {
+      "facts": {
+        "Flavour": "Grilled pork, sweet-sour dipping broth",
+        "Serving": "Noodles, pork and herbs served separately"
+      },
+      "howTo": [
+        "Pick up a small bundle of noodles and a few herbs.",
+        "Dip them into the bowl with the grilled pork and dipping broth.",
+        "Eat in small mouthfuls; add more noodles or herbs as you go."
+      ],
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/beyond-pho-5-awesome-vietnamese-noodles/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "cao-lau": {
+      "facts": {
+        "Texture": "Chewy noodles with crisp toppings",
+        "Serving": "A lightly sauced noodle bowl",
+        "Origin": "Hội An"
+      },
+      "discoveryNote": "Different from a noodle soup: the small amount of sauce coats the noodles.",
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/explore-food-hoi-an/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "banh-beo": {
+      "facts": {
+        "Texture": "Soft steamed rice cakes with savoury toppings",
+        "Serving": "Several small portions to share"
+      },
+      "howTo": [
+        "If served in little saucers, add a small spoonful of the sauce to one cake.",
+        "Loosen the edge with the spoon and scoop up the rice cake with its topping.",
+        "Taste before adding more sauce; the toppings and serving style vary."
+      ],
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "kem-bo": {
+      "facts": {
+        "Flavour": "Sweet, mellow avocado",
+        "Texture": "Creamy and cold",
+        "Serving": "Dessert or afternoon snack"
+      },
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/en/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "ca-phe-muoi": {
+      "facts": {
+        "Flavour": "Coffee bitterness balanced with sweet, salty cream",
+        "Serving": "A café drink, rather than a meal"
+      },
+      "menu": {
+        "vocabulary": [
+          "da",
+          "nong",
+          "den",
+          "sua",
+          "bac-xiu"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cà phê muối ít ngọt, được không?",
+            "en": "Could I have a less sweet salt coffee?"
+          }
+        ]
+      },
+      "discoveryNote": "Other café terms in the menu guide describe related drinks and serving options, not necessarily versions of salt coffee.",
+      "sources": [
+        {
+          "url": "https://caphemuoihue.com/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "korean-bbq": {
+      "facts": {
+        "Serving": "Longer, shared table-grill meal",
+        "Flavour": "Grilled meat with varied sauces and side dishes"
+      },
+      "howTo": [
+        "Ask staff to help with the grill if you are unfamiliar with it. Keep raw and cooked food separate.",
+        "Cook the meat thoroughly, using separate utensils for raw and cooked pieces.",
+        "If lettuce or perilla leaves are provided, add a cooked piece of meat and a little sauce to a leaf.",
+        "Make a small wrap and enjoy it with the side dishes."
+      ],
+      "sources": [
+        {
+          "url": "https://veteran.com.vn/en",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=903&vcontsId=229195",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "dim-sum": {
+      "facts": {
+        "Serving": "Small dishes to share",
+        "Texture": "Varies from delicate dumpling wrappers to fluffy buns"
+      },
+      "discoveryNote": "Choose a mixture of dishes rather than treating a single plate as a full meal.",
+      "sources": [
+        {
+          "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "bun-cha-ca": {
+      "facts": {
+        "Flavour": "Lightly tangy, savoury fish broth",
+        "Texture": "Rice vermicelli and springy fishcake"
+      },
+      "menu": {
+        "options": [
+          {
+            "label": "Chả cá",
+            "termIds": [
+              "cha-ca"
+            ]
+          },
+          {
+            "label": "Cá thu",
+            "termIds": [
+              "ca-thu"
+            ]
+          },
+          {
+            "label": "Cá ngừ",
+            "termIds": [
+              "ca-ngu"
+            ]
+          },
+          {
+            "label": "Đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "ingredientNote": "Fishcake recipes and toppings vary; the soup is fish-based.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/foodie-guide-da-nang/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "banh-trang-thit-heo": {
+      "facts": {
+        "Flavour": "Fresh herbs and a strong fermented fish dip",
+        "Serving": "Build-your-own rice-paper rolls",
+        "Texture": "Fresh vegetables, thin pork slices"
+      },
+      "howTo": [
+        "Lay out rice paper and add a soft rice sheet if one is supplied.",
+        "Add a slice of pork and a few herbs and vegetables.",
+        "Roll into a small wrap.",
+        "Dip one end lightly into mắm nêm; it has a strong flavour."
+      ],
+      "menu": {
+        "vocabulary": [
+          "thit-heo",
+          "mam-nem",
+          "rau-song",
+          "nuoc-cham"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi phần thịt nạc, không mỡ, được không?",
+            "en": "Could I have lean meat without fat, please?"
+          }
+        ]
+      },
+      "ingredientNote": "Mắm nêm is fish-based; the pork often includes fat.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/da-nang-eat-play-relax-your-ultimate-coastal-escape/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "bun-bo-hue": {
+      "facts": {
+        "Flavour": "Rich, aromatic and often spicy",
+        "Texture": "Thick round rice noodles with varied meat toppings",
+        "Origin": "Huế"
+      },
+      "menu": {
+        "options": [
+          {
+            "label": "Bò",
+            "termIds": [
+              "bo"
+            ]
+          },
+          {
+            "label": "Bắp bò",
+            "termIds": [
+              "bap-bo"
+            ]
+          },
+          {
+            "label": "Giò heo",
+            "termIds": [
+              "gio-heo"
+            ]
+          },
+          {
+            "label": "Chả cua",
+            "termIds": [
+              "cha-cua"
+            ]
+          },
+          {
+            "label": "Gân",
+            "termIds": [
+              "gan"
+            ]
+          },
+          {
+            "label": "Huyết",
+            "termIds": [
+              "huyet"
+            ]
+          },
+          {
+            "label": "Thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ]
+          },
+          {
+            "label": "Đặc biệt",
+            "termIds": [
+              "dac-biet"
+            ]
+          }
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi chỉ thịt bò, không huyết, không gân, được không?",
+            "en": "Could I have only beef, no blood curd or tendon?"
+          },
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "ingredientNote": "The broth can contain fermented shrimp paste and pork. Asking for no pork topping does not make the broth pork-free.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/hue-best-to-eat-palace-street/",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/bun-bo-hue-ba-thuong",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "banh-dap": {
+      "facts": {
+        "Texture": "Crackly rice cracker and soft rice sheet",
+        "Serving": "A shared snack"
+      },
+      "howTo": [
+        "Break the layered rice cake into a small piece.",
+        "Dip the piece into the accompanying sauce.",
+        "Eat it while the outer layer is still crisp."
+      ],
+      "discoveryNote": "Often enjoyed alongside bánh bèo.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "nem-lui": {
+      "facts": {
+        "Flavour": "Savoury grilled pork and fresh herbs",
+        "Serving": "Skewers with make-your-own wraps"
+      },
+      "howTo": [
+        "Slide the cooked pork off the skewer.",
+        "Place it on rice paper with herbs and vegetables provided.",
+        "Roll it up and dip lightly in the sauce."
+      ],
+      "ingredientNote": "The dip may contain peanuts or fish-based ingredients.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/hue-best-to-eat-palace-street/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "xoi-ga": {
+      "facts": {
+        "Texture": "Dense, chewy sticky rice and tender chicken",
+        "Serving": "A filling breakfast or lunch"
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "bun-ga": {
+      "facts": {
+        "Flavour": "Clear, savoury chicken broth",
+        "Serving": "Individual noodle bowl"
+      },
+      "discoveryNote": "Ask about the chicken cut if you prefer boneless meat.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    },
+    "hai-san": {
+      "facts": {
+        "Serving": "Choose dishes for the table and share",
+        "Flavour": "Depends on the seafood and preparation"
+      },
+      "menu": {
+        "options": [
+          {
+            "label": "Hấp sả",
+            "termIds": [
+              "hap-sa"
+            ]
+          },
+          {
+            "label": "Nướng mỡ hành",
+            "termIds": [
+              "nuong-mo-hanh"
+            ]
+          },
+          {
+            "label": "Rang muối",
+            "termIds": [
+              "rang-muoi"
+            ]
+          },
+          {
+            "label": "Bơ tỏi",
+            "termIds": [
+              "bo-toi"
+            ]
+          },
+          {
+            "label": "Sốt me",
+            "termIds": [
+              "sot-me"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "tom",
+          "cua",
+          "ghe",
+          "muc",
+          "ngheu",
+          "so-diep",
+          "oc",
+          "ca",
+          "hap",
+          "nuong"
+        ],
+        "phrases": [
+          {
+            "vi": "Bao nhiêu tiền một ký?",
+            "en": "How much per kilogram?"
+          },
+          {
+            "vi": "Tổng cộng bao nhiêu tiền?",
+            "en": "What is the total price?"
+          },
+          {
+            "vi": "Cho tôi không ớt, được không?",
+            "en": "Could I have it without chilli, please?"
+          }
+        ]
+      },
+      "ingredientNote": "Ask about shellfish, fish, nuts and other sauce ingredients if relevant. Confirm weight, preparation and final price before ordering.",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietlingo.com/shadowing/11",
+          "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/da-nang-eat-play-relax-your-ultimate-coastal-escape/",
+          "checkedAt": "2026-12-10"
+        }
+      ]
+    }
+  }
+}
