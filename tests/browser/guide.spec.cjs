@@ -177,7 +177,8 @@ test('save and copy feedback remains visible and announced inside a native detai
   await expect(feedback).toContainText('Select and copy');
   await expect(page.locator('#detail .copy-fallback')).toBeVisible();
   await page.locator('#close').click();
-  await page.getByRole('button', { name: 'Remove from saved: Mì Quảng', exact: true }).click();
+  await expect(page.locator('#detail')).toBeHidden();
+  await page.locator('#discover').getByRole('button', { name: 'Remove from saved: Mì Quảng', exact: true }).click();
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('#toast')).toContainText('this session');
   await expect(feedback).toBeHidden();
