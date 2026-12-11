@@ -95,3 +95,7 @@ No new venue associations or place metadata are required. For later: (1) distanc
 2. Should Discover's Sort offer an A–Z for dishes at all, given 50 dishes? It is cheap and hidden behind a compact control; remove it if reviewers find it noisy.
 3. Do reviewers want the Saved list sortable once it grows?
 4. Local confirmation of the fruit lists and of how Đà Nẵng counters say thơm/dứa and sa pô chê.
+
+## Consolidated acceptance addendum
+
+The 20-pin statement and earlier local test limitations above refer to the standalone feature branch. Its CI completed successfully across all three engines (run 48740240757). The combined candidate integrates location research (46 qualified positions after two withheld), maintains 50 guides / 43 images, removes dish thumbnails from restaurant map previews and supports switching co-located venues. Combined CI and owner acceptance remain separate. See [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md).

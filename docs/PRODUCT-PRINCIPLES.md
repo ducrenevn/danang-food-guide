@@ -21,7 +21,7 @@ Preserve one integrated guide with a predictable path between Discover, Places, 
 | Discover | What is it, what does it taste like, when is it enjoyed, and what should I know? Default view. |
 | Menu guide | What choices will I encounter and what should I say or point to when ordering? Conditional on useful curated guidance. |
 | How to eat | Practical steps, accompaniments or serving customs when genuinely helpful. Conditional. |
-| Where to eat | Credible specific places when available; otherwise an honest recommendation-pending state. Always available. |
+| Where to eat | Credible specific places when available; otherwise sourced local-discovery advice or an honest recommendation-pending state. Always available. |
 
 Keep the persistent place-finding action and the established tab order/route behavior. Do not make every dish carry four densely populated tabs. Facts, ingredient notes, practical advice and ordering phrases should earn their space. A user should be able to move from a dish to a place and back without losing context. See [dish intentions](DISH-INTENTIONS-REVIEW.md), including the later stable-tab and disclosure decisions.
 
@@ -44,7 +44,7 @@ Current examples (not a mandatory taxonomy):
 | Cơm tấm | Classic plates, counter choices, full combinations / specials. |
 | Bún bò Huế | Meats, other toppings, mixed / special. |
 | Cháo | Meat, seafood/eel, other styles. |
-| Chè | Fruit/jelly, beans/sesame, mixed desserts. |
+| Chè | Fruit/jelly, pomelo/banana, beans/sesame, mixed desserts. |
 
 At the recorded baseline, 52 options were retained across these five menus (14 + 15 + 8 + 8 + 7). These counts are a regression reference, not a content quota. The current implementation uses optional menu.intro and option.group metadata under guidance v1, with all options grouped and at least two distinct groups if grouping is enabled. Long vocabulary (>6 terms) and phrase (>3) sections currently use disclosures. Those thresholds and collapsed defaults are implementation choices, not universal culinary rules. See [menu organization](MENU-GUIDE-ORGANIZATION-2026-12-11.md) and [data contract](DATA-CONTRACT.md).
 
@@ -97,7 +97,7 @@ Calm, compact, editorial design: mobile-first without wasting space on a 13–14
 - Align grid image and title tops; keep equal outer card heights within a row, and let copy expand naturally rather than fixed-height truncation. Stable image frames and useful text on failures. Don't force every row to the same height.
 - Balanced detail hero: dish image and short context together on desktop, stack at phone widths; venue details are text-only unless authentic media is ready. Concise source/credit disclosure with accessible controls; avoid duplicating labels in multiple places.
 - Keep coherent detail/back/close behavior and persistent useful actions. No stacked modal journeys or unnecessary new routes. Preserve focus and state across search, filters, details and map. On the map, keep one closed/compact/expanded place-sheet flow; preserve viewport and selection, with equivalent list/keyboard interaction and fallback when map rendering fails.
-- Map design should orient a visitor, not overwhelm them with unrelated POIs. Distinct physical branch pins, readable labels, list synchronization and visible attribution. The preferred cleaner map style/light-dark comparison is an open design task, not a mandate to adopt another provider.
+- Map design should orient a visitor, not overwhelm them with unrelated POIs. Distinct physical branch pins, readable labels, list synchronization and visible attribution. The visitor-experience branch implements a calmer light map; dark styling remains a future option, not a provider mandate. Shared building pins must allow independent venue selection.
 - Test actual mobile and desktop widths (including 320, 390, 768 and 1366 px), text wrapping, touch/keyboard, focus/Escape/Back, image failure, map failure, scroll, safe-area and reduced-motion behavior. Check that long menus and grouped branches reduce effort rather than hide essentials.
 
 See [UX direction](UX-DIRECTION.md), [card alignment](CARD-GRID-ALIGNMENT.md), [modal hero](MODAL-HERO-REVIEW.md) (older venue-image fallback superseded), [map visual refinement request](MAP-VISUAL-REFINEMENT-HANDOFF-2026-12-11.md) and [runtime guide](../pilot/README.md).
@@ -137,6 +137,10 @@ Reviewers should actively identify missed cases and contradictory earlier notes,
 Baseline inspected: release branch feat/guide-foundation at 442c5c3dc26d829a5c030fa910c07e8021c88bdc (selective menu organization). The source catalogue has 43 dishes, 90 physical venues (including three drinks venues), 107 dish-place associations and 20 coordinate-bearing place records. Coordinate coverage is a reason to prioritize location research, not to invent missing pins. Prior reports record 20 dish illustrations (four owner-approved, 16 preview-reviewed/pending final approval) and 23 missing. The identified venue photo leads are not acquired rights-cleared assets. The source Bò né record is now verified, while the narrow old draft compatibility exception remains in runtime; review its eventual removal separately.
 
 Open work: independent culinary and translation acceptance, image full-resolution/crop and approval, missing selectively prioritized dish images, authentic media permissions, branch/pin verification and operating evidence, price presentation proposal, and map visual/provider evaluation. Bar Đồ Yêu was previously flagged for direct operator confirmation. No new paid service or architecture change is implied. At the final documentation check, the latest menu commit's push [CI run 48716652155](https://github.com/ducrenevn/danang-food-guide/actions/runs/48716652155) had completed successfully. This is commit-specific automated evidence, not a claim of independent editorial or hosted acceptance. Hosting/browser acceptance of that exact commit was not reverified in this documentation pass.
+
+### Consolidated acceptance candidate — 11 December 2026
+
+The earlier baseline above is historical. The combined candidate contains 50 guides, 90 physical venues, 107 associations, 46 sourced positions, 43 existing dish illustrations (four owner-approved), and seven neutral drink fallbacks. It integrates everyday drinks, expanded chè, sorting and revised map style. No restaurant imagery is added; map previews follow the same text-only rule. See [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md) for withheld pins, evidence, validation gates and outstanding editorial work.
 
 ## Reading order
 

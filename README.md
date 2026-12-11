@@ -12,17 +12,17 @@ A compact English-first food companion for Đà Nẵng. Discover and understand 
 - [Content quality and contributions](docs/CULINARY-CONTENT-QUALITY-AND-CONTRIBUTIONS.md)
 - [Runtime guide](pilot/README.md)
 
-## Working edition
+## Working edition and acceptance candidate
 
-The integrated working edition uses `feat/guide-foundation`; the current entry point opens `pilot/`. At the documentation baseline (11 December 2026, commit `442c5c3dc26d829a5c030fa910c07e8021c88bdc`):
+The published working edition remains `feat/guide-foundation`; the baseline for this integration is `f73b918b00246cc3efc89415a4c04f74c5cb8785` (43 illustrated dishes, 90 venues, 107 associations, 20 sourced positions). This **consolidated acceptance candidate is not yet deployed**.
 
-- 43 dish records, 90 physical place records including three drinks venues, and 107 dish-place associations.
-- Optional branch grouping with independent location evidence, directions and saved state. 20 place records have coordinates; address-only listings remain useful without invented pins.
-- Discover, Places, Map, Saved, optional hotel reference, search and meal/neighbourhood filters, and adaptive dish intentions.
-- Five longer menus use dish-specific expandable groups; all 52 existing options across those menus were retained. Short menus stay simple.
-- 20 representative dish illustrations in the previous photography checkpoint (four owner-approved; 16 preview-reviewed, pending final approval); 23 missing. Venue cards/details use text-only presentation unless authentic rights-cleared branch media is ready.
+- 50 food and drink guides, 90 physical venue records including three drinks venues, and 107 dish-place associations.
+- 46 venue records have sourced coordinates (26 new OSM-derived records); 44 have no pin, including two research candidates withheld during integration. Directions remain usable.
+- Discover includes seven everyday drink guides; chè has ten options. Recommended, alphabetical and optional hotel-distance sorting reuse existing views.
+- 43 existing representative dish illustrations, 86 responsive WebPs (four owner-approved, 39 pending). Seven new drinks use the neutral fallback. Restaurant cards, map previews and details do not reuse dish imagery.
+- OpenFreeMap Liberty styling refined; existing OSM raster fallback, local hotel and Saved behavior preserved.
 
-These are dated source/checkpoint counts, not independent editorial acceptance or a live-health assertion. Check the actual release ref, Actions, deployment and hosted app separately. The latest menu commit's [CI run](https://github.com/ducrenevn/danang-food-guide/actions/runs/48716652155) completed successfully during this documentation pass; hosted acceptance was not reverified. Earlier review and architecture reports are retained as historical records, not current release instructions.
+See [integration review](docs/CONSOLIDATED-ACCEPTANCE-2026-12-11.md), [product backlog](docs/PRODUCT-BACKLOG.md), and [venue coordinate data attribution](data/README.md). Dated reports are historical; check the actual release ref, CI and deployment for public status.
 
 ## Run and review
 
@@ -60,7 +60,7 @@ Place records distinguish personal and researched provenance. Source dates are s
 
 The repository is public, including development branches. Private collection and friend contributions stay outside Git and are not automatically synchronized or published. Do not commit private intake details, spreadsheet identifiers or visitor data.
 
-Representative AI dish illustrations may be used selectively and disclosed. Venue presentation must use authentic exact-branch rights-cleared imagery or no imagery; no generated restaurant scenes or restaurant-specific serving substitutes. See the media policy. Third-party assets retain their own licences; no open-source licence for project content or code is granted at present.
+Representative AI dish illustrations may be used selectively and disclosed. Venue presentation must use authentic exact-branch rights-cleared imagery or no imagery; no generated restaurant scenes or restaurant-specific serving substitutes. See the media policy. Third-party assets retain their own licences. OSM-derived venue coordinate data is available under ODbL 1.0 as documented in [data/README.md](data/README.md); no general open-source licence for unrelated original code or content is granted here.
 
 Leaflet is vendored with its licence; OpenFreeMap Liberty with OpenStreetMap fallback is the current map approach. Keep attribution visible. See the runtime guide.
 

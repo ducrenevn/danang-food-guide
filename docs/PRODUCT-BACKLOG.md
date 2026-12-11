@@ -51,3 +51,7 @@ Follow [existing map design handoff](MAP-VISUAL-REFINEMENT-HANDOFF-2026-12-11.md
 2. After owner/independent review, reconcile principles PR #10 and accept the bounded research batch; avoid unrelated runtime changes.
 3. Research and curate affordable drinks and dessert options in a later editorial pass; preserve catalogue compatibility and existing image policy.
 4. Design and validate sorting and map refinements in focused later implementation tasks. No photography generation, paid tools, new infrastructure or automatic publication implied.
+
+## Consolidated acceptance status (11 December 2026)
+
+Seven high-priority drink guides, three additional chè choices, sort controls and the light-map refinement are implemented in the combined candidate. Earlier "later" sections are historical requirements, not instructions to implement twice. Remaining: local drink/translation acceptance, chè xoa xoa hạt lựu and other local variants, secondary drinks, 44 unconfirmed venue locations, legacy pin rights audit, owner visual acceptance and private QA/contribution spreadsheet reconciliation. Photography remains paused (43 existing illustrations; seven neutral drink fallbacks). See [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md).

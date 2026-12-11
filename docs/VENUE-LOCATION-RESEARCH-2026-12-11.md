@@ -146,3 +146,7 @@ A local Windows checkout with `core.autocrlf=true` changes the vendored Leaflet 
 2. Resolve the specific conflicts above rather than importing the nearest plausible pin.
 3. Review the product/contract policy for mall and multi-tenant building pins before adding Thai Market Vincom, Jeremy’s Kitchen and the Hòa Khánh Yen branch.
 4. Add regression fixtures only when a new coordinate is accepted, so the existing draft-candidate protections remain intact.
+
+## Consolidated acceptance disposition
+
+The 48-position research snapshot above is preserved as evidence. The integration candidate holds the ROOTS and Dì Hoa coordinates pending confirmation of conflicting street/alley numbers. Their original candidate positions and evidence remain in the research table and the consolidated review. The combined candidate has 46 mapped records (26 new OSM points) and 44 unmapped. Thai Market Nguyễn Văn Thoại remains a qualified named-POI match, not an exact numbered entrance; the other branches have different addresses but are not all mapped. Shared-building destinations remain qualified. See [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md).

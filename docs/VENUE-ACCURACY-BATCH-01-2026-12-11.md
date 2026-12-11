@@ -115,3 +115,7 @@ See [product backlog](PRODUCT-BACKLOG.md). This batch does not create drinks/des
 ## Validation boundary
 
 Precommit structural checks: all 90 stable IDs preserved; no changes to existing coordinates, coordinateSource, Place IDs, maps links, provenance, kind, brand groups, structured price objects or image fields; all records retain address and HTTPS source/date shape. Verify full repository validators, unit/build and browser tests in CI or local checkout. No runtime/hosted verification or deployment performed here.
+
+## Later integration status
+
+Batch 02 screened the entire original 70-place queue and supplied 28 candidate coordinates. See [venue location research](VENUE-LOCATION-RESEARCH-2026-12-11.md) and [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md) for the superseding location review. The original queue is historical.

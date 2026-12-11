@@ -28,3 +28,7 @@ No app JSON, runtime, schema, image or live release changes in this pass. Spread
 ## Follow-up: listing research and deferred product work (11 December 2026)
 
 After the 43-dish photography completion milestone, prioritize existing listing accuracy and location evidence; additional photography generation is paused. See [venue research batch 01](VENUE-ACCURACY-BATCH-01-2026-12-11.md) and [product backlog](PRODUCT-BACKLOG.md) for current audit counts, accepted candidate corrections, unresolved pins, future affordable drinks, chè menu refinements, sorting and map concepts. The earlier 87-place QA snapshot is historical. Refresh private QA by stable IDs, preserving manual review decisions; do not auto-publish. This follow-up does not change the historical spreadsheet snapshot.
+
+## Consolidated candidate reconciliation
+
+The candidate has 50 guides, 90 venues, 107 joins, 43 illustrated guides and 46 mapped venues. Refresh private QA by stable IDs after candidate review, preserving manual decisions; no spreadsheet write was performed during integration. See [consolidated acceptance](CONSOLIDATED-ACCEPTANCE-2026-12-11.md).
