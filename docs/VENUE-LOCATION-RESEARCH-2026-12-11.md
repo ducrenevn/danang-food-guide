@@ -40,6 +40,10 @@
 
 All 28 new pins were re-fetched from the live OSM API after the data update; each stored coordinate matched the current OSM feature within 0 m. The raw OSM extract used for matching was kept outside the repository in a temporary working directory and is not committed.
 
+## Existing-pin review
+
+The 20 pre-existing coordinates were reverse-geocoded on 11 December 2026. Twelve nearest-road results differ from the street in the recorded address. Inspection shows side-alley, corner or shared-compound explanations for most: Bà Dưỡng (Kiệt 266 Hoàng Diệu), Bún Chả Cá Hờn (Kiệt 113 Nguyễn Chí Thanh), Bà Bé (Lê Hồng Phong corner), Anh Quân (An Cư 5), NHÀ VIỆT (Hà Bổng), Ba Hưng (Nguyễn Duy Hiệu), Quê Xưa (Núi Thành), Bà Thương (Trần Phú), Bắc Mỹ An market (Mỹ Đa Đông 3), Veteran (Nguyễn Cao Luyện) and Golden Dragon (Đảo Xanh 1). Mì Quảng 1A is nearest Lê Lợi, which is consistent with a north-end 1A Hải Phòng address near that junction. None is demonstrably wrong from the available evidence, but these are publisher pins rather than surveyed doorsteps and should be field-checked if exact arrival matters. No existing coordinate was changed in this batch; the original provenance remains in place.
+
 ## Accepted pins
 
 Every row below is a named OSM feature or, where stated, a building/address feature. Confidence reflects identity and address evidence, not a claim that the business was open on the research date.
