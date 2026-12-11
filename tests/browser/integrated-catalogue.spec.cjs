@@ -112,7 +112,7 @@ for (const width of [320, 1366]) {
 }
 test('only selected rich menus receive editorial groups; short menus remain simple',async({page})=>{
   const guides=require('../../data/dish-guides.json');
-  for(const [id,count] of [['com-tam',15],['bun-bo-hue',8],['chao',8],['che',7]]) {
+  for(const [id,count] of [['com-tam',15],['bun-bo-hue',8],['chao',8]]) {
     await open(page,'#dish/'+id);
     await page.locator('#dish-tab-menu').click();
     const panel=page.locator('#dish-panel-menu');

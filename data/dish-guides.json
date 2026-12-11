@@ -905,6 +905,21 @@
       "vi": "rau má",
       "en": "pennywort (Centella asiatica leaves)",
       "note": "A leafy herb pressed into a green, slightly grassy drink."
+    },
+    "buoi": {
+      "vi": "bưởi",
+      "en": "pomelo",
+      "note": "The citrus pith and segments are cooked or served in the dessert."
+    },
+    "chuoi-nuong": {
+      "vi": "chuối nướng",
+      "en": "grilled banana",
+      "note": "Banana grilled before it is served with coconut milk."
+    },
+    "khuc-bach": {
+      "vi": "khúc bạch",
+      "en": "milk-and-cream jelly cubes",
+      "note": "Soft, chilled jelly with fruit or nut toppings."
     }
   },
   "dishes": {
@@ -2916,7 +2931,7 @@
         "Serving": "Hot or chilled sweet dessert",
         "Flavour": "Ranges from light and fruity to rich coconut and durian"
       },
-      "discoveryNote": "A great afternoon or after-dinner treat. Châu Thị Vĩnh Tế in Mỹ An is a useful street to explore for local dessert shops, with hot and chilled chè available at different shops. Look for displayed ingredients and ask what goes into the bowl. Try a smaller serving or share if exploring several flavours.",
+      "discoveryNote": "A great afternoon or after-dinner treat. Châu Thị Vĩnh Tế in Mỹ An is a useful street to explore for local dessert shops, with hot and chilled chè available at different shops. Look for displayed ingredients and ask what goes into the bowl. Try a smaller serving or share if exploring several flavours. Local dessert lists also mention chè bưởi, chè chuối nướng and chè khúc bạch. Shops specialise differently, so check what is on display.",
       "ingredientNote": "Many preparations use coconut milk; some contain condensed milk, dairy, peanuts, sesame or other ingredients. Ask about the specific dessert rather than assuming it is vegan.",
       "menu": {
         "options": [
@@ -2934,6 +2949,30 @@
               "che-thai"
             ],
             "group": "Fruit & jelly-style chè"
+          },
+          {
+            "label": "Chè khúc bạch",
+            "termIds": [
+              "khuc-bach"
+            ],
+            "group": "Fruit & jelly-style chè",
+            "note": "Chilled jelly cubes made with milk and cream, usually with toppings such as longan or almonds."
+          },
+          {
+            "label": "Chè bưởi",
+            "termIds": [
+              "buoi"
+            ],
+            "group": "Pomelo & banana",
+            "note": "Pomelo with mung beans and coconut milk; some shops serve it with ice."
+          },
+          {
+            "label": "Chè chuối nướng",
+            "termIds": [
+              "chuoi-nuong"
+            ],
+            "group": "Pomelo & banana",
+            "note": "Grilled banana with coconut milk, a common Đà Nẵng street dessert."
           },
           {
             "label": "Chè đậu xanh",
@@ -2985,9 +3024,13 @@
           {
             "vi": "Món này có thể làm ít ngọt không?",
             "en": "Can this dessert be made less sweet?"
+          },
+          {
+            "vi": "Món chè này ăn nóng hay lạnh?",
+            "en": "Is this chè eaten hot or cold?"
           }
         ],
-        "intro": "Choose a dessert style, then ask about the toppings, durian and sweetness. Combinations vary from one chè shop to another."
+        "intro": "Choose a dessert style, then ask about the toppings, durian and sweetness. Not every chè shop sells every kind, and combinations vary."
       },
       "sources": [
         {
@@ -3014,6 +3057,21 @@
           "url": "https://chekhongngot.com/",
           "checkedAt": "2026-12-11",
           "note": "Operator confirms another dessert shop at 150 Châu Thị Vĩnh Tế; no owner endorsement implied."
+        },
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/quan-che-buoi-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Article of 17 Jul 2025 on chè bưởi shops in Đà Nẵng: pomelo pith, mung beans, coconut milk, sometimes served with ice. Shop prices not reused."
+        },
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/top-23-quan-che-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Article of 19 Jul 2025 listing chè sầu, chè chuối nướng, chè Thái, chè bưởi and chè khúc bạch among Đà Nẵng dessert shops. Used to confirm the varieties; no shop endorsed."
+        },
+        {
+          "url": "https://www.dienmayxanh.com/vao-bep/che-khuc-bach-la-gi-che-khuc-bach-lam-tu-gi-nguyen-lieu-lam-14735",
+          "checkedAt": "2026-12-11",
+          "note": "Describes chè khúc bạch as a cool, soft, creamy dessert made from milk, cream and gelatin with toppings such as longan; best served cold."
         }
       ]
     },
