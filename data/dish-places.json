@@ -557,18 +557,23 @@
   {
     "dishId": "bun-mam-nem",
     "placeId": "bun-mam-ba-dong",
-    "orderNote": "Try bún mắm heo quay (crispy roast pork), or ask about the mixed toppings.",
+    "orderNote": "Try roast pork or mixed toppings; confirm current bowl price and exact branch.",
     "verifiedAt": "2026-12-11",
     "sources": [
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
         "checkedAt": "2026-12-11",
-        "note": "Family sauce recipe, roast pork and mixed topping options, address."
+        "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
       },
       {
-        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+        "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
         "checkedAt": "2026-12-11",
-        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+        "note": "22 Oct 2026 article documents disagreement between Michelin's 145 Huỳnh Thúc Kháng and city's alternate 141 Lê Duẩn listing, and inconsistent hours/older prices. Independent current branch confirmation remains necessary."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
       }
     ]
   },
@@ -703,7 +708,7 @@
   {
     "dishId": "com-tam",
     "placeId": "com-tam-trinh-nguyen-van-thoai",
-    "orderNote": "Choose sườn ốp la for a simple plate, or sườn bì chả ốp la for the full combination. Sườn cây is a bone-in rib. A local menu transcription also lists sườn non rim, xíu mại and braised fish; check the day's menu and extra-topping prices.",
+    "orderNote": "Choose grilled pork and egg, the full sườn bì chả ốp la combination, or special bone-in ribs. The operator also lists braised pork and quail-egg meatballs. Ask about today's choices and total before adding extras.",
     "verifiedAt": "2026-12-11",
     "sources": [
       {
@@ -712,14 +717,14 @@
         "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
       },
       {
-        "url": "https://www.comtamngondanang.com/",
-        "checkedAt": "2026-12-11",
-        "note": "Trinh operator confirms local branch and classic combinations, ribs, and other rice meals including fried chicken."
-      },
-      {
         "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
         "checkedAt": "2026-12-11",
         "note": "Detailed local menu transcription supports mixed toppings, braised dishes, extras and portion sizes; no current price guarantee."
+      },
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 179/1 Nguyễn Văn Thoại and explicitly lists sườn ốp la, sườn bì chả ốp la, special bone-in ribs, braised pork and quail-egg meatballs; no accessible numeric menu prices."
       }
     ]
   },
@@ -1250,7 +1255,7 @@
   {
     "dishId": "pho-bo",
     "placeId": "epic-vietnamese-bistro",
-    "orderNote": "Operator lists chicken phở at 85k VND and beef phở at 95k per bowl; preparation described as Halal.",
+    "orderNote": "Operator menu: chicken 85k, beef 95k VND per bowl. Checked 11 Dec 2026; confirm on visit.",
     "verifiedAt": "2026-12-11",
     "sources": [
       {
@@ -1262,13 +1267,23 @@
         "url": "https://halalcentralvietnam.com/",
         "checkedAt": "2026-12-11",
         "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      },
+      {
+        "url": "https://epicvietnamesebistro.vn/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu retrieved 2026-12-11: chicken phở 85,000, beef phở 95,000 and bún bò Huế 95,000 VND per listed bowl. Operator also describes beef-patty bún chả 95,000 and beef/shrimp bánh xèo 75,000 per listed item; these are non-pork adaptations, not evidence of traditional pork versions. Check price/availability on visit."
       }
-    ]
+    ],
+    "priceVnd": {
+      "min": 85000,
+      "max": 95000,
+      "unit": "per bowl"
+    }
   },
   {
     "dishId": "bun-bo-hue",
     "placeId": "epic-vietnamese-bistro",
-    "orderNote": "Operator lists bún bò Huế with Halal beef at 95k VND per bowl; a different preparation from pork-hock versions.",
+    "orderNote": "Operator lists the Halal-beef preparation at 95k VND per bowl; confirm menu and certification on visit.",
     "verifiedAt": "2026-12-11",
     "sources": [
       {
@@ -1280,8 +1295,18 @@
         "url": "https://halalcentralvietnam.com/",
         "checkedAt": "2026-12-11",
         "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      },
+      {
+        "url": "https://epicvietnamesebistro.vn/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu retrieved 2026-12-11: chicken phở 85,000, beef phở 95,000 and bún bò Huế 95,000 VND per listed bowl. Operator also describes beef-patty bún chả 95,000 and beef/shrimp bánh xèo 75,000 per listed item; these are non-pork adaptations, not evidence of traditional pork versions. Check price/availability on visit."
       }
-    ]
+    ],
+    "priceVnd": {
+      "min": 95000,
+      "max": 95000,
+      "unit": "per bowl"
+    }
   },
   {
     "dishId": "com-chay",
@@ -1609,7 +1634,7 @@
   {
     "dishId": "ca-phe-sua-da",
     "placeId": "ca-phe-long-le-loi",
-    "orderNote": "Iced milk coffee 20k VND in November 2026 menu transcription.",
+    "orderNote": "November 2026 menu transcription: regular iced milk coffee 20k, Saigon-style 23k VND per drink.",
     "sources": [
       {
         "url": "https://longcoffee.com/cua-hang",
@@ -1617,22 +1642,27 @@
         "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
       },
       {
-        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
-        "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
-      },
-      {
         "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
         "checkedAt": "2026-12-11",
         "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "Article updated 22 Nov 2026, search-indexed full transcription of a dated branch menu: hot/iced black 17/18k, hot/iced milk 19/20k, hot/iced bạc xỉu 22/25k; Saigon iced milk coffee 23k. Secondary transcription, original photo not independently inspected. Amounts per drink."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 20000,
+      "max": 23000,
+      "unit": "per iced drink"
+    }
   },
   {
     "dishId": "ca-phe-den",
     "placeId": "ca-phe-long-le-loi",
-    "orderNote": "Iced black coffee 18k VND; hot 17k. Ask about sugar.",
+    "orderNote": "November 2026 menu transcription: hot black 17k, iced 18k VND. Ask about added sugar.",
     "sources": [
       {
         "url": "https://longcoffee.com/cua-hang",
@@ -1640,22 +1670,27 @@
         "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
       },
       {
-        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
-        "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
-      },
-      {
         "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
         "checkedAt": "2026-12-11",
         "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "Article updated 22 Nov 2026, search-indexed full transcription of a dated branch menu: hot/iced black 17/18k, hot/iced milk 19/20k, hot/iced bạc xỉu 22/25k; Saigon iced milk coffee 23k. Secondary transcription, original photo not independently inspected. Amounts per drink."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 17000,
+      "max": 18000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "bac-xiu",
     "placeId": "ca-phe-long-le-loi",
-    "orderNote": "Iced bạc xỉu 25k VND; hot 22k in November 2026 menu.",
+    "orderNote": "November 2026 menu transcription: hot 22k, iced 25k VND per drink.",
     "sources": [
       {
         "url": "https://longcoffee.com/cua-hang",
@@ -1663,22 +1698,27 @@
         "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
       },
       {
-        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
-        "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
-      },
-      {
         "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
         "checkedAt": "2026-12-11",
         "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "Article updated 22 Nov 2026, search-indexed full transcription of a dated branch menu: hot/iced black 17/18k, hot/iced milk 19/20k, hot/iced bạc xỉu 22/25k; Saigon iced milk coffee 23k. Secondary transcription, original photo not independently inspected. Amounts per drink."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 22000,
+      "max": 25000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "ca-phe-sua-da",
     "placeId": "cong-ca-phe-bach-dang",
-    "orderNote": "Saigon milk coffee 45–49k VND; Hanoi-style nâu is a separate option.",
+    "orderNote": "November 2026 menu transcription: Hanoi-style nâu 35–39k, Saigon iced milk coffee 45–49k VND per drink; different sizes and preparations.",
     "sources": [
       {
         "url": "https://congcaphe.com/stores",
@@ -1686,22 +1726,27 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 35000,
+      "max": 49000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "ca-phe-den",
     "placeId": "cong-ca-phe-bach-dang",
-    "orderNote": "Black coffee 35–39k VND; confirm size.",
+    "orderNote": "November 2026 branch menu transcription: black coffee 35–39k VND depending on size/style.",
     "sources": [
       {
         "url": "https://congcaphe.com/stores",
@@ -1709,22 +1754,27 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 35000,
+      "max": 39000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "bac-xiu",
     "placeId": "cong-ca-phe-bach-dang",
-    "orderNote": "Bạc xỉu 45–49k VND; branch menu describes coconut milk and condensed milk.",
+    "orderNote": "November 2026 branch menu transcription: bạc xỉu 45–49k VND; condensed and coconut milk.",
     "sources": [
       {
         "url": "https://congcaphe.com/stores",
@@ -1732,22 +1782,27 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 45000,
+      "max": 49000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "ca-phe-dua",
     "placeId": "cong-ca-phe-bach-dang",
-    "orderNote": "Coconut ice-blended coffee 59–69k VND by size; November 2026 menu.",
+    "orderNote": "November 2026 branch menu transcription: coconut ice blend 59–69k VND by size.",
     "sources": [
       {
         "url": "https://congcaphe.com/stores",
@@ -1755,22 +1810,27 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 59000,
+      "max": 69000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "ca-phe-muoi",
     "placeId": "cong-ca-phe-bach-dang",
-    "orderNote": "Nâu kem muối 49–55k VND by size; chain interpretation of salt coffee.",
+    "orderNote": "November 2026 branch menu transcription: nâu kem muối 49–55k VND by size.",
     "sources": [
       {
         "url": "https://congcaphe.com/stores",
@@ -1778,17 +1838,22 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
-    "verifiedAt": "2026-12-11"
+    "verifiedAt": "2026-12-11",
+    "priceVnd": {
+      "min": 49000,
+      "max": 55000,
+      "unit": "per drink"
+    }
   },
   {
     "dishId": "ca-phe-trung",
@@ -1938,6 +2003,24 @@
         "url": "https://www.order.capichiapp.com/vi/da-nang/phuong-an-hai/restaurant/capichistore23224f",
         "checkedAt": "2026-12-11",
         "note": "Vincom-specific delivery menu lists Pad Thai section, vegetarian Pad Thai, hotpot and priced extras; delivery prices may differ from dine-in."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-muoi",
+    "placeId": "kurumi-my-da-dong",
+    "orderNote": "A plant-based interpretation: salty coffee with coconut cream and cashew, 60k VND per drink on the operator menu. Not the classic dairy-cream preparation; contains tree nuts.",
+    "priceVnd": {
+      "min": 60000,
+      "max": 60000,
+      "unit": "per drink"
+    },
+    "sources": [
+      {
+        "url": "https://kurumi.vn/en/locations/danang/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific operator menu retrieved 2026-12-11: burrito bowl 120k, mushroom Alfredo 120k, raw tiramisu 70k; salty coffee 60k VND with coconut cream, cashew, palm sugar and salt. Prices per item, check availability."
       }
     ],
     "verifiedAt": "2026-12-11"
