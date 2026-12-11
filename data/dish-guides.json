@@ -674,6 +674,94 @@
       "vi": "ít ngọt",
       "en": "less sweet",
       "note": "Some desserts are prepared in advance and cannot be adjusted."
+    },
+    "phin": {
+      "vi": "phin",
+      "en": "Vietnamese drip filter",
+      "note": "A small metal filter placed over the cup."
+    },
+    "sua-dac": {
+      "vi": "sữa đặc",
+      "en": "sweetened condensed milk"
+    },
+    "sua-tuoi": {
+      "vi": "sữa tươi",
+      "en": "fresh milk"
+    },
+    "it-duong": {
+      "vi": "ít đường",
+      "en": "less sugar"
+    },
+    "khong-duong": {
+      "vi": "không đường",
+      "en": "no added sugar",
+      "note": "Does not remove sugar already in condensed milk or premixed ingredients."
+    },
+    "it-da": {
+      "vi": "ít đá",
+      "en": "less ice"
+    },
+    "ca-phe-den": {
+      "vi": "cà phê đen",
+      "en": "black coffee"
+    },
+    "ca-phe-sua": {
+      "vi": "cà phê sữa",
+      "en": "coffee with milk, often condensed"
+    },
+    "ca-phe-dua": {
+      "vi": "cà phê dừa / cốt dừa cà phê",
+      "en": "coconut coffee"
+    },
+    "ca-phe-trung": {
+      "vi": "cà phê trứng",
+      "en": "egg coffee"
+    },
+    "kem-muoi": {
+      "vi": "kem muối",
+      "en": "salted cream topping"
+    },
+    "da-xay": {
+      "vi": "đá xay",
+      "en": "ice blended / frozen drink"
+    },
+    "mang-di": {
+      "vi": "mang đi",
+      "en": "to take away"
+    },
+    "ba-chi-bo": {
+      "vi": "ba chỉ bò",
+      "en": "beef belly / short plate",
+      "note": "Usually fatty, thinly sliced."
+    },
+    "luoi-bo": {
+      "vi": "lưỡi bò",
+      "en": "beef tongue"
+    },
+    "than-bo": {
+      "vi": "thăn bò",
+      "en": "beef loin / tender cuts",
+      "note": "Exact cut and marbling depend on menu."
+    },
+    "buffet": {
+      "vi": "buffet",
+      "en": "all-you-can-eat course"
+    },
+    "goi-mon": {
+      "vi": "gọi món",
+      "en": "à la carte ordering"
+    },
+    "khong-cay": {
+      "vi": "không cay",
+      "en": "not spicy"
+    },
+    "it-cay": {
+      "vi": "ít cay",
+      "en": "less spicy"
+    },
+    "gia-do": {
+      "vi": "giá đỗ",
+      "en": "bean sprouts"
     }
   },
   "dishes": {
@@ -1146,9 +1234,9 @@
         "vocabulary": [
           "da",
           "nong",
-          "den",
-          "sua",
-          "bac-xiu"
+          "kem-muoi",
+          "it-ngot",
+          "sua-dac"
         ],
         "phrases": [
           {
@@ -1157,7 +1245,7 @@
           }
         ]
       },
-      "discoveryNote": "Other café terms in the menu guide describe related drinks and serving options, not necessarily versions of salt coffee.",
+      "discoveryNote": "Huế-style salt coffee balances coffee bitterness with sweet cream and a light salty note. Compare with cà phê sữa đá (condensed milk), bạc xỉu (more milk), cà phê dừa (coconut), and cà phê trứng (egg foam) when exploring café menus. These are distinct drinks, not necessarily salt-coffee variations.",
       "sources": [
         {
           "url": "https://caphemuoihue.com/",
@@ -1166,8 +1254,14 @@
         {
           "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees/",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
         }
-      ]
+      ],
+      "ingredientNote": "Salted cream and sweetened condensed milk commonly contain dairy; ingredients vary by café."
     },
     "korean-bbq": {
       "facts": {
@@ -2715,6 +2809,435 @@
           "url": "https://chekhongngot.com/",
           "checkedAt": "2026-12-11",
           "note": "Operator confirms another dessert shop at 150 Châu Thị Vĩnh Tế; no owner endorsement implied."
+        }
+      ]
+    },
+    "ca-phe-sua-da": {
+      "facts": {
+        "Flavour": "Bold and sweet with condensed milk",
+        "Strength": "Often concentrated; caffeine varies",
+        "Serving": "Iced, or order the hot milk-coffee version"
+      },
+      "discoveryNote": "Vietnamese café culture is about taking time to sit and talk as much as the drink. Ordinary neighbourhood cafés are often the best starting point. A November 2026 Cà Phê Long menu lists iced milk coffee at 20k VND, versus 45–49k at Cộng Bạch Đằng for its Saigon-style milk coffee. These are examples, not citywide prices.",
+      "ingredientNote": "Sweetened condensed milk contains dairy and sugar; asking for less sugar alone may not change the condensed milk.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê sữa đá",
+            "termIds": [
+              "ca-phe-sua",
+              "da"
+            ]
+          },
+          {
+            "label": "Cà phê sữa nóng",
+            "termIds": [
+              "ca-phe-sua",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê phin sữa",
+            "termIds": [
+              "phin",
+              "ca-phe-sua"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "phin",
+          "nong",
+          "da",
+          "it-duong",
+          "it-da",
+          "mang-di",
+          "sua-dac",
+          "sua-tuoi"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cà phê sữa đá ít sữa đặc, được không?",
+            "en": "Could I have iced milk coffee with less condensed milk?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://danangdirectory.com/blog/vietnamese-coffee-guide-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local coffee guide describes black coffee, milk coffee and café culture; use only as general context."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "ca-phe-den": {
+      "facts": {
+        "Flavour": "Concentrated, bitter and roasty",
+        "Serving": "Hot or iced",
+        "Strength": "Recipe and bean blend vary"
+      },
+      "discoveryNote": "A regular morning drink. Try a neighbourhood café rather than making a special trip. Cà Phê Long's November 2026 menu lists 17k hot and 18k iced; Cộng's branch menu lists 35–39k for black coffee.",
+      "ingredientNote": "Black coffee may be sweetened by default. Ask before it is prepared.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê đen đá",
+            "termIds": [
+              "ca-phe-den",
+              "da"
+            ]
+          },
+          {
+            "label": "Cà phê đen nóng",
+            "termIds": [
+              "ca-phe-den",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê đen không đường",
+            "termIds": [
+              "ca-phe-den",
+              "khong-duong"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "phin",
+          "nong",
+          "da",
+          "it-duong",
+          "it-da",
+          "mang-di",
+          "khong-duong"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi cà phê đen đá không đường.",
+            "en": "Iced black coffee without added sugar, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://danangdirectory.com/blog/vietnamese-coffee-guide-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "2026 local coffee guide describes black coffee, milk coffee and café culture; use only as general context."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "bac-xiu": {
+      "facts": {
+        "Flavour": "Creamy, sweet and milder than ordinary milk coffee",
+        "Serving": "Hot or iced",
+        "Strength": "Usually less coffee in proportion to milk, not necessarily low-caffeine"
+      },
+      "discoveryNote": "A pleasant option if strong coffee is not your preference. The November 2026 menu examples are 25k for iced bạc xỉu at Long and 45–49k at Cộng Bạch Đằng.",
+      "ingredientNote": "Usually includes dairy and condensed milk; some versions contain coconut milk as well.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bạc xỉu đá",
+            "termIds": [
+              "bac-xiu",
+              "da"
+            ]
+          },
+          {
+            "label": "Bạc xỉu nóng",
+            "termIds": [
+              "bac-xiu",
+              "nong"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "sua-dac",
+          "sua-tuoi",
+          "it-ngot",
+          "it-da"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi bạc xỉu ít ngọt, được không?",
+            "en": "Could I have a less sweet bạc xỉu?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "ca-phe-dua": {
+      "facts": {
+        "Flavour": "Creamy coconut against bitter coffee",
+        "Texture": "Often thick and icy, sometimes served as liquid coffee",
+        "Serving": "A cool café treat"
+      },
+      "discoveryNote": "Enjoy it on a warm afternoon. Cộng's November 2026 Bạch Đằng menu lists coconut coffee at 59–69k VND depending on size. Local cafés may offer different preparations and prices.",
+      "ingredientNote": "Coconut milk does not guarantee dairy-free preparation: condensed milk or fresh milk may be added.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê dừa",
+            "termIds": [
+              "ca-phe-dua"
+            ]
+          },
+          {
+            "label": "Cốt dừa cà phê đá xay",
+            "termIds": [
+              "ca-phe-dua",
+              "da-xay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "nuoc-cot-dua",
+          "sua-dac",
+          "it-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Món này có sữa đặc hoặc sữa bò không?",
+            "en": "Does this contain condensed milk or cow's milk?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://congcaphe.com/stores",
+          "checkedAt": "2026-12-11",
+          "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+        },
+        {
+          "url": "https://congcaphe.com/thucdon",
+          "checkedAt": "2026-12-11",
+          "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+        },
+        {
+          "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+          "checkedAt": "2026-12-11",
+          "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        }
+      ]
+    },
+    "ca-phe-trung": {
+      "facts": {
+        "Flavour": "Rich, custard-like topping and strong coffee",
+        "Serving": "Often warm; some cafés offer iced versions",
+        "Texture": "Whipped egg foam or cream"
+      },
+      "discoveryNote": "Try a warm egg coffee when you want a richer café treat. For a riverside stop, Namto House on Bạch Đằng is a locally suggested option; exact egg coffee price is not confirmed.",
+      "ingredientNote": "Contains egg and commonly dairy. Preparation varies; if you need to avoid raw or undercooked egg, ask whether pasteurized egg or a fully cooked preparation is used.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cà phê trứng nóng",
+            "termIds": [
+              "ca-phe-trung",
+              "nong"
+            ]
+          },
+          {
+            "label": "Cà phê trứng đá",
+            "termIds": [
+              "ca-phe-trung",
+              "da"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "trung",
+          "sua-dac",
+          "it-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Cà phê trứng có dùng trứng sống không?",
+            "en": "Does the egg coffee use raw egg?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees",
+          "checkedAt": "2026-12-11",
+          "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
+        },
+        {
+          "url": "https://di.cafe/danang/namtohousecs",
+          "checkedAt": "2026-12-11",
+          "note": "Branch-specific café listing confirms 68 Bạch Đằng, 07:00–23:00 and 28–55k/item reference; July 2026 social-source context, not verified current menu."
+        },
+        {
+          "url": "https://www.danangcafes.com/cafe/namto-house-coffee-bachdang-bukgp6i",
+          "checkedAt": "2026-12-11",
+          "note": "Branch-specific listing and customer comments corroborate river view, address and egg coffee; menu price not established."
+        }
+      ]
+    },
+    "yakiniku": {
+      "facts": {
+        "Serving": "Tabletop grilling and shared plates",
+        "Texture": "Varies by cut, fat and marbling",
+        "Occasion": "Social lunch or dinner"
+      },
+      "discoveryNote": "A Japanese alternative to Korean BBQ. Choose whether you want to order individual dishes or a buffet; at Yen the advertised buffet tiers are 299k, 349k, 399k and 499k VND/person for at least two guests. Check the branch's current inclusions.",
+      "ingredientNote": "Marinades may contain soy, wheat, sesame or other allergens. Thin slices and lean cuts can be easier to eat; marbling and bone content vary.",
+      "menu": {
+        "vocabulary": [
+          "buffet",
+          "goi-mon",
+          "ba-chi-bo",
+          "than-bo",
+          "luoi-bo",
+          "bo",
+          "tom",
+          "rau"
+        ],
+        "phrases": [
+          {
+            "vi": "Giá buffet đã bao gồm thuế và đồ uống chưa?",
+            "en": "Does the buffet price include tax and drinks?"
+          },
+          {
+            "vi": "Có thịt bò nạc, ít mỡ không?",
+            "en": "Do you have lean beef with less fat?"
+          }
+        ]
+      },
+      "howTo": [
+        "Choose a course or several small plates and ask about the grill.",
+        "Cook small batches, using separate utensils for raw and cooked food; cook pork, poultry and offal thoroughly.",
+        "Dip the cooked pieces in the sauce and order additional plates as needed."
+      ],
+      "sources": [
+        {
+          "url": "https://www.japan.travel/en/ph/guide/yakiniku/",
+          "checkedAt": "2026-12-11",
+          "note": "Japan National Tourism Organization explains tabletop grilling, dipping sauces, meat selections and separate grilling utensils."
+        },
+        {
+          "url": "https://yenyakiniku.vn/chi-nhanh/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+        },
+        {
+          "url": "https://yenyakiniku.vn/menu/",
+          "checkedAt": "2026-12-11",
+          "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+        }
+      ]
+    },
+    "pad-thai": {
+      "facts": {
+        "Flavour": "Tangy, savoury-sweet tamarind seasoning",
+        "Texture": "Soft stir-fried rice noodles and crunchy sprouts or peanuts",
+        "Serving": "Individual plate or shared dish"
+      },
+      "discoveryNote": "A familiar Thai noodle dish when you want a change from Vietnamese food. A 27 October 2026 Kin Kin post advertised Pad Thai from 60k VND per plate; confirm the current branch menu.",
+      "ingredientNote": "Usually contains egg, peanuts and fish or seafood seasonings. A vegetarian label does not establish allergen safety; ask about sauces and cross-contact.",
+      "menu": {
+        "options": [
+          {
+            "label": "Pad Thai tôm",
+            "termIds": [
+              "tom"
+            ]
+          },
+          {
+            "label": "Pad Thai gà",
+            "termIds": [
+              "ga"
+            ]
+          },
+          {
+            "label": "Pad Thai hải sản",
+            "termIds": [
+              "tom",
+              "muc"
+            ]
+          },
+          {
+            "label": "Pad Thai chay",
+            "termIds": [
+              "chay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "sot-me",
+          "gia-do",
+          "dau-phong",
+          "it-cay",
+          "khong-cay"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi ít cay và đậu phộng riêng, được không?",
+            "en": "Could I have it less spicy, with peanuts on the side?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.doae.go.th/en/pad-thai/",
+          "checkedAt": "2026-12-11",
+          "note": "Thai government agricultural department describes rice noodles, tamarind, egg, tofu, prawns and peanuts."
+        },
+        {
+          "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+          "checkedAt": "2026-12-11",
+          "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+        },
+        {
+          "url": "https://www.order.capichiapp.com/vi/da-nang/phuong-an-hai/restaurant/capichistore23224f",
+          "checkedAt": "2026-12-11",
+          "note": "Vincom-specific delivery menu lists Pad Thai section, vegetarian Pad Thai, hotpot and priced extras; delivery prices may differ from dine-in."
         }
       ]
     }
