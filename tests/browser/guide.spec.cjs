@@ -111,7 +111,7 @@ test('hotel save, reload, edit and remove remain local and update distance sorti
   await page.reload();
   await expect(page.locator('#hotel-shortcut')).toContainText('Test accommodation');
   await nav(page, 'Places');
-  await page.getByRole('button', { name: 'Near my hotel', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Sort places', exact: true }).selectOption('distance');
   await expect(page.locator('#library')).toContainText('straight-line');
   await expect(page.locator('#library .place-row').last()).toContainText('Cà Phê Muối');
   await page.locator('#hotel-shortcut').click();
@@ -177,7 +177,8 @@ test('save and copy feedback remains visible and announced inside a native detai
   await expect(feedback).toContainText('Select and copy');
   await expect(page.locator('#detail .copy-fallback')).toBeVisible();
   await page.locator('#close').click();
-  await page.getByRole('button', { name: 'Remove from saved: Mì Quảng', exact: true }).click();
+  await expect(page.locator('#detail')).toBeHidden();
+  await page.locator('#discover').getByRole('button', { name: 'Remove from saved: Mì Quảng', exact: true }).click();
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('#toast')).toContainText('this session');
   await expect(feedback).toBeHidden();

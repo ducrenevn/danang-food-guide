@@ -92,6 +92,11 @@ function hotelDistance(p) {
   return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
 }
 
+// Sort choices for places. Distance needs a hotel reference; without one it is
+// neither offered nor applied, and unknown positions always sort last.
+const placeSortOptions = () => [['recommended', 'Recommended'], ['name', 'A–Z'], ...(hotel ? [['distance', 'Nearest to my hotel']] : [])];
+const placeSortMode = value => value === 'distance' && !hotel ? 'recommended' : ['name', 'distance'].includes(value) ? value : 'recommended';
+
 function hotelDistanceLabel(p) {
   const distance = hotelDistance(p);
   if (distance === null) return '';
@@ -379,7 +384,7 @@ function removeHotel() {
   hotelSessionOnly = !persisted;
   finishHotelEdit();
   syncHotelMarker();
-  if (S.mapSort === 'hotel') S.mapSort = 'recommended';
+  if (S.mapSort === 'distance') S.mapSort = 'recommended';
   renderHotelControls(); refreshFilter(); refreshPlaces(); refreshHotelDistances();
   hotelControlMessage(persisted ? 'Hotel removed from this device.' : 'Removed for this session. Browser storage is unavailable, so a previously saved hotel may return after reload.');
   $('hotel-edit-toggle')?.focus({preventScroll: true});
@@ -426,7 +431,7 @@ window.addEventListener('storage', event => {
   hotelSessionOnly = false;
   syncHotelMarker();
   if (!hotelEditor) renderHotelControls();
-  if (!hotel && S.mapSort === 'hotel') S.mapSort = 'recommended';
+  if (!hotel && S.mapSort === 'distance') S.mapSort = 'recommended';
   if (mapBuilt) { refreshFilter(); refreshPlaces(); }
   refreshHotelDistances();
 });

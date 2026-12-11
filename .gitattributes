@@ -1,0 +1,2 @@
+# Vendored upstream files are verified by byte-for-byte integrity hashes; never normalise line endings.
+pilot/vendor/** -text

@@ -37,12 +37,8 @@ function mapList() {
     if (S.mapDish && !S.joins.some(j => j.placeId === p.id && j.dishId === S.mapDish)) return false;
     return GuideCore.matchesPlace(S.mapQuery || '', p, S.dishes, S.joins, labels[p.area], S.guides);
   });
-  if (S.mapSort === 'hotel' && hotel) {
-    result.sort((a, b) => (hotelDistance(a) ?? Infinity) - (hotelDistance(b) ?? Infinity) || a.name.localeCompare(b.name));
-  } else if (S.mapSort === 'name') {
-    result.sort((a, b) => a.name.localeCompare(b.name));
-  }
-  return result;
+  // The map lists physical branches (never grouped) in the same orders as Places.
+  return GuideCore.sortPlaces(result, placeSortMode(S.mapSort), hotelDistance);
 }
 
 function resetMap() {
@@ -115,7 +111,10 @@ function buildMap() {
   retry.id = 'map-retry';
   retry.hidden = true;
   statusRow.append(status, retry);
-  frame.append(statusRow, basemapControls());
+  const coordinateCredit = el('p', 'venue-coordinate-credit', 'Some venue locations: ');
+  coordinateCredit.id = 'venue-coordinate-credit';
+  coordinateCredit.append(link('© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright', 'venue-data-link'), document.createTextNode(' · '), link('ODbL 1.0', 'https://opendatacommons.org/licenses/odbl/1-0/', 'venue-data-link'));
+  frame.append(statusRow, basemapControls(), coordinateCredit);
   const list = el('details', 'map-list');
   list.open = window.innerWidth >= 950;
   const summary = el('summary', '', 'Browse places');
@@ -156,10 +155,12 @@ async function initStreetMap() {
       if (hotelPlacement) liveMap.setView(event.latlng, liveMap.getZoom(), {animate: false});
     });
     liveMap.on('moveend', updateHotelPlacement);
+    liveMap.on('zoomend', updatePinScale);
     liveMap.on('resize', () => { if (S.selected) keepPinVisible(S.selected); });
     syncHotelMarker();
     refreshPlaces();
     fitPins();
+    updatePinScale();
     if (pendingMapLocation && pendingMapLocation === S.selected) showPlaceLocation(pendingMapLocation);
     else if (S.selected) requestAnimationFrame(() => keepPinVisible(S.selected));
     changeBasemap(preferredBasemap());
@@ -178,6 +179,12 @@ async function initStreetMap() {
     canvas.dataset.loading = 'false';
     if ($('street-map') === canvas) updateMapStatus();
   }
+}
+
+// Pins shrink when the whole city is in view so neighbouring branches overlap less.
+function updatePinScale() {
+  const canvas = $('street-map');
+  if (canvas && liveMap) canvas.classList.toggle('pins-compact', liveMap.getZoom() <= 14);
 }
 
 function retryMap() {
@@ -229,9 +236,7 @@ function refreshFilter() {
   const ids = new Set(S.joins.filter(j => eligiblePlace(place(j.placeId) || {})).map(j => j.dishId));
   const foodOptions = S.dishes.filter(d => ids.has(d.id)).map(d => [d.id, d.name]);
   controls.append(mapSelect('Food', [['', 'Any food'], ...foodOptions], S.mapDish, value => changeMapFilter('mapDish', value)));
-  const sortOptions = [['recommended', 'Guide order'], ['name', 'A–Z']];
-  if (hotel) sortOptions.splice(1, 0, ['hotel', 'Near my hotel']);
-  controls.append(mapSelect('Sort places', sortOptions, hotel ? (S.mapSort || 'recommended') : (S.mapSort === 'hotel' ? 'recommended' : S.mapSort || 'recommended'), value => changeMapFilter('mapSort', value)));
+  controls.append(mapSelect('Sort places', placeSortOptions(), placeSortMode(S.mapSort), value => changeMapFilter('mapSort', value)));
   const kinds = GuideCore.venueKindOptions(S.places);
   if (kinds.length) controls.append(mapSelect('Venue type', kinds, S.mapKind, value => changeMapFilter('mapKind', value)));
   advanced.append(controls);
@@ -407,14 +412,7 @@ function renderPin(id, focus) {
   root.replaceChildren();
   root.setAttribute('aria-label', placeAccessibleName(p) + ' preview');
   const head = el('div', 'compact-head');
-  const d = dish(S.joins.find(j => j.placeId === id)?.dishId);
-  if (d) {
-    const thumb = photo(d);
-    thumb.classList.add('compact-thumb');
-    thumb.setAttribute('aria-label', 'Representative dish image');
-    thumb.append(el('span', 'dish-photo-tag', 'Dish image'));
-    head.append(thumb);
-  }
+  // Restaurant previews are text-only; do not borrow representative dish imagery.
   const text = button('', 'compact-text', () => openDetail('place', id, true));
   text.append(el('p', 'compact-kicker', p.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion'), el('h3', '', p.name));
   const order = S.joins.filter(j => j.placeId === id).map(j => dish(j.dishId)?.name).filter(Boolean);
@@ -426,6 +424,20 @@ function renderPin(id, focus) {
   root.append(head, el('p', 'preview-caption', note));
   if (p.brandGroup) root.append(el('p', 'preview-caption', p.address));
   if (!mapPosition(p)) root.append(el('p', 'preview-caption', 'Pin not confirmed. Directions use the place name and address.'));
+  const position = mapPosition(p);
+  const sameLocation = position ? mapList().filter(other => {
+    const otherPosition = mapPosition(other);
+    return other.id !== p.id && otherPosition && otherPosition.latlng[0] === position.latlng[0] && otherPosition.latlng[1] === position.latlng[1];
+  }) : [];
+  if (sameLocation.length) {
+    const choices = el('div', 'same-location-choices');
+    choices.append(el('p', 'muted', 'Also at this location'));
+    sameLocation.forEach(other => choices.append(button(other.name, 'secondary', () => {
+      selectPin(other.id, markerRefs.get(other.id)?.getElement());
+      $('compact')?.querySelector('.compact-text')?.focus({preventScroll: true});
+    })));
+    root.append(choices);
+  }
   const actions = el('div', 'actions');
   actions.append(link('Directions', directions(p), 'primary'), button('Details', 'secondary', () => openDetail('place', id, true)));
   root.append(actions);

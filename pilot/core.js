@@ -68,6 +68,29 @@ const GuideCore = (() => {
     const knownX = Number.isFinite(x), knownY = Number.isFinite(y);
     return knownX && knownY ? x - y : Number(knownY) - Number(knownX);
   }
+  // One locale-aware ordering shared by every list. Vietnamese diacritics sort
+  // as a Vietnamese reader expects; ties fall back to address, then stable ID.
+  const collator = new Intl.Collator('vi', { numeric: true });
+  const byText = (a, b) => collator.compare(String(a ?? ''), String(b ?? ''));
+  const nameOrder = (a, b) => byText(a.name, b.name) || byText(a.address, b.address) || byText(a.id, b.id);
+  // Modes: recommended (personal picks first, otherwise catalogue order), name
+  // (A–Z by display name) and distance (needs distanceFor; unknown sorts last).
+  function sortPlaces(rows, mode, distanceFor) {
+    const order = mode === 'name' ? nameOrder
+      : mode === 'distance' && typeof distanceFor === 'function'
+        ? (a, b) => distanceOrder(a, b, distanceFor) || recommendationOrder(a, b)
+        : recommendationOrder;
+    return [...rows].sort(order);
+  }
+  // Filter physical records first, then sort and group. Brand groups follow
+  // their best-ranked eligible branch, or the brand name when sorting A–Z.
+  function sortPlaceGroups(rows, mode, distanceFor) {
+    const groups = groupPlaces(sortPlaces(rows, mode, distanceFor));
+    if (mode === 'name') groups.sort((a, b) => byText(a.name, b.name) || byText(a.key, b.key));
+    return groups;
+  }
+  const sortDishes = (rows, mode) => mode === 'name' ?
+    [...rows].sort((a, b) => byText(a.name, b.name) || byText(a.id, b.id)) : [...rows];
   // Filter and sort physical records first. Never derive groups by names.
   function groupPlaces(rows) {
     const groups = new Map();
@@ -136,6 +159,6 @@ const GuideCore = (() => {
       return Array.isArray(values) ? values.filter(v => typeof v === 'string' && /^(dish|place):[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) : [];
     } catch { return []; }
   }
-  return { normalize, matches, matchesDish, matchesPlace, eligibleDish, eligiblePlace, publicCatalogue, recommendationOrder, distanceOrder, groupPlaces, closestMapped, venueKindOptions, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
+  return { normalize, matches, matchesDish, matchesPlace, eligibleDish, eligiblePlace, publicCatalogue, recommendationOrder, distanceOrder, sortPlaces, sortPlaceGroups, sortDishes, groupPlaces, closestMapped, venueKindOptions, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = GuideCore;
