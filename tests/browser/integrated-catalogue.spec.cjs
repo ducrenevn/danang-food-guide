@@ -49,7 +49,11 @@ test('expanded catalogue retains physical places and source-backed map counts', 
   expect(dishes).toHaveLength(43);
   expect(places).toHaveLength(90);
   expect(joins).toHaveLength(107);
-  expect(Object.keys(photos)).toHaveLength(20);
+  expect(Object.keys(photos).sort()).toEqual(dishes.filter(d => d.status === 'verified').map(d => d.id).sort());
+  for (const [id, photo] of Object.entries(photos)) {
+    expect(photo.src480).toBe('../images/food/' + id + '-480.webp');
+    expect(photo.src960).toBe('../images/food/' + id + '-960.webp');
+  }
   expect(places.filter(p=>p.recommendationType==='personal')).toHaveLength(6);
   expect(core.groupPlaces(places).filter(x=>x.rows.length>1).map(x=>x.rows.length).sort()).toEqual([3,4,4]);
   expect(places.every(p=>!p.image)).toBe(true);

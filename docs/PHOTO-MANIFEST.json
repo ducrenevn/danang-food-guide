@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "purpose": "Representative dish illustrations for discovery and dish details. These are not venue photographs and do not document the preparation or portion size at a listed restaurant.",
-  "approvalPolicy": "Four prior selections were approved by the owner. Sixteen new images are proposed selections pending owner preference review.",
+  "approvalPolicy": "Existing approvals are preserved. Added candidates are pending owner acceptance; see per-asset review fields.",
   "direction": "Authentic food-focused environmental editorial photography, natural daylight, ordinary local tables, incidental softly blurred activity allowed.",
   "optimization": "RGB WebP, widths480and960, quality84, LANCZOS resizing, method6. No creative edits or cropping during optimization. EXIF and embedded metadata excluded. Display uses CSS object-fit crop.",
   "assets": {
@@ -516,6 +516,758 @@
           "sha256": "9510159ea4d1504f19e25ef38337cb1557e1cfc6994670d5646e45f858e25a29"
         }
       ]
+    },
+    "hu-tieu": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative hủ tiếu Nam Vang with clear golden broth, slender noodles, shrimp, pork, quail egg and greens, on an ordinary wooden table.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Thin white noodles, shrimp, pork, egg and pale broth distinguish the Nam Vang serving from pho.",
+      "alt": "Hủ tiếu Nam Vang with slender rice noodles, shrimp, sliced pork, minced pork, quail egg and greens — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/hu-tieu-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 30388,
+          "sha256": "5975653288b7e1306eca5d02308666d41bf9282b814d679242594c480781ad3f"
+        },
+        {
+          "path": "images/food/hu-tieu-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 90236,
+          "sha256": "ffc06fae0dc0b96b5bac13c26711c73c24982825a1f71685de8d12e0b84009ef"
+        }
+      ],
+      "generationId": "8685826f-d705-4f5e-b39a-e14bb091115d",
+      "original": {
+        "archivePath": "originals/hu-tieu.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2346850,
+        "sha256": "ea5162192b371eeff1f39ba145c6d371148b23dd7e8e2688b786d629a1ca2ded"
+      }
+    },
+    "banh-canh": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative bánh canh in warm daylight: a white bowl of thick glossy tapioca noodles in savory golden broth with slices of fish cake, tender pork, chopped scallions, cilantro, black pepper and side herbs in a casual local eatery.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Thick noodles are distinct from vermicelli. No claim about the broth base from appearance.",
+      "alt": "Bánh canh with thick white noodles, sliced fish cakes and herbs in golden broth — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-canh-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 33402,
+          "sha256": "6e37fb5653730bc3d5d89b278fd4f339b24674f04cae34f13efc0e15232b0d61"
+        },
+        {
+          "path": "images/food/banh-canh-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 92932,
+          "sha256": "3edbb70e073cd8613244fa5ffbcf2276481c52aa1a90568f7b2869ea0be0e393"
+        }
+      ],
+      "generationId": "21866646-3376-45c3-98ae-cf30c37b653a",
+      "original": {
+        "archivePath": "originals/banh-canh.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2316212,
+        "sha256": "e1e47e44b1411f979e2181ddabcae401e77993b8a6e4457734050b34f7f17d6b"
+      }
+    },
+    "bun-mam-nem": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative bún mắm nêm: a dry bowl of white vermicelli topped with pork slices, mắm nêm sauce, roasted peanuts, pork crackling, shredded young jackfruit, cucumber, pickles and fresh herbs at a modest Da Nang-style eatery.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Vermicelli with sliced pork and a dressing served apart. Young jackfruit is uncertain from appearance.",
+      "alt": "Bún mắm nêm with rice vermicelli, sliced pork, herbs, peanuts and a bowl of anchovy dressing — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-mam-nem-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 41152,
+          "sha256": "5d52fc4f8eeef1146426ddd80f4f921a9170cf92a7a1f6d1fbdf53897d4ab3b1"
+        },
+        {
+          "path": "images/food/bun-mam-nem-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 115724,
+          "sha256": "ad8598acd42d19ceefff234e828a0f7e0eaee05e5107eb90c69950f879580149"
+        }
+      ],
+      "generationId": "7d2565e5-d8f7-4794-8b2d-81e789182120",
+      "original": {
+        "archivePath": "originals/bun-mam-nem.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2542323,
+        "sha256": "8e793871ee78ddc7d28fca2d8634b27fb03f4bcc15443ee5449369d4154f598b"
+      }
+    },
+    "com-ga": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative cơm gà in a casual street-eatery setting: a plate of yellow chicken rice topped with shredded and sliced poached chicken, fried shallots, fresh herbs, pickled vegetables, and served with a bowl of chicken broth and chili fish sauce.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Yellow loose-grained rice and shredded chicken distinguish it from sticky rice.",
+      "alt": "Cơm gà with yellow chicken rice, shredded chicken, herbs, pickled vegetables, broth and chili fish sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/com-ga-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 40588,
+          "sha256": "5e611788a3459255a5ac650477db5ed30f3c52b84032c4d35d5f9ca3a9392696"
+        },
+        {
+          "path": "images/food/com-ga-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 126734,
+          "sha256": "9d5105ce6a2d6dc483ae310082d32ca339bf088e16b06a82fd1be4fc93a35129"
+        }
+      ],
+      "generationId": "d0b15e37-57ab-45c4-aeb7-5d2e09e24959",
+      "original": {
+        "archivePath": "originals/com-ga.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2648413,
+        "sha256": "d66952ffe9f4cef08408b4b11936001196faf88d1b3ac80ef3802207de517f92"
+      }
+    },
+    "banh-nam": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative bánh nậm on a woven tray: flat steamed rice cakes on banana leaves topped with shrimp mixture, chopped scallions and fried shallots, with some banana-leaf-wrapped parcels and a bowl of chili fish sauce.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Thin cakes on unfolded leaves, with fine orange shrimp topping.",
+      "alt": "Bánh nậm on banana leaves with shrimp topping and fried shallots — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-nam-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 49466,
+          "sha256": "b7c4762116215eda702b94fb3ec3a38423f02114e77675ec806bf5d8199f655f"
+        },
+        {
+          "path": "images/food/banh-nam-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 144960,
+          "sha256": "634b1f616f2a1ffe1ff474977d95ab973c1ca2bb7921eb9e42853368efd9c0de"
+        }
+      ],
+      "generationId": "db1c9aca-85de-4716-874e-31c641c9a42d",
+      "original": {
+        "archivePath": "originals/banh-nam.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2776614,
+        "sha256": "403aa1d16e168669f4353d4421053e920af97b5d38c5d39c49fda046459c3972"
+      }
+    },
+    "banh-bot-loc": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative bánh bột lọc on a rustic table: glossy translucent tapioca dumplings with shrimp and pork filling, garnished with fried shallots and scallions, served with chili fish sauce and fresh herbs.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Translucent tapioca dumplings with shrimp visible through the wrappers.",
+      "alt": "Bánh bột lọc with translucent tapioca dumplings with shrimp, herbs and chili dipping sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-bot-loc-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 50250,
+          "sha256": "ba721e17856b776b90f40e077e598cd513eb028b931c5a7ffb67185743b41f5e"
+        },
+        {
+          "path": "images/food/banh-bot-loc-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 156358,
+          "sha256": "9fa62952e0bfc447f2efd8f3c670dd285a6b0577a89859b0470b487f311f4638"
+        }
+      ],
+      "generationId": "50957282-2f00-45df-a806-3edc41a9f7e7",
+      "original": {
+        "archivePath": "originals/banh-bot-loc.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2803703,
+        "sha256": "438c0a5b9b8925be572052b24b6582e61428a26a9a21d35db17b5047f00c8798"
+      }
+    },
+    "banh-cuon": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Thin folded steamed rice rolls with pork and mushroom filling, fried shallots, sliced Vietnamese pork sausage, fresh herbs and dipping sauce on a brushed metal table.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Thin steamed sheets and sliced Vietnamese sausage distinguish these from the larger Tay Son rolls.",
+      "alt": "Bánh cuốn with thin steamed rice rolls with visible filling, fried shallots, sliced sausage and dipping sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/banh-cuon-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 24060,
+          "sha256": "ed9dd18992ec03376cfacb359c3ea85e7091972ce347a8226e52a38557746cb7"
+        },
+        {
+          "path": "images/food/banh-cuon-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 75400,
+          "sha256": "9aa79a508592d2cc53eb83ccee350bab5034df1119fd20923833c61756446788"
+        }
+      ],
+      "generationId": "a5f1bdac-eead-4e48-9e89-2b3951bdab4e",
+      "original": {
+        "archivePath": "originals/banh-cuon.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2280754,
+        "sha256": "71b1436677736f3d9296cf1838c2680e1cb8a3779322b75487c04814b79d1290"
+      }
+    },
+    "com-tam": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative cơm tấm in a casual Vietnamese eatery: broken rice topped with scallion oil, grilled pork chop, shredded pork skin, steamed egg meatloaf, pickled carrot and daikon, cucumber, tomato, and a side bowl of fish sauce.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Grilled chop, shredded topping and pickles read clearly. A faint anonymous torso at the rear is out of focus.",
+      "alt": "Cơm tấm with broken rice with a grilled pork chop, egg meatloaf, shredded topping and pickled vegetables — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/com-tam-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 39162,
+          "sha256": "03e4b2c07f7ab380f7a508b01f022c8da4330c929c603cfd427f4270a8e89c62"
+        },
+        {
+          "path": "images/food/com-tam-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 121360,
+          "sha256": "9cf58ea890abfe87949d6b26fe3fc6477a5cba4ab3542a602307d912622ea827"
+        }
+      ],
+      "generationId": "523dac82-2642-4e80-8299-849cc0b999fd",
+      "original": {
+        "archivePath": "originals/com-tam.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2602968,
+        "sha256": "b97aef25c7fefd4568131af0218ed57dc65fc86bf21560769bb704cdc8adecf9"
+      }
+    },
+    "banh-cuon-tay-son": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Bánh cuốn Tây Sơn with a crisp fried roll, grilled pork, boiled egg, tofu, cucumber, herbs and peanut-based dipping sauce; natural editorial food photography in ordinary local tableware, without venue identity.",
+      "promptType": "reconstructed brief and visible subject; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Large cross-section clearly shows the inner fried roll, egg and herbs.",
+      "alt": "Bánh cuốn Tây Sơn with large rice-paper rolls showing a crisp inner roll, egg and herbs, with a dipping sauce — representative AI-generated dish illustration",
+      "generationId": "6624ced1-5b1d-444e-8e8b-823c911d1a62",
+      "variants": [
+        {
+          "path": "images/food/banh-cuon-tay-son-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 42606,
+          "sha256": "6496b15de12ee077cc8ed3f3ef3e58267ef7189938528743d1358115a5643e88"
+        },
+        {
+          "path": "images/food/banh-cuon-tay-son-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 126498,
+          "sha256": "cb6802171011523809b552ca8703a2ec8bd8656a5716cc6caadb0893a4920b1d"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/banh-cuon-tay-son.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2600974,
+        "sha256": "7de217961f9adab05846490a2dde8f390d4261d45d8c9bf5dbaf652eb5ea20c5"
+      }
+    },
+    "ram-cuon-cai": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative ram cuốn cải in bright daylight: a plate of crispy fried spring rolls served with a tray of mustard greens, herbs, cucumber, pickles and bean sprouts, plus a bowl of chili fish sauce.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Small fried rolls and broad mustard leaves are both visible.",
+      "alt": "Ram cuốn cải with crispy fried spring rolls, mustard greens, herbs and chili fish sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ram-cuon-cai-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 57266,
+          "sha256": "61ab62e1125280f8a3dbff372cd4cb29d1ab0921e53f9cb01711cfe50d4ce747"
+        },
+        {
+          "path": "images/food/ram-cuon-cai-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 170500,
+          "sha256": "4e943c2e6d2b7c85da8afd2cda7f3470952da119700f131dc15f07d11dbb9dfe"
+        }
+      ],
+      "generationId": "fef4b01e-6db5-4ce8-9953-6f12a8f8eec8",
+      "original": {
+        "archivePath": "originals/ram-cuon-cai.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2907528,
+        "sha256": "d7fc4c5943a48bfd34c5bbe1576896a3a9d48430730f672b8ca77458920ca954"
+      }
+    },
+    "bun-thit-nuong": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative bún thịt nướng in a casual Vietnamese eatery: a bowl of rice vermicelli topped with grilled pork slices, herbs, cucumber, pickled carrot and daikon, peanuts and scallion oil, with a side bowl of fish sauce.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Grilled pork, peanut garnish and greens are visible. The composition does not establish the dressing recipe.",
+      "alt": "Bún thịt nướng with rice vermicelli with grilled pork, herbs, pickled vegetables, crushed peanuts and dipping sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bun-thit-nuong-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 46202,
+          "sha256": "e4cd3b00376d0e7fc39aacf0ae48fd1fb3a27189aeeb0fc9e5184eeb27f6a71f"
+        },
+        {
+          "path": "images/food/bun-thit-nuong-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 134352,
+          "sha256": "4eab71e1ed6ac50e182ded602ebca7ffd7648b078888485be7674c60cf4428fc"
+        }
+      ],
+      "generationId": "5444e7da-3565-4a15-877c-0673457e7057",
+      "original": {
+        "archivePath": "originals/bun-thit-nuong.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2648732,
+        "sha256": "48dd322b488544bb0a403470a46c3604c537d300d629a2b8c124dc229bb6260c"
+      }
+    },
+    "chao": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative Vietnamese cháo in a casual street-food setting: a steaming bowl of savory rice porridge topped with minced meat, scallions, herbs, pepper and fried shallots, with herbs, sprouts and chili condiments nearby.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Loose rice porridge texture and minced topping; the meat species is uncertain.",
+      "alt": "Cháo with savory rice porridge with a minced topping, scallions and fried shallots — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/chao-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 44896,
+          "sha256": "d8711dd24773740b5ed38193de0eec9377f2a926c543171e68739f758665983c"
+        },
+        {
+          "path": "images/food/chao-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 132280,
+          "sha256": "52ffe453c430b9e570dbf080f7dfb325e80368a910e323c775d2e707ab826466"
+        }
+      ],
+      "generationId": "30b7ec60-392a-45cb-adbb-669f38e0f70a",
+      "original": {
+        "archivePath": "originals/chao.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2714975,
+        "sha256": "dee45292b35d0f827fe81600eadebf6e61bd93c1a4735fbcff0883e1aa47717b"
+      }
+    },
+    "lau": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Vietnamese hotpot with simmering broth, raw meat and seafood to cook in the pot, mushrooms, greens and rice vermicelli; natural editorial food photography in ordinary local tableware, without venue identity.",
+      "promptType": "reconstructed brief and visible subject; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. The pot, uncooked ingredients and noodles read as a shared hotpot.",
+      "alt": "Vietnamese hotpot with simmering broth, raw meat and seafood to cook in the pot, mushrooms, greens and rice vermicelli — representative AI-generated dish illustration",
+      "generationId": "3d9f6900-7b91-4a61-bf49-670e60416083",
+      "variants": [
+        {
+          "path": "images/food/lau-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 57260,
+          "sha256": "4a23eb3a42620347ed5311d3a0aecc0666c1dc6c55443b8986a26b0a07446ec0"
+        },
+        {
+          "path": "images/food/lau-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 170066,
+          "sha256": "8a113a15f030c72942d0f56eb3331d7519c1624cbb1ee28915b80eabc4311870"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/lau.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2932500,
+        "sha256": "8bf90811dd098c67c500a6ac3f68624d98a3de7de946afdb1cb6ed97a48cacd9"
+      }
+    },
+    "com-chay": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Vietnamese vegetarian rice plate with braised tofu, mushrooms, cooked vegetables, greens and a bowl of vegetable soup; natural editorial food photography in ordinary local tableware, without venue identity.",
+      "promptType": "reconstructed brief and visible subject; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Tofu, vegetables and soup read as a modest vegetarian meal.",
+      "alt": "Vietnamese vegetarian rice plate with braised tofu, mushrooms, cooked vegetables, greens and a bowl of vegetable soup — representative AI-generated dish illustration",
+      "generationId": "4b32998a-a169-4607-8943-6fa4a7f87d50",
+      "variants": [
+        {
+          "path": "images/food/com-chay-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 44488,
+          "sha256": "218694cfbc41b432a0e0cb3b1343d656ea41b044f2c268ef6035984c5b146174"
+        },
+        {
+          "path": "images/food/com-chay-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 137504,
+          "sha256": "d7ec5a0317b19581f0a894cf34b992abd434199735add5046f9d71e476f50bb8"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/com-chay.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2728927,
+        "sha256": "230e083bc307731f94078dba7c109c41cc7bece4096668ce30ddde849dd8a2ef"
+      }
+    },
+    "che": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative mixed Vietnamese chè in a clear glass at a casual street dessert stall: layers of beans, jelly, coconut milk, ice, yellow mung beans and peanuts, with softly blurred bowls and ingredient jars behind.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Mixed layered che with beans, colorful jelly and coconut milk. Avoid a narrower variety label.",
+      "alt": "Mixed Vietnamese chè dessert with beans, jelly, coconut milk, ice and peanuts in a clear glass — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/che-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 29372,
+          "sha256": "6ce4f1e52cd49dec7da46559af67b4a08794f54e364b44bdfb057f2eeb29225a"
+        },
+        {
+          "path": "images/food/che-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 76516,
+          "sha256": "0bf3021bf98f15745969a63dde969b55b513c734790a7a8f17e7f22fa77db9a5"
+        }
+      ],
+      "generationId": "837dced5-000c-4999-8d85-6069e7cc6aa1",
+      "original": {
+        "archivePath": "originals/che.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2214172,
+        "sha256": "fd17732e938dd21fbc08eb6605ddb16696022e32ff55d2ecec80a94f19a0e4de"
+      }
+    },
+    "ca-phe-sua-da": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI image generation (ChatGPT)",
+      "prompt": "Representative cà phê sữa đá on a simple metal café table in warm daylight, with dark coffee swirling into condensed milk over ice and a softly blurred Vietnamese street-café background.",
+      "promptType": "reconstructed production brief and visible subject summary; exact backend prompt unavailable",
+      "review": "Reviewed from the supplied original and responsive crops; pending owner and local culinary acceptance. Dark coffee marbles into condensed milk; clearly darker than the milk-forward bac xiu.",
+      "alt": "Cà phê sữa đá with dark coffee, condensed milk and ice in a clear glass — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ca-phe-sua-da-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 26888,
+          "sha256": "b9c7ce3ac04a2d0670de2952e04b56c698bd25182a791db850431b432c3c9f54"
+        },
+        {
+          "path": "images/food/ca-phe-sua-da-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 76918,
+          "sha256": "0e115022687085f82d5f62d4df044c1bb826dc457ecc6060ef43e32dcb179e83"
+        }
+      ],
+      "generationId": "0641e778-b213-4c11-a9e8-2cf653ac408a",
+      "original": {
+        "archivePath": "originals/ca-phe-sua-da.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2250128,
+        "sha256": "3c167ba923da717680758ede5034e878442da862a1ce1ae2db80296f9aefb732"
+      }
+    },
+    "com-nha": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Vietnamese cơm nhà, shared family-style meal for two: two small bowls of steamed white rice, an unpretentious shared dish of braised fish, stir-fried water spinach and one modest bowl of clear vegetable soup. Frame all four elements together on a plain table, in a coherent everyday Vietnamese serving. No single plated meal or banquet.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Cơm nhà / Cơm gia đình — a shared family meal with two rice bowls, clay-pot braised fish, water spinach and clear soup — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/com-nha-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 39384,
+          "sha256": "27cad286b2698babe95946b2f884cb3daefb94bcd231b655fd4465167fff82dc"
+        },
+        {
+          "path": "images/food/com-nha-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 125426,
+          "sha256": "eddd14859e034ff7c6dee1303639351858f73f952628aff90ba02bc56da7661c"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/com-nha.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2632070,
+        "sha256": "782af9ea3df21dfbf1ca2cb4ada1efa6a01a228740f6cc0511759c7bde3d1f79"
+      }
+    },
+    "ca-phe-den": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Vietnamese cà phê đen đá. One short clear, lightly faceted tumbler on a dark wooden table. Deep translucent dark brown BLACK iced coffee with recognizable clear ice and condensation, no dairy, cream, foam or garnish. A modest metal Vietnamese phin can sit out of focus to one side.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Cà phê đen — dark iced black coffee in a short clear glass beside a Vietnamese metal phin — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ca-phe-den-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 28158,
+          "sha256": "fc8249b98dbe3a49c65346ab0adbcf82a2d4faf306afc1732a6a99e09ee89a20"
+        },
+        {
+          "path": "images/food/ca-phe-den-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 91030,
+          "sha256": "c08f1ad6ac62b38963a1e85df20fb3be0c59cbb430436e0f5e11e065abeb61c3"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/ca-phe-den.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2358130,
+        "sha256": "7daa44184f324601cf14b3f7857ccbfe794e46cd9e94aab10e25dc910dd09164"
+      }
+    },
+    "bac-xiu": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Vietnamese bạc xỉu. One modest tall clear Vietnamese café glass on a pale wood table, visible ice, the bottom roughly three-quarters pale ivory milk and condensed milk, a thin dark amber coffee layer on top with slight natural marbling at its base. Visibly milk-forward rather than solid tan coffee. No foam topping, whipped cream or garnish.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Bạc xỉu — an iced glass of pale milk topped with a thin layer of dark coffee — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/bac-xiu-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 20892,
+          "sha256": "db26b1bdfc8b830696ccb02c28fb58a76e4f525b5aa03ecab9078064ae8a33c0"
+        },
+        {
+          "path": "images/food/bac-xiu-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 64838,
+          "sha256": "ef31b62d0c98a485aa9a16e85679c5afdec4d1e52dada8a556f7bca9e74406f1"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/bac-xiu.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2071078,
+        "sha256": "0f50b540854eef15f5f0276f597218001386c69ae2e5b130e0689883305350cd"
+      }
+    },
+    "ca-phe-dua": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create one landscape 4:3 photo-real editorial food illustration of Cà phê dừa, Vietnamese blended coconut coffee. In a compact, low, rounded clear glass, put a visible bottom third of near-black robusta coffee with just a little marbling where it meets a mound of naturally rough snowy blended coconut milk and crushed ice, heaped just above the lip. Clearly recognizable as granular coconut slush, with no cubes floating on top, no dairy milk, foam, whipped cream or garnish. Set the glass on a restrained gray brushed stainless-steel Vietnamese cafe table, a single plain teaspoon to the side, and faint cool green tones in a plain out-of-focus backdrop. Soft natural daylight from an open doorway with no window frame in shot; warm neutral color, authentic ordinary serving. Approximately eye-level with enough space to show the entire glass when centre-cropped to 16:10. No people, logos, text, coconut shells, venue details or collage.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Cà phê dừa — a short glass with dark coffee under a mound of blended coconut slush — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ca-phe-dua-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 14016,
+          "sha256": "0036b8809e5abe6b55d30f550dbff1ac0da0d8eeb42998fdc03ced2a88a8b9ac"
+        },
+        {
+          "path": "images/food/ca-phe-dua-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 43650,
+          "sha256": "cb5cec8417c5e8fa188aa419e66e367c3a4ab2b359aff8d8fb03b7edcffc0efe"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/ca-phe-dua.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2062767,
+        "sha256": "8de4712cde75568df6a8d7b004a97e5a27b8a46a4aea125b5ecb97e746ba05bd"
+      }
+    },
+    "ca-phe-trung": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Vietnamese cà phê trứng served HOT. One small clear low, straight-sided cup with handle, on a plain ceramic saucer. Dark hot coffee beneath a rich pale-yellow softly whipped egg custard foam, with visible distinct layers through the glass. No ice, raw egg, cocoa art, cream or lavish props.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Cà phê trứng — dark coffee beneath a thick yellow whipped-egg layer in a small glass cup — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/ca-phe-trung-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 24106,
+          "sha256": "e86609b454c0a7a38ee418f1312c47cdc453b273e3d52fd3e84c547db42418f8"
+        },
+        {
+          "path": "images/food/ca-phe-trung-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 73776,
+          "sha256": "73267c1c8fc2af1dfb53439d9212bd86341024fed63579a1474ec45b4cf3e9a2"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/ca-phe-trung.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2215726,
+        "sha256": "cf0ac2f33fb2b8f898d0a5401f405850ffac723789547b5e34f21e369c4e551e"
+      }
+    },
+    "yakiniku": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Japanese yakiniku tabletop barbecue: a small round inset tabletop grill, small thin slices of visibly marbled beef searing on it, with a couple pieces of mushroom and onion alongside, plain rice and a small simple tare dipping sauce dish near the edge. A modest Japanese serving, without Korean banchan, grill flare-ups or branding.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Yakiniku — thin marbled beef searing on a tabletop grill with mushrooms, onion, rice and dipping sauce — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/yakiniku-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 45462,
+          "sha256": "3ea37f6a078a37ab59c923a41084c650c42dcddfada52bfa7856209dd1cb2247"
+        },
+        {
+          "path": "images/food/yakiniku-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 134444,
+          "sha256": "8ab62918d8c3b799f05cc6185b16f06643942b0065d21ccc59da11a2938e47cd"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/yakiniku.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2624210,
+        "sha256": "cbbecb748c95b21aa4994de3e32782254b4b36a22b59319f16803df59c800b5b"
+      }
+    },
+    "pad-thai": {
+      "approved": false,
+      "generatedAt": "2026-12-11",
+      "generator": "OpenAI built-in image generation; exact backend model identifier was not exposed",
+      "prompt": "Create a single photoreal editorial dish illustration for the Taste Da Nang food guide. One horizontal 4:3 photograph, natural window light, warm realistic color, a centered recognizable subject with generous safe margins for 16:10 and thumbnail crops, ordinary tableware, believable textures and shadows. Focus on the food or drink, close or three-quarter view. No text, labels, logos, people, hands, collage, venue identity or watermarks. Thai pad thai, a moderate portion of stir-fried flat rice noodles, curled shrimp, small tofu pieces, scrambled egg, bean sprouts, crushed peanuts and a lime wedge on one simple ceramic plate. Subtle realistic warm tamarind color, clearly fried noodles with loose individual strands. No broth or decorative flowers.",
+      "promptType": "exact prompt passed to the built-in tool",
+      "review": "Dish identity and responsive crops reviewed; pending owner and local culinary acceptance.",
+      "alt": "Pad Thai — stir-fried flat rice noodles with shrimp, tofu, egg, bean sprouts, peanuts and lime — representative AI-generated dish illustration",
+      "variants": [
+        {
+          "path": "images/food/pad-thai-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 43170,
+          "sha256": "1ac9ffca6083152b4fe502b317e080f131a9874d68abdc367f1fcd117c45834e"
+        },
+        {
+          "path": "images/food/pad-thai-960.webp",
+          "width": 960,
+          "height": 720,
+          "bytes": 137570,
+          "sha256": "f65589cd46614637c4bc887ab7b63f26ad0a8c9a022d2e5d4ca4a83098098b56"
+        }
+      ],
+      "original": {
+        "archivePath": "originals/pad-thai.png",
+        "width": 1448,
+        "height": 1086,
+        "bytes": 2694790,
+        "sha256": "107f0f03d3ae051dbd4178a616c46684acab70e7c34bde2d727e676ab6b9395b"
+      }
     }
   },
   "retiredReferenceImages": "Prior remote Wikimedia reference URLs are no longer loaded by the app. No third-party photographs are included in this image set."
