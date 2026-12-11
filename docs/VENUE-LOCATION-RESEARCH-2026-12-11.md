@@ -31,14 +31,14 @@
 | Measure | Before | After |
 | --- | --- | --- |
 | Physical place records | 90 | 90 |
-| With coordinates | 20 | 47 |
-| Without coordinates | 70 | 43 |
-| New coordinate records in this batch | — | 27 |
+| With coordinates | 20 | 48 |
+| Without coordinates | 70 | 42 |
+| New coordinate records in this batch | — | 28 |
 | Address fields changed | — | 1 |
 | Opening-hours fields added | — | 1 |
 | Official source records added | — | 2 |
 
-All 27 new pins were re-fetched from the live OSM API after the data update; each stored coordinate matched the current OSM feature within 0 m. The raw OSM extract used for matching was kept outside the repository in a temporary working directory and is not committed.
+All 28 new pins were re-fetched from the live OSM API after the data update; each stored coordinate matched the current OSM feature within 0 m. The raw OSM extract used for matching was kept outside the repository in a temporary working directory and is not committed.
 
 ## Accepted pins
 
@@ -51,6 +51,7 @@ Every row below is a named OSM feature or, where stated, a building/address feat
 | vietnom-local-eatery-da-nang | Vietnom Local Eatery, 95–97–99 Mai Thúc Lân | node/13165190395 | 16.047867, 108.2438751 | OSM name, 97 Mai Thúc Lân, website; operator gives 95–97–99. **High.** |
 | banh-xeo-tom-nhay-co-ba | Bánh Xèo Tôm Nhảy Cô Ba, 248–250 Trưng Nữ Vương | node/6469566385 | 16.0545392, 108.2197591 | Named OSM restaurant on Trưng Nữ Vương; city tourism page confirms address. No OSM house number. **High-medium.** |
 | bun-mam-ba-dong | Bún Mắm Bà Đông, 145 Huỳnh Thúc Kháng | node/6147117085 | 16.0574457, 108.2181871 | Named OSM restaurant on the correct street. Published addresses conflict, so the numbered door is not independently confirmed. **Medium.** |
+| pho-bun-cha-ha-noi-xua | Phở, Bún Chả Hà Nội Xưa, 21 Ngô Thì Sĩ | way/1535565791 | 16.0469789, 108.2424376 | OSM restaurant way named “Hà Nội Xưa”; OSM address points for #14 and #39 bracket the way, consistent with 21 Ngô Thì Sĩ. No OSM house number. **Medium-high.** |
 | quan-nhan-chao-vit | Quán Nhân – Cháo Vịt, 83 Phan Tứ | node/12606953537 | 16.0462457, 108.2455441 | OSM name, exact address and cuisine. **High.** |
 | tinh-quan-tran-nhat-duat | Tỉnh Quán, 11 Trần Nhật Duật | node/10777150405 | 16.1006667, 108.2541354 | OSM name and exact address. **High.** |
 | khong-vegan-phan-ton | KHONG Vegan Kitchen, 81 Phan Tôn | node/11521146169 | 16.0520249, 108.2439139 | OSM name and exact address. **High.** |
@@ -91,7 +92,7 @@ No branch evidence was transferred between branches. In particular, Thai Market,
 
 ## Withheld coordinates and unresolved discrepancies
 
-The remaining 43 records are intentionally unmapped. Reasons:
+The remaining 42 records are intentionally unmapped. Reasons:
 
 ### Confirmed address, but no acceptable OSM feature
 
@@ -103,7 +104,6 @@ The remaining 43 records are intentionally unmapped. Reasons:
 
 ### Conflicting or ambiguous candidates
 
-- `pho-bun-cha-ha-noi-xua` — OSM way “Hà Nội Xưa” is on Ngô Thì Sĩ, but it has no house number and the 21 Ngô Thì Sĩ address is not confirmed. Candidate only.
 - `com-ga-lan` — OSM has generic “com ga” and “Quan Com Ga A.HAI” nodes near Phan Châu Trinh/Thái Phiên, not at 520 Trưng Nữ Vương.
 - `dimsum-a-duc-phan-chau-trinh` — OSM “Mr Duc’s” is on Trần Quốc Toản, not 70 Phan Châu Trinh.
 - `thia-go-phan-thuc-duyen` — two nearby OSM “Thia Go” nodes on Phan Thúc Duyện, no house number; duplicate/relocation ambiguity unresolved.
@@ -132,13 +132,13 @@ The remaining 43 records are intentionally unmapped. Reasons:
 - `uv run --python 3.12 python scripts/test_validate.py` → 19 tests passed.
 - `node scripts/build.mjs` → built review site with 43 dishes, 90 places and 107 associations.
 - `npx playwright test` → 189/189 browser tests passed across Chromium, Firefox and WebKit, including real map pins, directions, hotel-distance behaviour and branch grouping.
-- Live OSM re-fetch of all 27 new features → 27/27 matched the stored coordinates within 0 m.
+- Live OSM re-fetch of all 28 new features → 28/28 matched the stored coordinates within 0 m.
 
 A local Windows checkout with `core.autocrlf=true` changes the vendored Leaflet JavaScript line endings and trips the SHA-256 integrity check in the Node unit suite. The committed Git blob hashes match the expected values (`20nQ…` for `leaflet.js`, `p4Nx…` for `leaflet.css`), and the browser suite passes when the local static test server serves the JavaScript with LF endings. CI checks out LF files on Linux; no repository line-ending change is part of this batch.
 
 ## Remaining work
 
-1. Field or operator confirmation for the 43 withheld records, prioritising the beach/hotel corridors: Nguyễn Văn Thoại, An Thượng, Bạch Đằng, Trần Phú, Hải Phòng and the Hải Châu centre.
+1. Field or operator confirmation for the 42 withheld records, prioritising the beach/hotel corridors: Nguyễn Văn Thoại, An Thượng, Bạch Đằng, Trần Phú, Hải Phòng and the Hải Châu centre.
 2. Resolve the specific conflicts above rather than importing the nearest plausible pin.
 3. Review the product/contract policy for mall and multi-tenant building pins before adding Thai Market Vincom, Jeremy’s Kitchen and the Hòa Khánh Yen branch.
 4. Add regression fixtures only when a new coordinate is accepted, so the existing draft-candidate protections remain intact.

@@ -979,7 +979,16 @@
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Choose beef phở or bún chả; the latter is served with noodles and grilled pork.",
     "practicalNote": "A casual option near beach accommodation. No verified air-conditioning or current menu prices.",
-    "googlePlaceId": "ChIJ5aNZcB4XQjERaAde_OHhl3s"
+    "googlePlaceId": "ChIJ5aNZcB4XQjERaAde_OHhl3s",
+    "coordinates": {
+      "lat": 16.0469789,
+      "lng": 108.2424376
+    },
+    "coordinateSource": {
+      "url": "https://www.openstreetmap.org/way/1535565791",
+      "checkedAt": "2026-12-11",
+      "note": "OSM restaurant way \"Hà Nội Xưa\" on Ngô Thì Sĩ (amenity=restaurant, indoor and outdoor seating). OSM address points for #14 and #39 bracket the way, consistent with the catalogue address 21 Ngô Thì Sĩ. OSM has no house-number tag, so identity rests on the distinctive name and street. © OpenStreetMap contributors, ODbL 1.0."
+    }
   },
   {
     "id": "banh-xeo-tom-nhay-co-ba",
@@ -3143,7 +3152,7 @@
     "coordinateSource": {
       "url": "https://www.openstreetmap.org/node/12167898650",
       "checkedAt": "2026-12-11",
-      "note": "OSM named node \"Yen Yakiniku\", cuisine=japanese, near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 191 Nguyễn Văn Thoại; OSM has no house-number tag, so branch identity is inferred from name, street and location. © OpenStreetMap contributors, ODbL 1.0."
+      "note": "OSM named node \"Yen Yakiniku\", cuisine=japanese, near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 191 Nguyễn Văn Thoại; an OSM address point for #193 is about 40 m away, and #191 is adjacent. OSM has no house-number tag on the restaurant node, so branch identity is inferred from name, operator address and the neighbouring address point. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
@@ -3442,7 +3451,7 @@
     "coordinateSource": {
       "url": "https://www.openstreetmap.org/node/12169278141",
       "checkedAt": "2026-12-11",
-      "note": "OSM named node \"Thai Market\" near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 183 Nguyễn Văn Thoại; OSM has no address tag, so branch identity is inferred from the brand, location and elimination of the three other mapped Da Nang branches. © OpenStreetMap contributors, ODbL 1.0."
+      "note": "OSM named node \"Thai Market\" near Nguyễn Văn Thoại/An Hải Đông 1. The operator branch list confirms 183 Nguyễn Văn Thoại; OSM address points for #188 and #193 bracket the area, and the other three mapped Thai Market branches match separate confirmed addresses. OSM has no address tag on this node, so branch identity is inferred from brand, location and elimination. © OpenStreetMap contributors, ODbL 1.0."
     }
   },
   {
