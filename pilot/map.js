@@ -152,10 +152,12 @@ async function initStreetMap() {
       if (hotelPlacement) liveMap.setView(event.latlng, liveMap.getZoom(), {animate: false});
     });
     liveMap.on('moveend', updateHotelPlacement);
+    liveMap.on('zoomend', updatePinScale);
     liveMap.on('resize', () => { if (S.selected) keepPinVisible(S.selected); });
     syncHotelMarker();
     refreshPlaces();
     fitPins();
+    updatePinScale();
     if (pendingMapLocation && pendingMapLocation === S.selected) showPlaceLocation(pendingMapLocation);
     else if (S.selected) requestAnimationFrame(() => keepPinVisible(S.selected));
     changeBasemap(preferredBasemap());
@@ -174,6 +176,12 @@ async function initStreetMap() {
     canvas.dataset.loading = 'false';
     if ($('street-map') === canvas) updateMapStatus();
   }
+}
+
+// Pins shrink when the whole city is in view so neighbouring branches overlap less.
+function updatePinScale() {
+  const canvas = $('street-map');
+  if (canvas && liveMap) canvas.classList.toggle('pins-compact', liveMap.getZoom() <= 14);
 }
 
 function retryMap() {
