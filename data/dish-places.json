@@ -1200,5 +1200,410 @@
         "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
       }
     ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "two-ladies-kitchen",
+    "orderNote": "Choose freshly made bánh mì with grilled pork, Vietnamese pork loaf, chicken, tuna or vegetarian filling.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://2ladieskitchen.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms branch, made-to-order sandwiches and coffee options."
+      },
+      {
+        "url": "https://2ladieskitchen.com/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu landing page."
+      },
+      {
+        "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g298085-d25219212-Reviews-2_Ladies_Kitchen_Banh_Mi_Coffee-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Lists sample 35–50k VND sandwich prices and reported opening hours; menu date unknown."
+      }
+    ]
+  },
+  {
+    "dishId": "ca-phe-muoi",
+    "placeId": "two-ladies-kitchen",
+    "orderNote": "Operator explicitly lists salt coffee; ask about sweetness and serving style.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://2ladieskitchen.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms branch, made-to-order sandwiches and coffee options."
+      },
+      {
+        "url": "https://2ladieskitchen.com/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu landing page."
+      },
+      {
+        "url": "https://www.tripadvisor.com.vn/Restaurant_Review-g298085-d25219212-Reviews-2_Ladies_Kitchen_Banh_Mi_Coffee-Da_Nang.html",
+        "checkedAt": "2026-12-11",
+        "note": "Lists sample 35–50k VND sandwich prices and reported opening hours; menu date unknown."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "epic-vietnamese-bistro",
+    "orderNote": "Operator lists chicken phở at 85k VND and beef phở at 95k per bowl; preparation described as Halal.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://epicvietnamesebistro.vn/?src=google",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms address, 10:00–22:00, air conditioning, Halal preparation claims and sample menu prices per dish."
+      },
+      {
+        "url": "https://halalcentralvietnam.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      }
+    ]
+  },
+  {
+    "dishId": "bun-bo-hue",
+    "placeId": "epic-vietnamese-bistro",
+    "orderNote": "Operator lists bún bò Huế with Halal beef at 95k VND per bowl; a different preparation from pork-hock versions.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://epicvietnamesebistro.vn/?src=google",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms address, 10:00–22:00, air conditioning, Halal preparation claims and sample menu prices per dish."
+      },
+      {
+        "url": "https://halalcentralvietnam.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      }
+    ]
+  },
+  {
+    "dishId": "com-chay",
+    "placeId": "la-vegan-an-thuong-24",
+    "orderNote": "A Vietnamese vegan buffet rather than a single rice plate; explore the changing homestyle dishes.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://en.danang.plus/vegan-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Nov 22, 2026 article quotes 109k VND/person and lunch/dinner windows from dated operator posts; direct page open failed but search excerpt was available."
+      },
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://spinach.guide/venues/la-vegan-vegetarian-restaurant-da-nang-192205/",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates branch, buffet style and variable closing time."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "loving-vegan-le-quang-dao",
+    "orderNote": "Choose phở chay with plant-based broth and toppings; not beef or chicken phở.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/da-nang-vegetarian-restaurants",
+        "checkedAt": "2026-12-11",
+        "note": "Airline guide confirms address, vegan phở and bánh xèo, reported hours and reference price range."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/loving-vegan-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and Vietnamese/Western menu."
+      },
+      {
+        "url": "https://danangoi.com/living/vegan-vegetarian-halal-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent guide corroborates vegan phở and branch."
+      }
+    ]
+  },
+  {
+    "dishId": "mi-quang",
+    "placeId": "loving-vegan-le-quang-dao",
+    "orderNote": "Choose the plant-based interpretation of mì Quảng, not the traditional meat toppings.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/da-nang-vegetarian-restaurants",
+        "checkedAt": "2026-12-11",
+        "note": "Airline guide confirms address, vegan phở and bánh xèo, reported hours and reference price range."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/loving-vegan-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and Vietnamese/Western menu."
+      },
+      {
+        "url": "https://danangoi.com/living/vegan-vegetarian-halal-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent guide corroborates vegan phở and branch."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-xeo",
+    "placeId": "loving-vegan-le-quang-dao",
+    "orderNote": "Ask about vegan bánh xèo; confirm the day's filling.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.vietnamairlines.com/vn/en/plan-book/travel/travel-guide/da-nang-vegetarian-restaurants",
+        "checkedAt": "2026-12-11",
+        "note": "Airline guide confirms address, vegan phở and bánh xèo, reported hours and reference price range."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/loving-vegan-restaurant",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and Vietnamese/Western menu."
+      },
+      {
+        "url": "https://danangoi.com/living/vegan-vegetarian-halal-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Recent guide corroborates vegan phở and branch."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "khong-vegan-phan-ton",
+    "orderNote": "Local guide describes mushroom phở, a plant-based alternative rather than beef or chicken soup.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://vietnammm.com/quan-chay-ngon-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide corroborates vegan dining concepts, addresses and menu examples; conflicting hours noted."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-canh",
+    "placeId": "khong-vegan-phan-ton",
+    "orderNote": "Ask about vegan bánh canh; confirm broth and availability.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://vietnammm.com/quan-chay-ngon-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide corroborates vegan dining concepts, addresses and menu examples; conflicting hours noted."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-mi",
+    "placeId": "khong-vegan-phan-ton",
+    "orderNote": "Local guide describes mushroom bánh mì; confirm the current menu.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://visitdanang.org/vegetarian-restaurants-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 guide corroborates KHONG, Loving Vegan and La’Vegan offerings; prices are guide references, not current merchant quotes."
+      },
+      {
+        "url": "https://vietnammm.com/quan-chay-ngon-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide corroborates vegan dining concepts, addresses and menu examples; conflicting hours noted."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "thia-go-phan-thuc-duyen",
+    "orderNote": "Michelin recommends the southern-style mixed beef-cut phở.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/thia-go%C2%A0",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms address, southern-style phở, mixed beef cuts and bánh xèo miền Tây."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/thia-go-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and southern menu; quoted prices are guide references."
+      }
+    ]
+  },
+  {
+    "dishId": "banh-xeo",
+    "placeId": "thia-go-phan-thuc-duyen",
+    "orderNote": "Try bánh xèo miền Tây, the larger southern pancake rather than the smaller Central Vietnamese style.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/thia-go%C2%A0",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms address, southern-style phở, mixed beef cuts and bánh xèo miền Tây."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/thia-go-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and southern menu; quoted prices are guide references."
+      }
+    ]
+  },
+  {
+    "dishId": "lau",
+    "placeId": "thia-go-phan-thuc-duyen",
+    "orderNote": "A local guide lists lẩu mắm, a fermented-fish hotpot; check current menu and portion.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/thia-go%C2%A0",
+        "checkedAt": "2026-12-11",
+        "note": "Michelin confirms address, southern-style phở, mixed beef cuts and bánh xèo miền Tây."
+      },
+      {
+        "url": "https://vnguide.vn/restaurant/thia-go-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and southern menu; quoted prices are guide references."
+      }
+    ]
+  },
+  {
+    "dishId": "ca-phe-muoi",
+    "placeId": "jeremys-kitchen-panoma",
+    "orderNote": "Try the operator's malted salt coffee, a modern interpretation, listed at 50k VND per drink.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.jeremyskitchenvn.com/home",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies Panoma bakery/café and separates other sales locations."
+      },
+      {
+        "url": "https://www.jeremyskitchenvn.com/sandwich",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu identifies Panoma and bagel price."
+      },
+      {
+        "url": "https://www.jeremyskitchenvn.com/drink",
+        "checkedAt": "2026-12-11",
+        "note": "Panoma beverage menu lists malted salt coffee 50k."
+      }
+    ]
+  },
+  {
+    "dishId": "com-tam",
+    "placeId": "com-tam-kim-ngan-2",
+    "orderNote": "Choose grilled pork or chicken and confirm the cost of each extra topping before ordering.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://shopeefood.vn/da-nang/com-tam-kim-ngan-chau-thi-vinh-te",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing confirms address, branch and 28–70k reference range."
+      },
+      {
+        "url": "https://hanamihotel.com/tong-hop-24-quan-an-chau-thi-vinh-te-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide describes multiple grilled pork and chicken rice choices at exact address; historical prices not adopted."
+      },
+      {
+        "url": "https://www.foody.vn/da-nang/com-tam-kim-ngan-chau-thi-vinh-te/thuc-don",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address and split service; current business lookup reports variable hours."
+      }
+    ]
+  },
+  {
+    "dishId": "hu-tieu",
+    "placeId": "lu-noodle-nguyen-chi-thanh",
+    "orderNote": "Local menu lists house hủ tiếu served dry or with broth; this is a Chinese-influenced restaurant version.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://khamphadanang.vn/dia-diem/lu-noodle/",
+        "checkedAt": "2026-12-11",
+        "note": "Local menu transcription supports noodles, hủ tiếu and per-bowl prices."
+      },
+      {
+        "url": "https://thanhpho.danang.vn/?p=49835",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide describes dim sum at 70 Phan Châu Trinh and confirms Lũ Noodle at 261–263 Nguyễn Chí Thanh."
+      }
+    ]
+  },
+  {
+    "dishId": "dim-sum",
+    "placeId": "lu-noodle-nguyen-chi-thanh",
+    "orderNote": "Local dim sum guide lists this restaurant; ask which plates are available, alongside its noodles.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://khamphadanang.vn/dia-diem/lu-noodle/",
+        "checkedAt": "2026-12-11",
+        "note": "Local menu transcription supports noodles, hủ tiếu and per-bowl prices."
+      },
+      {
+        "url": "https://thanhpho.danang.vn/?p=49835",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide describes dim sum at 70 Phan Châu Trinh and confirms Lũ Noodle at 261–263 Nguyễn Chí Thanh."
+      }
+    ]
+  },
+  {
+    "dishId": "dim-sum",
+    "placeId": "dimsum-a-duc-phan-chau-trinh",
+    "orderNote": "Try shrimp or scallop dumplings and siu mai; ask about piece count.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thanhpho.danang.vn/?p=49835",
+        "checkedAt": "2026-12-11",
+        "note": "2026 local guide describes dim sum at 70 Phan Châu Trinh and confirms Lũ Noodle at 261–263 Nguyễn Chí Thanh."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/dimsum-a-duc-cn-da-nang?source_url=foody_ordernow_mobile",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing corroborates current address and reported service."
+      },
+      {
+        "url": "https://queolua.vn/dia-diem/dimsum-a-duc?lang=vi",
+        "checkedAt": "2026-12-11",
+        "note": "Branch identity and address corroboration."
+      }
+    ]
+  },
+  {
+    "dishId": "pho-bo",
+    "placeId": "pho-thin-tran-quoc-toan",
+    "orderNote": "Try phở and quẩy; specific cuts and chicken options are not verified.",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://queolua.vn/dia-diem/pho-thin-tran-quoc-toan",
+        "checkedAt": "2026-12-11",
+        "note": "Confirms exact street address and phở venue."
+      },
+      {
+        "url": "https://monandanang.vn/restaurant/pho-thin-tran-quoc-toan-ntp65a",
+        "checkedAt": "2026-12-11",
+        "note": "Corroborates address; AI review summary mentions quẩy, not a merchant menu."
+      }
+    ]
   }
 ]
