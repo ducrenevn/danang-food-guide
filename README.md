@@ -22,7 +22,7 @@ The integrated working edition uses `feat/guide-foundation`; the current entry p
 - Five longer menus use dish-specific expandable groups; all 52 existing options across those menus were retained. Short menus stay simple.
 - 20 representative dish illustrations in the previous photography checkpoint (four owner-approved; 16 preview-reviewed, pending final approval); 23 missing. Venue cards/details use text-only presentation unless authentic rights-cleared branch media is ready.
 
-These are dated source/checkpoint counts, not independent editorial acceptance or a live-health assertion. Check the actual release ref, Actions, deployment and hosted app separately. The latest menu commit's CI was in progress at this documentation inspection. Earlier review and architecture reports are retained as historical records, not current release instructions.
+These are dated source/checkpoint counts, not independent editorial acceptance or a live-health assertion. Check the actual release ref, Actions, deployment and hosted app separately. The latest menu commit's [CI run](https://github.com/ducrenevn/danang-food-guide/actions/runs/48716652155) completed successfully during this documentation pass; hosted acceptance was not reverified. Earlier review and architecture reports are retained as historical records, not current release instructions.
 
 ## Run and review
 
