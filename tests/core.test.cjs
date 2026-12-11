@@ -51,3 +51,45 @@ test('public place data has coordinate provenance and the preview excludes draft
   assert.equal(places.find(p => p.id === 'ba-thuong').mealTimes.includes('lunch'), false);
   assert.equal(places.find(p => p.id === 'banh-beo-banh-dap').mealTimes.includes('lunch'), false);
 });
+
+test('place sorting is stable, locale-aware, keeps unknown distances last and never mutates its input', () => {
+  const rows = [
+    {id: 'z', name: 'Zen'}, {id: 'd', name: 'Đồng'}, {id: 'a2', name: 'Ăn Vặt'}, {id: 'a1', name: 'An Nhiên', recommendationType: 'personal'},
+    {id: 'u', name: 'Unknown pin'}, {id: 'f', name: 'Favourite', ownerFavourite: true},
+  ];
+  const copy = JSON.parse(JSON.stringify(rows));
+  const distances = {z: 3, d: 1, a2: 2, a1: 2};
+  const distanceFor = row => distances[row.id] ?? null;
+  assert.deepEqual(core.sortPlaces(rows, 'name').map(r => r.id), ['a1', 'a2', 'd', 'f', 'u', 'z']);
+  assert.deepEqual(core.sortPlaces(rows, 'recommended').map(r => r.id), ['f', 'a1', 'z', 'd', 'a2', 'u']);
+  // Equal distances fall back to recommendation order; unknown distances sort last, never as zero.
+  assert.deepEqual(core.sortPlaces(rows, 'distance', distanceFor).map(r => r.id), ['d', 'a1', 'a2', 'z', 'f', 'u']);
+  // Distance without a lookup (no hotel) degrades to the recommended order.
+  assert.deepEqual(core.sortPlaces(rows, 'distance').map(r => r.id), core.sortPlaces(rows, 'recommended').map(r => r.id));
+  assert.deepEqual(rows, copy);
+});
+
+test('brand groups follow their best eligible branch or their brand name, after filtering', () => {
+  const brand = {id: 'brand', name: 'Brand'};
+  const rows = [
+    {id: 'b1', name: 'Brand – Far', brandGroup: brand}, {id: 'solo', name: 'Alpha place'},
+    {id: 'b2', name: 'Brand – Near', brandGroup: brand}, {id: 'b3', name: 'Brand – Unpinned', brandGroup: brand},
+  ];
+  const distances = {b1: 9, b2: 1, solo: 4};
+  const distanceFor = row => distances[row.id] ?? null;
+  const byDistance = core.sortPlaceGroups(rows, 'distance', distanceFor);
+  assert.deepEqual(byDistance.map(g => g.key), ['brand:brand', 'place:solo']);
+  assert.deepEqual(byDistance[0].rows.map(r => r.id), ['b2', 'b1', 'b3']);
+  const byName = core.sortPlaceGroups(rows, 'name');
+  assert.deepEqual(byName.map(g => g.name), ['Alpha place', 'Brand']);
+  // Filtering first changes group membership; a lone eligible branch stays an ordinary place.
+  const filtered = core.sortPlaceGroups(rows.filter(r => r.id !== 'b2' && r.id !== 'b3'), 'distance', distanceFor);
+  assert.deepEqual(filtered.map(g => [g.key, g.rows.length]), [['place:solo', 1], ['brand:brand', 1]]);
+});
+
+test('dish sorting offers guide order or A–Z only', () => {
+  const dishes = [{id: 'x', name: 'Xôi'}, {id: 'b', name: 'Bánh mì'}, {id: 'c', name: 'Cà phê'}];
+  assert.deepEqual(core.sortDishes(dishes, 'recommended').map(d => d.id), ['x', 'b', 'c']);
+  assert.deepEqual(core.sortDishes(dishes, 'name').map(d => d.id), ['b', 'c', 'x']);
+  assert.deepEqual(core.sortDishes(dishes, 'distance').map(d => d.id), ['x', 'b', 'c']);
+});

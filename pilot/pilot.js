@@ -26,7 +26,7 @@ const store = (key, value) => {
 const S = {
   view: 'discover', category: 'All', discoverQuery: '',
   layout: store('taste-layout') === 'list' ? 'list' : 'grid',
-  library: 'places', query: '', meal: '', area: '', collection: '', venueKind: '', sort: 'recommended',
+  library: 'places', query: '', meal: '', area: '', collection: '', venueKind: '', sort: 'recommended', dishSort: 'recommended',
   mapArea: '', mapQuery: '', mapDish: '', mapKind: '', mapSort: 'recommended', selected: null,
   expandedGroups: new Set(),
   detailKind: null, returnFocus: null, scroll: {},
@@ -214,7 +214,7 @@ function searchField(label, placeholder, value, action) {
   input.addEventListener('input', () => { clear.hidden = !input.value; action(input.value); });
   root.append(icon('search'), input, clear); return root;
 }
-function resetDiscover() { S.category = 'All'; S.discoverQuery = ''; renderDiscover(); $('discover').querySelector('input')?.focus(); }
+function resetDiscover() { S.category = 'All'; S.discoverQuery = ''; S.dishSort = 'recommended'; renderDiscover(); $('discover').querySelector('input')?.focus(); }
 function chooser() {
   const root = el('details', 'chooser'), summary = el('summary');
   summary.setAttribute('aria-label', 'Help me choose'); summary.append(icon('compass'), document.createTextNode('Help me choose'));
@@ -246,7 +246,7 @@ function renderDiscover() {
 }
 function discoverResults() {
   const root = $('discover-results'); if (!root) return;
-  const rows = S.dishes.filter(row => inCat(row) && matches(S.discoverQuery, row));
+  const rows = GuideCore.sortDishes(S.dishes.filter(row => inCat(row) && matches(S.discoverQuery, row)), S.dishSort);
   const head = el('div', 'section-head'), title = el('h2', '', S.discoverQuery ? 'Your matches' : S.category === 'All' ? 'Something for every appetite' : categories.find(row => row[0] === S.category)?.[1]);
   title.id = 'discover-title'; title.tabIndex = -1; title.append(el('span', 'result-count', rows.length + (rows.length === 1 ? ' dish' : ' dishes')));
   const switches = el('div', 'switches'); switches.setAttribute('aria-label', 'Dish layout');
@@ -254,7 +254,9 @@ function discoverResults() {
     const node = withIcon(button(layout === 'grid' ? 'Grid' : 'List', 'switch', () => { S.layout = layout; store('taste-layout', layout); discoverResults(); $('discover-results').querySelector('.switch[aria-pressed="true"]')?.focus({ preventScroll: true }); }), layout);
     node.setAttribute('aria-label', layout === 'grid' ? 'Grid view' : 'List view'); node.setAttribute('aria-pressed', String(S.layout === layout)); switches.append(node);
   });
-  head.append(title, switches); root.replaceChildren(head);
+  const headTools = el('div', 'head-tools');
+  headTools.append(sortField('Sort dishes', [['recommended', 'Guide order'], ['name', 'A–Z']], S.dishSort, value => { S.dishSort = value; discoverResults(); $('dishes-sort')?.focus({ preventScroll: true }); }, 'dishes-sort'), switches);
+  head.append(title, headTools); root.replaceChildren(head);
   if (rows.length) root.append(grid(rows, S.layout));
   else root.append(empty('Try another dish, a simpler search, or a different category.', resetDiscover));
 }
@@ -297,10 +299,14 @@ function placeRow(row, action, options = {}) {
   actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
 }
 
-function sortRecommendations(rows, byDistance) {
-  return [...rows].sort((a, b) =>
-    (byDistance && hotel ? GuideCore.distanceOrder(a, b, hotelDistance) : 0) ||
-    GuideCore.recommendationOrder(a, b));
+// One compact Sort control for Discover, Places and dish recommendations (the map
+// shares the option helpers in hotel.js).
+function sortField(label, options, value, action, id) {
+  const root = el('label', 'sort-field'), select = el('select');
+  select.id = select.name = id; select.setAttribute('aria-label', label);
+  options.forEach(([key, name]) => select.add(new Option(name, key)));
+  select.value = value; select.addEventListener('change', () => action(select.value));
+  root.append(el('span', 'sort-label', 'Sort'), select); return root;
 }
 function groupCountLabel(groups, count) {
   return groups.length === count ? count + (count === 1 ? ' place' : ' places') :
@@ -360,10 +366,7 @@ function renderLibrary() {
   root.replaceChildren(heading('Places worth finding.', countPlaces() + ' places, from street-side breakfasts to ' + (S.places.some(p => p.kind === 'drinks') ? 'evening drinks.' : 'dinner with friends.')), hotelContext());
   const tools = el('div', 'place-toolbar');
   tools.append(searchField('Search places', 'Place, dish or neighbourhood', S.query, value => { S.query = value; libraryResults(); }));
-  const near = withIcon(button(S.sort === 'distance' ? 'Nearest to my hotel' : 'Near my hotel', S.sort === 'distance' ? 'primary' : 'secondary', () => {
-    if (!hotel) { openHotel(); return; }
-    S.sort = S.sort === 'distance' ? 'recommended' : 'distance'; renderLibrary(); $('library').querySelector('.place-toolbar [aria-pressed]')?.focus({ preventScroll: true });
-  }), 'bed'); near.setAttribute('aria-pressed', String(S.sort === 'distance')); tools.append(near); root.append(tools);
+  root.append(tools);
   const areas = Object.entries(labels).filter(([key]) => S.places.some(row => eligiblePlace(row) && row.area === key));
   const filters = el('div', 'place-filters');
   filters.append(selectField('Neighbourhood', [['', 'All neighbourhoods'], ...areas], S.area, value => { S.area = value; libraryResults(); }),
@@ -376,11 +379,14 @@ function renderLibrary() {
 }
 function libraryResults() {
   const root = $('library-results'); if (!root) return;
-  const rows = sortRecommendations(S.places.filter(row => eligiblePlace(row) && (!S.area || row.area === S.area) && (!S.meal || (row.mealTimes || []).includes(S.meal)) && (!S.collection || row.recommendationType === S.collection) && (!S.venueKind || row.kind === S.venueKind) && matches(S.query, row)), S.sort === 'distance');
-  const groups = GuideCore.groupPlaces(rows);
-  const head = el('div', 'section-head'), title = el('h2', '', S.sort === 'distance' && hotel ? 'Around your base' : S.collection === 'personal' ? 'Personal picks' : S.venueKind === 'drinks' ? 'A drink worth finding' : 'Find your place');
-  title.append(el('span', 'result-count', groupCountLabel(groups, rows.length))); head.append(title); root.replaceChildren(head);
-  if (S.sort === 'distance' && hotel) root.append(el('p', 'selection-note', 'Distances are straight-line estimates, not walking routes. Places without a map pin appear last.'));
+  const mode = placeSortMode(S.sort);
+  const rows = S.places.filter(row => eligiblePlace(row) && (!S.area || row.area === S.area) && (!S.meal || (row.mealTimes || []).includes(S.meal)) && (!S.collection || row.recommendationType === S.collection) && (!S.venueKind || row.kind === S.venueKind) && matches(S.query, row));
+  // Filter eligible physical branches first, then sort, then group brands.
+  const groups = GuideCore.sortPlaceGroups(rows, mode, hotelDistance);
+  const head = el('div', 'section-head'), title = el('h2', '', mode === 'distance' ? 'Around your base' : S.collection === 'personal' ? 'Personal picks' : S.venueKind === 'drinks' ? 'A drink worth finding' : 'Find your place');
+  title.append(el('span', 'result-count', groupCountLabel(groups, rows.length)));
+  head.append(title, sortField('Sort places', placeSortOptions(), mode, value => { S.sort = value; libraryResults(); $('places-sort')?.focus({ preventScroll: true }); }, 'places-sort')); root.replaceChildren(head);
+  if (mode === 'distance') root.append(el('p', 'selection-note', 'Distances are straight-line estimates, not walking routes. Places without a map pin appear last.'));
   if (!rows.length) root.append(empty('Try a different neighbourhood, meal or search. There may be a good option just outside these filters.', clearPlaceFilters));
   else {
     const list = el('div', 'place-results');
@@ -638,7 +644,7 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   const summary = el('p', 'selection-note');
   root.append(summary);
   const state = ownsHistory(currentRoute) && currentRoute?.kind === 'dish' && currentRoute.id === row.id ? history.state : {};
-  let order = hotel && state?.dishPlaceOrder === 'distance' ? 'distance' : 'recommended';
+  let order = placeSortMode(state?.dishPlaceOrder);
   let limit = Number.isInteger(state?.dishPlaceLimit) ? Math.max(6, Math.min(associations.length, state.dishPlaceLimit)) : 6;
   const joins = new Map(associations.map(join => [join.placeId, join]));
   function remember() {
@@ -646,8 +652,8 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
       history.replaceState({...history.state, dishPlaceOrder:order, dishPlaceLimit:limit}, '', location.hash);
   }
   const render = () => {
-    const sorted = sortRecommendations(associations.map(join => place(join.placeId)), order === 'distance');
-    const groups = GuideCore.groupPlaces(sorted);
+    const sorted = associations.map(join => place(join.placeId));
+    const groups = GuideCore.sortPlaceGroups(sorted, order, hotelDistance);
     summary.textContent = groupCountLabel(groups, sorted.length) + ' · Personal picks and researched suggestions are labelled separately.';
     places.replaceChildren();
     groups.slice(0, limit).forEach(group => places.append(placeGroup(group, 'dish:' + row.id,
@@ -659,13 +665,14 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
     }));
     updateSavedControls();
   };
-  if (hotel && associations.length > 1) {
+  if (associations.length > 1) {
     const label = el('label', 'filter-label dish-place-sort', 'Sort places'), select = el('select');
     select.id = select.name = 'dish-place-sort';
-    [['recommended','Recommended order'],['distance','Near my hotel']].forEach(([value, name]) => { const option = el('option', '', name); option.value = value; select.append(option); });
+    placeSortOptions().forEach(([value, name]) => { const option = el('option', '', name); option.value = value; select.append(option); });
     select.value = order;
     select.addEventListener('change', () => { order = select.value; limit = 6; remember(); render(); });
-    label.append(select); root.append(label, el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
+    label.append(select); root.append(label);
+    if (hotel) root.append(el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
   }
   root.append(places); render(); return root;
 }
@@ -848,7 +855,7 @@ window.addEventListener('popstate', syncHistory);
 window.addEventListener('hashchange', syncHistory);
 window.addEventListener('taste:hotel-change', () => {
   renderHeaderHotel();
-  if (!hotel) S.sort = 'recommended';
+  if (!hotel && S.sort === 'distance') S.sort = 'recommended';
   if (S.view === 'library') renderLibrary();
   if (S.view === 'saved') renderSaved();
 });

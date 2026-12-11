@@ -111,7 +111,7 @@ test('hotel save, reload, edit and remove remain local and update distance sorti
   await page.reload();
   await expect(page.locator('#hotel-shortcut')).toContainText('Test accommodation');
   await nav(page, 'Places');
-  await page.getByRole('button', { name: 'Near my hotel', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Sort places', exact: true }).selectOption('distance');
   await expect(page.locator('#library')).toContainText('straight-line');
   await expect(page.locator('#library .place-row').last()).toContainText('Cà Phê Muối');
   await page.locator('#hotel-shortcut').click();

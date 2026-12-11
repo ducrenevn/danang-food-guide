@@ -37,12 +37,8 @@ function mapList() {
     if (S.mapDish && !S.joins.some(j => j.placeId === p.id && j.dishId === S.mapDish)) return false;
     return GuideCore.matchesPlace(S.mapQuery || '', p, S.dishes, S.joins, labels[p.area], S.guides);
   });
-  if (S.mapSort === 'hotel' && hotel) {
-    result.sort((a, b) => (hotelDistance(a) ?? Infinity) - (hotelDistance(b) ?? Infinity) || a.name.localeCompare(b.name));
-  } else if (S.mapSort === 'name') {
-    result.sort((a, b) => a.name.localeCompare(b.name));
-  }
-  return result;
+  // The map lists physical branches (never grouped) in the same orders as Places.
+  return GuideCore.sortPlaces(result, placeSortMode(S.mapSort), hotelDistance);
 }
 
 function resetMap() {
@@ -229,9 +225,7 @@ function refreshFilter() {
   const ids = new Set(S.joins.filter(j => eligiblePlace(place(j.placeId) || {})).map(j => j.dishId));
   const foodOptions = S.dishes.filter(d => ids.has(d.id)).map(d => [d.id, d.name]);
   controls.append(mapSelect('Food', [['', 'Any food'], ...foodOptions], S.mapDish, value => changeMapFilter('mapDish', value)));
-  const sortOptions = [['recommended', 'Guide order'], ['name', 'A–Z']];
-  if (hotel) sortOptions.splice(1, 0, ['hotel', 'Near my hotel']);
-  controls.append(mapSelect('Sort places', sortOptions, hotel ? (S.mapSort || 'recommended') : (S.mapSort === 'hotel' ? 'recommended' : S.mapSort || 'recommended'), value => changeMapFilter('mapSort', value)));
+  controls.append(mapSelect('Sort places', placeSortOptions(), placeSortMode(S.mapSort), value => changeMapFilter('mapSort', value)));
   const kinds = GuideCore.venueKindOptions(S.places);
   if (kinds.length) controls.append(mapSelect('Venue type', kinds, S.mapKind, value => changeMapFilter('mapKind', value)));
   advanced.append(controls);
