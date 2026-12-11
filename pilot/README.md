@@ -2,7 +2,7 @@
 
 ## Visitor journeys
 
-Discover is a compact dish-first view with search, food categories, grid/list options, and optional suggestions for breakfast, dinner, local specialties, coffee or places near a hotel. Places supports restaurant/dish/neighbourhood search, meal filters, personal picks and distance sorting. Saved holds a local shortlist and can copy its food/place content without hotel details.
+Discover is a compact dish-first view with search, food categories (including Everyday drinks), grid/list options, a guide-order or A–Z sort, and optional suggestions for breakfast, dinner, local specialties, coffee or places near a hotel. Places supports restaurant/dish/neighbourhood search, meal filters, personal picks and a Sort control (Recommended, A–Z, and Nearest to my hotel when a hotel is saved). Saved holds a local shortlist and can copy its food/place content without hotel details.
 
 Dish and place details use one native dialog with a persistent action footer. Links between dishes and places stay inside that dialog and offer an explicit Back action. Close, Escape, browser Back and map-preview collapse have separate route behavior. Old `#dish/id` and `#place/id` links remain supported. Direct map/detail links get an owned base history step; reloading does not grow that history.
 
@@ -10,7 +10,7 @@ Dish and place details use one native dialog with a persistent action footer. Li
 
 The canonical dataset has 21 visible venues and 20 sourced positions. Unmapped venues stay in the list. Every coordinate has provenance; neighbourhood demo positions have been removed. Directions use Google Maps name/address parameters and an optional Place ID, not an invented coordinate.
 
-Leaflet 1.9.4 JavaScript and CSS are served locally, with upstream integrity checks and license retained. MapLibre GL JS 5.24.1 and its Leaflet bridge 0.1.4 load lazily for OpenFreeMap Liberty. The style removes competing commercial POI and house-number symbols while retaining streets, geography and neighbourhoods. OpenStreetMap tiles appear during vector loading and remain the automatic fallback if WebGL, style or renderer fails. Library/tile failures leave the place list and directions usable. Attribution stays visible; there is no tile prefetch or offline map download.
+Leaflet 1.9.4 JavaScript and CSS are served locally, with upstream integrity checks and license retained. MapLibre GL JS 5.24.1 and its Leaflet bridge 0.1.4 load lazily for OpenFreeMap Liberty. The style removes competing commercial POI and house-number symbols while retaining streets, geography and neighbourhoods. The style is restyled client-side (calm palette, Vietnamese-first labels, a landmark allowlist, compact pins at city zoom). OpenStreetMap tiles appear during vector loading and remain the automatic fallback if WebGL, style or renderer fails. Library/tile failures leave the place list and directions usable. Attribution stays visible; there is no tile prefetch or offline map download.
 
 Numbered map pins match the list. Selected pins have a size/outline cue, and Enter/Space activation is supported. Filter choices preserve keyboard focus. The map retains its viewport between compact preview and details, with selected-pin overlap adjustment.
 

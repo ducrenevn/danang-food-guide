@@ -21,6 +21,8 @@ Stable ASCII slug ID and nonempty NFC display name. All rows with that group ID 
 
 Each location retains its physical ID and its own evidence, eligibility, recommendationType, ownerFavourite, menu notes, address, directions and distance. Filter eligible rows by dish, area, occasion, provenance and query before grouping. One matching branch renders as an ordinary place. Group counts distinguish recommendations from physical locations. Map and Saved remain physical-location views. Distance sorting uses the closest eligible sourced location; unknown coordinates sort last, with no invented distance. The recommended order still prioritizes personal favourites and personal picks. Group membership never confers endorsement.
 
+**Sorting.** Places, the map, dish recommendations and Discover share one Sort choice: recommended (personal picks first, then catalogue order), A–Z by display name in the Vietnamese locale, and nearest to the hotel reference when one exists (groups follow their closest eligible branch or, for A–Z, the brand name). Unknown distances sort last. No price sort exists because price units and scopes are not comparable.
+
 ## Eating occasions versus operating hours
 
 - dish.mealTimes: typical local eating occasions (not restaurant opening hours).
