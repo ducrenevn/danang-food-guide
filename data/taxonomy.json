@@ -1,0 +1,91 @@
+{
+  "dishTypes": [
+    "noodles",
+    "rice",
+    "bread",
+    "pancakes",
+    "dumplings",
+    "meat",
+    "seafood",
+    "snack",
+    "dessert",
+    "drink",
+    "other"
+  ],
+  "drinkKinds": [
+    "coffee",
+    "everyday"
+  ],
+  "regions": [
+    "central-vietnam",
+    "northern-vietnam",
+    "southern-vietnam",
+    "vietnam",
+    "other"
+  ],
+  "mealTimes": [
+    "breakfast",
+    "brunch",
+    "lunch",
+    "snack",
+    "dinner",
+    "late-night"
+  ],
+  "placeKinds": [
+    "food",
+    "experience",
+    "drinks"
+  ],
+  "cuisines": [
+    "vietnamese",
+    "korean",
+    "japanese",
+    "chinese",
+    "thai",
+    "other"
+  ],
+  "areas": [
+    "son-tra",
+    "my-khe",
+    "an-thuong",
+    "hai-chau",
+    "ngu-hanh-son",
+    "hoi-an",
+    "other"
+  ],
+  "experienceTypes": [
+    "massage",
+    "wellness",
+    "activity"
+  ],
+  "recommendationTypes": [
+    "personal",
+    "researched",
+    "convenient",
+    "explore"
+  ],
+  "statuses": [
+    "draft",
+    "verified",
+    "retired"
+  ],
+  "deliveryHosts": {
+    "grabfood": [
+      "food.grab.com",
+      "grab.com",
+      "www.grab.com"
+    ],
+    "shopeefood": [
+      "shopeefood.vn",
+      "www.shopeefood.vn"
+    ],
+    "befood": [
+      "be.com.vn",
+      "www.be.com.vn"
+    ],
+    "xanh-sm-ngon": [
+      "xanhsm.com",
+      "www.xanhsm.com"
+    ]
+  }
+}

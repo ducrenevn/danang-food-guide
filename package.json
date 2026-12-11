@@ -1,0 +1,16 @@
+{
+  "name": "taste-da-nang",
+  "private": true,
+  "version": "0.6.0",
+  "description": "A static local food companion for Da Nang",
+  "scripts": {
+    "test": "python3 scripts/validate.py && python3 -O scripts/validate.py && python3 -m unittest discover -s scripts -p 'test_*.py' && node --test tests/*.test.cjs",
+    "test:browser": "playwright test",
+    "build": "node scripts/build.mjs",
+    "preview": "python3 -m http.server 8018 --bind 127.0.0.1",
+    "review": "node scripts/build-review.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
