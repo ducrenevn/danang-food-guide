@@ -1001,7 +1001,7 @@
       {
         "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
         "checkedAt": "2026-12-11",
-        "note": "City tourism page corroborates branch, dining occasions and facilities; its published hours differ slightly."
+        "note": "City tourism listing confirms 248–250 Trưng Nữ Vương, shrimp pancake, 09:30–21:30 and 35,000–100,000 VND reference range; no serving unit."
       }
     ],
     "mealTimes": [
@@ -1010,7 +1010,7 @@
     ],
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Try bánh xèo tôm nhảy, with fish sauce or peanut dip according to preference.",
-    "practicalNote": "A regional contrast to Bà Dưỡng. Tourism listing indicates dine-in and family facilities; check details if important.",
+    "practicalNote": "A regional contrast to Bà Dưỡng. Tourism listing indicates dine-in and family facilities; check details if important. City tourism reference range is 35–100k VND, without a specified serving unit; ask how many pancakes come with each order.",
     "allergyNote": "Shrimp and peanut sauce are offered; ask about other ingredients and cross-contact."
   },
   {
@@ -1100,7 +1100,7 @@
       {
         "url": "https://www.foodtourdanang.vn/banh-canh-yen",
         "checkedAt": "2026-12-11",
-        "note": "City food tourism profile confirms address, cá lóc and 06:00–22:00 schedule; 30,000 VND reference, not a verified current menu price. Payment information conflicts with Michelin."
+        "note": "City tourism listing confirms 253 Nguyễn Hoàng, 06:00–22:00, snakehead-fish noodles and a 30,000 VND reference amount; serving unit unspecified. Michelin reports cash only while city page lists electronic payment."
       }
     ],
     "mealTimes": [
@@ -1110,7 +1110,7 @@
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Choose bánh canh cá lóc or fishcake; Michelin describes additional crab cake, quail egg and fried dough.",
-    "practicalNote": "Useful across several meal times. Bring cash as a fallback: payment information differs across sources.",
+    "practicalNote": "Useful across several meal times. Bring cash as a fallback: payment information differs across sources. The city food-tourism listing gives a 30k VND reference amount without a serving unit; confirm the bowl and topping prices. Carry cash as a fallback.",
     "openingHours": "Reported daily 06:00–22:00; check before visiting."
   },
   {
@@ -1129,12 +1129,17 @@
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
         "checkedAt": "2026-12-11",
-        "note": "Family sauce recipe, roast pork and mixed topping options, address."
+        "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
       },
       {
-        "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
+        "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
         "checkedAt": "2026-12-11",
-        "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
+        "note": "22 Oct 2026 article documents disagreement between Michelin's 145 Huỳnh Thúc Kháng and city's alternate 141 Lê Duẩn listing, and inconsistent hours/older prices. Independent current branch confirmation remains necessary."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
       }
     ],
     "mealTimes": [
@@ -1144,7 +1149,7 @@
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Try bún mắm heo quay (crispy roast pork), or ask about the mixed toppings.",
-    "practicalNote": "A good daytime choice for trying a strong Central Vietnamese flavour. Published closing hours disagree; bring cash.",
+    "practicalNote": "A daytime specialist; Michelin and local review identify 145 Huỳnh Thúc Kháng, but a separate city listing reportedly gives 141 Lê Duẩn. Confirm the exact branch before travelling. Hours and older menu prices differ; bring cash.",
     "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces."
   },
   {
@@ -1168,7 +1173,7 @@
       {
         "url": "https://www.foodtourdanang.vn/com-ga-lan",
         "checkedAt": "2026-12-11",
-        "note": "City food tourism listing confirms address, dish and meal occasions; 40,000 VND reference price, not a current confirmed menu price; hours differ."
+        "note": "City listing confirms 520 Trưng Nữ Vương and 40,000 VND reference; serving unit not explicit. City hours differ from Michelin."
       }
     ],
     "mealTimes": [
@@ -1177,7 +1182,7 @@
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Try cơm gà xé bóp (shredded chicken dressed with herbs and aromatics); roast and steamed options are also described by Michelin.",
-    "practicalNote": "Avoid peak meal times if possible; source hours differ, so check before travelling far."
+    "practicalNote": "Avoid peak meal times if possible; source hours differ, so check before travelling far. City tourism reference is 40k VND, not an exact current plate price. Confirm portion, preparation and hours; bring cash."
   },
   {
     "id": "banh-loc-hue-ba-van",
@@ -1270,14 +1275,14 @@
         "note": "Recent local guide corroborates branch, food and reported 07:30–22:00 service."
       },
       {
-        "url": "https://www.comtamngondanang.com/",
-        "checkedAt": "2026-12-11",
-        "note": "Trinh operator confirms local branch and classic combinations, ribs, and other rice meals including fried chicken."
-      },
-      {
         "url": "https://khamphadanang.vn/dia-diem/danh-gia-com-tam-suon-cay-trinh/",
         "checkedAt": "2026-12-11",
         "note": "Detailed local menu transcription supports mixed toppings, braised dishes, extras and portion sizes; no current price guarantee."
+      },
+      {
+        "url": "https://www.comtamngondanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 179/1 Nguyễn Văn Thoại and explicitly lists sườn ốp la, sườn bì chả ốp la, special bone-in ribs, braised pork and quail-egg meatballs; no accessible numeric menu prices."
       }
     ],
     "mealTimes": [
@@ -1286,8 +1291,8 @@
       "dinner"
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed food and venue evidence, not live opening status.",
-    "orderNote": "Choose sườn ốp la for a simple plate, or sườn bì chả ốp la for the full combination. Sườn cây is a bone-in rib. A local menu transcription also lists sườn non rim, xíu mại and braised fish; check the day's menu and extra-topping prices.",
-    "practicalNote": "Casual open dining space, useful when you want an everyday rice meal rather than a long sit-down dinner.",
+    "orderNote": "Choose grilled pork and egg, the full sườn bì chả ốp la combination, or special bone-in ribs. The operator also lists braised pork and quail-egg meatballs. Ask about today's choices and total before adding extras.",
+    "practicalNote": "Casual open dining space. This is a beach-corridor rice shop; the operator lists no numeric prices on the retrieved menu. Confirm the total for your chosen combination.",
     "openingHours": "Reported daily 07:30–22:00; check before visiting."
   },
   {
@@ -1711,7 +1716,7 @@
       {
         "url": "https://www.foodtourdanang.vn/bun-thit-nuong-kim-anh",
         "checkedAt": "2026-12-11",
-        "note": "City tourism listing confirms 63 Huỳnh Thúc Kháng, bún thịt nướng, bánh xèo and nem lụi; 35,000 VND reference, unit unspecified. Structured business listing confirms current address; reported hours differ."
+        "note": "City tourism page confirms 63 Huỳnh Thúc Kháng, listed dishes, 06:30–22:00 and 35,000 VND reference amount without serving unit."
       }
     ],
     "mealTimes": [
@@ -1721,7 +1726,7 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Try bún thịt nướng; the city tourism listing also identifies nem lụi, bò lá lốt and bánh xèo.",
-    "practicalNote": "Use this exact address rather than older Hoàng Diệu listings. Published hours differ slightly; check if going early or late.",
+    "practicalNote": "Use this exact address rather than older Hoàng Diệu listings. Published hours differ slightly; check if going early or late. City tourism reference is 35k VND without a specified serving unit; ask about portions and extras.",
     "googlePlaceId": "ChIJPW_zSboZQjERTtQXh4yIXEE"
   },
   {
@@ -1947,14 +1952,14 @@
         "note": "Operator website confirms Hải Phòng branch at 175 Hải Phòng; additional branches 320 Điện Biên Phủ and 80 Lê Thanh Nghị, not separately imported."
       },
       {
-        "url": "https://www.foodtourdanang.vn/che-lien-da-nang-hai-phong",
-        "checkedAt": "2026-12-11",
-        "note": "City tourism profile confirms branch, dessert type and reported 08:00–23:00; reference range 15,000–35,000 VND, no item unit specified."
-      },
-      {
         "url": "https://khamphadanang.vn/dia-diem/quan-che-lien-da-nang/",
         "checkedAt": "2026-12-11",
         "note": "Local menu transcription gives Thai-style durian chè 25k, no-durian 20k, bean desserts 15k and black sesame 20k; menu date and current prices unconfirmed."
+      },
+      {
+        "url": "https://www.foodtourdanang.vn/che-lien-da-nang-hai-phong",
+        "checkedAt": "2026-12-11",
+        "note": "City tourism listing confirms 175 Hải Phòng, 08:00–23:00, chè Thái/jelly and 15,000–35,000 VND reference range, with no item unit specified."
       }
     ],
     "mealTimes": [
@@ -1964,7 +1969,7 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Try chè Thái sầu riêng if you like durian, or ask for chè Thái không sầu riêng; bean and coconut desserts are alternatives.",
-    "practicalNote": "Casual dessert stop. Local menu transcription lists many chè choices around 15,000–25,000 VND; confirm current menu. Other branches are separate locations.",
+    "practicalNote": "Casual dessert stop. Local menu transcription lists many chè choices around 15,000–25,000 VND; confirm current menu. Other branches are separate locations. City tourism reference is 15–35k VND; exact dessert prices depend on the choice and current menu.",
     "googlePlaceId": "ChIJJRvF6kkYQjERxtXYO1fCZCY",
     "openingHours": "City tourism listing reports daily 08:00–23:00; check before visiting."
   },
@@ -2150,9 +2155,14 @@
         "url": "https://halalcentralvietnam.com/",
         "checkedAt": "2026-12-11",
         "note": "Registry lists Epic HCV-2026-005 as certified, verified July 2026; do not represent this as independent live certificate verification."
+      },
+      {
+        "url": "https://epicvietnamesebistro.vn/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu retrieved 2026-12-11: chicken phở 85,000, beef phở 95,000 and bún bò Huế 95,000 VND per listed bowl. Operator also describes beef-patty bún chả 95,000 and beef/shrimp bánh xèo 75,000 per listed item; these are non-pork adaptations, not evidence of traditional pork versions. Check price/availability on visit."
       }
     ],
-    "orderNote": "Try phở gà (85k VND), phở bò (95k) or bún bò Huế (95k), as listed on the operator’s online menu.",
+    "orderNote": "Operator menu lists chicken phở 85k, beef phở and bún bò Huế 95k VND per bowl. It also lists a beef-patty version of bún chả and beef/shrimp bánh xèo instead of the usual pork fillings. Menu prices checked 11 Dec 2026; confirm on visit.",
     "practicalNote": "Air-conditioned seating. A regional Halal registry lists certification checked July 2026; visitors with strict requirements should confirm current certificate and preparation with the restaurant.",
     "openingHours": "Operator reports daily 10:00–22:00."
   },
@@ -2185,10 +2195,10 @@
       {
         "url": "https://kurumi.vn/en/locations/danang/menu",
         "checkedAt": "2026-12-11",
-        "note": "Branch-specific official menu supports named dishes and prices."
+        "note": "Branch-specific operator menu retrieved 2026-12-11: burrito bowl 120k, mushroom Alfredo 120k, raw tiramisu 70k; salty coffee 60k VND with coconut cream, cashew, palm sugar and salt. Prices per item, check availability."
       }
     ],
-    "orderNote": "Try chickpea omelette (99k VND), burrito bowl (120k), mushroom Alfredo (120k) or raw tiramisu (70k).",
+    "orderNote": "Try burrito bowl or mushroom Alfredo (120k VND each), raw tiramisu (70k), or plant-based salty coffee (60k). These are examples from the branch menu, checked 11 Dec 2026.",
     "practicalNote": "Branch-specific operator menu has ingredient descriptions; many dishes use nuts or soy. Prices are examples per item checked 11 Dec 2026, not a per-person estimate.",
     "openingHours": "Operator reports daily 08:00–21:30."
   },
@@ -2716,14 +2726,14 @@
         "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
       },
       {
-        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
-        "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
-      },
-      {
         "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
         "checkedAt": "2026-12-11",
         "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "Article updated 22 Nov 2026, search-indexed full transcription of a dated branch menu: hot/iced black 17/18k, hot/iced milk 19/20k, hot/iced bạc xỉu 22/25k; Saigon iced milk coffee 23k. Secondary transcription, original photo not independently inspected. Amounts per drink."
       }
     ],
     "mealTimes": [
@@ -2754,14 +2764,14 @@
         "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
       },
       {
-        "url": "https://congcaphe.com/thucdon",
-        "checkedAt": "2026-12-11",
-        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-      },
-      {
         "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
         "checkedAt": "2026-12-11",
-        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        "note": "Article updated 22 Nov 2026, search-indexed branch menu transcription: black and Hanoi-style milk coffee 35–39k, Saigon iced milk coffee 45–49k, bạc xỉu 45–49k, salted cream coffee 49–55k, coconut ice blend 59–69k VND. Per drink by size/style; original photo not independently inspected."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
       }
     ],
     "mealTimes": [
@@ -2770,7 +2780,7 @@
       "late-night"
     ],
     "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
-    "orderNote": "Try coconut coffee (59–69k VND) or bạc xỉu (45–49k), based on a November 2026 branch menu transcription.",
+    "orderNote": "Try coconut coffee (59–69k VND), or the simpler Hanoi-style condensed milk coffee (35–39k). Prices are per drink from a November 2026 branch menu transcription.",
     "practicalNote": "Choose a river-facing seat if available; this is a higher-priced café experience than a basic street coffee. Menu prices per drink; confirm size and current price.",
     "openingHours": "Reported daily 07:00–23:30."
   },
