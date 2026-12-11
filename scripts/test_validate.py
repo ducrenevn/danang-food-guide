@@ -33,6 +33,15 @@ class ValidationTests(unittest.TestCase):
                 self.mutate("dish-guides", lambda d: d["dishes"]["mi-quang"].update(patch))
                 self.assertTrue(any("dish-guides" in e for e in validate(self.root)))
 
+    def test_drink_kind_and_where_note_are_optional_but_validated(self):
+        self.assertEqual(validate(self.root), [])
+        self.mutate("dishes", lambda rows: rows[0].update(drinkKind="everyday"))
+        self.assertTrue(any("drinkKind applies only" in e for e in validate(self.root)))
+        self.mutate("dishes", lambda rows: rows[0].update(drinkKind="mystery"))
+        self.assertTrue(any("unknown enum" in e for e in validate(self.root)))
+        self.mutate("dish-guides", lambda d: d["dishes"]["nuoc-mia"].update(whereNote=" "))
+        self.assertTrue(any("whereNote" in e for e in validate(self.root)))
+
     def test_menu_grouping_optional_and_consistent(self):
         self.assertEqual(validate(self.root), [])
         def partial(g):

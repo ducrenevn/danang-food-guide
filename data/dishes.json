@@ -1302,5 +1302,233 @@
       }
     ],
     "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "nuoc-mia",
+    "name": "Nước mía",
+    "englishName": "Fresh sugarcane juice",
+    "description": "Sugarcane pressed to order and poured over ice, often with a squeeze of tắc (a small sour citrus) or lime. Sweet, grassy and very cooling. A street-side everyday drink rather than a café speciality.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Look for a cart with a roller press and cane stalks in front. Ask for tắc to cut the sweetness.",
+    "aliases": [
+      "Sugarcane juice",
+      "Nước mía tắc"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://localvietnam.com/culture/cuisine/vietnamese-sugarcane-juice-nuoc-mia/",
+        "checkedAt": "2026-12-11",
+        "note": "Updated 12 May 2026. Describes fresh-pressed cane over ice, kumquat added during pressing, hygiene advice and nationwide street-stall price ranges. No Da Nang price survey."
+      },
+      {
+        "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 4 Dec 2026. Lists nước mía among everyday non-coffee drinks, more common at street stalls; suggests asking for a little lime. No prices."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "nuoc-ep",
+    "name": "Nước ép",
+    "englishName": "Fresh-pressed fruit juice",
+    "description": "Light, clear juice pressed or blended from whole fruit at a juice counter, served with ice. Thinner than a sinh tố smoothie. Orange, pineapple, guava, watermelon and carrot are everyday choices.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Pick a counter with fruit on display. Ask for không đường if you do not want added sugar.",
+    "aliases": [
+      "Fruit juice",
+      "Juice"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 4 Dec 2026. Describes nước ép as clear, light pressed fruit juice, distinct from sinh tố. No prices."
+      },
+      {
+        "url": "https://fptshop.com.vn/tin-tuc/dien-may/nuoc-ep-trai-cay-163861",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnamese consumer guide to common fruit-juice combinations; general vocabulary background only. Not a venue source and gives no Da Nang availability."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "nuoc-dua",
+    "name": "Nước dừa",
+    "englishName": "Fresh coconut water",
+    "description": "Water from a young green coconut, served in the nut with a straw or poured into a glass over ice. Light and mildly sweet. Not the same as coconut milk or coconut coffee.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Ask for a spoon (muỗng) to eat the soft flesh when you finish the water.",
+    "aliases": [
+      "Coconut water",
+      "Dừa tươi",
+      "Fresh coconut"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://localvietnam.com/culture/cuisine/vietnamese-coconut-juice/",
+        "checkedAt": "2026-12-11",
+        "note": "Updated 12 May 2026. Describes whole fresh coconut, scraping the flesh, packaged coconut water in cups or bags, and nationwide price bands. No Da Nang figure."
+      },
+      {
+        "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 4 Dec 2026. Lists nước dừa as often served in the nut and suggests asking for a spoon. No prices."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "sinh-to",
+    "name": "Sinh tố",
+    "englishName": "Fruit smoothie",
+    "description": "Whole fruit blended thick with ice and, usually, sweetened condensed milk. Richer and heavier than nước ép juice; avocado (bơ), mango and jackfruit are popular. One guide covers every fruit: you choose the fruit when you order.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Say the fruit after sinh tố, for example sinh tố bơ. Ask for less sugar and less ice if you want it lighter.",
+    "aliases": [
+      "Smoothie",
+      "Fruit shake"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+        "checkedAt": "2026-12-11",
+        "note": "Article dated 4 Dec 2026. Describes sinh tố as thick fruit blended with condensed milk and ice; avocado, mango and jackfruit are common. No prices."
+      },
+      {
+        "url": "https://toplist.vn/top-list/quan-sinh-to-ngon-nhat-da-nang-31792.htm",
+        "checkedAt": "2026-12-11",
+        "note": "Local ranking of Đà Nẵng smoothie shops; mentions avocado, mango and sapodilla smoothies. Used only to confirm these are everyday local choices, not to recommend a shop."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "tra-sua",
+    "name": "Trà sữa",
+    "englishName": "Milk tea",
+    "description": "Tea with milk, served cold and customised by sweetness, ice and toppings. From simple stall milk tea to Taiwanese-style chain drinks with tapioca pearls. Fresh milk with brown-sugar pearls is a separate, tea-free drink.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Toppings are extra. Ask for ít đường and ít đá if you do not want it very sweet or very iced.",
+    "aliases": [
+      "Bubble tea",
+      "Boba tea",
+      "Trà sữa trân châu"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://localvietnam.com/culture/cuisine/vietnamese-milk-tea-tra-sua/",
+        "checkedAt": "2026-12-11",
+        "note": "Updated 11 May 2026. Describes classic, stronger-tea (đậm vị) and Thai-style milk teas, trân châu and other toppings, sweetness and ice customisation, and nationwide per-cup price bands. No Da Nang venue prices."
+      },
+      {
+        "url": "https://www.pharmacity.vn/sua-tuoi-tran-chau-duong-den-bi-mat-ve-luong-calo-va-anh-huong-den-suc-khoe.htm",
+        "checkedAt": "2026-12-11",
+        "note": "Describes sữa tươi trân châu đường đen as fresh milk with brown-sugar pearls and notes its high sugar content. Used for the distinction from tea-based milk tea."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "tra-tac",
+    "name": "Trà tắc / trà chanh",
+    "englishName": "Sour citrus iced tea",
+    "description": "Cold tea with a squeeze of small sour citrus: tắc (often translated as kumquat) or chanh (lime). Cheap, sharp and refreshing, and sweet unless you ask otherwise.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Both names are used on menus; ask what citrus they use and ask for ít đường to make it less sweet.",
+    "aliases": [
+      "Kumquat tea",
+      "Lime tea",
+      "Lemon tea",
+      "Trà tắc",
+      "Trà chanh"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://azcuisines.com/beverages/tra-tac",
+        "checkedAt": "2026-12-11",
+        "note": "Describes trà tắc as an iced citrus tea and its common variations. Background only."
+      },
+      {
+        "url": "https://english.baoquangninh.vn/kumquat-tea-a-refreshing-drink-popular-in-ho-chi-minh-city-3256776.html",
+        "checkedAt": "2026-12-11",
+        "note": "News feature on kumquat tea, a sour tea popular in Ho Chi Minh City. Background only; not a Da Nang source."
+      },
+      {
+        "url": "https://vietnamcoracle.com/tra-da-vietnamese-iced-tea",
+        "checkedAt": "2026-12-11",
+        "note": "General background on trà đá as an everyday accompaniment. Whether it is free depends on the venue."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "id": "rau-ma",
+    "name": "Rau má",
+    "englishName": "Pennywort drink",
+    "description": "A green, grassy drink pressed from pennywort leaves and sweetened. Often served over ice, and often with mung beans (đậu xanh) or coconut milk for a heavier, dessert-like cup.",
+    "type": "drink",
+    "region": "vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Start with plain rau má, or ask for rau má đậu xanh if you want something more filling.",
+    "aliases": [
+      "Pennywort juice",
+      "Nước rau má",
+      "Rau má đậu xanh"
+    ],
+    "drinkKind": "everyday",
+    "sources": [
+      {
+        "url": "https://vickypham.com/blog/pennywort-green-juice/",
+        "checkedAt": "2026-12-11",
+        "note": "Recipe-led description of the pennywort and mung bean drink with coconut milk. Used for what the drink is and its variants, not for health claims."
+      },
+      {
+        "url": "https://vov.vn/suc-khoe/rau-ma-dau-xanh-thuc-uong-quoc-dan-co-that-su-tot-nhu-loi-don-post1309846.vov",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnamese news article on rau má đậu xanh. Notes variants with coconut milk or condensed milk. Its health claims are not reproduced here."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
   }
 ]

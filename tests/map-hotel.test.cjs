@@ -183,7 +183,7 @@ test('near-hotel sorting puts missing pins last and does not change canonical or
     {id: 'unknown', name: 'Unknown', status: 'verified'},
     {id: 'close', name: 'Close', status: 'verified', coordinates: {lat: 16.061, lng: 108.24}, coordinateSource: 'owner'},
   ];
-  x.context.S.mapSort = 'hotel';
+  x.context.S.mapSort = 'distance';
   assert.deepEqual(x.json('mapList().map(p => p.id)'), ['close', 'far', 'unknown']);
   assert.deepEqual(x.context.S.places.map(p => p.id), ['far', 'unknown', 'close']);
 });
