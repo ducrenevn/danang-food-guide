@@ -1001,7 +1001,7 @@
       {
         "url": "https://www.foodtourdanang.vn/banh-xeo-tom-nhay-co-ba",
         "checkedAt": "2026-12-11",
-        "note": "City tourism listing confirms 248–250 Trưng Nữ Vương, shrimp pancake, 09:30–21:30 and 35,000–100,000 VND reference range; no serving unit."
+        "note": "City tourism listing confirms 248–250 Trưng Nữ Vương, shrimp pancake, reported 09:30–21:30 and 35,000–100,000 VND reference range without a serving unit; listed facilities include takeaway and reservations."
       }
     ],
     "mealTimes": [
@@ -1011,7 +1011,8 @@
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Try bánh xèo tôm nhảy, with fish sauce or peanut dip according to preference.",
     "practicalNote": "A regional contrast to Bà Dưỡng. Tourism listing indicates dine-in and family facilities; check details if important. City tourism reference range is 35–100k VND, without a specified serving unit; ask how many pancakes come with each order.",
-    "allergyNote": "Shrimp and peanut sauce are offered; ask about other ingredients and cross-contact."
+    "allergyNote": "Shrimp and peanut sauce are offered; ask about other ingredients and cross-contact.",
+    "openingHours": "City tourism lists 09:30–21:30; confirm before travelling."
   },
   {
     "id": "moc-quan-seafood",
@@ -1029,12 +1030,17 @@
       {
         "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/moc",
         "checkedAt": "2026-12-11",
-        "note": "Michelin restaurant description supports address, seafood selection, garlic-butter lobster, outdoor seating and air conditioning."
+        "note": "Michelin confirms address, seafood, garlic-butter lobster, air conditioning and outdoor seating; lists daily 10:30–22:30, which matches operator last order rather than stated closing."
       },
       {
         "url": "https://danangfantasticity.com/tin-tuc/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
         "checkedAt": "2026-12-11",
         "note": "Official city tourism list corroborates establishment and address."
+      },
+      {
+        "url": "https://mocseafood.com/lien-he",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms Đà Nẵng branch at 26 Tô Hiến Thành, distinct from Nha Trang. Reports daily 10:30–23:45, last order 22:30."
       }
     ],
     "mealTimes": [
@@ -1043,7 +1049,8 @@
     ],
     "mealTimesBasis": "Suggested meal occasions from reviewed listings, not live opening status.",
     "orderNote": "Ask about the seafood selection; Michelin highlights lobster with garlic butter.",
-    "practicalNote": "Good for a shared meal. Ask for the price by weight and total preparation cost; consider booking ahead."
+    "practicalNote": "Good for a shared meal. Ask for the seafood price by weight and total preparation cost. Book ahead, especially at peak times; the operator separates last orders from closing time.",
+    "openingHours": "Operator reports daily 10:30–23:45, with last orders at 22:30. Michelin lists 10:30–22:30; confirm before arriving late."
   },
   {
     "id": "hu-tieu-co-ut",
@@ -1101,6 +1108,11 @@
         "url": "https://www.foodtourdanang.vn/banh-canh-yen",
         "checkedAt": "2026-12-11",
         "note": "City tourism listing confirms 253 Nguyễn Hoàng, 06:00–22:00, snakehead-fish noodles and a 30,000 VND reference amount; serving unit unspecified. Michelin reports cash only while city page lists electronic payment."
+      },
+      {
+        "url": "https://visitdanang.travel/vi/tin-do-am-thuc-khong-the-bo-qua-danh-sach-36-nha-hang-michelin-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Older tourism article corroborates 253 Nguyễn Hoàng but reports 07:00–21:00, differing from current Michelin and city food guide; not used as a current menu price."
       }
     ],
     "mealTimes": [
@@ -1110,8 +1122,8 @@
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Choose bánh canh cá lóc or fishcake; Michelin describes additional crab cake, quail egg and fried dough.",
-    "practicalNote": "Useful across several meal times. Bring cash as a fallback: payment information differs across sources. The city food-tourism listing gives a 30k VND reference amount without a serving unit; confirm the bowl and topping prices. Carry cash as a fallback.",
-    "openingHours": "Reported daily 06:00–22:00; check before visiting."
+    "practicalNote": "Useful across several meal times. Bring cash as a fallback: Michelin reports cash only, while the city food guide lists electronic payment. The latter gives a 30k VND reference amount without a serving unit; confirm the bowl and topping prices.",
+    "openingHours": "Michelin and the city food guide list daily 06:00–22:00; an older tourism article reports 07:00–21:00. Confirm if visiting early or late."
   },
   {
     "id": "bun-mam-ba-dong",
@@ -1129,7 +1141,7 @@
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
         "checkedAt": "2026-12-11",
-        "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
+        "note": "Michelin identifies 145 Huỳnh Thúc Kháng, crispy roast pork and mixed toppings, fresh sugarcane juice, daily 06:00–19:00 and cash only. The alternative address reported elsewhere remains unresolved."
       },
       {
         "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
@@ -1148,7 +1160,7 @@
       "snack"
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
-    "orderNote": "Try bún mắm heo quay (crispy roast pork), or ask about the mixed toppings.",
+    "orderNote": "Try bún mắm heo quay (crispy roast pork) or thập cẩm (mixed toppings). Michelin also mentions fresh sugarcane juice as an accompaniment; ask whether it is available.",
     "practicalNote": "A daytime specialist; Michelin and local review identify 145 Huỳnh Thúc Kháng, but a separate city listing reportedly gives 141 Lê Duẩn. Confirm the exact branch before travelling. Hours and older menu prices differ; bring cash.",
     "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces."
   },
@@ -1842,7 +1854,7 @@
     "nameLang": "vi",
     "description": "A comfortable shopping-centre option for Thai-style shared food and hotpot.",
     "area": "son-tra",
-    "address": "Tầng 4, Vincom Plaza Ngô Quyền, Đà Nẵng",
+    "address": "Tầng 4, Vincom Plaza Ngô Quyền, 910A Ngô Quyền, Đà Nẵng",
     "cuisine": "thai",
     "status": "verified",
     "recommendationType": "researched",
@@ -1852,6 +1864,11 @@
         "url": "https://vincom.com.vn/brand/thai-market",
         "checkedAt": "2026-12-11",
         "note": "Mall operator lists Thai Market at Vincom Plaza Ngô Quyền floor 4, and menu examples including seafood mushroom Tom Yum hotpot. Verify actual branch menu and price."
+      },
+      {
+        "url": "https://vincom.com.vn/vincom-plaza-ngo-quyen/gioi-thieu/",
+        "checkedAt": "2026-12-11",
+        "note": "Mall operator confirms 910A Ngô Quyền, current shopping hours weekdays 10:00–22:00 and weekends 09:30–22:00, and notes that individual dining tenants can have different hours. Restaurant floor confirmed separately by tenant listing."
       }
     ],
     "mealTimes": [
@@ -1860,7 +1877,7 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "The mall's menu overview lists seafood and mushroom Tom Yum hotpot, green and red curries and pineapple fried rice.",
-    "practicalNote": "An owner-suggested brand; this branch is researched, not a separate personal endorsement. Confirm current set size, broth and prices.",
+    "practicalNote": "An owner-suggested brand; this branch is researched, not a separate personal endorsement. Go to level 4 of the mall; its shopping hours are not necessarily restaurant service hours. Confirm current set size, broth and prices.",
     "brandGroup": {
       "id": "thai-market",
       "name": "Thai Market"
@@ -2073,7 +2090,7 @@
       {
         "url": "https://rootsplantbasedcafe.com/da-nang/",
         "checkedAt": "2026-12-11",
-        "note": "Operator confirms branch, hours, plant-based breakfast and juice offerings."
+        "note": "Operator confirms 266 Trần Bạch Đằng, daily 07:30–22:30, all-day breakfast/brunch, smoothie bowls and cold-pressed juices. No branch-specific drink prices established."
       },
       {
         "url": "https://lifeofdanang.com/places/roots",
@@ -2086,7 +2103,7 @@
         "note": "Operator indicates Đà Nẵng menu coming soon; do not import Saigon prices."
       }
     ],
-    "orderNote": "Try an açaí or smoothie bowl, falafel bowl or toast.",
+    "orderNote": "Try an açaí or smoothie bowl, falafel bowl or toast; the branch also serves cold-pressed juices.",
     "practicalNote": "Operator describes sourcing Vietnamese produce and growing herbs. Not a traditional cơm chay shop. The current online dine-in menu is incomplete for Đà Nẵng; delivery prices may differ.",
     "openingHours": "Operator reports daily 07:30–22:30."
   },
@@ -2200,10 +2217,25 @@
         "url": "https://kurumi.vn/en/locations/danang/menu",
         "checkedAt": "2026-12-11",
         "note": "Branch-specific operator menu retrieved 2026-12-11: burrito bowl 120k, mushroom Alfredo 120k, raw tiramisu 70k; salty coffee 60k VND with coconut cream, cashew, palm sugar and salt. Prices per item, check availability."
+      },
+      {
+        "url": "https://kurumi.vn/vi/locations/danang",
+        "checkedAt": "2026-12-11",
+        "note": "Vietnamese operator branch page confirms current address 17/22 Mỹ Đa Đông 12 and daily 08:00–21:30, with food and drinks throughout the day."
+      },
+      {
+        "url": "https://kurumi.vn/vi/locations/danang/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific Vietnamese menu lists iced coconut coffee 50k VND and vegan salty coffee 60k; per drink."
+      },
+      {
+        "url": "https://kurumi.vn/en/locations/danang/menu?tab=drinks",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific English drinks menu lists passion-fruit juice 45k and lime juice 30k VND; per drink."
       }
     ],
-    "orderNote": "Try burrito bowl or mushroom Alfredo (120k VND each), raw tiramisu (70k), or plant-based salty coffee (60k). These are examples from the branch menu, checked 11 Dec 2026.",
-    "practicalNote": "Branch-specific operator menu has ingredient descriptions; many dishes use nuts or soy. Prices are examples per item checked 11 Dec 2026, not a per-person estimate.",
+    "orderNote": "Try a burrito bowl or mushroom Alfredo (120k VND each), or raw tiramisu (70k). The branch menu also lists plant-based salty coffee (60k), iced coconut coffee (50k), passion-fruit juice (45k) and lime juice (30k). Published examples per item, checked 11 Dec 2026.",
+    "practicalNote": "Branch-specific menu has ingredient descriptions; many dishes use nuts or soy. Use the current operator address at 17/22 Mỹ Đa Đông 12 rather than an older listing on An Thượng 37. Prices are examples per item, not a per-person estimate.",
     "openingHours": "Operator reports daily 08:00–21:30."
   },
   {
@@ -2568,10 +2600,15 @@
         "url": "https://monandanang.vn/en/restaurant/g_ChIJBzWoYDMYQjER-c3HFLJOg1k-vinh-hanh-hong-kong-style-restaurant",
         "checkedAt": "2026-12-11",
         "note": "Identifies address and roast-meat concept; menu suggestions derive from a clearly labeled AI review summary and require independent menu acceptance."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/nha-hang-vinh-hanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Local restaurant review/menu transcription identifies 92 Phan Châu Trinh and lists roast duck, roast pork and char siu rice combinations, noodle dishes and wontons. Menu date and price validity not independently established; no current price imported."
       }
     ],
-    "orderNote": "Ask about roasted duck and pork; confirm which cuts and portions are available.",
-    "practicalNote": "Current local listing corroborates the branch; review summaries report mixed service, so check kitchen hours. No current price inferred.",
+    "orderNote": "Ask about roast duck, roast pork and char siu, available in rice or noodle dishes according to a local menu transcription. Confirm current combinations and portions.",
+    "practicalNote": "Local menu transcription supports the roast-meat selection and rice/noodle dishes, but its menu date and current prices are unconfirmed. Check kitchen hours and current choices directly.",
     "googlePlaceId": "ChIJBzWoYDMYQjER-c3HFLJOg1k"
   },
   {
@@ -3278,7 +3315,7 @@
     "status": "verified",
     "recommendationType": "researched",
     "verifiedAt": "2026-12-11",
-    "orderNote": "Operator lists mocktails and smoothies from 90k VND, bar food from 145k, and cocktails from 90k during its afternoon promotion or 170k after 18:00. Check the current menu.",
+    "orderNote": "The operator menu includes fresh seasonal juice (60k VND), lemonade (65k) and chilled coconut (80k), alongside its mocktails, food and cocktails. Published examples per drink; confirm current menu and time-specific promotions.",
     "practicalNote": "Choose for the view or a livelier evening. Operator says reservations are accepted until 20:00, then walk-ins; no cover charge, smart-casual or beach-chic dress. Menu states VAT and service are included; prices are published examples per item, not a total bill.",
     "openingHours": "Operator reports 14:00–01:00 Sun–Thu and 14:00–02:00 Fri–Sat. Local guide gives 01:30 for weekend closing; confirm.",
     "sources": [
@@ -3290,7 +3327,7 @@
       {
         "url": "https://www.theroofdanang.com/menu",
         "checkedAt": "2026-12-11",
-        "note": "Operator menu states VAT/service included and lists drink and food prices; English/Vietnamese menus differ on some food prices, so no fixed food prices asserted."
+        "note": "Operator menu lists seasonal juice 60k, lemonade 65k and chilled coconut 80k VND per drink; VAT/service stated included in existing evidence. Food prices differ between language versions, so no fixed food price asserted."
       },
       {
         "url": "https://www.theroofdanang.com/about",
@@ -3322,13 +3359,13 @@
     "recommendationType": "researched",
     "verifiedAt": "2026-12-11",
     "orderNote": "Ask the team about its Vietnamese ingredient-inspired drinks and available non-alcoholic options; current menu prices are not verified.",
-    "practicalNote": "Choose for its individual character rather than a rooftop view. Local listings agree on the address and hours, but direct current operator confirmation and menu are still outstanding.",
+    "practicalNote": "Choose for its individual character rather than a rooftop view. Local editorial profile lists Instagram @bardoyeu as a contact; confirm hours and menu with the operator before making a special trip.",
     "openingHours": "Reported daily 18:00–01:00; check before visiting.",
     "sources": [
       {
         "url": "https://lifeofdanang.com/places/bar-do-yeu",
         "checkedAt": "2026-12-11",
-        "note": "Current indexed local editorial profile identifies 87 Hoàng Văn Thụ, Vietnamese spirits, local ingredients and 18:00–01:00; direct open failed."
+        "note": "Indexed local editorial profile confirms 87 Hoàng Văn Thụ, Vietnamese ingredients, reported daily 18:00–01:00 and Instagram @bardoyeu. Direct operator confirmation remains outstanding."
       },
       {
         "url": "https://vietnamkb.com/directory/da-nang/bars/bar-do-yeu-authentic-vietnamese-cocktail-best-cocktail-bar-in-da-nang",
