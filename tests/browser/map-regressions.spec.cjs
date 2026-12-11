@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 
 async function openMap(page, width = 1366, height = 768, hash = '#map') {
   await page.setViewportSize({ width, height });

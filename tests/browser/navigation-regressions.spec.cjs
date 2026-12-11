@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
 async function openGuide(page, hash = '#discover') {

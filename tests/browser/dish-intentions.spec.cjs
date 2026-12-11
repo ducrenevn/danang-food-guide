@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 async function open(page, id) {
   await page.goto('/pilot/#dish/' + id);
   await expect(page.locator('#loading')).toBeHidden();

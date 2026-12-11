@@ -1,7 +1,9 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 const catalogue = require('../../pilot/photos.json');
-const dishes = require('../../data/dishes.json');
-const places = require('../../data/places.json');
+const dishes = require('../fixtures/accepted-20261210/dishes.json');
+const places = require('../fixtures/accepted-20261210/places.json');
 
 async function open(page, hash) {
   await page.goto('/pilot/' + hash);
@@ -57,10 +59,11 @@ for (const width of [320,390,768,1366]) {
     await expect(page.locator('#detail-title')).toHaveText(place.name);
     await expect(page.locator('#detail .detail-hero')).toContainText(place.address);
     await expect(page.locator('#detail .detail-hero')).toContainText('Researched suggestion');
-    await expect(page.locator('#detail .image-credit-button')).toHaveText('AI illustration');
-    await expect(page.locator('#hero-image-credit')).toContainText('not a photo of this restaurant');
-    await checkOriginalPhoto(page, 'mi-quang');
-    await checkHeroLayout(page, width);
+    await expect(page.locator('#detail .detail-hero')).toHaveClass(/detail-hero--text-only/);
+    await expect(page.locator('#detail .detail-hero-media')).toHaveCount(0);
+    await expect(page.locator('#detail .image-credit-button')).toHaveCount(0);
+    await expect(page.locator('#detail-actions .primary')).toBeInViewport();
+    expect(await page.locator('#detail-body').evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
     await page.locator('#detail-back').click();
     await expect(page.locator('#detail-title')).toHaveText(row.name);
   });
@@ -74,8 +77,10 @@ test('a coffee image stays uncropped, and a long place title and owner estimate 
   await expect(page.locator('#detail-title')).toHaveText('Bánh mì & Coffee NHÀ VIỆT');
   await expect(page.locator('#detail .detail-hero')).toContainText('Personal pick');
   await expect(page.locator('#detail .detail-hero .price-explanation')).toContainText('owner estimate');
-  await checkOriginalPhoto(page, 'banh-mi');
-  await checkHeroLayout(page, 1366);
+  await expect(page.locator('#detail .detail-hero')).toHaveClass(/detail-hero--text-only/);
+  await expect(page.locator('#detail .detail-hero-media')).toHaveCount(0);
+  await expect(page.locator('#detail .image-credit-button')).toHaveCount(0);
+  await expect(page.locator('#detail-actions .primary')).toBeInViewport();
 });
 test('a missing image does not hide the detail text or the primary action', async ({page}) => {
   await page.route('**/images/food/mi-quang-*.webp', route => route.abort());

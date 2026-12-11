@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 
 // Compare the actual layout, not the source CSS. Every image and title
 // should start at the same offset, including cards with missing imagery.

@@ -1,8 +1,10 @@
 const { test, expect } = require('@playwright/test');
-const baseDishes = require('../../data/dishes.json');
-const basePlaces = require('../../data/places.json');
-const baseJoins = require('../../data/dish-places.json');
-const baseGuides = require('../../data/dish-guides.json');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
+const baseDishes = require('../fixtures/accepted-20261210/dishes.json');
+const basePlaces = require('../fixtures/accepted-20261210/places.json');
+const baseJoins = require('../fixtures/accepted-20261210/dish-places.json');
+const baseGuides = require('../fixtures/accepted-20261210/dish-guides.json');
 const photos = require('../../pilot/photos.json');
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
 const evidence = { verifiedAt:'2026-12-11', sources:[{url:'https://example.com/synthetic',checkedAt:'2026-12-11',note:'Synthetic regression evidence only'}] };
@@ -72,7 +74,7 @@ test('grouped Places filter physical branches before grouping and preserve prove
   await expect(group.locator('.place-group-branches')).toBeHidden();
   await group.locator('summary').click();
   expect(await groupIds(group)).toEqual(['fixture-far','fixture-near','fixture-unknown','fixture-other']);
-  await expect(group.locator('.place-row').filter({has:openBranch(group,'fixture-near')})).toContainText('Researched suggestion');
+  await expect(group.locator('.place-row').filter({has:page.locator('[data-open-id="fixture-near"]')})).toContainText('Researched suggestion');
   const near=openBranch(group,'fixture-near');
   await near.click();
   await expect(page).toHaveURL(/#places\/place\/fixture-near$/);
@@ -108,8 +110,8 @@ for(const width of [320,1366]) {
     await group.locator('summary').click();
     expect(await groupIds(group)).toEqual(['fixture-near','fixture-far','fixture-unknown']);
     const near=openBranch(group,'fixture-near');
-    const nearRow=group.locator('.place-row').filter({has:near});
-    const unknown=group.locator('.place-row').filter({has:openBranch(group,'fixture-unknown')});
+    const nearRow=group.locator('.place-row').filter({has:page.locator('[data-open-id="fixture-near"]')});
+    const unknown=group.locator('.place-row').filter({has:page.locator('[data-open-id="fixture-unknown"]')});
     await expect(nearRow).toContainText('Order note for fixture-near');
     await expect(unknown).not.toContainText('from hotel');
     await expect(unknown.getByRole('button',{name:/^Map /})).toHaveCount(0);

@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const {useAcceptedFixture} = require('./accepted-fixture.cjs');
+test.beforeEach(async ({page}) => useAcceptedFixture(page));
 for (const width of [320,1366]) {
   test('quiet image credit and one sources section at ' + width, async ({page}) => {
     await page.setViewportSize({width,height:width === 320 ? 844 : 768});
@@ -35,26 +37,24 @@ for (const width of [320,1366]) {
     await page.locator('#dish-tab-menu').click();
     await expect(page.locator('#detail-body .sources-notes')).toHaveCount(1);
     expect(await page.locator('#detail-body').evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBe(true);
-    await page.locator('#detail-actions .primary').click();
-    await page.locator('#where-to-try [data-open-id="co-sau"]').click();
-    await expect(page.locator('#detail-title')).toHaveText('Mỳ Quảng Cô Sáu');
-    const restaurantRoute = page.url();
+    // Preserve keyboard coverage on the dish disclosure itself.
     await control.click();
-    await expect(control).toHaveAttribute('aria-expanded','true');
-    await expect(control).toBeFocused();
-    await expect(popup).toBeVisible();
-    await expect(popup).toContainText('not a photo of this restaurant');
-    await expect(page.locator('#detail-body .sources-notes summary')).toHaveText('Sources and notes');
-    // Test Escape from within the disclosure, not just its opener.
     await popup.focus();
     await expect(popup).toBeFocused();
+    const dishRoute = page.url();
     await page.keyboard.press('Escape');
     await expect(popup).toBeHidden();
     await expect(control).toHaveAttribute('aria-expanded','false');
     await expect(control).toBeFocused();
-    await expect(page.locator('#detail')).toBeVisible();
-    await expect(page).toHaveURL(restaurantRoute);
-    // The second distinct Escape still closes the whole detail.
+    await expect(page).toHaveURL(dishRoute);
+    await page.locator('#detail-actions .primary').click();
+    await page.locator('#where-to-try [data-open-id="co-sau"]').click();
+    await expect(page.locator('#detail-title')).toHaveText('Mỳ Quảng Cô Sáu');
+    await expect(control).toHaveCount(0);
+    await expect(popup).toHaveCount(0);
+    await expect(page.locator('#detail .detail-hero--text-only')).toBeVisible();
+    await expect(page.locator('#detail .detail-hero-media')).toHaveCount(0);
+    await expect(page.locator('#detail-body .sources-notes summary')).toHaveText('Sources and notes');
     await page.keyboard.press('Escape');
     await expect(page.locator('#detail')).toBeHidden();
   });
