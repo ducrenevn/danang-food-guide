@@ -1261,7 +1261,7 @@
           "note": "National tourism guide describes milk, egg, coconut and milk-forward bạc xỉu coffees; not venue prices."
         }
       ],
-      "ingredientNote": "Salted cream and sweetened condensed milk commonly contain dairy; ingredients vary by café."
+      "ingredientNote": "Traditional salted cream and condensed milk commonly contain dairy. Plant-based interpretations may use coconut cream and tree nuts instead; ask about ingredients."
     },
     "korean-bbq": {
       "facts": {
@@ -1828,19 +1828,24 @@
       },
       "sources": [
         {
-          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
-          "checkedAt": "2026-12-11",
-          "note": "Family sauce recipe, roast pork and mixed topping options, address."
-        },
-        {
-          "url": "https://www.foodtourdanang.vn/bun-mam-ba-dong",
-          "checkedAt": "2026-12-11",
-          "note": "City food tourism profile confirms address and dish; reported hours differ from Michelin. Reference price is 50,000 VND, not a current confirmed menu price."
-        },
-        {
           "url": "https://vinpearl.com/vi/bun-mam-nem-da-nang-top-7-quan-dinh-cua-chop-nen-thu",
           "checkedAt": "2026-12-11",
           "note": "Regional dish and typical roast/boiled pork, herbs and other toppings; do not rely on historic prices or branch details."
+        },
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
+          "checkedAt": "2026-12-11",
+          "note": "Michelin currently identifies 145 Huỳnh Thúc Kháng, roast pork and mixed topping options, daily 06:00–19:00 and cash only."
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/bun-mam-nem-da-nang",
+          "checkedAt": "2026-12-11",
+          "note": "22 Oct 2026 article documents disagreement between Michelin's 145 Huỳnh Thúc Kháng and city's alternate 141 Lê Duẩn listing, and inconsistent hours/older prices. Independent current branch confirmation remains necessary."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
+          "checkedAt": "2026-12-11",
+          "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
         }
       ]
     },
@@ -2818,7 +2823,7 @@
         "Strength": "Often concentrated; caffeine varies",
         "Serving": "Iced, or order the hot milk-coffee version"
       },
-      "discoveryNote": "Vietnamese café culture is about taking time to sit and talk as much as the drink. Ordinary neighbourhood cafés are often the best starting point. A November 2026 Cà Phê Long menu lists iced milk coffee at 20k VND, versus 45–49k at Cộng Bạch Đằng for its Saigon-style milk coffee. These are examples, not citywide prices.",
+      "discoveryNote": "Vietnamese café culture is about taking time to sit and talk as much as the drink. A neighbourhood café is often the best starting point. November 2026 branch menus show regular iced milk coffee at Long for 20k VND, Hanoi-style milk coffee at Cộng for 35–39k, and Cộng's Saigon-style milk coffee for 45–49k per drink. These are examples, not citywide prices.",
       "ingredientNote": "Sweetened condensed milk contains dairy and sugar; asking for less sugar alone may not change the condensed milk.",
       "menu": {
         "options": [
@@ -3054,14 +3059,14 @@
           "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
         },
         {
-          "url": "https://congcaphe.com/thucdon",
-          "checkedAt": "2026-12-11",
-          "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
-        },
-        {
           "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
           "checkedAt": "2026-12-11",
           "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+        },
+        {
+          "url": "https://congcaphe.com/thucdon",
+          "checkedAt": "2026-12-11",
+          "note": "Official menu categories accessible, but dynamic item prices not visible in retrieved page text. Numeric branch examples are supported by November 2026 secondary menu transcription, not this direct fetch."
         }
       ]
     },
