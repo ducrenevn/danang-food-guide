@@ -1,6 +1,8 @@
 # Taste Da Nang — Photography quality pass 01 and authentic venue media
 Date: 2026-12-11. Content review branch. Owner direction: AI food illustrations allowed; actual restaurant footage or no footage.
 
+> **Current policy:** see [Media policy and venue sourcing](MEDIA-POLICY-AND-VENUE-SOURCING-2026-12-11.md). The historical runtime findings below were resolved in the integrated review app; the refined rule permits selected representative AI food illustrations but never generated branded venue media.
+
 ## Binding editorial policy
 - Dish discovery, dish detail and explicitly identified general food guides may use representative AI-generated food illustrations or properly licensed authentic food photos. Retain existing subtle AI disclosure, accurate alt text and provenance. Do not imply a generated image documents a particular restaurant, portion, price or menu.
 - A restaurant's own card, hero and gallery must use authentic footage of the exact physical branch, with sufficient permission/licence and provenance; otherwise use a polished text-only presentation. No AI-generated storefront, interior, exterior, staff, atmosphere, or restaurant-specific food photograph. Do not use representative dish art as a restaurant thumbnail/hero fallback even when labeled. Explicitly linked dish guides remain eligible for their own illustrations.

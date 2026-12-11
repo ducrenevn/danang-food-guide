@@ -2673,10 +2673,20 @@
         "url": "https://en.danang.plus/pizza-4ps-da-nang/",
         "checkedAt": "2026-12-11",
         "note": "Dec 7, 2026 guide corroborates both physical branches and current English floor description."
+      },
+      {
+        "url": "https://pizza4ps.com/vn/location/944/?lang=vietnamese",
+        "checkedAt": "2026-12-11",
+        "note": "Current Vietnamese localized page agrees with English: ground and first floors, 74 Bạch Đằng."
+      },
+      {
+        "url": "https://pizza4ps.com/vn/location/944/",
+        "checkedAt": "2026-12-11",
+        "note": "Unlocalized branch page still says level 2 and describes the indigo interior; conflicting floor information retained as caveat."
       }
     ],
     "orderNote": "Choose pizzas to share and ask about cheese and topping options.",
-    "practicalNote": "The official English branch page lists ground and first floors; an older Vietnamese page says level 2, so follow current venue signage. Reserve at peak times. Another city branch is at 8 Hoàng Văn Thụ, not this record.",
+    "practicalNote": "The current localized English and Vietnamese operator pages both list ground and first floors; the older unlocalized operator page still says level 2. Follow current signage and confirm when booking. Another city branch is at 8 Hoàng Văn Thụ, not this record.",
     "openingHours": "Operator reports Mon–Fri 11:00–22:00, Sat–Sun 10:00–22:00; last order 21:30."
   },
   {
@@ -3216,5 +3226,120 @@
       "id": "thai-market",
       "name": "Thai Market"
     }
+  },
+  {
+    "id": "east-west-brewing-beachfront",
+    "name": "East West Brewing – Đà Nẵng Beachfront",
+    "nameLang": "en",
+    "kind": "drinks",
+    "address": "1A Võ Nguyên Giáp, An Hải, Đà Nẵng",
+    "area": "my-khe",
+    "description": "A beachfront brewery and taproom with a terrace overlooking Mỹ Khê, serving Vietnamese craft beer and food for sharing.",
+    "mealTimes": [
+      "snack",
+      "dinner",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "orderNote": "Try a tasting flight if available, or choose from the food menu and non-alcoholic options. Check the current menu for prices.",
+    "practicalNote": "A relaxed choice for an afternoon by the beach or a meal with friends. This is the beachfront venue, not the city-centre taproom. The Roof is a separate lounge upstairs. Published opening hours differ.",
+    "openingHours": "Operator reports daily 08:00–01:00; local guide lists 10:00–00:00. Check before visiting.",
+    "sources": [
+      {
+        "url": "https://eastwestbrewing.vn/taproom/da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Official beachfront branch page confirms craft beer, seafood, distinct city-centre taproom and 08:00–01:00 schedule."
+      },
+      {
+        "url": "https://lifeofdanang.com/places/east-west-brewing",
+        "checkedAt": "2026-12-11",
+        "note": "Recent indexed local guide corroborates 1A Võ Nguyên Giáp, terrace, tasting board and food; reports differing hours."
+      }
+    ],
+    "mapsUrl": "https://maps.app.goo.gl/7aVjLdkCr6hy7qHk9"
+  },
+  {
+    "id": "the-roof-da-nang",
+    "name": "The Roof – Đà Nẵng",
+    "nameLang": "en",
+    "kind": "drinks",
+    "address": "Third floor, 1A Võ Nguyên Giáp, An Hải, Đà Nẵng",
+    "area": "my-khe",
+    "description": "A sea-facing rooftop lounge above East West Brewing, with daytime views and music later in the evening.",
+    "mealTimes": [
+      "snack",
+      "dinner",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "orderNote": "Operator lists mocktails and smoothies from 90k VND, bar food from 145k, and cocktails from 90k during its afternoon promotion or 170k after 18:00. Check the current menu.",
+    "practicalNote": "Choose for the view or a livelier evening. Operator says reservations are accepted until 20:00, then walk-ins; no cover charge, smart-casual or beach-chic dress. Menu states VAT and service are included; prices are published examples per item, not a total bill.",
+    "openingHours": "Operator reports 14:00–01:00 Sun–Thu and 14:00–02:00 Fri–Sat. Local guide gives 01:30 for weekend closing; confirm.",
+    "sources": [
+      {
+        "url": "https://www.theroofdanang.com/",
+        "checkedAt": "2026-12-11",
+        "note": "Current indexed operator page confirms third floor, exact address, evening format, hours, reservations, dress code and starting prices. Direct fetch has an older abbreviated page."
+      },
+      {
+        "url": "https://www.theroofdanang.com/menu",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu states VAT/service included and lists drink and food prices; English/Vietnamese menus differ on some food prices, so no fixed food prices asserted."
+      },
+      {
+        "url": "https://www.theroofdanang.com/about",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms third-floor identity and hours."
+      },
+      {
+        "url": "https://lifeofdanang.com/places/the-roof",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates separate venue and address; weekend closing time differs."
+      }
+    ],
+    "mapsUrl": "https://maps.app.goo.gl/6bmA1WeE7QkpCcR89"
+  },
+  {
+    "id": "bar-do-yeu-hoang-van-thu",
+    "name": "Bar Đồ Yêu",
+    "nameLang": "vi",
+    "kind": "drinks",
+    "address": "87 Hoàng Văn Thụ, Hải Châu, Đà Nẵng",
+    "area": "hai-chau",
+    "description": "A small cocktail bar built around Vietnamese ingredients and local flavours, with a red-lit, intimate room.",
+    "mealTimes": [
+      "dinner",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "orderNote": "Ask the team about its Vietnamese ingredient-inspired drinks and available non-alcoholic options; current menu prices are not verified.",
+    "practicalNote": "Choose for its individual character rather than a rooftop view. Local listings agree on the address and hours, but direct current operator confirmation and menu are still outstanding.",
+    "openingHours": "Reported daily 18:00–01:00; check before visiting.",
+    "sources": [
+      {
+        "url": "https://lifeofdanang.com/places/bar-do-yeu",
+        "checkedAt": "2026-12-11",
+        "note": "Current indexed local editorial profile identifies 87 Hoàng Văn Thụ, Vietnamese spirits, local ingredients and 18:00–01:00; direct open failed."
+      },
+      {
+        "url": "https://vietnamkb.com/directory/da-nang/bars/bar-do-yeu-authentic-vietnamese-cocktail-best-cocktail-bar-in-da-nang",
+        "checkedAt": "2026-12-11",
+        "note": "Directory corroborates name, address and hours; hours reported from Google Maps, not independent merchant confirmation."
+      },
+      {
+        "url": "https://lifeofdanang.com/danang/month/2026-12",
+        "checkedAt": "2026-12-11",
+        "note": "December 2026 event listing includes this venue at 87 Hoàng Văn Thụ; same publisher as editorial profile."
+      }
+    ]
   }
 ]

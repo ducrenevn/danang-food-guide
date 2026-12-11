@@ -47,13 +47,31 @@ for (const width of [390,1366]) {
 }
 test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
   expect(dishes).toHaveLength(43);
-  expect(places).toHaveLength(87);
+  expect(places).toHaveLength(90);
   expect(joins).toHaveLength(107);
   expect(Object.keys(photos)).toHaveLength(20);
   expect(places.filter(p=>p.recommendationType==='personal')).toHaveLength(6);
   expect(core.groupPlaces(places).filter(x=>x.rows.length>1).map(x=>x.rows.length).sort()).toEqual([3,4,4]);
   expect(places.every(p=>!p.image)).toBe(true);
   await open(page,'#map');
-  await expect(page.locator('#map-rows .map-place-row')).toHaveCount(87);
+  await expect(page.locator('#map-rows .map-place-row')).toHaveCount(90);
   await expect(page.locator('.guide-marker')).toHaveCount(20);
+});
+
+test('actual drinks venues are discoverable without artificial dish links', async ({page}) => {
+  const ids=['east-west-brewing-beachfront','the-roof-da-nang','bar-do-yeu-hoang-van-thu'];
+  expect(places.filter(p=>p.kind==='drinks').map(p=>p.id).sort()).toEqual(ids.slice().sort());
+  expect(joins.filter(j=>ids.includes(j.placeId))).toHaveLength(0);
+  await open(page,'#discover');
+  await page.getByLabel('Help me choose').click();
+  await page.getByRole('button',{name:'Evening drinks',exact:true}).click();
+  await expect(page.locator('#library-results [data-open-id]')).toHaveCount(3);
+  for (const id of ids) await expect(page.locator('#library-results [data-open-id="'+id+'"]')).toBeVisible();
+  await page.locator('#library-results [data-open-id="the-roof-da-nang"]').click();
+  await expect(page.locator('#detail .detail-hero--text-only')).toBeVisible();
+  await expect(page.locator('#detail-body img')).toHaveCount(0);
+  await expect(page.locator('#detail-body')).toContainText('Third floor');
+  await expect(page.locator('#detail-body')).toContainText('Reported opening hours');
+  await expect(page.locator('#detail-body')).toContainText('90k');
+  await expect(page.locator('#detail-body .order-dishes')).toHaveCount(0);
 });
