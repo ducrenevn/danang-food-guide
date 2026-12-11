@@ -938,87 +938,101 @@
             "label": "Phở bò",
             "termIds": [
               "bo"
-            ]
-          },
-          {
-            "label": "Phở gà",
-            "termIds": [
-              "ga"
-            ]
+            ],
+            "group": "Beef · Phở bò"
           },
           {
             "label": "Phở tái",
             "termIds": [
               "tai"
-            ]
+            ],
+            "group": "Beef · Phở bò"
           },
           {
             "label": "Phở chín",
             "termIds": [
               "chin"
-            ]
+            ],
+            "group": "Beef · Phở bò"
           },
           {
             "label": "Phở bò viên",
             "termIds": [
               "bo-vien"
-            ]
+            ],
+            "group": "Beef · Phở bò"
           },
           {
             "label": "Phở nạm",
             "termIds": [
               "nam"
-            ]
+            ],
+            "group": "Beef · Phở bò"
+          },
+          {
+            "label": "Phở gầu",
+            "termIds": [
+              "gau"
+            ],
+            "group": "Beef · Phở bò"
+          },
+          {
+            "label": "Phở gân",
+            "termIds": [
+              "gan"
+            ],
+            "group": "Beef · Phở bò"
+          },
+          {
+            "label": "Phở sách",
+            "termIds": [
+              "sach"
+            ],
+            "group": "Beef · Phở bò"
+          },
+          {
+            "label": "Phở gà",
+            "termIds": [
+              "ga"
+            ],
+            "group": "Chicken · Phở gà"
+          },
+          {
+            "label": "Phở ức gà",
+            "termIds": [
+              "uc-ga"
+            ],
+            "group": "Chicken · Phở gà"
+          },
+          {
+            "label": "Phở đùi gà",
+            "termIds": [
+              "dui-ga"
+            ],
+            "group": "Chicken · Phở gà"
           },
           {
             "label": "Phở tái chín",
             "termIds": [
               "tai",
               "chin"
-            ]
+            ],
+            "group": "Mixed beef & house specials"
           },
           {
             "label": "Phở tái nạm",
             "termIds": [
               "tai",
               "nam"
-            ]
-          },
-          {
-            "label": "Phở gầu",
-            "termIds": [
-              "gau"
-            ]
-          },
-          {
-            "label": "Phở gân",
-            "termIds": [
-              "gan"
-            ]
-          },
-          {
-            "label": "Phở sách",
-            "termIds": [
-              "sach"
-            ]
+            ],
+            "group": "Mixed beef & house specials"
           },
           {
             "label": "Phở đặc biệt",
             "termIds": [
               "dac-biet"
-            ]
-          },
-          {
-            "label": "Phở ức gà",
-            "termIds": [
-              "uc-ga"
-            ]
-          },
-          {
-            "label": "Phở đùi gà",
-            "termIds": [
-              "dui-ga"
-            ]
+            ],
+            "group": "Mixed beef & house specials"
           }
         ],
         "phrases": [
@@ -1042,7 +1056,8 @@
             "vi": "Cho tôi không ớt, được không?",
             "en": "Could I have it without chilli, please?"
           }
-        ]
+        ],
+        "intro": "Start with beef or chicken: shops may specialize in one broth. Choose a cut or combination, and ask what is included in the house special."
       },
       "discoveryNote": "Phở bò and phở gà are different preparations, often with different stocks. Some shops specialize in only one. The illustration shows beef phở.",
       "sources": [
@@ -1439,49 +1454,57 @@
             "label": "Bò",
             "termIds": [
               "bo"
-            ]
+            ],
+            "group": "Beef & pork"
           },
           {
             "label": "Bắp bò",
             "termIds": [
               "bap-bo"
-            ]
+            ],
+            "group": "Beef & pork"
           },
           {
             "label": "Giò heo",
             "termIds": [
               "gio-heo"
-            ]
+            ],
+            "group": "Beef & pork"
           },
           {
             "label": "Chả cua",
             "termIds": [
               "cha-cua"
-            ]
+            ],
+            "group": "Other toppings"
           },
           {
             "label": "Gân",
             "termIds": [
               "gan"
-            ]
+            ],
+            "group": "Other toppings"
           },
           {
             "label": "Huyết",
             "termIds": [
               "huyet"
-            ]
+            ],
+            "group": "Other toppings"
           },
           {
             "label": "Thập cẩm",
             "termIds": [
               "thap-cam"
-            ]
+            ],
+            "group": "Mixed & house specials"
           },
           {
             "label": "Đặc biệt",
             "termIds": [
               "dac-biet"
-            ]
+            ],
+            "group": "Mixed & house specials"
           }
         ],
         "phrases": [
@@ -1493,7 +1516,8 @@
             "vi": "Cho tôi không ớt, được không?",
             "en": "Could I have it without chilli, please?"
           }
-        ]
+        ],
+        "intro": "Choose the meat and other toppings you like. A mixed or special bowl varies by shop, so ask what is included."
       },
       "ingredientNote": "The broth can contain fermented shrimp paste and pork. Asking for no pork topping does not make the broth pork-free.",
       "sources": [
@@ -2074,14 +2098,16 @@
             "label": "Cơm tấm sườn",
             "termIds": [
               "suon"
-            ]
+            ],
+            "group": "Classic grilled pork plates"
           },
           {
             "label": "Cơm tấm sườn ốp la",
             "termIds": [
               "suon",
               "op-la"
-            ]
+            ],
+            "group": "Classic grilled pork plates"
           },
           {
             "label": "Cơm tấm sườn bì chả",
@@ -2089,7 +2115,81 @@
               "suon",
               "bi",
               "cha-trung"
-            ]
+            ],
+            "group": "Classic grilled pork plates"
+          },
+          {
+            "label": "Cơm tấm sườn cây",
+            "termIds": [
+              "suon-cay"
+            ],
+            "group": "Classic grilled pork plates"
+          },
+          {
+            "label": "Cơm tấm sườn bì",
+            "termIds": [
+              "suon",
+              "bi"
+            ],
+            "group": "Classic grilled pork plates"
+          },
+          {
+            "label": "Cơm tấm sườn chả hấp",
+            "termIds": [
+              "suon",
+              "cha-trung"
+            ],
+            "group": "Classic grilled pork plates"
+          },
+          {
+            "label": "Cơm tấm bì chả",
+            "termIds": [
+              "bi",
+              "cha-trung"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm thịt nướng",
+            "termIds": [
+              "thit-nuong"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm sườn non rim",
+            "termIds": [
+              "suon-non-rim"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm thịt kho tàu",
+            "termIds": [
+              "thit-kho-tau"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm xíu mại",
+            "termIds": [
+              "xiu-mai"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm cá kho tộ",
+            "termIds": [
+              "ca-kho"
+            ],
+            "group": "More choices from the counter"
+          },
+          {
+            "label": "Cơm tấm tôm rim",
+            "termIds": [
+              "tom-rim"
+            ],
+            "group": "More choices from the counter"
           },
           {
             "label": "Cơm tấm sườn bì chả ốp la",
@@ -2098,76 +2198,15 @@
               "bi",
               "cha-trung",
               "op-la"
-            ]
-          },
-          {
-            "label": "Cơm tấm sườn cây",
-            "termIds": [
-              "suon-cay"
-            ]
-          },
-          {
-            "label": "Cơm tấm sườn bì",
-            "termIds": [
-              "suon",
-              "bi"
-            ]
-          },
-          {
-            "label": "Cơm tấm sườn chả hấp",
-            "termIds": [
-              "suon",
-              "cha-trung"
-            ]
-          },
-          {
-            "label": "Cơm tấm bì chả",
-            "termIds": [
-              "bi",
-              "cha-trung"
-            ]
-          },
-          {
-            "label": "Cơm tấm thịt nướng",
-            "termIds": [
-              "thit-nuong"
-            ]
-          },
-          {
-            "label": "Cơm tấm sườn non rim",
-            "termIds": [
-              "suon-non-rim"
-            ]
-          },
-          {
-            "label": "Cơm tấm thịt kho tàu",
-            "termIds": [
-              "thit-kho-tau"
-            ]
-          },
-          {
-            "label": "Cơm tấm xíu mại",
-            "termIds": [
-              "xiu-mai"
-            ]
-          },
-          {
-            "label": "Cơm tấm cá kho tộ",
-            "termIds": [
-              "ca-kho"
-            ]
-          },
-          {
-            "label": "Cơm tấm tôm rim",
-            "termIds": [
-              "tom-rim"
-            ]
+            ],
+            "group": "Full combinations & specials"
           },
           {
             "label": "Cơm tấm đặc biệt",
             "termIds": [
               "dac-biet"
-            ]
+            ],
+            "group": "Full combinations & specials"
           }
         ],
         "vocabulary": [
@@ -2208,7 +2247,8 @@
             "vi": "Phần đặc biệt gồm những gì?",
             "en": "What does the special plate include?"
           }
-        ]
+        ],
+        "intro": "Choose a classic plate or point to the cooked dishes at the counter. You can often combine toppings; confirm the price of extras before ordering."
       },
       "sources": [
         {
@@ -2500,49 +2540,57 @@
             "label": "Cháo gà",
             "termIds": [
               "ga"
-            ]
+            ],
+            "group": "Chicken, duck & pork"
           },
           {
             "label": "Cháo vịt",
             "termIds": [
               "vit"
-            ]
+            ],
+            "group": "Chicken, duck & pork"
           },
           {
             "label": "Cháo sườn",
             "termIds": [
               "suon"
-            ]
+            ],
+            "group": "Chicken, duck & pork"
           },
           {
             "label": "Cháo nghêu",
             "termIds": [
               "ngheu"
-            ]
+            ],
+            "group": "Fish, shellfish & eel"
           },
           {
             "label": "Cháo cá",
             "termIds": [
               "ca"
-            ]
-          },
-          {
-            "label": "Cháo lòng",
-            "termIds": [
-              "long"
-            ]
+            ],
+            "group": "Fish, shellfish & eel"
           },
           {
             "label": "Cháo lươn",
             "termIds": [
               "luon"
-            ]
+            ],
+            "group": "Fish, shellfish & eel"
+          },
+          {
+            "label": "Cháo lòng",
+            "termIds": [
+              "long"
+            ],
+            "group": "Offal & other styles"
           },
           {
             "label": "Cháo trắng",
             "termIds": [
               "chao-trang"
-            ]
+            ],
+            "group": "Offal & other styles"
           }
         ],
         "vocabulary": [
@@ -2558,7 +2606,8 @@
             "vi": "Thịt có xương không?",
             "en": "Does the meat have bones?"
           }
-        ]
+        ],
+        "intro": "Choose the porridge by its main topping. Ask whether the meat has bones or includes offal if that matters to you."
       },
       "sources": [
         {
@@ -2733,43 +2782,50 @@
             "termIds": [
               "che-thai",
               "sau-rieng"
-            ]
+            ],
+            "group": "Fruit & jelly-style chè"
           },
           {
             "label": "Chè Thái không sầu riêng",
             "termIds": [
               "che-thai"
-            ]
-          },
-          {
-            "label": "Chè thập cẩm",
-            "termIds": [
-              "thap-cam"
-            ]
+            ],
+            "group": "Fruit & jelly-style chè"
           },
           {
             "label": "Chè đậu xanh",
             "termIds": [
               "dau-xanh"
-            ]
+            ],
+            "group": "Beans & sesame"
           },
           {
             "label": "Chè đậu đỏ",
             "termIds": [
               "dau-do"
-            ]
-          },
-          {
-            "label": "Chè ba màu",
-            "termIds": [
-              "che-ba-mau"
-            ]
+            ],
+            "group": "Beans & sesame"
           },
           {
             "label": "Chè mè đen",
             "termIds": [
               "me-den"
-            ]
+            ],
+            "group": "Beans & sesame"
+          },
+          {
+            "label": "Chè thập cẩm",
+            "termIds": [
+              "thap-cam"
+            ],
+            "group": "Mixed desserts"
+          },
+          {
+            "label": "Chè ba màu",
+            "termIds": [
+              "che-ba-mau"
+            ],
+            "group": "Mixed desserts"
           }
         ],
         "vocabulary": [
@@ -2787,7 +2843,8 @@
             "vi": "Món này có thể làm ít ngọt không?",
             "en": "Can this dessert be made less sweet?"
           }
-        ]
+        ],
+        "intro": "Choose a dessert style, then ask about the toppings, durian and sweetness. Combinations vary from one chè shop to another."
       },
       "sources": [
         {

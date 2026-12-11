@@ -33,6 +33,23 @@ class ValidationTests(unittest.TestCase):
                 self.mutate("dish-guides", lambda d: d["dishes"]["mi-quang"].update(patch))
                 self.assertTrue(any("dish-guides" in e for e in validate(self.root)))
 
+    def test_menu_grouping_optional_and_consistent(self):
+        self.assertEqual(validate(self.root), [])
+        def partial(g):
+            g["dishes"]["pho-bo"]["menu"]["options"][0].pop("group")
+        self.mutate("dish-guides", partial)
+        self.assertTrue(any("grouped menu" in e for e in validate(self.root)))
+
+    def test_menu_grouping_rejects_invalid_labels_and_intro(self):
+        def invalid(g):
+            menu = g["dishes"]["pho-bo"]["menu"]
+            menu["options"][0]["group"] = []
+            menu["intro"] = ""
+        self.mutate("dish-guides", invalid)
+        errors = validate(self.root)
+        self.assertTrue(any("invalid menu group" in e for e in errors))
+        self.assertTrue(any("invalid menu introduction" in e for e in errors))
+
     def test_brand_group_optional_and_consistent(self):
         self.mutate("places", lambda rows: [r.update(brandGroup={"id":"test-brand","name":"Test brand"}) for r in rows[:2]])
         self.assertEqual(validate(self.root), [])

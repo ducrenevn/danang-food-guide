@@ -530,32 +530,62 @@ function copyableTerm(vi, en, explanation) {
   const control = withIcon(button('', 'icon-button', () => copyText(vi, 'Vietnamese text copied.', item)), 'copy');
   control.setAttribute('aria-label', 'Copy ' + vi); item.append(copy, control); return item;
 }
+// Native disclosures keep long, editorially grouped menus compact without nested tabs.
+function menuDisclosure(title, count, noun, list, extraClass = '') {
+  const details = el('details', 'menu-group' + (extraClass ? ' ' + extraClass : ''));
+  const summary = el('summary', '');
+  summary.append(el('span', 'menu-group-title', title), el('span', 'menu-group-count', count + ' ' + noun));
+  details.append(summary, list);
+  return details;
+}
 function menuPanel(row, guide) {
   const root = el('div', 'menu-guide'), menu = guide.menu;
-  root.append(el('p', 'selection-note', 'Look for these words when ordering. Not every place offers every option; the special and mixed bowls vary.'));
+  root.append(el('p', 'selection-note', menu.intro || 'Look for these words when ordering. Not every place offers every option; the special and mixed bowls vary.'));
   if (menu.options?.length) {
     const list = el('div', 'menu-terms');
     const make = option => {
       const ts = option.termIds.map(id => S.guides.terms[id]).filter(Boolean);
       return copyableTerm(option.label, ts.map(t => t.en).join(' + '), option.note || ts.map(t => t.note).filter(Boolean).join(' '));
     };
-    menu.options.slice(0, 5).forEach(option => list.append(make(option)));
-    root.append(section('Common menu options', list));
-    if (menu.options.length > 5) {
-      const more = el('details', 'menu-more');
-      more.append(el('summary', '', 'More menu options (' + (menu.options.length - 5) + ')'));
-      const rest = el('div', 'menu-terms'); menu.options.slice(5).forEach(option => rest.append(make(option))); more.append(rest); root.append(more);
+    const groups = new Map();
+    if (menu.options.every(option => typeof option.group === 'string' && option.group.trim())) {
+      menu.options.forEach(option => {
+        if (!groups.has(option.group)) groups.set(option.group, []);
+        groups.get(option.group).push(option);
+      });
+    }
+    if (groups.size > 1) {
+      const stack = el('div', 'menu-group-stack');
+      for (const [title, options] of groups) {
+        const items = el('div', 'menu-terms');
+        options.forEach(option => items.append(make(option)));
+        stack.append(menuDisclosure(title, options.length, options.length === 1 ? 'choice' : 'choices', items, 'menu-option-group'));
+      }
+      root.append(section('Choose your style', stack));
+    } else {
+      menu.options.slice(0, 5).forEach(option => list.append(make(option)));
+      root.append(section('Common menu options', list));
+      if (menu.options.length > 5) {
+        const more = el('details', 'menu-more');
+        more.append(el('summary', '', 'More menu options (' + (menu.options.length - 5) + ')'));
+        const rest = el('div', 'menu-terms');
+        menu.options.slice(5).forEach(option => rest.append(make(option))); more.append(rest); root.append(more);
+      }
     }
   }
   if (menu.vocabulary?.length) {
     const list = el('div', 'menu-terms');
     menu.vocabulary.forEach(id => { const t = S.guides.terms[id]; if (t) list.append(copyableTerm(t.vi, t.en, t.note)); });
-    if (list.childNodes.length) root.append(section('Useful menu words', list));
+    if (list.childNodes.length) {
+      if (list.childNodes.length > 6) root.append(menuDisclosure('Useful menu words', list.childNodes.length, 'words', list, 'menu-reference-group'));
+      else root.append(section('Useful menu words', list));
+    }
   }
   if (menu.phrases?.length) {
     const list = el('div', 'menu-terms');
     menu.phrases.forEach(p => list.append(copyableTerm(p.vi, p.en)));
-    root.append(section('Show or say this', list));
+    if (menu.phrases.length > 3) root.append(menuDisclosure('Show or say this', menu.phrases.length, 'phrases', list, 'menu-reference-group'));
+    else root.append(section('Show or say this', list));
   }
   if (guide.ingredientNote) {
     const note = el('aside', 'practical-note'); note.append(el('h3', '', 'Ingredient note'), el('p', '', guide.ingredientNote)); root.append(note);

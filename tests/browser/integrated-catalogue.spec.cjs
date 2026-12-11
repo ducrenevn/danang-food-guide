@@ -75,3 +75,48 @@ test('actual drinks venues are discoverable without artificial dish links', asyn
   await expect(page.locator('#detail-body')).toContainText('90k');
   await expect(page.locator('#detail-body .order-dishes')).toHaveCount(0);
 });
+
+for (const width of [320, 1366]) {
+  test('grouped pho menu is compact, keyboard accessible and copyable at ' + width, async ({page}) => {
+    await page.setViewportSize({width,height:width===320?700:768});
+    await page.addInitScript(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Blocked'))}}));
+    await open(page,'#dish/pho-bo');
+    await page.locator('#dish-tab-menu').click();
+    const panel=page.locator('#dish-panel-menu');
+    const groups=panel.locator('.menu-option-group');
+    await expect(groups).toHaveCount(3);
+    await expect(groups.locator('summary .menu-group-title')).toHaveText(['Beef · Phở bò','Chicken · Phở gà','Mixed beef & house specials']);
+    await expect(panel.locator('.menu-option-group[open]')).toHaveCount(0);
+    await expect(groups.locator('.menu-term')).toHaveCount(14);
+    const chicken=groups.nth(1);
+    await chicken.locator('summary').focus();
+    await chicken.locator('summary').press('Enter');
+    await expect(chicken).toHaveJSProperty('open',true);
+    await expect(chicken.getByText('Phở ức gà',{exact:true})).toBeVisible();
+    await expect(chicken.getByText('Phở đùi gà',{exact:true})).toBeVisible();
+    await chicken.getByRole('button',{name:'Copy Phở ức gà',exact:true}).click();
+    await expect(chicken.locator('.copy-fallback')).toHaveValue('Phở ức gà');
+    await groups.nth(0).locator('summary').click();
+    await expect(groups.nth(0).getByText('Phở bò viên',{exact:true})).toBeVisible();
+    await groups.nth(2).locator('summary').click();
+    await expect(groups.nth(2).getByText('Phở đặc biệt',{exact:true})).toBeVisible();
+    await expect(panel.locator('.menu-reference-group')).toHaveCount(1);
+    expect(await page.locator('#detail-body').evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);
+  });
+}
+test('only selected rich menus receive editorial groups; short menus remain simple',async({page})=>{
+  const guides=require('../../data/dish-guides.json');
+  for(const [id,count] of [['com-tam',15],['bun-bo-hue',8],['chao',8],['che',7]]) {
+    await open(page,'#dish/'+id);
+    await page.locator('#dish-tab-menu').click();
+    const panel=page.locator('#dish-panel-menu');
+    await expect(panel.locator('.menu-option-group')).toHaveCount(3);
+    await expect(panel.locator('.menu-option-group .menu-term')).toHaveCount(count);
+    await expect(panel.locator('.menu-option-group[open]')).toHaveCount(0);
+    expect(guides.dishes[id].menu.options.every(o=>o.group)).toBe(true);
+  }
+  await open(page,'#dish/mi-quang');
+  await page.locator('#dish-tab-menu').click();
+  await expect(page.locator('#dish-panel-menu .menu-option-group')).toHaveCount(0);
+  await expect(page.locator('#dish-panel-menu .menu-terms').first().locator('.menu-term')).toHaveCount(5);
+});

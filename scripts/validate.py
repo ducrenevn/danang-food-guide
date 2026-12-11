@@ -267,6 +267,8 @@ def validate(root=ROOT):
         if "menu" in guide:
             menu = guide["menu"]
             if check(isinstance(menu, dict) and any(menu.get(k) for k in ("options","vocabulary","phrases")), where + ".menu", "empty or invalid menu"):
+                if "intro" in menu:
+                    check(string(menu["intro"]), where + ".menu.intro", "invalid menu introduction")
                 if "vocabulary" in menu:
                     term_refs(menu["vocabulary"], where + ".menu.vocabulary")
                 if "options" in menu:
@@ -282,6 +284,12 @@ def validate(root=ROOT):
                             term_refs(option.get("termIds"), where + ".menu.options")
                             if "note" in option:
                                 check(string(option["note"]), where, "invalid menu explanation")
+                            if "group" in option:
+                                check(string(option["group"]), where + ".menu.options", "invalid menu group")
+                        if any(isinstance(o, dict) and "group" in o for o in options):
+                            labels = [o.get("group") for o in options if isinstance(o, dict)]
+                            check(len(labels) == len(options) and all(string(v) for v in labels) and len(set(v for v in labels if isinstance(v, str))) >= 2,
+                                  where + ".menu.options", "grouped menu requires a group on every option and at least two groups")
                 if "phrases" in menu:
                     phrases = menu["phrases"]
                     check(isinstance(phrases, list) and bool(phrases) and all(isinstance(p, dict) and string(p.get("vi")) and string(p.get("en")) for p in phrases),
