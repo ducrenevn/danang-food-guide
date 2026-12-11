@@ -1605,5 +1605,341 @@
         "note": "Corroborates address; AI review summary mentions quẩy, not a merchant menu."
       }
     ]
+  },
+  {
+    "dishId": "ca-phe-sua-da",
+    "placeId": "ca-phe-long-le-loi",
+    "orderNote": "Iced milk coffee 20k VND in November 2026 menu transcription.",
+    "sources": [
+      {
+        "url": "https://longcoffee.com/cua-hang",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+      },
+      {
+        "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
+        "checkedAt": "2026-12-11",
+        "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-den",
+    "placeId": "ca-phe-long-le-loi",
+    "orderNote": "Iced black coffee 18k VND; hot 17k. Ask about sugar.",
+    "sources": [
+      {
+        "url": "https://longcoffee.com/cua-hang",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+      },
+      {
+        "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
+        "checkedAt": "2026-12-11",
+        "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "bac-xiu",
+    "placeId": "ca-phe-long-le-loi",
+    "orderNote": "Iced bạc xỉu 25k VND; hot 22k in November 2026 menu.",
+    "sources": [
+      {
+        "url": "https://longcoffee.com/cua-hang",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+      },
+      {
+        "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
+        "checkedAt": "2026-12-11",
+        "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-sua-da",
+    "placeId": "cong-ca-phe-bach-dang",
+    "orderNote": "Saigon milk coffee 45–49k VND; Hanoi-style nâu is a separate option.",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-den",
+    "placeId": "cong-ca-phe-bach-dang",
+    "orderNote": "Black coffee 35–39k VND; confirm size.",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "bac-xiu",
+    "placeId": "cong-ca-phe-bach-dang",
+    "orderNote": "Bạc xỉu 45–49k VND; branch menu describes coconut milk and condensed milk.",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-dua",
+    "placeId": "cong-ca-phe-bach-dang",
+    "orderNote": "Coconut ice-blended coffee 59–69k VND by size; November 2026 menu.",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-muoi",
+    "placeId": "cong-ca-phe-bach-dang",
+    "orderNote": "Nâu kem muối 49–55k VND by size; chain interpretation of salt coffee.",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "ca-phe-trung",
+    "placeId": "namto-house-bach-dang",
+    "orderNote": "Try egg coffee; current exact item price not established.",
+    "sources": [
+      {
+        "url": "https://di.cafe/danang/namtohousecs",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific café listing confirms 68 Bạch Đằng, 07:00–23:00 and 28–55k/item reference; July 2026 social-source context, not verified current menu."
+      },
+      {
+        "url": "https://www.danangcafes.com/cafe/namto-house-coffee-bachdang-bukgp6i",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific listing and customer comments corroborate river view, address and egg coffee; menu price not established."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "yakiniku",
+    "placeId": "yen-yakiniku-tran-quoc-toan",
+    "orderNote": "Choose buffet or individual meat plates; confirm branch-specific tier and inclusions.",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "yakiniku",
+    "placeId": "yen-yakiniku-nguyen-van-thoai",
+    "orderNote": "Choose buffet or individual meat plates; confirm branch-specific tier and inclusions.",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "yakiniku",
+    "placeId": "yen-yakiniku-binh-minh-6",
+    "orderNote": "Choose buffet or individual meat plates; confirm branch-specific tier and inclusions.",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "yakiniku",
+    "placeId": "yen-yakiniku-hoa-khanh",
+    "orderNote": "Choose buffet or individual meat plates; confirm branch-specific tier and inclusions.",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "pad-thai",
+    "placeId": "kin-kin-ba-huyen-thanh-quan",
+    "orderNote": "Operator advertised Pad Thai from 60k VND per plate on 27 October 2026; confirm current price.",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/kin-kin-thai-food-by-baan-thai-to-hieu",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing corroborates 59 Bà Huyện Thanh Quan; delivery range not a per-person dine-in estimate."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "pad-thai",
+    "placeId": "kin-kin-ton-that-dam",
+    "orderNote": "Operator advertised Pad Thai from 60k VND per plate on 27 October 2026; confirm current price.",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "pad-thai",
+    "placeId": "kin-kin-phan-chau-trinh",
+    "orderNote": "Operator advertised Pad Thai from 60k VND per plate on 27 October 2026; confirm current price.",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
+  },
+  {
+    "dishId": "pad-thai",
+    "placeId": "thai-market-vincom",
+    "orderNote": "Branch-specific delivery menu lists Pad Thai including a vegetarian variant; dine-in price may differ.",
+    "sources": [
+      {
+        "url": "https://thaimarket.com.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists exact branches and links central-region menus; Vincom has a separate menu."
+      },
+      {
+        "url": "https://www.order.capichiapp.com/vi/da-nang/phuong-an-hai/restaurant/capichistore23224f",
+        "checkedAt": "2026-12-11",
+        "note": "Vincom-specific delivery menu lists Pad Thai section, vegetarian Pad Thai, hotpot and priced extras; delivery prices may differ from dine-in."
+      }
+    ],
+    "verifiedAt": "2026-12-11"
   }
 ]
