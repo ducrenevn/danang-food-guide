@@ -73,6 +73,7 @@ test('a coffee image stays uncropped, and a long place title and owner estimate 
   await checkOriginalPhoto(page, 'ca-phe-muoi');
   await checkHeroLayout(page, 1366);
   await page.locator('#close').click();
+  await expect(page.locator('#detail')).toBeHidden();
   await page.goto('/pilot/#places/place/nha-viet-ha-chuong');
   await expect(page.locator('#detail-title')).toHaveText('Bánh mì & Coffee NHÀ VIỆT');
   await expect(page.locator('#detail .detail-hero')).toContainText('Personal pick');
