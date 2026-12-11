@@ -45,3 +45,7 @@ Review real 320/390/768/1366 layouts, co-located venue switching and keyboard na
 - Initial research: `e0847d01edb67f06d66192c66ea86f36e9c84800`
 - Location research: `1cbff4ae410c2981a31adbdda1c40a766a0eb257`
 - Visitor experience: `8d2bf32808cc2d57b83041fc28e48b7cc333d92f`
+
+## Combined CI follow-up (11 December 2026)
+
+Run [48754248416](https://github.com/ducrenevn/danang-food-guide/actions/runs/48754248416) at `988f4b44bbba3e17aff03a3dce747e1ceb9c68be` passed dependency installation, unit/data checks, static build, standalone export and browser installation. Browser results: 255 passed, three failed (the same integrated rich-menu regression on Chromium, Firefox and WebKit). The integration had retained the earlier seven-option, three-group chè expectation even though the approved candidate adds three options and one group. The dedicated chè regression checks passed; the shared-location and text-only-preview regression also passed. A test-only correction now explicitly checks ten chè choices and four groups, retaining the exact option/group counts for the other three menus, closed-disclosure assertions and short-menu checks. No catalogue or runtime change. Full replacement CI is required before acceptance.
