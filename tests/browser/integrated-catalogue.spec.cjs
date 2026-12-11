@@ -46,10 +46,12 @@ for (const width of [390,1366]) {
   });
 }
 test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
-  expect(dishes).toHaveLength(43);
+  // 43 illustrated dishes plus seven everyday drinks that use the neutral fallback.
+  expect(dishes).toHaveLength(50);
   expect(places).toHaveLength(90);
   expect(joins).toHaveLength(107);
-  expect(Object.keys(photos).sort()).toEqual(dishes.filter(d => d.status === 'verified').map(d => d.id).sort());
+  expect(Object.keys(photos)).toHaveLength(43);
+  expect(Object.keys(photos).sort()).toEqual(dishes.filter(d => d.status === 'verified' && d.drinkKind !== 'everyday').map(d => d.id).sort());
   for (const [id, photo] of Object.entries(photos)) {
     expect(photo.src480).toBe('../images/food/' + id + '-480.webp');
     expect(photo.src960).toBe('../images/food/' + id + '-960.webp');

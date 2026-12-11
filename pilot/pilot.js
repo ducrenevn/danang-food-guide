@@ -69,7 +69,8 @@ const paths = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>'
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>'
 };
 function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -190,7 +191,7 @@ function grid(rows, layout) {
   rows.forEach((row, index) => root.append(card(row, layout, index)));
   return root;
 }
-const categories = [['All', 'All food'], ['local', 'Local essentials'], ['breakfast', 'Breakfast'], ['dinner', 'Dinner'], ['snack', 'Small bites'], ['sweet', 'Something sweet'], ['coffee', 'Coffee & drinks'], ['asian', 'Beyond Vietnamese']];
+const categories = [['All', 'All food'], ['local', 'Local essentials'], ['breakfast', 'Breakfast'], ['dinner', 'Dinner'], ['snack', 'Small bites'], ['sweet', 'Something sweet'], ['coffee', 'Coffee & drinks'], ['drinks', 'Everyday drinks'], ['asian', 'Beyond Vietnamese']];
 function inCat(row) {
   switch (S.category) {
     case 'local': return row.region === 'central-vietnam';
@@ -199,6 +200,7 @@ function inCat(row) {
     case 'snack': return row.mealTimes.includes('snack') && !['drink', 'dessert'].includes(row.type);
     case 'sweet': return row.type === 'dessert';
     case 'coffee': return row.type === 'drink';
+    case 'drinks': return row.type === 'drink' && row.drinkKind === 'everyday';
     case 'asian': return row.region === 'other';
     default: return true;
   }
@@ -217,7 +219,7 @@ function chooser() {
   const root = el('details', 'chooser'), summary = el('summary');
   summary.setAttribute('aria-label', 'Help me choose'); summary.append(icon('compass'), document.createTextNode('Help me choose'));
   const options = el('div', 'chooser-options');
-  [['local', 'A local classic', 'leaf'], ['breakfast', 'Breakfast inspiration', 'sun'], ['dinner', 'Dinner ideas', 'utensils'], ['coffee', 'A coffee break', 'coffee']].forEach(([key, label, glyph]) => {
+  [['local', 'A local classic', 'leaf'], ['breakfast', 'Breakfast inspiration', 'sun'], ['dinner', 'Dinner ideas', 'utensils'], ['coffee', 'A coffee break', 'coffee'], ['drinks', 'Something refreshing', 'drop']].forEach(([key, label, glyph]) => {
     options.append(withIcon(button(label, '', () => { S.category = key; S.discoverQuery = ''; renderDiscover(); $('discover-title')?.focus(); }), glyph));
   });
   if (S.places.some(row => row.kind === 'drinks')) {
@@ -622,12 +624,14 @@ function dishDiscoverPanel(row, guide) {
   root.append(section('Show or say the name', order));
   return root;
 }
-function dishPlacesPanel(row, associations, fromMap) {
+function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   const root = el('div', 'dish-places-panel'), places = el('div', 'detail-places'); places.id = 'where-to-try';
   const title = el('h3', '', 'Where to try ' + row.name); root.append(title);
   if (!associations.length) {
     const pending = el('div', 'dish-places-pending');
-    pending.append(icon('pin'), el('strong', '', 'Recommendations coming soon'), el('p', 'muted', 'We’re still choosing a place to recommend for this dish. Save it for your next food adventure, or show its Vietnamese name when ordering.'));
+    // Everyday street food and drinks need no venue: curated local-finding advice replaces the pending state.
+    if (guide.whereNote) pending.append(icon('pin'), el('strong', '', 'Look for it locally'), el('p', 'muted', guide.whereNote));
+    else pending.append(icon('pin'), el('strong', '', 'Recommendations coming soon'), el('p', 'muted', 'We’re still choosing a place to recommend for this dish. Save it for your next food adventure, or show its Vietnamese name when ordering.'));
     root.append(pending);
     return root;
   }
@@ -672,7 +676,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   // restaurant selection is being researched. Only the extra tabs are optional.
   const configs = [
     ['discover','Discover',() => dishDiscoverPanel(row, guide)],
-    ['places',associations.length ? 'Where to eat (' + associations.length + ')' : 'Where to eat',() => dishPlacesPanel(row, associations, fromMap)]
+    ['places',associations.length ? 'Where to eat (' + associations.length + ')' : 'Where to eat',() => dishPlacesPanel(row, associations, fromMap, guide)]
   ];
   if (guide.menu && (guide.menu.options?.length || guide.menu.vocabulary?.length || guide.menu.phrases?.length)) configs.push(['menu','Menu guide',() => menuPanel(row, guide)]);
   if (guide.howTo?.length) configs.push(['eat','How to eat',() => howToPanel(guide)]);

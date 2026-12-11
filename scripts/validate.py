@@ -66,7 +66,7 @@ def validate(root=ROOT):
 
     taxonomy = read("taxonomy", dict)
     keys = ("dishTypes", "regions", "mealTimes", "placeKinds", "cuisines", "areas",
-            "experienceTypes", "recommendationTypes", "statuses")
+            "experienceTypes", "recommendationTypes", "statuses", "drinkKinds")
     enums = {}
     for key in keys:
         values = taxonomy.get(key)
@@ -160,6 +160,9 @@ def validate(root=ROOT):
                 check(string(row.get("englishName")), where, "englishName required")
                 enum(row, "type", "dishTypes", where)
                 enum(row, "region", "regions", where)
+                if "drinkKind" in row:
+                    enum(row, "drinkKind", "drinkKinds", where)
+                    check(row.get("type") == "drink", where, "drinkKind applies only to drink dishes")
                 meals = row.get("mealTimes")
                 check(isinstance(meals, list) and bool(meals) and all(
                     isinstance(m, str) and m in enums["mealTimes"] for m in meals),
@@ -258,7 +261,7 @@ def validate(root=ROOT):
         if "facts" in guide:
             f = guide["facts"]
             check(isinstance(f, dict) and bool(f) and len(f) <= 5 and all(string(k) and string(v) for k,v in f.items()), where, "expected up to five meaningful facts")
-        for k in ("discoveryNote", "ingredientNote"):
+        for k in ("discoveryNote", "ingredientNote", "whereNote"):
             if k in guide:
                 check(string(guide[k]), where + "." + k, "must be nonempty text")
         if "howTo" in guide:

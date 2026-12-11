@@ -762,6 +762,149 @@
     "gia-do": {
       "vi": "giá đỗ",
       "en": "bean sprouts"
+    },
+    "nuoc-mia": {
+      "vi": "nước mía",
+      "en": "sugarcane juice"
+    },
+    "tac": {
+      "vi": "tắc",
+      "en": "small sour citrus (kumquat or calamansi)",
+      "note": "Usually translated as kumquat; the fruit is often calamansi. Squeezed into cane juice and tea."
+    },
+    "chanh": {
+      "vi": "chanh",
+      "en": "lime",
+      "note": "Usually the small green lime."
+    },
+    "khong-da": {
+      "vi": "không đá",
+      "en": "no ice"
+    },
+    "muong": {
+      "vi": "muỗng",
+      "en": "spoon",
+      "note": "Southern and central usage; \"thìa\" is the northern word."
+    },
+    "nuoc-ep": {
+      "vi": "nước ép",
+      "en": "pressed fruit juice",
+      "note": "Light, clear juice. Not the thick blended sinh tố."
+    },
+    "cam": {
+      "vi": "cam",
+      "en": "orange"
+    },
+    "thom": {
+      "vi": "thơm / dứa",
+      "en": "pineapple",
+      "note": "Menus use either word."
+    },
+    "oi": {
+      "vi": "ổi",
+      "en": "guava"
+    },
+    "dua-hau": {
+      "vi": "dưa hấu",
+      "en": "watermelon"
+    },
+    "ca-rot": {
+      "vi": "cà rốt",
+      "en": "carrot"
+    },
+    "nuoc-dua": {
+      "vi": "nước dừa",
+      "en": "coconut water",
+      "note": "Not nước cốt dừa (coconut milk or cream)."
+    },
+    "dua-tuoi": {
+      "vi": "dừa tươi",
+      "en": "fresh young coconut",
+      "note": "Usually served whole with a straw."
+    },
+    "com-dua": {
+      "vi": "cơm dừa",
+      "en": "coconut flesh",
+      "note": "The soft inside of a young coconut, eaten with a spoon."
+    },
+    "sinh-to": {
+      "vi": "sinh tố",
+      "en": "fruit smoothie",
+      "note": "Fruit blended thick with ice and usually condensed milk."
+    },
+    "qua-bo": {
+      "vi": "bơ",
+      "en": "avocado",
+      "note": "Also the word for butter; in a drink menu it means avocado."
+    },
+    "xoai": {
+      "vi": "xoài",
+      "en": "mango"
+    },
+    "mit": {
+      "vi": "mít",
+      "en": "jackfruit"
+    },
+    "sa-po-che": {
+      "vi": "sa pô chê",
+      "en": "sapodilla",
+      "note": "Also written sapoche. Soft, malty-sweet brown fruit."
+    },
+    "mang-cau": {
+      "vi": "mãng cầu xiêm",
+      "en": "soursop"
+    },
+    "du-du": {
+      "vi": "đu đủ",
+      "en": "papaya"
+    },
+    "tra-sua": {
+      "vi": "trà sữa",
+      "en": "milk tea"
+    },
+    "tran-chau": {
+      "vi": "trân châu",
+      "en": "tapioca pearls",
+      "note": "Chewy pearls, often soaked in brown-sugar syrup."
+    },
+    "thach": {
+      "vi": "thạch",
+      "en": "jelly topping"
+    },
+    "dam-vi": {
+      "vi": "đậm vị",
+      "en": "stronger, fuller tea flavour"
+    },
+    "tra-sua-thai": {
+      "vi": "trà sữa Thái",
+      "en": "Thai-style milk tea"
+    },
+    "duong-den": {
+      "vi": "đường đen",
+      "en": "brown sugar"
+    },
+    "tra-tac": {
+      "vi": "trà tắc",
+      "en": "sour-citrus iced tea (kumquat or calamansi)"
+    },
+    "tra-chanh": {
+      "vi": "trà chanh",
+      "en": "lime iced tea"
+    },
+    "gia-tay": {
+      "vi": "giã tay",
+      "en": "hand-muddled",
+      "note": "The fruit is crushed by hand into the tea."
+    },
+    "tra-da": {
+      "vi": "trà đá",
+      "en": "plain iced tea",
+      "note": "The everyday default at many eateries. Sometimes included, sometimes charged."
+    },
+    "rau-ma": {
+      "vi": "rau má",
+      "en": "pennywort (Centella asiatica leaves)",
+      "note": "A leafy herb pressed into a green, slightly grassy drink."
     }
   },
   "dishes": {
@@ -3300,6 +3443,537 @@
           "url": "https://www.order.capichiapp.com/vi/da-nang/phuong-an-hai/restaurant/capichistore23224f",
           "checkedAt": "2026-12-11",
           "note": "Vincom-specific delivery menu lists Pad Thai section, vegetarian Pad Thai, hotpot and priced extras; delivery prices may differ from dine-in."
+        }
+      ]
+    },
+    "nuoc-mia": {
+      "facts": {
+        "Flavour": "Sweet, grassy and light",
+        "Serving": "Pressed to order, over ice",
+        "Where": "Street carts and small drink stalls"
+      },
+      "discoveryNote": "Look for a cart with a small roller press and stalks of cane on show; you rarely need a named shop. Drink it fresh, because it loses its cloudy richness within minutes. Choose a stand with clean ice and equipment, and carry small notes. A national travel guide (May 2026) reports roughly 10,000–20,000 VND for a standard street-stall cup and more in tourist areas. That is not a Đà Nẵng price survey.",
+      "ingredientNote": "Cane juice has no added sugar but is naturally very sweet; one guide estimates about 50 g per cup. People managing blood sugar should be cautious. Coconut milk, passion fruit and boba versions are not standard.",
+      "whereNote": "Look for cane-press carts and small drink stalls along busy streets, near markets and in the beach areas. Prices vary by stall and cup size, so check before you order.",
+      "menu": {
+        "intro": "Plain is the standard. Most people ask for tắc or chanh to cut the sweetness. Not every stall offers every addition.",
+        "options": [
+          {
+            "label": "Nước mía",
+            "termIds": [
+              "nuoc-mia"
+            ]
+          },
+          {
+            "label": "Nước mía tắc",
+            "termIds": [
+              "nuoc-mia",
+              "tac"
+            ]
+          },
+          {
+            "label": "Nước mía chanh",
+            "termIds": [
+              "nuoc-mia",
+              "chanh"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "tac",
+          "chanh",
+          "da",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một ly nước mía tắc, ít đá.",
+            "en": "One sugarcane juice with tắc, less ice, please."
+          },
+          {
+            "vi": "Nước mía này ép bây giờ không?",
+            "en": "Is this juice pressed just now?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://localvietnam.com/culture/cuisine/vietnamese-sugarcane-juice-nuoc-mia/",
+          "checkedAt": "2026-12-11",
+          "note": "Updated 12 May 2026. Describes fresh-pressed cane over ice, kumquat added during pressing, hygiene advice and nationwide street-stall price ranges. No Da Nang price survey."
+        },
+        {
+          "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+          "checkedAt": "2026-12-11",
+          "note": "Article dated 4 Dec 2026. Lists nước mía among everyday non-coffee drinks, more common at street stalls; suggests asking for a little lime. No prices."
+        }
+      ]
+    },
+    "nuoc-ep": {
+      "facts": {
+        "Flavour": "Fresh, light and fruity",
+        "Texture": "Thin and clear, served with ice",
+        "Difference": "Lighter than a sinh tố smoothie"
+      },
+      "discoveryNote": "Small fruit-and-juice counters and market stalls are the budget choice; cafés also list juices, usually at higher prices. Fruit on display tells you what is in season. Ask whether sugar or water is added, because counters handle this differently.",
+      "ingredientNote": "Some counters add sugar, syrup or water; others do not. Ask for không đường if you want no added sugar. Fresh juice can be very sweet on its own.",
+      "whereNote": "Look for juice and fruit counters at markets and on busy streets, often with fruit piled up front. The same names appear on café menus.",
+      "menu": {
+        "intro": "Say nước ép and the fruit. These are everyday choices, not a promise that a counter has every fruit.",
+        "options": [
+          {
+            "label": "Nước ép cam",
+            "termIds": [
+              "nuoc-ep",
+              "cam"
+            ]
+          },
+          {
+            "label": "Nước ép thơm",
+            "termIds": [
+              "nuoc-ep",
+              "thom"
+            ]
+          },
+          {
+            "label": "Nước ép ổi",
+            "termIds": [
+              "nuoc-ep",
+              "oi"
+            ]
+          },
+          {
+            "label": "Nước ép dưa hấu",
+            "termIds": [
+              "nuoc-ep",
+              "dua-hau"
+            ]
+          },
+          {
+            "label": "Nước ép cà rốt",
+            "termIds": [
+              "nuoc-ep",
+              "ca-rot"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "nuoc-ep",
+          "it-duong",
+          "khong-duong",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi nước ép cam, không đường, ít đá.",
+            "en": "An orange juice with no added sugar and less ice, please."
+          },
+          {
+            "vi": "Nước ép này có thêm đường hoặc nước không?",
+            "en": "Is sugar or water added to this juice?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+          "checkedAt": "2026-12-11",
+          "note": "Article dated 4 Dec 2026. Describes nước ép as clear, light pressed fruit juice, distinct from sinh tố. No prices."
+        },
+        {
+          "url": "https://fptshop.com.vn/tin-tuc/dien-may/nuoc-ep-trai-cay-163861",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnamese consumer guide to common fruit-juice combinations; general vocabulary background only. Not a venue source and gives no Da Nang availability."
+        }
+      ]
+    },
+    "nuoc-dua": {
+      "facts": {
+        "Flavour": "Light, mildly sweet",
+        "Serving": "In the nut with a straw, or poured over ice",
+        "Difference": "Not coconut milk"
+      },
+      "discoveryNote": "Coconut sellers stack green coconuts at markets, on beaches and on busy corners. A national travel guide (May 2026) reports roughly 15,000–25,000 VND per fresh coconut at street stalls and local markets, 30,000–35,000 in busy tourist areas, and much more at resorts and beach clubs. That is not a Đà Nẵng price survey, so ask the price first.",
+      "ingredientNote": "Packaged coconut water sold in cups or bags may be pasteurised and may contain added sugar. Coconut milk (nước cốt dừa) and coconut coffee are different drinks.",
+      "whereNote": "Look for coconut sellers with a pile of green coconuts at markets, beaches and busy corners. Ask the price before they chop it, especially at tourist spots.",
+      "menu": {
+        "intro": "Decide whole coconut or a glass, then whether you want the flesh. Packaged coconut water is a different product.",
+        "options": [
+          {
+            "label": "Dừa tươi",
+            "termIds": [
+              "dua-tuoi"
+            ],
+            "note": "The whole young coconut, opened with a straw."
+          },
+          {
+            "label": "Nước dừa",
+            "termIds": [
+              "nuoc-dua"
+            ],
+            "note": "Coconut water served in a glass or cup, often over ice."
+          },
+          {
+            "label": "Cơm dừa",
+            "termIds": [
+              "com-dua"
+            ],
+            "note": "The soft flesh. Ask for it when you finish the water."
+          }
+        ],
+        "vocabulary": [
+          "muong",
+          "nuoc-cot-dua",
+          "da",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một trái dừa tươi.",
+            "en": "One fresh coconut, please."
+          },
+          {
+            "vi": "Cho tôi xin cái muỗng để ăn cơm dừa.",
+            "en": "May I have a spoon to eat the coconut flesh?"
+          },
+          {
+            "vi": "Một trái dừa bao nhiêu tiền?",
+            "en": "How much is one coconut?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://localvietnam.com/culture/cuisine/vietnamese-coconut-juice/",
+          "checkedAt": "2026-12-11",
+          "note": "Updated 12 May 2026. Describes whole fresh coconut, scraping the flesh, packaged coconut water in cups or bags, and nationwide price bands. No Da Nang figure."
+        },
+        {
+          "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+          "checkedAt": "2026-12-11",
+          "note": "Article dated 4 Dec 2026. Lists nước dừa as often served in the nut and suggests asking for a spoon. No prices."
+        }
+      ]
+    },
+    "sinh-to": {
+      "facts": {
+        "Flavour": "Sweet and creamy",
+        "Texture": "Thick, blended with ice",
+        "Difference": "Heavier than nước ép juice"
+      },
+      "discoveryNote": "A smoothie counter or fruit shop usually blends it in front of you. The fruit is the choice: avocado (bơ), mango and jackfruit are common, and sapodilla (sa pô chê) is a local favourite. Fruit availability changes with the season.",
+      "ingredientNote": "Usually blended with sweetened condensed milk (dairy and sugar) and ice. If you avoid dairy, ask before ordering; we have not verified a dairy-free option at any shop.",
+      "whereNote": "Look for smoothie and juice counters, fruit shops and market stalls. Cafés also list sinh tố, often at higher prices.",
+      "menu": {
+        "intro": "Say sinh tố and the fruit. One guide covers every fruit; not every counter has every fruit.",
+        "options": [
+          {
+            "label": "Sinh tố bơ",
+            "termIds": [
+              "sinh-to",
+              "qua-bo"
+            ]
+          },
+          {
+            "label": "Sinh tố xoài",
+            "termIds": [
+              "sinh-to",
+              "xoai"
+            ]
+          },
+          {
+            "label": "Sinh tố mít",
+            "termIds": [
+              "sinh-to",
+              "mit"
+            ]
+          },
+          {
+            "label": "Sinh tố sa pô chê",
+            "termIds": [
+              "sinh-to",
+              "sa-po-che"
+            ]
+          },
+          {
+            "label": "Sinh tố mãng cầu",
+            "termIds": [
+              "sinh-to",
+              "mang-cau"
+            ]
+          },
+          {
+            "label": "Sinh tố đu đủ",
+            "termIds": [
+              "sinh-to",
+              "du-du"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "sua-dac",
+          "sua-tuoi",
+          "it-duong",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi sinh tố bơ, ít đường, ít đá.",
+            "en": "An avocado smoothie with less sugar and less ice, please."
+          },
+          {
+            "vi": "Sinh tố này có sữa đặc không?",
+            "en": "Does this smoothie have condensed milk?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vietpin.com/danang/column/en/cafe-no-coffee",
+          "checkedAt": "2026-12-11",
+          "note": "Article dated 4 Dec 2026. Describes sinh tố as thick fruit blended with condensed milk and ice; avocado, mango and jackfruit are common. No prices."
+        },
+        {
+          "url": "https://toplist.vn/top-list/quan-sinh-to-ngon-nhat-da-nang-31792.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Local ranking of Đà Nẵng smoothie shops; mentions avocado, mango and sapodilla smoothies. Used only to confirm these are everyday local choices, not to recommend a shop."
+        }
+      ]
+    },
+    "tra-sua": {
+      "facts": {
+        "Flavour": "Sweet and creamy, with tea underneath",
+        "Serving": "Cold, with ice and optional toppings",
+        "Choices": "Sweetness, ice and toppings"
+      },
+      "discoveryNote": "Shops range from small stalls to chains. A national guide (May 2026) reports roughly 15,000–30,000 VND per cup at simple stalls, 35,000–55,000 at mid-range chains and 55,000–85,000 at well-known chains, with toppings about 5,000–15,000 each. These are not Đà Nẵng venue prices. Ask for the tea base, sweetness, ice and toppings you want.",
+      "ingredientNote": "Contains dairy or creamer and sugar, and toppings add more. If you have a serious allergy, write it down in Vietnamese before ordering.",
+      "whereNote": "Look for milk-tea shops and stalls in busy areas, near schools and in shopping streets. Menus are usually on the wall or in a delivery app.",
+      "menu": {
+        "intro": "Choose the tea style first, then sweetness, ice and toppings. Fresh milk with brown-sugar pearls has no tea in it.",
+        "options": [
+          {
+            "label": "Trà sữa",
+            "termIds": [
+              "tra-sua"
+            ],
+            "group": "Tea style"
+          },
+          {
+            "label": "Trà sữa đậm vị",
+            "termIds": [
+              "tra-sua",
+              "dam-vi"
+            ],
+            "group": "Tea style"
+          },
+          {
+            "label": "Trà sữa Thái",
+            "termIds": [
+              "tra-sua-thai"
+            ],
+            "group": "Tea style"
+          },
+          {
+            "label": "Trà sữa trân châu",
+            "termIds": [
+              "tra-sua",
+              "tran-chau"
+            ],
+            "group": "With toppings",
+            "note": "Milk tea with tapioca pearls."
+          },
+          {
+            "label": "Trà sữa thạch",
+            "termIds": [
+              "tra-sua",
+              "thach"
+            ],
+            "group": "With toppings"
+          },
+          {
+            "label": "Sữa tươi trân châu đường đen",
+            "termIds": [
+              "sua-tuoi",
+              "tran-chau",
+              "duong-den"
+            ],
+            "group": "Not milk tea",
+            "note": "Fresh milk with brown-sugar pearls. No tea base."
+          }
+        ],
+        "vocabulary": [
+          "tran-chau",
+          "thach",
+          "it-duong",
+          "it-ngot",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi trà sữa trân châu, 50% đường, ít đá.",
+            "en": "A pearl milk tea at 50% sugar with less ice, please."
+          },
+          {
+            "vi": "Cho tôi thêm trân châu được không?",
+            "en": "Can I add pearls?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://localvietnam.com/culture/cuisine/vietnamese-milk-tea-tra-sua/",
+          "checkedAt": "2026-12-11",
+          "note": "Updated 11 May 2026. Describes classic, stronger-tea (đậm vị) and Thai-style milk teas, trân châu and other toppings, sweetness and ice customisation, and nationwide per-cup price bands. No Da Nang venue prices."
+        },
+        {
+          "url": "https://www.pharmacity.vn/sua-tuoi-tran-chau-duong-den-bi-mat-ve-luong-calo-va-anh-huong-den-suc-khoe.htm",
+          "checkedAt": "2026-12-11",
+          "note": "Describes sữa tươi trân châu đường đen as fresh milk with brown-sugar pearls and notes its high sugar content. Used for the distinction from tea-based milk tea."
+        }
+      ]
+    },
+    "tra-tac": {
+      "facts": {
+        "Flavour": "Sharp, sweet and light",
+        "Serving": "Iced tea with citrus",
+        "Names": "Trà tắc and trà chanh, both common"
+      },
+      "discoveryNote": "A cheap, thirst-quenching tea. Trà tắc is most associated with Ho Chi Minh City and trà chanh with the north, but menus in Đà Nẵng may use either. Plain iced tea (trà đá) is the everyday default at many eateries; whether it is free or charged depends on the place, so ask. We have no Đà Nẵng prices for these drinks.",
+      "ingredientNote": "Usually sweet. Ask for ít đường if you want less sugar. Variations may add honey, salted preserved citrus or mint.",
+      "whereNote": "Look for drink stalls, small cafés and tea counters on busy streets. Trà đá is easy to find at ordinary eateries.",
+      "menu": {
+        "intro": "Tắc is a small sour citrus, often translated as kumquat. Chanh is lime. Both are served cold and sweetened.",
+        "options": [
+          {
+            "label": "Trà tắc",
+            "termIds": [
+              "tra-tac",
+              "tac"
+            ]
+          },
+          {
+            "label": "Trà chanh",
+            "termIds": [
+              "tra-chanh",
+              "chanh"
+            ]
+          },
+          {
+            "label": "Trà chanh giã tay",
+            "termIds": [
+              "tra-chanh",
+              "gia-tay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "tra-da",
+          "tac",
+          "chanh",
+          "it-duong",
+          "it-da",
+          "khong-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một ly trà tắc, ít đường.",
+            "en": "One kumquat tea with less sugar, please."
+          },
+          {
+            "vi": "Cho tôi một ly trà đá.",
+            "en": "One plain iced tea, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://azcuisines.com/beverages/tra-tac",
+          "checkedAt": "2026-12-11",
+          "note": "Describes trà tắc as an iced citrus tea and its common variations. Background only."
+        },
+        {
+          "url": "https://english.baoquangninh.vn/kumquat-tea-a-refreshing-drink-popular-in-ho-chi-minh-city-3256776.html",
+          "checkedAt": "2026-12-11",
+          "note": "News feature on kumquat tea, a sour tea popular in Ho Chi Minh City. Background only; not a Da Nang source."
+        },
+        {
+          "url": "https://vietnamcoracle.com/tra-da-vietnamese-iced-tea",
+          "checkedAt": "2026-12-11",
+          "note": "General background on trà đá as an everyday accompaniment. Whether it is free depends on the venue."
+        }
+      ]
+    },
+    "rau-ma": {
+      "facts": {
+        "Flavour": "Green, grassy and lightly sweet",
+        "Serving": "Cold, over ice",
+        "Variants": "Plain, with mung beans or with coconut"
+      },
+      "discoveryNote": "A local refresher found at juice stalls and drink counters. The plain version is a thin green juice; adding mung beans or coconut milk makes a heavier, dessert-like cup. We have not verified availability or prices in Đà Nẵng.",
+      "ingredientNote": "Sweetened with sugar or syrup, and often with condensed milk or coconut milk. Folk health claims for pennywort are not medical advice.",
+      "whereNote": "Look for juice stalls and drink counters that list rau má on the menu. Availability varies by stall.",
+      "menu": {
+        "intro": "Plain rau má is the lightest. Add đậu xanh or coconut for a heavier cup. Not every stall offers every version.",
+        "options": [
+          {
+            "label": "Nước rau má",
+            "termIds": [
+              "rau-ma"
+            ]
+          },
+          {
+            "label": "Rau má đậu xanh",
+            "termIds": [
+              "rau-ma",
+              "dau-xanh"
+            ]
+          },
+          {
+            "label": "Rau má đậu xanh nước cốt dừa",
+            "termIds": [
+              "rau-ma",
+              "dau-xanh",
+              "nuoc-cot-dua"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "dau-xanh",
+          "nuoc-cot-dua",
+          "sua-dac",
+          "it-duong",
+          "it-da",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một ly rau má đậu xanh, ít đường.",
+            "en": "A pennywort and mung bean drink with less sugar, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vickypham.com/blog/pennywort-green-juice/",
+          "checkedAt": "2026-12-11",
+          "note": "Recipe-led description of the pennywort and mung bean drink with coconut milk. Used for what the drink is and its variants, not for health claims."
+        },
+        {
+          "url": "https://vov.vn/suc-khoe/rau-ma-dau-xanh-thuc-uong-quoc-dan-co-that-su-tot-nhu-loi-don-post1309846.vov",
+          "checkedAt": "2026-12-11",
+          "note": "Vietnamese news article on rau má đậu xanh. Notes variants with coconut milk or condensed milk. Its health claims are not reproduced here."
         }
       ]
     }

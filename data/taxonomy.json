@@ -12,6 +12,10 @@
     "drink",
     "other"
   ],
+  "drinkKinds": [
+    "coffee",
+    "everyday"
+  ],
   "regions": [
     "central-vietnam",
     "northern-vietnam",
