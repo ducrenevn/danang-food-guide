@@ -1,0 +1,59 @@
+const {test, expect} = require('@playwright/test');
+const dishes = require('../../data/dishes.json');
+const places = require('../../data/places.json');
+const joins = require('../../data/dish-places.json');
+const photos = require('../../pilot/photos.json');
+const core = require('../../pilot/core.js');
+async function open(page, hash) {
+  await page.goto('/pilot/' + hash);
+  await expect(page.locator('#loading')).toBeHidden();
+  await expect(page.locator('#load-error')).toBeHidden();
+}
+for (const width of [390,1366]) {
+  test('integrated catalogue and text-only venue profiles at ' + width, async ({page}) => {
+    await page.setViewportSize({width,height:width===390?844:768});
+    const errors=[]; page.on('pageerror', error=>errors.push(error.message));
+    await open(page,'#discover');
+    await expect(page.locator('#discover .card')).toHaveCount(dishes.filter(x=>x.status==='verified').length);
+    await page.locator('#discover [data-open-id="com-tam"]').click();
+    await expect(page.locator('#detail-title')).toHaveText('Cơm tấm');
+    await expect(page.locator('#dish-panel-discover')).toContainText('point to the things you want');
+    await page.locator('#dish-tab-menu').click();
+    await expect(page.locator('#dish-panel-menu')).toContainText('Cơm tấm sườn');
+    await page.locator('#detail-actions .primary').click();
+    await expect(page.locator('#where-to-try [data-open-id="com-tam-kim-ngan-2"]')).toBeVisible();
+    await page.locator('#close').click();
+    await open(page,'#places');
+    await expect(page.locator('#library .place-thumb')).toHaveCount(0);
+    const yen = page.locator('#library .place-group').filter({hasText:'Yen Yakiniku'});
+    await expect(yen.locator('summary')).toContainText('4 locations');
+    await yen.locator('summary').click();
+    await expect(yen.locator('[data-open-id]')).toHaveCount(4);
+    await yen.locator('[data-open-id="yen-yakiniku-tran-quoc-toan"]').click();
+    await expect(page.locator('#detail .detail-hero--text-only')).toBeVisible();
+    await expect(page.locator('#detail .detail-hero-media')).toHaveCount(0);
+    await expect(page.locator('#detail-body img')).toHaveCount(0);
+    await expect(page.locator('#detail-body')).toContainText('299k');
+    await page.locator('#close').click();
+    await open(page,'#places/place/vietnom-local-eatery-da-nang');
+    await expect(page.locator('#detail-body')).toContainText('Deaf');
+    await expect(page.locator('#detail-body img')).toHaveCount(0);
+    await expect(page.locator('#detail .detail-hero--text-only')).toBeVisible();
+    await open(page,'#dish/mi-quang');
+    await expect(page.locator('#detail .detail-hero-media img')).toBeVisible();
+    await expect(page.locator('#detail .image-credit-button')).toHaveText('AI illustration');
+    expect(errors).toEqual([]);
+  });
+}
+test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
+  expect(dishes).toHaveLength(43);
+  expect(places).toHaveLength(87);
+  expect(joins).toHaveLength(107);
+  expect(Object.keys(photos)).toHaveLength(20);
+  expect(places.filter(p=>p.recommendationType==='personal')).toHaveLength(6);
+  expect(core.groupPlaces(places).filter(x=>x.rows.length>1).map(x=>x.rows.length).sort()).toEqual([3,4,4]);
+  expect(places.every(p=>!p.image)).toBe(true);
+  await open(page,'#map');
+  await expect(page.locator('#map-rows .map-place-row')).toHaveCount(87);
+  await expect(page.locator('.guide-marker')).toHaveCount(20);
+});

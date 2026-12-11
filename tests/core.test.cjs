@@ -19,7 +19,7 @@ test('historical links remain valid without accepting arbitrary route views', ()
   assert.deepEqual(core.parseRoute('#hotel/private-data'), { view: 'discover' });
 });
 test('an exact dish search requires a real dish-place association', () => {
-  const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, '../data/' + name + '.json')));
+  const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/accepted-20261210/' + name + '.json')));
   const dishes = read('dishes'), places = read('places'), joins = read('dish-places');
   const results = places.filter(p => p.status === 'verified' && core.matchesPlace('banh mi', p, dishes, joins));
   assert.equal(results.length, 4);
@@ -45,7 +45,9 @@ test('public place data has coordinate provenance and the preview excludes draft
   const visible = places.filter(p => p.status === 'verified');
   assert.ok(visible.length >= 20);
   visible.filter(p => p.coordinates).forEach(p => assert.ok(p.coordinateSource?.url && p.coordinateSource?.checkedAt, p.id));
-  assert.equal(places.find(p => p.id === 'bo-ne-lan-huong').status, 'draft');
+  const original = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/accepted-20261210/places.json')));
+  assert.equal(original.find(p => p.id === 'bo-ne-lan-huong').status, 'draft');
+  assert.equal(places.find(p => p.id === 'bo-ne-lan-huong').status, 'verified');
   assert.equal(places.find(p => p.id === 'ba-thuong').mealTimes.includes('lunch'), false);
   assert.equal(places.find(p => p.id === 'banh-beo-banh-dap').mealTimes.includes('lunch'), false);
 });

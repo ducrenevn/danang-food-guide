@@ -121,11 +121,14 @@ class ValidationTests(unittest.TestCase):
                 self.assertTrue(any("priceEstimateVnd" in e for e in validate(self.root)))
 
     def test_draft_research_candidates_stay_distinct(self):
-        places = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))
-        by_id = {p["id"]:p for p in places}
+        historical = json.loads((ROOT / "tests" / "fixtures" / "accepted-20261210" / "places.json").read_text(encoding="utf-8"))
+        current = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))
+        old, now = ({p["id"]:p for p in rows} for rows in (historical, current))
         for slug in ("bo-ne-lan-huong", "bun-cha-thai-phien"):
-            self.assertEqual(by_id[slug]["status"], "draft")
-            self.assertNotIn("coordinates", by_id[slug])
+            self.assertEqual(old[slug]["status"], "draft")
+            self.assertEqual(now[slug]["status"], "verified")
+            self.assertTrue(now[slug]["sources"])
+            self.assertNotIn("coordinates", now[slug])
 
     def test_estimates_retain_owner_basis_and_date(self):
         places = json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8"))

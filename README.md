@@ -60,3 +60,7 @@ Dish images are AI-generated representative illustrations, not photographs of me
 ## Culinary architecture development
 
 The architecture work is isolated on feat/culinary-architecture-20261211. See docs/CULINARY-ARCHITECTURE-IMPLEMENTATION-2026-12-11.md and docs/DATA-CONTRACT.md. Current live and culinary branches remain independent. The generated dist/ and standalone review use the same public catalogue projection; the Git repository itself is public. No private research intake belongs in Git. No deployment or hosting configuration changes are part of this architecture branch.
+
+## Integrated culinary review — 11 December 2026
+
+Review branch only. Combines the culinary architecture checkpoint and working catalogue: 43 dishes, 87 physical places, 107 associations. Confirmed chain candidates have explicit grouping metadata (Yen, Kin Kin, Thai Market); no inherited branch evidence or prices. Restaurant cards and details are text-only, including dish-guide links, until authentic licensed branch imagery is supported. Food imagery remains on dish pages with disclosure. Twenty image records, four owner-approved; 23 missing. New content and grouping metadata still require independent acceptance. Run npm test, npm run build, npm run test:browser and npm run review. No production merge or deployment.
