@@ -2696,5 +2696,471 @@
     "orderNote": "Ask about the day's seafood, handmade pasta and tasting or à la carte options.",
     "practicalNote": "Menu changes daily. Reserve and confirm prices, dietary requirements and set inclusions in advance.",
     "openingHours": "Michelin reports daily 17:30–21:30."
+  },
+  {
+    "id": "ca-phe-long-le-loi",
+    "name": "Cà Phê Long",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A longstanding local coffee institution with low stools and a street-facing seating area.",
+    "area": "hai-chau",
+    "address": "123 Lê Lợi, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://longcoffee.com/cua-hang",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms 123 Lê Lợi, daily 05:00–19:00."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/ca-phe-long/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 article transcribes dated November menu: iced black 18k, iced milk 20k, iced bạc xỉu 25k, hot versions cheaper; secondary transcription, not separately inspected menu photo."
+      },
+      {
+        "url": "https://tuoitre.vn/ca-phe-long-ghe-dau-va-huong-ca-phe-thom-mot-goc-pho-da-nang-100260729132856049.htm",
+        "checkedAt": "2026-12-11",
+        "note": "29 July 2026 reporting corroborates longstanding local café at exact address and low-stool social atmosphere."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try iced milk coffee (20k VND), iced black coffee (18k), or iced bạc xỉu (25k).",
+    "practicalNote": "Go in the morning for the neighbourhood atmosphere. Prices per drink are from a November 2026 menu transcription; confirm at the counter.",
+    "openingHours": "Operator reports daily 05:00–19:00."
+  },
+  {
+    "id": "cong-ca-phe-bach-dang",
+    "name": "Cộng Cà Phê (Bạch Đằng)",
+    "kind": "food",
+    "nameLang": "vi",
+    "description": "A nostalgic Vietnamese café overlooking the river, particularly known for blended coconut drinks.",
+    "area": "hai-chau",
+    "address": "96–98 Bạch Đằng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://congcaphe.com/stores",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists Bạch Đằng as one of four Đà Nẵng locations."
+      },
+      {
+        "url": "https://congcaphe.com/thucdon",
+        "checkedAt": "2026-12-11",
+        "note": "Operator menu lists base prices for coconut coffee 59k, bạc xỉu 45k, Saigon milk coffee 45k, black coffee 35k and salted cream coffee 49k; chain menu, not a guarantee of branch availability."
+      },
+      {
+        "url": "https://www.vietnameseiced.coffee/places/da-nang/cong-ca-phe-bach-dang/",
+        "checkedAt": "2026-12-11",
+        "note": "22 Nov 2026 branch guide transcribes November menu: black 35–39k, Saigon milk coffee 45–49k, bạc xỉu 45–49k, coconut 59–69k and salted cream coffee 49–55k; address and hours corroborated."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "snack",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try coconut coffee (59–69k VND) or bạc xỉu (45–49k), based on a November 2026 branch menu transcription.",
+    "practicalNote": "Choose a river-facing seat if available; this is a higher-priced café experience than a basic street coffee. Menu prices per drink; confirm size and current price.",
+    "openingHours": "Reported daily 07:00–23:30."
+  },
+  {
+    "id": "namto-house-bach-dang",
+    "name": "Namto House Coffee – Bạch Đằng",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "An owner-suggested riverside café with a retro atmosphere, pastries and views towards the Hàn River bridge.",
+    "area": "hai-chau",
+    "address": "68 Bạch Đằng, Đà Nẵng",
+    "cuisine": "vietnamese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://di.cafe/danang/namtohousecs",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific café listing confirms 68 Bạch Đằng, 07:00–23:00 and 28–55k/item reference; July 2026 social-source context, not verified current menu."
+      },
+      {
+        "url": "https://www.danangcafes.com/cafe/namto-house-coffee-bachdang-bukgp6i",
+        "checkedAt": "2026-12-11",
+        "note": "Branch-specific listing and customer comments corroborate river view, address and egg coffee; menu price not established."
+      }
+    ],
+    "mealTimes": [
+      "breakfast",
+      "snack",
+      "late-night"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try egg coffee, which is mentioned in branch-specific customer feedback.",
+    "practicalNote": "A relaxed river-view stop. Local listing quotes 28–55k VND per item, not a verified current menu. Separate from the Nguyễn Chí Thanh branch.",
+    "googlePlaceId": "ChIJH5ABjnQZQjER3b6QCM15NFk",
+    "openingHours": "Reported daily 07:00–23:00."
+  },
+  {
+    "id": "yen-yakiniku-tran-quoc-toan",
+    "name": "Yen Yakiniku – Trần Quốc Toản",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Japanese tabletop barbecue with buffet, set and individually ordered dishes.",
+    "area": "hai-chau",
+    "address": "38 Trần Quốc Toản, Đà Nẵng",
+    "cuisine": "japanese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Choose a buffet tier or à la carte selection; grill small portions of meat and vegetables at the table.",
+    "practicalNote": "Operator advertises buffet tickets at 299k, 349k, 399k and 499k VND/person for groups of two or more. Confirm branch tier, time limit, drinks, tax and other inclusions. This is one physical branch.",
+    "googlePlaceId": "ChIJZSsvT9QZQjERf-oLnsT1C3Y",
+    "openingHours": "Operator reports Mon–Thu 11:00–15:00 / 17:00–22:30; Fri–Sun 11:00–15:30 / 17:00–23:00."
+  },
+  {
+    "id": "yen-yakiniku-nguyen-van-thoai",
+    "name": "Yen Yakiniku – Nguyễn Văn Thoại",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Japanese tabletop barbecue with buffet, set and individually ordered dishes.",
+    "area": "an-thuong",
+    "address": "191 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "japanese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Choose a buffet tier or à la carte selection; grill small portions of meat and vegetables at the table.",
+    "practicalNote": "Operator advertises buffet tickets at 299k, 349k, 399k and 499k VND/person for groups of two or more. Confirm branch tier, time limit, drinks, tax and other inclusions. This is one physical branch.",
+    "googlePlaceId": "ChIJawpae1MXQjERNLovDd7HTHE",
+    "openingHours": "Operator reports Mon–Thu 11:00–15:00 / 17:00–22:30; Fri–Sun 11:00–15:30 / 17:00–23:00."
+  },
+  {
+    "id": "yen-yakiniku-binh-minh-6",
+    "name": "Yen Yakiniku – Hòa Cường",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Japanese tabletop barbecue with buffet, set and individually ordered dishes.",
+    "area": "hai-chau",
+    "address": "Lô B24, khu B2.2, Bình Minh 6, Đà Nẵng",
+    "cuisine": "japanese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Choose a buffet tier or à la carte selection; grill small portions of meat and vegetables at the table.",
+    "practicalNote": "Operator advertises buffet tickets at 299k, 349k, 399k and 499k VND/person for groups of two or more. Confirm branch tier, time limit, drinks, tax and other inclusions. This is one physical branch.",
+    "openingHours": "Operator reports Mon–Thu 11:00–15:00 / 17:00–22:30; Fri–Sun 11:00–15:30 / 17:00–23:00."
+  },
+  {
+    "id": "yen-yakiniku-hoa-khanh",
+    "name": "Yen Yakiniku – Hòa Khánh",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Japanese tabletop barbecue with buffet, set and individually ordered dishes.",
+    "area": "other",
+    "address": "C111-L311, tầng 3 MM Supercenter, Hòa Khánh, Đà Nẵng",
+    "cuisine": "japanese",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://yenyakiniku.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator identifies four Đà Nẵng physical branches and one Huế branch; individual addresses and schedules."
+      },
+      {
+        "url": "https://yenyakiniku.vn/menu/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator advertises buffet tiers 299k, 349k, 399k and 499k VND/person for groups of at least two, plus combo and à la carte. Branch-specific embedded menus not individually inspected; confirm inclusions, VAT and service."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Choose a buffet tier or à la carte selection; grill small portions of meat and vegetables at the table.",
+    "practicalNote": "Operator advertises buffet tickets at 299k, 349k, 399k and 499k VND/person for groups of two or more. Confirm branch tier, time limit, drinks, tax and other inclusions. This is one physical branch.",
+    "googlePlaceId": "ChIJMQOoMv0ZQjERhAGIVZhPUeI",
+    "openingHours": "Operator reports daily 11:00–15:00 and 17:00–22:00; business listing closes earlier, so confirm last orders."
+  },
+  {
+    "id": "kin-kin-ba-huyen-thanh-quan",
+    "name": "Kin Kin Thai Food – Bà Huyện Thanh Quan",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Casual Thai dining with noodles, curries, salads and dishes for sharing.",
+    "area": "ngu-hanh-son",
+    "address": "59 Bà Huyện Thanh Quan, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      },
+      {
+        "url": "https://shopeefood.vn/da-nang/kin-kin-thai-food-by-baan-thai-to-hieu",
+        "checkedAt": "2026-12-11",
+        "note": "Delivery listing corroborates 59 Bà Huyện Thanh Quan; delivery range not a per-person dine-in estimate."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try Pad Thai; ask about curry, papaya salad and shared combinations.",
+    "practicalNote": "A dated 27 October 2026 operator post advertised Pad Thai from 60k VND per plate. Confirm current price. Operator reports closures on the first and fifteenth days of the lunar month.",
+    "googlePlaceId": "ChIJzVORYyoZQjERd1n6zyTbLI4",
+    "openingHours": "Reported 11:00–14:00 and 16:30–21:30, except lunar days 1 and 15."
+  },
+  {
+    "id": "kin-kin-ton-that-dam",
+    "name": "Kin Kin Thai Food – Tôn Thất Đạm",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Casual Thai dining with noodles, curries, salads and dishes for sharing.",
+    "area": "other",
+    "address": "59 Tôn Thất Đạm, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try Pad Thai; ask about curry, papaya salad and shared combinations.",
+    "practicalNote": "A dated 27 October 2026 operator post advertised Pad Thai from 60k VND per plate. Confirm current price. Operator reports closures on the first and fifteenth days of the lunar month.",
+    "googlePlaceId": "ChIJ7T9V9lEYQjERixk9nhqze-o",
+    "openingHours": "Reported 11:00–14:00 and 16:30–21:30, except lunar days 1 and 15."
+  },
+  {
+    "id": "kin-kin-phan-chau-trinh",
+    "name": "Kin Kin Thai Food – Phan Châu Trinh",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Casual Thai dining with noodles, curries, salads and dishes for sharing.",
+    "area": "hai-chau",
+    "address": "339 Phan Châu Trinh, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://www.restaurants10.com/VN/Da-Nang/107300889127321/Kin-Kin-Thai-Food",
+        "checkedAt": "2026-12-11",
+        "note": "Mirror of 27 Oct 2026 operator post lists three addresses, Pad Thai from 60k, split hours and closures on lunar days 1 and 15; price is dated advertised starting price."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Try Pad Thai; ask about curry, papaya salad and shared combinations.",
+    "practicalNote": "A dated 27 October 2026 operator post advertised Pad Thai from 60k VND per plate. Confirm current price. Operator reports closures on the first and fifteenth days of the lunar month.",
+    "googlePlaceId": "ChIJwQgqiKwZQjERfTgLIXkkFhs",
+    "openingHours": "Reported 11:00–14:00 and 16:30–21:30, except lunar days 1 and 15."
+  },
+  {
+    "id": "thai-market-tran-quoc-toan",
+    "name": "Thai Market – Trần Quốc Toản",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Thai sit-down restaurant serving noodles, curries, salads and shared dishes.",
+    "area": "hai-chau",
+    "address": "4 Trần Quốc Toản, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thaimarket.com.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists exact branches and links central-region menus; Vincom has a separate menu."
+      },
+      {
+        "url": "https://thaimarket.com.vn/thuc-don/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms listed addresses; additional Nguyễn Văn Linh listing needs independent operation check."
+      },
+      {
+        "url": "https://thaimarket.com.vn/datban/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator explicitly says central-region menu does not apply to Vincom; do not transfer prices or menu assumptions."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-nha-hang-thai-market-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates 4 Trần Quốc Toản, 43 Bình Minh 5 and 183 Nguyễn Văn Thoại, describes Thai food and menus; alternate city branch listing differs from operator."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Ask about Pad Thai, curries and Tom Yum-style dishes; specify your preferred spice level.",
+    "practicalNote": "Operator lists this branch with the central-region menu. Confirm the current menu and portion sizes. Vincom has a different menu; do not assume identical prices.",
+    "googlePlaceId": "ChIJKVfX8jIYQjER3mM7bO2HeqI"
+  },
+  {
+    "id": "thai-market-nguyen-van-thoai",
+    "name": "Thai Market – Nguyễn Văn Thoại",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Thai sit-down restaurant serving noodles, curries, salads and shared dishes.",
+    "area": "an-thuong",
+    "address": "183 Nguyễn Văn Thoại, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thaimarket.com.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists exact branches and links central-region menus; Vincom has a separate menu."
+      },
+      {
+        "url": "https://thaimarket.com.vn/thuc-don/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms listed addresses; additional Nguyễn Văn Linh listing needs independent operation check."
+      },
+      {
+        "url": "https://thaimarket.com.vn/datban/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator explicitly says central-region menu does not apply to Vincom; do not transfer prices or menu assumptions."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-nha-hang-thai-market-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates 4 Trần Quốc Toản, 43 Bình Minh 5 and 183 Nguyễn Văn Thoại, describes Thai food and menus; alternate city branch listing differs from operator."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Ask about Pad Thai, curries and Tom Yum-style dishes; specify your preferred spice level.",
+    "practicalNote": "Operator lists this branch with the central-region menu. Confirm the current menu and portion sizes. Vincom has a different menu; do not assume identical prices."
+  },
+  {
+    "id": "thai-market-binh-minh-5",
+    "name": "Thai Market – Bình Minh 5",
+    "kind": "food",
+    "nameLang": "en",
+    "description": "Thai sit-down restaurant serving noodles, curries, salads and shared dishes.",
+    "area": "hai-chau",
+    "address": "43 Bình Minh 5, Đà Nẵng",
+    "cuisine": "thai",
+    "status": "verified",
+    "recommendationType": "researched",
+    "verifiedAt": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://thaimarket.com.vn/chi-nhanh/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator lists exact branches and links central-region menus; Vincom has a separate menu."
+      },
+      {
+        "url": "https://thaimarket.com.vn/thuc-don/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator confirms listed addresses; additional Nguyễn Văn Linh listing needs independent operation check."
+      },
+      {
+        "url": "https://thaimarket.com.vn/datban/",
+        "checkedAt": "2026-12-11",
+        "note": "Operator explicitly says central-region menu does not apply to Vincom; do not transfer prices or menu assumptions."
+      },
+      {
+        "url": "https://khamphadanang.vn/dia-diem/danh-gia-nha-hang-thai-market-da-nang/",
+        "checkedAt": "2026-12-11",
+        "note": "Local guide corroborates 4 Trần Quốc Toản, 43 Bình Minh 5 and 183 Nguyễn Văn Thoại, describes Thai food and menus; alternate city branch listing differs from operator."
+      }
+    ],
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "mealTimesBasis": "Suggested visiting occasions, not live opening status.",
+    "orderNote": "Ask about Pad Thai, curries and Tom Yum-style dishes; specify your preferred spice level.",
+    "practicalNote": "Operator lists this branch with the central-region menu. Confirm the current menu and portion sizes. Vincom has a different menu; do not assume identical prices."
   }
 ]
