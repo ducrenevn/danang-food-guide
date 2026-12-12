@@ -287,3 +287,6 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
   .section-head>.sort-field select{flex:1;min-width:0}
 }
 .place-filters [hidden]{display:none}
+
+/* The hotel headline wraps rather than truncating, so fallback fonts never hide it. */
+.hotel-context strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}

@@ -334,6 +334,14 @@ test.describe('I3 Places toolbar on a phone', () => {
     await expect(page.locator('#places-reset')).toBeHidden();
   });
 
+  test('the hotel headline wraps instead of truncating, whatever fonts the device falls back to', async ({ page }) => {
+    // Wider letters stand in for a wider fallback font (CI has no Inter or Segoe UI).
+    await page.addStyleTag({ content: 'body *{letter-spacing:.12em!important}' });
+    const headline = page.locator('.hotel-context-copy strong');
+    expect(await headline.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    await expect(headline).toHaveText('Compare with your hotel');
+  });
+
   test('Sort sits beside its field instead of at the opposite edge', async ({ page }) => {
     const label = await rectOf(page, '#library .section-head .sort-label'), select = await rectOf(page, '#places-sort');
     expect(select.left - label.right, 'label touches its field').toBeLessThanOrEqual(16);
