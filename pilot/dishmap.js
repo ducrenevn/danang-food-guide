@@ -57,6 +57,7 @@ function createDishMapView(config) {
     hotelMarker: null, markers: new Map(), glTimer: null, fetchAbort: null, rememberTimer: null,
     tileFailed: false, failed: false, note: '', moving: false,
     selected: config.selected || null, view: validDishMapView(config.view) ? config.view : null,
+    origin: null, // the row a keyboard selection came from, so focus can return to it
   };
   let model = GuideCore.dishMapModel(config.rows(), mapPosition);
   let byId = new Map();
@@ -168,7 +169,11 @@ function createDishMapView(config) {
     article.dataset.place = row.id;
     // With no pins there is nothing to select on a map: a row opens the place itself.
     const navigates = !model.mapped.length;
-    const open = button('', 'map-place-open', () => { if (navigates) { persist(); config.open(row.id); } else select(row.id, { reveal: true }); });
+    // event.detail is 0 for keyboard and assistive-technology activation: focus then follows the summary.
+    const open = button('', 'map-place-open', event => {
+      if (navigates) { persist(); config.open(row.id); }
+      else select(row.id, { reveal: true, fromRow: true, keyboard: event.detail === 0 });
+    });
     if (navigates) { open.dataset.openKind = 'place'; open.dataset.openId = row.id; }
     const badge = number
       ? el('span', 'map-row-number' + (isCafe(row) ? ' cafe-number' : '') + (row.kind === 'drinks' ? ' drinks-number' : ''), String(number))
@@ -244,6 +249,7 @@ function createDishMapView(config) {
     go.setAttribute('aria-label', 'Directions to ' + placeAccessibleName(row));
     actions.append(go, details);
     selectedBox.append(actions);
+    if (inst.origin === row.id) selectedBox.append(button('Back to list', 'text-button dish-map-back', () => backToRow(row.id)));
   }
 
   // The summary sits under the map. If it is out of view, bring it back: from a
@@ -261,16 +267,23 @@ function createDishMapView(config) {
     const port = $('detail-body').getBoundingClientRect(), map = frame.getBoundingClientRect(), box = selectedBox.getBoundingClientRect();
     // Prefer the map with its highlighted pin and the summary together; otherwise the summary alone.
     if (box.bottom - map.top <= port.height - stickyHeight()) bringIntoView(frame, 'start');
-    else bringIntoView(selectedBox, 'nearest');
+    else bringIntoView(selectedBox, box.height > port.height - stickyHeight() ? 'start' : 'nearest');
+  }
+  // Return focus to the row a selection came from, clear of the sticky tabs.
+  function backToRow(id) {
+    const target = rows.querySelector('[data-place="' + id + '"] .map-place-open');
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    keepInView(target, 'nearest');
   }
 
   function select(id, options = {}) {
     if (!byId.has(id)) return;
-    inst.selected = id;
+    inst.selected = id; inst.origin = options.keyboard ? id : null; // pointer users can simply scroll back
     renderSelected(); highlight();
     live.textContent = 'Selected ' + placeAccessibleName(byId.get(id).row);
     if (options.reveal) { ensureVisible(id); keepSelectionInView(); }
-    if (options.focusSummary) selectedBox.querySelector('h4')?.focus({ preventScroll: true });
+    if (options.focusSummary || options.keyboard) selectedBox.querySelector('h4')?.focus({ preventScroll: true });
     persist();
   }
 

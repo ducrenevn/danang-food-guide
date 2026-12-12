@@ -241,3 +241,6 @@
 @media(max-height:480px) and (orientation:landscape){
   .dish-map-canvas{height:clamp(200px,70dvh,300px)}
 }
+
+/* Stabilization: returning to the list from a selected place stays compact. */
+.dish-map-back{min-height:44px;padding:4px 0;margin-top:6px}

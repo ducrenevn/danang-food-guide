@@ -737,11 +737,13 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     panels.forEach((node, id) => { node.hidden = id !== key; });
     primaryText.textContent = key === 'places' ? 'About the dish' : associations.length ? 'Find a place' : 'Where to eat';
     if (remember && ownsHistory(currentRoute)) history.replaceState({ ...history.state, dishTab: key }, '', location.hash);
+    // A chosen section always opens with its tab row pinned at the top, so the
+    // heading and the first useful content sit above the footer actions.
     if (reveal || body.scrollTop > anchorTop) body.scrollTop = Math.max(0, anchorTop);
     if (focus) buttons.get(key).focus({ preventScroll: true });
   }
   configs.forEach(([key, label, build]) => {
-    const tab = button(label, 'dish-tab', () => activate(key, true, false)); tab.id = 'dish-tab-' + key; tab.setAttribute('role', 'tab');
+    const tab = button(label, 'dish-tab', () => activate(key, true, true)); tab.id = 'dish-tab-' + key; tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', 'dish-panel-' + key);
     const panel = el('div', 'dish-panel'); panel.id = 'dish-panel-' + key; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tab.id); panel.tabIndex = 0;
     panel.append(build()); panels.set(key, panel); buttons.set(key, tab); tabs.append(tab); container.append(panel);
@@ -750,7 +752,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     const current = [...buttons].find(([, node]) => node === event.target)?.[0];
     if (!current) return;
     const i = keys.indexOf(current), next = event.key === 'ArrowRight' ? keys[(i+1)%keys.length] : event.key === 'ArrowLeft' ? keys[(i+keys.length-1)%keys.length] : event.key === 'Home' ? keys[0] : event.key === 'End' ? keys[keys.length-1] : null;
-    if (next) { event.preventDefault(); activate(next, true, false); }
+    if (next) { event.preventDefault(); activate(next, true, true); }
   });
   tabs.style.setProperty('--tab-count', String(keys.length));
   body.append(anchor, tabs, container, guidanceSources(row, guide)); actions.append(saveButton('dish', row.id, true), primary);
@@ -765,7 +767,9 @@ function renderDetail(kind, id, fromMap = false) {
   S.detailKind = kind; S.detailId = id; S.detailFromMap = fromMap;
   body.replaceChildren(); actions.replaceChildren();
   updateDetailNavigation();
-  $('detail-kind').textContent = kind === 'dish' ? 'The dish guide' : row.kind === 'drinks' ? 'A place for drinks' : 'A place to try';
+  const kindLabel = $('detail-kind');
+  kindLabel.textContent = kindLabel.dataset.label = kind === 'dish' ? 'The dish guide' : row.kind === 'drinks' ? 'A place for drinks' : 'A place to try';
+  kindLabel.classList.remove('is-title'); kindLabel.removeAttribute('lang'); body.onscroll = null;
   const intro = el('div', 'detail-intro'), title = el('h2', '', row.name); title.id = 'detail-title';
   if ((kind === 'dish' && row.region !== 'other') || row.nameLang === 'vi') title.lang = 'vi';
   if (kind === 'dish') {
@@ -776,6 +780,13 @@ function renderDetail(kind, id, fromMap = false) {
     if (row.region === 'central-vietnam') facts.append(fact('A Central Vietnamese favourite', 'leaf'));
     if (facts.children.length) intro.append(facts);
     body.append(detailHero(intro, row, kind));
+    // Once the hero name has scrolled away the compact header names the dish instead.
+    body.onscroll = () => {
+      const away = title.getBoundingClientRect().bottom <= body.getBoundingClientRect().top + 2;
+      kindLabel.textContent = away ? row.name : kindLabel.dataset.label;
+      kindLabel.classList.toggle('is-title', away);
+      if (away && title.lang) kindLabel.lang = title.lang; else kindLabel.removeAttribute('lang');
+    };
     const associations = dishPlaces(id), guide = S.guides.dishes[row.id] || {};
     renderDishTabs(row, guide, associations, body, actions, fromMap);
   } else {
