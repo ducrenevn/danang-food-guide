@@ -77,9 +77,11 @@ test('every dish has the two standard tabs; optional tabs require guidance', asy
   await expect(page.locator('#dish-tab-places')).toBeFocused();
   await expect(page.locator('#dish-panel-places')).toContainText('Recommendations coming soon');
   await expect(page.locator('#dish-panel-places .place-row')).toHaveCount(0);
-  await expect(page.locator('#detail-actions .primary')).toHaveText('About the dish');
-  await page.locator('#detail-actions .primary').click();
+  // The footer gives its room to the places; the Discover tab is the way back to the guide.
+  await expect(page.locator('#detail-actions .primary')).toBeHidden();
+  await page.locator('#dish-tab-discover').click();
   await expect(page.locator('#dish-tab-discover')).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#detail-actions .primary')).toHaveText('Where to eat');
 });
 test('unlisted dish keeps the standard pair without optional guidance', async ({page}) => {
   await page.route('**/data/dish-guides.json', route => route.abort());

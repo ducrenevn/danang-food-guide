@@ -2,7 +2,8 @@ const { defineConfig, devices } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: './tests/browser', fullyParallel: true, workers: 3, retries: 0,
   timeout: 45000, expect: { timeout: 7000 },
-  reporter: [['list'], ['html', { open: 'never', outputFolder: 'artifacts/browser-report' }]],
+  // On CI the github reporter also writes each failure as a check-run annotation, which is readable without log access.
+  reporter: [['list'], ...(process.env.CI ? [['github']] : []), ['html', { open: 'never', outputFolder: 'artifacts/browser-report' }]],
   outputDir: 'artifacts/browser-results',
   use: { baseURL: 'http://127.0.0.1:8018', viewport: { width: 1366, height: 768 }, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [

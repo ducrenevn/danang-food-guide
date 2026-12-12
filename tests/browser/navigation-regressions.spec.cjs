@@ -95,7 +95,7 @@ test('browser history follows the real dish, place and map journey across Back, 
   await page.reload();
   await expect(page.locator('#detail-back')).toBeVisible();
   expect(await page.evaluate(() => history.length)).toBe(beforeReload);
-  await page.locator('#detail-actions').getByRole('button', { name: 'Show on map', exact: true }).click();
+  await page.locator('#detail-actions').getByRole('button', { name: 'Show on city map', exact: true }).click();
   await expect(page).toHaveURL(/#map\/pin\/co-sau$/);
   expect(await page.evaluate(() => history.length)).toBe(beforeReload + 1);
   await expect(page.locator('#compact .compact-text')).toBeFocused();
@@ -137,7 +137,7 @@ for (const dismissal of ['Escape', 'Close details']) {
     await page.setViewportSize({ width: 390, height: 844 });
     await openGuide(page);
     await dishToPlace(page);
-    await page.locator('#detail-actions').getByRole('button', { name: 'Show on map', exact: true }).click();
+    await page.locator('#detail-actions').getByRole('button', { name: 'Show on city map', exact: true }).click();
     await expect(page.locator('.guide-marker')).toHaveCount(20);
     await page.locator('#compact').getByRole('button', { name: 'Details', exact: true }).click();
     await page.locator('#detail .order-item').filter({ hasText: 'Mì Quảng' }).click();
@@ -164,17 +164,17 @@ test('map-origin dish exploration can map an alternative place and collapse back
   await page.locator('#detail .order-item').filter({ hasText: 'Mì Quảng' }).click();
   await page.locator('#detail-actions .primary').click();
   const alternative = page.locator('#where-to-try .place-row').filter({ has: page.locator('[data-open-id="co-sau"]') });
-  await expect(alternative.getByRole('button', { name: 'Map', exact: true })).toBeVisible();
+  await expect(alternative.getByRole('button', { name: /on the city map$/ })).toBeVisible();
   await alternative.locator('[data-open-id="co-sau"]').click();
-  await expect(page.locator('#detail-actions').getByRole('button', { name: 'Show on map', exact: true })).toBeVisible();
-  await page.locator('#detail-actions').getByRole('button', { name: 'Show on map', exact: true }).click();
+  await expect(page.locator('#detail-actions').getByRole('button', { name: 'Show on city map', exact: true })).toBeVisible();
+  await page.locator('#detail-actions').getByRole('button', { name: 'Show on city map', exact: true }).click();
   await expect(page).toHaveURL(/#map\/pin\/co-sau$/);
   await expect(page.locator('#compact')).toContainText('Mỳ Quảng Cô Sáu');
   await page.goBack();
   await expect(page).toHaveURL(/#map\/pin\/mi-quang-1a\/place\/co-sau$/);
   await page.locator('#detail-back').click();
   await expect(page).toHaveURL(/#map\/pin\/mi-quang-1a\/dish\/mi-quang$/);
-  await alternative.getByRole('button', { name: 'Map', exact: true }).click();
+  await alternative.getByRole('button', { name: /on the city map$/ }).click();
   await expect(page).toHaveURL(/#map\/pin\/co-sau$/);
   await page.goBack();
   await expect(page).toHaveURL(/#map\/pin\/mi-quang-1a\/dish\/mi-quang$/);
@@ -193,7 +193,7 @@ test('map failure keeps a meaningful place focus after detail and compact dismis
   await page.route('**/vendor/leaflet/**', route => route.abort());
   await openGuide(page);
   await dishToPlace(page);
-  await page.locator('#detail-actions').getByRole('button', { name: 'Show on map', exact: true }).click();
+  await page.locator('#detail-actions').getByRole('button', { name: 'Show on city map', exact: true }).click();
   await expect(page.locator('.map-unavailable')).toBeVisible();
   await expect(page.locator('#compact .compact-text')).toBeFocused();
   await page.locator('#compact').getByRole('button', { name: 'Details', exact: true }).click();
