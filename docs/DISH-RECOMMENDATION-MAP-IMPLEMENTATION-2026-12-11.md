@@ -1,6 +1,6 @@
 # Taste Da Nang — dish recommendation map: implementation record
 
-Branch `feat/dish-recommendation-map-20261211`, started from published release `c473fbfb33b518548abf3bb6582604bb22c84451` (plus the documentation-only handoff commit `7fa4388`). Direction: [dish recommendation map and final review handoff](DISH-RECOMMENDATION-MAP-AND-FINAL-REVIEW-2026-12-11.md). No catalogue, association, coordinate, image, schema, provider or hosting change. Nothing is merged or deployed by this work.
+Branch `feat/dish-recommendation-map-20261211`, started from published release `c473fbfb33b518548abf3bb6582604bb22c84451` (plus the documentation-only handoff commit `7fa4388`). Direction: [dish recommendation map and final review handoff](DISH-RECOMMENDATION-MAP-AND-FINAL-REVIEW-2026-12-11.md). No catalogue, association, coordinate, image, schema, provider or hosting change. Nothing is merged or deployed by this work. The later stabilization pass that resolved the independent review's findings is recorded in [FINAL-STABILIZATION-2026-12-12.md](FINAL-STABILIZATION-2026-12-12.md); where it changed a decision below, the note says so.
 
 ## What was built
 
@@ -9,9 +9,9 @@ A compact **List / Map** switch beside Sort in a dish's existing *Where to eat* 
 | Concern | Decision |
 | --- | --- |
 | Which places | Exactly the dish's eligible physical associations (`dishPlaces`), filtered and sorted before any grouping. All eligible mapped branches are pinned, not the first page of six recommendations or an expanded brand group. One pin per physical branch; no brand centroid. |
-| Not on the map | Every place is listed under the map (numbered when pinned, an "address only" row otherwise), each with Directions. The map count says `4 of 9 locations on the map · 5 address only`. |
+| Not on the map | Every place is listed under the map in the chosen sort order (numbered when pinned, an "address only" row with its address otherwise), each with Directions. The map count says `4 of 9 locations on the map · 5 address only`. *(Stabilization: one ordered list; previously pinned rows came first.)* |
 | Selection | A pin or a row selects a place and shows a text-only summary (kicker, name, area, branch address, dish order note, hotel distance) with **Details** and **Directions**. Marker Enter/Space and row buttons work from the keyboard. A selection is announced in a polite live region. |
-| Zero / one / many | No pins: no blank map and no coordinate credit; a plain sentence plus the rows, each row opening that place. One pin: neighbourhood zoom (16) and the place is already selected. Several: fit to the pins. |
+| Zero / one / many | No pins: the List / Map switch is not offered at all; the list keeps every place, its address and Directions, with a "Map pins pending" note. *(Stabilization: previously the Map option led to an explanation.)* One pin: neighbourhood zoom (16) and the place is already selected. Several: fit to the pins. |
 | Shared coordinates | `GuideCore.dishMapModel` keeps one point, separate numbers and `sharedWith`. Markers are never offset. The summary offers "Also at this location" buttons and every place is also a row. |
 | Hotel | Optional. A non-interactive marker (`aria-hidden`) and the existing straight-line distance labels and sort. The hotel joins the initial fit only when within 3 km of a pinned place. Nothing hotel-related enters a URL, history state, request or record (asserted). |
 | Pin numbers | Number = position in the current Sort order, so "Nearest to my hotel" makes pin 1 the closest. Changing Sort renumbers the pins without moving the camera. |
@@ -47,8 +47,8 @@ The embedded map keeps its own selection and never touches the main map's select
 2. **Moving the map on touch needs a deliberate "Move map".** This prevents trapping scroll but adds a control. Zoom buttons work without it.
 3. **Restored camera is exact.** After Back the camera is as the visitor left it even if the selected pin is outside the frame; the summary names the place. Rotating the device between leaving and returning can leave some pins outside the frame until the visitor zooms out.
 4. **Pins are numbered by sort order,** so numbers change with Sort. They are orientation labels, not stable IDs.
-5. **Two similar names.** List view rows already have a "Map" button that opens the main Map; the new switch is named "Map view"/"List view" in assistive technology. A reviewer may prefer different wording on the row button.
-6. **Zero-pin dishes still show the Map option.** It leads to a short honest explanation and the addresses. Hiding the switch for such dishes is a reasonable alternative if reviewers find it gratuitous.
+5. ~~Two similar names.~~ Resolved in the stabilization pass: the row action that leaves the dish is **City map** ("Show on city map" in a place); **Map view** / **List view** belong to the dish.
+6. ~~Zero-pin dishes still show the Map option.~~ Resolved in the stabilization pass: the option appears only when a dish has at least one confirmed pin.
 7. **Compact rows repeat some list content** (name, area, distance, Directions) so the map is self-sufficient; the List view remains the richer view (descriptions, prices, Save, brand grouping, pagination).
 8. **Hotel in the initial fit** uses a 3 km proximity rule. It is a presentation heuristic, not a data rule.
 9. **Real vector tiles are not covered by CI.** Provider outages and WebGL absence are tested through stubs and the raster fallback.

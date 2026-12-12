@@ -84,10 +84,11 @@ for (const [width, height] of VIEWPORTS) {
         const heading = page.locator('#detail .dish-map-selected h4');
         await expect(heading).toBeFocused();
         await expectClear(page, heading, 'selected summary heading');
-        // Tab advances through the summary, not back down to the row's own link.
+        // Tab advances through the summary's actions, not back down to the row's own link.
+        // (WebKit skips links by default and goes straight to Details; both are summary actions.)
         await page.keyboard.press('Tab');
         const focused = page.locator(':focus');
-        await expect(focused).toHaveText('Directions');
+        await expect(focused).toHaveText(/^(Directions|Details)$/);
         expect(await focused.evaluate(node => !!node.closest('.dish-map-selected'))).toBe(true);
         await expectClear(page, focused, 'summary action');
         // The originating row stays reachable.
