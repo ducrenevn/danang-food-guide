@@ -500,3 +500,60 @@ test('closing a dish does not pull focus back from a control used straight after
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   await expect(page.locator('#dishes-sort')).toBeFocused();
 });
+
+// Final I2 correction: two keyboard paths in the dish map must leave the focused
+// control visible between the sticky tabs and the footer, with and without a saved hotel.
+const FOCUS_HOTEL = { name: 'Synthetic hotel', lat: 16.0626, lng: 108.2425 };
+for (const [width, height] of VIEWPORTS) {
+  for (const withHotel of [false, true]) {
+    test.describe(`I2 keyboard map paths at ${width}×${height} ${withHotel ? 'with a saved hotel' : 'without a hotel'}`, () => {
+      test.use({ viewport: { width, height } });
+      test.beforeEach(async ({ page }) => {
+        await offline(page);
+        if (withHotel) await page.addInitScript(value => localStorage.setItem('taste-hotel', JSON.stringify(value)), FOCUS_HOTEL);
+      });
+      const toMapByKeyboard = async (page, key) => {
+        await openDish(page, 'pho-bo');
+        await page.locator('#dish-tab-places').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#dish-tab-places')).toHaveAttribute('aria-selected', 'true');
+        await page.getByRole('button', { name: 'Map view' }).focus();
+        await page.keyboard.press(key);
+        await expect(page.getByRole('button', { name: 'Map view' })).toHaveAttribute('aria-pressed', 'true');
+        await expect.poll(() => page.locator('.leaflet-container').count()).toBe(1);
+      };
+      for (const key of ['Enter', 'Space']) {
+        test(`activating Map with ${key} keeps the focused switch clear of the sticky tabs`, async ({ page }) => {
+          await toMapByKeyboard(page, key);
+          const mapButton = page.getByRole('button', { name: 'Map view' });
+          await expect(mapButton).toBeFocused();
+          await expectClear(page, mapButton, 'Map switch');
+        });
+        test(`activating a pin with ${key} moves focus to its visible summary`, async ({ page }) => {
+          await toMapByKeyboard(page, 'Enter');
+          const pin = page.locator('.leaflet-marker-icon[data-dish-pin]').first();
+          await pin.focus();
+          await page.keyboard.press(key);
+          const heading = page.locator('#detail .dish-map-selected h4');
+          await expect(heading).toBeFocused();
+          await expectClear(page, heading, 'Selected summary heading');
+          await expectClear(page, page.locator('#detail .dish-map-selected'), 'Selected summary');
+          // The pin's own row is selected with it, and the camera and mode are unchanged.
+          await expect(page.getByRole('button', { name: 'Map view' })).toHaveAttribute('aria-pressed', 'true');
+        });
+      }
+    });
+  }
+}
+
+test('a pointer click on a pin selects it without moving focus into the summary', async ({ page }) => {
+  await offline(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openDish(page, 'pho-bo');
+  await page.locator('#dish-tab-places').click();
+  await page.getByRole('button', { name: 'Map view' }).click();
+  await expect.poll(() => page.locator('.leaflet-container').count()).toBe(1);
+  await page.locator('.leaflet-marker-icon[data-dish-pin]').first().click();
+  await expect(page.locator('#detail .dish-map-selected h4')).toBeVisible();
+  await expect(page.locator('#detail .dish-map-selected h4')).not.toBeFocused();
+});

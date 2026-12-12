@@ -133,11 +133,12 @@ function createDishMapView(config) {
         node.addEventListener('keydown', event => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
           event.preventDefault(); event.stopPropagation();
-          if (!event.repeat) select(item.row.id, { reveal: true });
+          if (!event.repeat) select(item.row.id, { reveal: true, focusSummary: true });
         });
         if (item.row.id === focused) node.focus({ preventScroll: true });
       }
-      marker.on('click', () => select(item.row.id, { reveal: true }));
+      // A click with no pointer (detail 0) is a keyboard or assistive-technology activation.
+      marker.on('click', event => select(item.row.id, { reveal: true, focusSummary: event.originalEvent?.detail === 0 }));
     });
     highlight();
   }
@@ -436,7 +437,13 @@ function createDishMapView(config) {
       observer?.disconnect();
     },
     // Called when the visitor chooses Map: show the whole map, not just its top edge.
-    reveal() { if (!root.hidden) keepInView(frame, 'nearest'); },
+    // The focused switch must stay clear of the sticky tabs, so it is brought back after the map.
+    reveal() {
+      if (root.hidden) return;
+      keepInView(frame, 'nearest');
+      const active = document.activeElement;
+      if (active && active !== document.body && $('detail-body')?.contains(active)) keepInView(active, 'nearest');
+    },
     isMounted: () => !!inst.map,
     camera: currentView,
   };
