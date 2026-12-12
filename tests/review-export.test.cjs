@@ -13,7 +13,7 @@ test('the standalone review export contains parseable scripts with their origina
   assert.equal(build.status, 0, build.error?.message || build.stderr || build.stdout);
   const html = fs.readFileSync(path.join(root, 'review-output/Taste_Da_Nang_Review.html'), 'utf8');
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  const sources = ['vendor/leaflet/leaflet.js', 'core.js', 'basemap.js', 'map.js', 'hotel.js', 'navigation.js', 'pilot.js'];
+  const sources = ['vendor/leaflet/leaflet.js', 'core.js', 'basemap.js', 'map.js', 'hotel.js', 'dishmap.js', 'navigation.js', 'pilot.js'];
   assert.equal(scripts.length, sources.length + 1, 'Embedded data and every runtime must be present exactly once');
   scripts.forEach(([, attributes, source], index) => {
     assert.doesNotMatch(attributes, /\bsrc\s*=/i, 'The review file must not depend on an external application script');

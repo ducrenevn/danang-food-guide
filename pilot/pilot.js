@@ -647,10 +647,18 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   let order = placeSortMode(state?.dishPlaceOrder);
   let limit = Number.isInteger(state?.dishPlaceLimit) ? Math.max(6, Math.min(associations.length, state.dishPlaceLimit)) : 6;
   const joins = new Map(associations.map(join => [join.placeId, join]));
-  function remember() {
+  let mode = state?.dishPlaceView === 'map' ? 'map' : 'list';
+  function remember(patch = {}) {
     if (ownsHistory(currentRoute) && currentRoute.kind === 'dish' && currentRoute.id === row.id)
-      history.replaceState({...history.state, dishPlaceOrder:order, dishPlaceLimit:limit}, '', location.hash);
+      history.replaceState({...history.state, dishPlaceOrder:order, dishPlaceLimit:limit, dishPlaceView:mode, ...patch}, '', location.hash);
   }
+  // The map shows every eligible physical location in the current sort order, not just the visible page.
+  const mapView = createDishMapView({
+    dish: row, joins,
+    rows: () => GuideCore.sortPlaces(associations.map(join => place(join.placeId)), order, hotelDistance),
+    selected: state?.dishMapSelected, view: state?.dishMapView,
+    remember, open: id => openDetail('place', id, fromMap)
+  });
   const render = () => {
     const sorted = associations.map(join => place(join.placeId));
     const groups = GuideCore.sortPlaceGroups(sorted, order, hotelDistance);
@@ -665,16 +673,36 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
     }));
     updateSavedControls();
   };
+  // A compact List / Map switch beside Sort. The list stays the familiar default.
+  const toolbar = el('div', 'dish-places-tools'), switches = el('div', 'switches dish-view-switch');
+  switches.setAttribute('role', 'group'); switches.setAttribute('aria-label', 'Show places as');
+  const modeButtons = {};
+  function setMode(next, fromUser = false) {
+    mode = next;
+    places.hidden = summary.hidden = mode === 'map';
+    Object.entries(modeButtons).forEach(([key, node]) => node.setAttribute('aria-pressed', String(key === mode)));
+    mapView.setVisible(mode === 'map');
+    if (fromUser) { remember(); modeButtons[mode].focus({ preventScroll: true }); if (mode === 'map') mapView.reveal(); }
+  }
+  [['list', 'List'], ['map', 'Map']].forEach(([key, text]) => {
+    const node = withIcon(button(text, 'switch', () => { if (mode !== key) setMode(key, true); }), key === 'map' ? 'map' : 'list');
+    node.setAttribute('aria-label', text + ' view'); node.setAttribute('aria-pressed', String(key === mode)); modeButtons[key] = node; switches.append(node);
+  });
+  toolbar.append(switches);
   if (associations.length > 1) {
     const label = el('label', 'filter-label dish-place-sort', 'Sort places'), select = el('select');
     select.id = select.name = 'dish-place-sort';
     placeSortOptions().forEach(([value, name]) => { const option = el('option', '', name); option.value = value; select.append(option); });
     select.value = order;
-    select.addEventListener('change', () => { order = select.value; limit = 6; remember(); render(); });
-    label.append(select); root.append(label);
-    if (hotel) root.append(el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
+    select.addEventListener('change', () => { order = select.value; limit = 6; remember(); render(); mapView.refresh(); });
+    label.append(select); toolbar.append(label);
   }
-  root.append(places); render(); return root;
+  root.append(toolbar);
+  if (associations.length > 1 && hotel) root.append(el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
+  root.append(places, mapView.root); render();
+  // Hidden panels and a closed dialog have no size; the view mounts its map only once visible.
+  places.hidden = summary.hidden = mode === 'map'; mapView.root.hidden = mode !== 'map';
+  return root;
 }
 function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   const anchor = el('div', 'dish-tab-anchor'), tabs = el('div', 'dish-tabs');
@@ -732,6 +760,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
 function renderDetail(kind, id, fromMap = false) {
   const dialog = $('detail'), body = $('detail-body'), actions = $('detail-actions'), row = kind === 'dish' ? dish(id) : place(id);
   if (!row) return;
+  disposeDishMap();
   if (!dialog.open) S.detailFocus = document.activeElement;
   S.detailKind = kind; S.detailId = id; S.detailFromMap = fromMap;
   body.replaceChildren(); actions.replaceChildren();
@@ -814,6 +843,7 @@ async function load() {
 document.querySelectorAll('[data-icon]').forEach(node => node.append(icon(node.dataset.icon)));
 $('close').append(icon('close')); $('about-close').append(icon('close'));
 $('close').addEventListener('click', () => closeDetail());
+$('detail').addEventListener('close', disposeDishMap);
 $('collapse').addEventListener('click', () => closeDetail(true));
 $('detail-back').addEventListener('click', previousDetail);
 // Handle nested Escape at the keyboard event, before the native dialog's

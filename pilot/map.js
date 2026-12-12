@@ -111,9 +111,8 @@ function buildMap() {
   retry.id = 'map-retry';
   retry.hidden = true;
   statusRow.append(status, retry);
-  const coordinateCredit = el('p', 'venue-coordinate-credit', 'Some venue locations: ');
+  const coordinateCredit = venueCoordinateCredit();
   coordinateCredit.id = 'venue-coordinate-credit';
-  coordinateCredit.append(link('© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright', 'venue-data-link'), document.createTextNode(' · '), link('ODbL 1.0', 'https://opendatacommons.org/licenses/odbl/1-0/', 'venue-data-link'));
   frame.append(statusRow, basemapControls(), coordinateCredit);
   const list = el('details', 'map-list');
   list.open = window.innerWidth >= 950;
