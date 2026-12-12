@@ -137,7 +137,7 @@ const GuideCore = (() => {
   function venueKindOptions(rows) {
     if (!rows.some(p => eligiblePlace(p) && p.kind === 'drinks')) return [];
     const kinds = [['food', 'Food'], ['drinks', 'Drinks'], ['experience', 'Experiences']];
-    return [['', 'All places'], ...kinds.filter(([key]) => rows.some(p => eligiblePlace(p) && p.kind === key))];
+    return [['', 'All types'], ...kinds.filter(([key]) => rows.some(p => eligiblePlace(p) && p.kind === key))];
   }
   function coordinates(value) {
     return !!value && typeof value.lat === 'number' && typeof value.lng === 'number'

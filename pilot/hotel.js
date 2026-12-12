@@ -175,6 +175,9 @@ function renderHotelControls() {
     center.setAttribute('aria-label', 'Centre map on my hotel');
     const back = link('Directions', hotelDirections(), 'hotel-back');
     back.setAttribute('aria-label', 'Directions to my hotel in Google Maps');
+    // Said next to the link: this deliberate export sends the saved coordinates to Google.
+    back.title = 'Opens Google Maps with your hotel’s coordinates as the destination';
+    back.setAttribute('aria-description', back.title);
     top.append(center, back);
   }
   top.append(action);
@@ -246,7 +249,7 @@ function openHotel() {
   const message = el('p', 'hotel-editor-message');
   message.id = 'hotel-editor-message';
   message.setAttribute('role', 'status');
-  const privacy = el('p', 'hotel-privacy', 'Saved only in this browser. Directions open Google Maps.');
+  const privacy = el('p', 'hotel-privacy', 'Saved only in this browser, and never in the page address or a copied shortlist. Directions send your hotel’s coordinates to Google Maps. The map loads tiles for the area it shows.');
   form.append(label, locationActions, locationStatus, advanced, buttons, message, privacy);
   form.addEventListener('submit', event => {
     event.preventDefault();

@@ -121,8 +121,10 @@ function matches(query, row) {
 }
 function photo(row, options = {}) {
   const root = el('div', 'photo'), item = S.photos[row.id];
+  // A neutral mark, not a second copy of the name the card already shows.
   const fallback = el('div', 'photo-fallback');
-  fallback.append(el('strong', '', row.name), el('small', '', 'Explore the dish'));
+  fallback.setAttribute('aria-hidden', 'true');
+  fallback.append(icon(row.drinkKind === 'everyday' ? 'drop' : row.type === 'drink' ? 'coffee' : 'utensils'), el('small', ''));
   root.append(fallback);
   if (!item?.url && !item?.src960) { root.classList.add('missing'); return root; }
   const image = el('img'); image.alt = item.alt || row.name + ' — representative dish image';
@@ -133,7 +135,7 @@ function photo(row, options = {}) {
     image.srcset = item.src480 + ' 480w, ' + item.src960 + ' 960w';
     image.sizes = options.hero ? '(min-width: 900px) 380px, (min-width: 761px) 45vw, calc(100vw - 64px)' : '(max-width: 760px) 50vw, (max-width: 1050px) 33vw, 300px';
   }
-  image.addEventListener('error', () => { image.remove(); root.classList.add('missing'); fallback.lastElementChild.textContent = 'Image unavailable · dish details still available'; }, { once: true });
+  image.addEventListener('error', () => { image.remove(); root.classList.add('missing'); fallback.removeAttribute('aria-hidden'); fallback.lastElementChild.textContent = 'Image unavailable · dish details still available'; }, { once: true });
   root.append(image); return root;
 }
 function updateSavedControls() {
@@ -191,7 +193,7 @@ function grid(rows, layout) {
   rows.forEach((row, index) => root.append(card(row, layout, index)));
   return root;
 }
-const categories = [['All', 'All food'], ['local', 'Local essentials'], ['breakfast', 'Breakfast'], ['dinner', 'Dinner'], ['snack', 'Small bites'], ['sweet', 'Something sweet'], ['coffee', 'Coffee & drinks'], ['drinks', 'Everyday drinks'], ['asian', 'Beyond Vietnamese']];
+const categories = [['All', 'All food'], ['local', 'Local essentials'], ['breakfast', 'Breakfast'], ['dinner', 'Dinner'], ['snack', 'Small bites'], ['sweet', 'Something sweet'], ['coffee', 'All drinks'], ['drinks', 'Everyday drinks'], ['asian', 'Beyond Vietnamese']];
 function inCat(row) {
   switch (S.category) {
     case 'local': return row.region === 'central-vietnam';
@@ -217,7 +219,9 @@ function searchField(label, placeholder, value, action) {
 function resetDiscover() { S.category = 'All'; S.discoverQuery = ''; S.dishSort = 'recommended'; renderDiscover(); $('discover').querySelector('input')?.focus(); }
 function chooser() {
   const root = el('details', 'chooser'), summary = el('summary');
-  summary.setAttribute('aria-label', 'Help me choose'); summary.append(icon('compass'), document.createTextNode('Help me choose'));
+  // A short visible label stays on phones; the full name is the accessible name throughout.
+  summary.setAttribute('aria-label', 'Help me choose');
+  summary.append(icon('compass'), el('span', 'chooser-long', 'Help me choose'), el('span', 'chooser-short', 'Choose'));
   const options = el('div', 'chooser-options');
   [['local', 'A local classic', 'leaf'], ['breakfast', 'Breakfast inspiration', 'sun'], ['dinner', 'Dinner ideas', 'utensils'], ['coffee', 'A coffee break', 'coffee'], ['drinks', 'Something refreshing', 'drop']].forEach(([key, label, glyph]) => {
     options.append(withIcon(button(label, '', () => { S.category = key; S.discoverQuery = ''; renderDiscover(); $('discover-title')?.focus(); }), glyph));
@@ -229,7 +233,7 @@ function chooser() {
       setView('library'); $('library').querySelector('h1')?.focus();
     }), 'clock'));
   }
-  options.append(withIcon(button('Somewhere near my hotel', '', () => {
+  options.append(withIcon(button(hotel ? 'Somewhere near my hotel' : 'Set my hotel', '', () => {
     root.open = false;
     if (!hotel) openHotel();
     else { S.sort = 'distance'; S.area = ''; S.query = ''; S.meal = ''; S.collection = ''; S.venueKind = ''; setView('library'); }
@@ -361,7 +365,7 @@ function revealBranchControl(host, id) {
 function hotelContext() {
   const root = el('div', 'hotel-context'), copy = el('div', 'hotel-context-copy');
   root.append(icon('bed'));
-  copy.append(el('strong', '', hotel ? hotel.name : 'Make the city feel a little smaller.'), el('p', '', hotel ? 'Your base for exploring · saved in this browser' : 'Mark your hotel to compare nearby places.'));
+  copy.append(el('strong', '', hotel ? hotel.name : 'Compare with your hotel'), el('p', '', hotel ? 'Your base for exploring · saved in this browser' : 'Mark it to see straight-line distances.'));
   root.append(copy, button(hotel ? 'Edit hotel' : 'Set my hotel', 'text-button', openHotel)); return root;
 }
 function selectField(label, options, value, action) {
@@ -379,16 +383,19 @@ function renderLibrary() {
   root.append(tools);
   const areas = Object.entries(labels).filter(([key]) => S.places.some(row => eligiblePlace(row) && row.area === key));
   const filters = el('div', 'place-filters');
-  filters.append(selectField('Neighbourhood', [['', 'All neighbourhoods'], ...areas], S.area, value => { S.area = value; libraryResults(); }),
+  filters.append(selectField('Neighbourhood', [['', 'All areas'], ...areas], S.area, value => { S.area = value; libraryResults(); }),
     selectField('Good for', [['', 'Any occasion'], ...Object.entries(mealNames).filter(([key]) => key !== 'late-night' || S.places.some(row => row.mealTimes?.includes(key)))], S.meal, value => { S.meal = value; libraryResults(); }),
-    selectField('Recommendation', [['', 'All places'], ['personal', 'Personal picks'], ['researched', 'Researched suggestions']], S.collection, value => { S.collection = value; libraryResults(); }));
+    selectField('Recommendation', [['', 'All picks'], ['personal', 'Personal picks'], ['researched', 'Researched suggestions']], S.collection, value => { S.collection = value; libraryResults(); }));
   const kinds = GuideCore.venueKindOptions(S.places);
   if (kinds.length) filters.append(selectField('Venue type', kinds, S.venueKind, value => { S.venueKind = value; libraryResults(); }));
-  filters.append(button('Reset', 'text-button', clearPlaceFilters));
+  const reset = button('Reset', 'text-button', clearPlaceFilters); reset.id = 'places-reset'; filters.append(reset);
   const results = el('div'); results.id = 'library-results'; root.append(filters, results, footer()); libraryResults();
 }
+const placeFiltersActive = () => !!(S.query || S.area || S.meal || S.collection || S.venueKind || S.sort !== 'recommended');
 function libraryResults() {
   const root = $('library-results'); if (!root) return;
+  // Reset is shown only when it would change something.
+  const reset = $('places-reset'); if (reset) reset.hidden = !placeFiltersActive();
   const mode = placeSortMode(S.sort);
   const rows = S.places.filter(row => eligiblePlace(row) && (!S.area || row.area === S.area) && (!S.meal || (row.mealTimes || []).includes(S.meal)) && (!S.collection || row.recommendationType === S.collection) && (!S.venueKind || row.kind === S.venueKind) && matches(S.query, row));
   // Filter eligible physical branches first, then sort, then group brands.
@@ -741,7 +748,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   const keys = configs.map(c => c[0]), buttons = new Map(), panels = new Map(), container = el('div', 'dish-panels');
   let selected = ownsHistory(currentRoute) && keys.includes(history.state?.dishTab) ? history.state.dishTab : 'discover';
   const primary = withIcon(button('', 'primary', () => {
-    activate(selected === 'places' ? 'discover' : 'places', true, true);
+    activate('places', true, true);
   }), 'pin');
   const primaryText = el('span'); primary.append(primaryText);
   function activate(key, focus = false, reveal = false, remember = true) {
@@ -751,7 +758,9 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     selected = key;
     buttons.forEach((node, id) => { node.setAttribute('aria-selected', String(id === key)); node.tabIndex = id === key ? 0 : -1; });
     panels.forEach((node, id) => { node.hidden = id !== key; });
-    primaryText.textContent = key === 'places' ? 'About the dish' : associations.length ? 'Find a place' : 'Where to eat';
+    // On Where to eat the footer gives its room to the places; the Discover tab is the way back to the guide.
+    primary.hidden = key === 'places';
+    primaryText.textContent = associations.length ? 'Find a place' : 'Where to eat';
     if (remember && ownsHistory(currentRoute)) history.replaceState({ ...history.state, dishTab: key }, '', location.hash);
     // A chosen section always opens with its tab row pinned at the top, so the
     // heading and the first useful content sit above the footer actions.

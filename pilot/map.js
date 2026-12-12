@@ -12,6 +12,7 @@ let pendingMapLocation = null;
 let compactLayoutFrame = null;
 let compactGeometryChanged = false;
 let compactResizeObserver = null;
+let mapFitObserver = null, mapFitFrame = 0;
 
 function validMapCoordinates(c) {
   return !!c && Number.isFinite(c.lat) && Number.isFinite(c.lng) &&
@@ -46,6 +47,9 @@ function resetMap() {
   pendingMapLocation = null;
   compactResizeObserver?.disconnect();
   compactResizeObserver = null;
+  mapFitObserver?.disconnect();
+  mapFitObserver = null;
+  cancelAnimationFrame(mapFitFrame);
   cancelHotelEdit(false);
   disposeBasemap();
   if (liveMap) {
@@ -128,9 +132,41 @@ function buildMap() {
     compactResizeObserver = new ResizeObserver(() => scheduleCompactLayout(true));
     [$('compact'), canvas, document.querySelector('.bottom')].filter(Boolean).forEach(node => compactResizeObserver.observe(node));
   }
+  watchMapFit();
   refreshFilter();
   refreshPlaces();
 }
+
+// Size the canvas so the map, its zoom controls and every credit beneath it sit above the
+// floating navigation on the first screen. Positions are measured in document space, so the
+// result does not depend on how far the page is scrolled. Short screens trade map height
+// for visible attribution; the min keeps the map usable.
+function fitMapHeight() {
+  const canvas = $('street-map'), frame = $('map-frame'), nav = document.querySelector('.bottom');
+  if (!canvas || !frame || !nav || $('map').hidden || hotelEditor || hotelPlacement) return;
+  const below = frame.offsetHeight - canvas.offsetHeight;
+  const summary = $('map-list-summary');
+  const stacked = window.innerWidth < 950;
+  const reserve = Math.max(0, window.innerHeight - nav.getBoundingClientRect().top) + 10 + below + (stacked && summary ? summary.offsetHeight + 8 : 0);
+  const top = canvas.getBoundingClientRect().top + window.scrollY;
+  const height = Math.round(Math.min(620, Math.max(stacked ? 240 : 280, window.innerHeight - top - reserve)));
+  if (canvas.style.getPropertyValue('--map-fit-height') === height + 'px') return;
+  canvas.style.setProperty('--map-fit-height', height + 'px');
+  liveMap?.invalidateSize({pan: false});
+}
+function scheduleMapFit() {
+  cancelAnimationFrame(mapFitFrame);
+  mapFitFrame = requestAnimationFrame(fitMapHeight);
+}
+function watchMapFit() {
+  if (typeof ResizeObserver === 'undefined') return;
+  mapFitObserver = new ResizeObserver(scheduleMapFit);
+  // Everything above and below the canvas can change its available height; the canvas itself cannot loop back.
+  const frame = $('map-frame'), canvas = $('street-map');
+  [...$('map').querySelectorAll('.map-heading, .hotel-controls, .map-filter'), ...[...frame.children].filter(node => node !== canvas && !node.classList.contains('map-floating-tools')), document.querySelector('.bottom')]
+    .filter(Boolean).forEach(node => mapFitObserver.observe(node));
+}
+window.addEventListener('resize', scheduleMapFit);
 
 async function initStreetMap() {
   const canvas = $('street-map');

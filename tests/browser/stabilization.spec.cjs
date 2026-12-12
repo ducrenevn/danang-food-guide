@@ -257,3 +257,211 @@ test.describe('I5 sort, prices and sources', () => {
     await expect(page.locator('#detail .sources-notes .source-links a', { hasText: 'Map position' })).toHaveCount(1);
   });
 });
+
+// ── I3: first screens lead with content and clear the floating navigation ────────────────────
+const HOTEL = { name: 'Synthetic hotel', lat: 16.0626, lng: 108.2425 };
+const rectOf = (page, selector) => page.evaluate(sel => {
+  const node = document.querySelector(sel); if (!node) return null;
+  const b = node.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right, width: b.width, height: b.height };
+}, selector);
+const overlaps = (a, b) => a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5 && a.left < b.right - 0.5 && a.right > b.left + 0.5;
+
+for (const [width, height] of VIEWPORTS) {
+  test.describe(`I3 first screens at ${width}×${height}`, () => {
+    test.use({ viewport: { width, height } });
+    test.beforeEach(async ({ page }) => { await offline(page); });
+
+    test('Discover: the first row of dish names is visible and clear of the navigation', async ({ page }) => {
+      await page.goto('/pilot/'); await ready(page);
+      await expect(page.locator('#discover .card').first()).toBeVisible();
+      const nav = await rectOf(page, '.bottom');
+      const titles = await page.locator('#discover .cards > .card h3').evaluateAll(nodes => nodes.map(node => {
+        const b = node.getBoundingClientRect(); return { text: node.textContent, top: b.top, bottom: b.bottom, left: b.left, right: b.right };
+      }));
+      const firstTop = Math.min(...titles.map(t => t.top));
+      const firstRow = titles.filter(t => Math.abs(t.top - firstTop) < 2);
+      expect(firstRow.length).toBeGreaterThanOrEqual(2);
+      for (const title of firstRow) {
+        expect(title.bottom, title.text + ' ends above the navigation').toBeLessThanOrEqual(nav.top);
+        expect(overlaps(title, nav), title.text + ' is not covered').toBe(false);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+
+    for (const withHotel of [false, true]) {
+      test(`Main map ${withHotel ? 'with a saved hotel' : 'fresh'}: map, attribution and credit clear the navigation`, async ({ page }) => {
+        if (withHotel) await page.addInitScript(value => localStorage.setItem('taste-hotel', JSON.stringify(value)), HOTEL);
+        await page.goto('/pilot/#map'); await ready(page);
+        await expect(page.locator('#street-map')).toBeVisible();
+        await expect(page.locator('#street-map .leaflet-control-attribution')).toBeVisible();
+        await expect.poll(async () => (await rectOf(page, '#street-map')).bottom).toBeLessThanOrEqual((await rectOf(page, '.bottom')).top);
+        const nav = await rectOf(page, '.bottom');
+        const canvas = await rectOf(page, '#street-map'), attribution = await rectOf(page, '#street-map .leaflet-control-attribution');
+        expect(canvas.height, 'the map stays usable').toBeGreaterThanOrEqual(width >= 950 ? 270 : 230);
+        expect(overlaps(attribution, nav), 'tile attribution is not covered').toBe(false);
+        expect(overlaps(canvas, nav), 'the map is not covered').toBe(false);
+        // Where the screen allows it, the venue credit and (on phones) the Browse list affordance fit as well.
+        if (height >= 704 && !(width === 320)) {
+          expect((await rectOf(page, '#venue-coordinate-credit')).bottom, 'venue coordinate credit').toBeLessThanOrEqual(nav.top);
+          if (width < 950) expect((await rectOf(page, '#map-list-summary')).bottom, 'Browse places').toBeLessThanOrEqual(nav.top);
+        }
+        // Resizing keeps it fitted (rotation, browser chrome) wherever the map can still fit.
+        if (height >= 700) {
+          await page.setViewportSize({ width, height: height - 60 });
+          await expect.poll(async () => (await rectOf(page, '#street-map')).bottom).toBeLessThanOrEqual((await rectOf(page, '.bottom')).top);
+        }
+      });
+    }
+  });
+}
+
+test.describe('I3 Places toolbar on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test.beforeEach(async ({ page }) => { await offline(page); await page.goto('/pilot/#places'); await ready(page); });
+
+  test('short defaults, a complete hotel headline and Reset only when it can change something', async ({ page }) => {
+    const headline = page.locator('.hotel-context-copy strong');
+    await expect(headline).toHaveText('Compare with your hotel');
+    expect(await headline.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    const labels = await page.locator('.place-filters select').evaluateAll(nodes => nodes.map(node => node.options[node.selectedIndex].text));
+    expect(labels).toEqual(['All areas', 'Any occasion', 'All picks', 'All types']);
+    expect(await page.locator('.place-filters select').evaluateAll(nodes => nodes.map(node => node.scrollWidth <= node.clientWidth + 1))).toEqual([true, true, true, true]);
+    await expect(page.locator('#places-reset')).toBeHidden();
+    await page.locator('.place-filters select').first().selectOption({ index: 1 });
+    await expect(page.locator('#places-reset')).toBeVisible();
+    await page.locator('#places-reset').click();
+    await expect(page.locator('#places-reset')).toBeHidden();
+  });
+
+  test('Sort sits beside its field instead of at the opposite edge', async ({ page }) => {
+    const label = await rectOf(page, '#library .section-head .sort-label'), select = await rectOf(page, '#places-sort');
+    expect(select.left - label.right, 'label touches its field').toBeLessThanOrEqual(16);
+    expect(select.right).toBeLessThanOrEqual(390 - 16);
+  });
+});
+
+test.describe('I3 dish toolbar alignment', () => {
+  for (const [width, height] of [[390, 844], [320, 640], [1366, 704]]) {
+    test(`List / Map and Sort share a height and edge at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height }); await offline(page);
+      await openDish(page, 'pho-bo');
+      await page.locator('#dish-tab-places').click();
+      const group = await rectOf(page, '#dish-panel-places .dish-view-switch'), sort = await rectOf(page, '#dish-panel-places .dish-place-sort select');
+      expect(Math.abs(group.height - sort.height), 'equal control heights').toBeLessThanOrEqual(2);
+      if (width >= 380) expect(Math.abs(group.top - sort.top), 'same row, same top edge').toBeLessThanOrEqual(2);
+      else {
+        // Predictable full-width stacking on the narrowest phones.
+        const panel = await rectOf(page, '#dish-panel-places .dish-places-tools');
+        expect(sort.width).toBeGreaterThanOrEqual(panel.width - 90);
+        expect(sort.top).toBeGreaterThanOrEqual(group.bottom);
+      }
+    });
+  }
+});
+
+// ── Terminology, privacy and footer copy ────────────────────────────────────────────────────
+test.describe('terminology and disclosure', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test.beforeEach(async ({ page }) => { await offline(page); });
+
+  test('drink categories read as a hierarchy and image-free cards show the name once', async ({ page }) => {
+    await page.goto('/pilot/'); await ready(page);
+    await expect(page.getByRole('button', { name: 'All drinks', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Everyday drinks', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Coffee & drinks' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Everyday drinks', exact: true }).click();
+    const missing = page.locator('#discover .photo.missing');
+    expect(await missing.count()).toBeGreaterThanOrEqual(7);
+    expect(await missing.evaluateAll(nodes => nodes.map(node => node.textContent.trim()))).toEqual(Array(await missing.count()).fill(''));
+    const card = page.locator('#discover [data-open-id="nuoc-mia"]');
+    expect((await card.innerText()).split('Nước mía').length - 1, 'the dish name appears once').toBe(1);
+    expect((await card.innerText()).toLowerCase()).not.toContain('explore the dish');
+  });
+
+  test('the chooser keeps a short visible label and offers Set my hotel until one is saved', async ({ page }) => {
+    await page.goto('/pilot/'); await ready(page);
+    const summary = page.locator('.chooser > summary');
+    await expect(summary).toHaveAccessibleName('Help me choose');
+    await expect(summary).toContainText('Choose');
+    expect((await summary.innerText()).trim().toLowerCase()).toBe('choose');
+    await summary.click();
+    await expect(page.getByRole('button', { name: 'Set my hotel', exact: true }).last()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Somewhere near my hotel' })).toHaveCount(0);
+    await page.reload(); await ready(page);
+  });
+
+  test('with a saved hotel the chooser offers the nearby-places shortcut', async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('taste-hotel', JSON.stringify(value)), HOTEL);
+    await page.goto('/pilot/'); await ready(page);
+    await page.locator('.chooser > summary').click();
+    await expect(page.getByRole('button', { name: 'Somewhere near my hotel' })).toBeVisible();
+  });
+
+  test('the hotel disclosure says what Directions and the map send', async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('taste-hotel', JSON.stringify(value)), HOTEL);
+    await page.goto('/pilot/#map'); await ready(page);
+    const link = page.getByRole('link', { name: 'Directions to my hotel in Google Maps' });
+    await expect(link).toHaveAttribute('title', /Google Maps.*coordinates/);
+    expect(await link.getAttribute('href')).toContain('destination=16.0626%2C108.2425');
+    await page.getByRole('button', { name: 'Edit my hotel' }).click();
+    await expect(page.locator('.hotel-privacy')).toContainText('never in the page address or a copied shortlist');
+    await expect(page.locator('.hotel-privacy')).toContainText('send your hotel’s coordinates to Google Maps');
+    await expect(page.locator('.hotel-privacy')).toContainText('loads tiles for the area');
+  });
+
+  test('Where to eat gives the footer room to the places; the tabs lead back', async ({ page }) => {
+    await openDish(page, 'pho-bo');
+    await expect(page.locator('#detail-actions .primary')).toHaveText('Find a place');
+    await page.locator('#detail-actions .primary').click();
+    await expect(page.locator('#dish-tab-places')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#detail-actions .primary')).toBeHidden();
+    await expect(page.locator('#detail-actions .save-label')).toBeVisible();
+    await page.locator('#dish-tab-discover').click();
+    await expect(page.locator('#detail-actions .primary')).toHaveText('Find a place');
+  });
+});
+
+// ── Back navigation keeps the prior context, and focus stays in the clear part of the dialog ──────
+for (const [width, height] of VIEWPORTS) {
+  test.describe(`Back from a place at ${width}×${height}`, () => {
+    test.use({ viewport: { width, height } });
+    test.beforeEach(async ({ page }) => { await offline(page); });
+
+    test('list mode: the dish, tab, order and focused row return, clear of the sticky tabs and footer', async ({ page }) => {
+      await openDish(page, 'pho-bo');
+      await page.locator('#dish-tab-places').click();
+      await page.locator('#dish-place-sort').selectOption('name');
+      const row = page.locator('#where-to-try .place-open').nth(4);
+      const name = await row.locator('strong').textContent();
+      await row.scrollIntoViewIfNeeded();
+      await row.click();
+      await expect(page.locator('#detail-title')).toHaveText(name);
+      await page.locator('#detail-back').click();
+      await expect(page.locator('#detail-title')).toHaveText('Phở');
+      await expect(page.locator('#dish-tab-places')).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#dish-place-sort')).toHaveValue('name');
+      const again = page.locator('#where-to-try .place-open').nth(4);
+      await expect(again).toBeFocused();
+      await expectClear(page, again, 'returned row');
+    });
+
+    test('map mode: Details, then Back, restores Map, selection and focus on Details', async ({ page }) => {
+      await openDish(page, 'pho-bo');
+      await page.locator('#dish-tab-places').click();
+      await page.getByRole('button', { name: 'Map view' }).click();
+      const last = page.locator('#detail .dish-map-row').last().locator('.map-place-open');
+      await last.focus(); await page.keyboard.press('Enter');
+      const chosen = await page.locator('#detail .dish-map-selected h4').textContent();
+      await page.locator('#detail .dish-map-selected').getByRole('button', { name: /^Details for/ }).click();
+      await expect(page.locator('#detail-title')).toHaveText(chosen);
+      await page.locator('#detail-back').click();
+      await expect(page.locator('#detail-title')).toHaveText('Phở');
+      await expect(page.getByRole('button', { name: 'Map view' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#detail .dish-map-selected h4')).toHaveText(chosen);
+      const details = page.locator('#detail .dish-map-selected').getByRole('button', { name: /^Details for/ });
+      await expect(details).toBeFocused();
+      await expectClear(page, details, 'Details button');
+      await expect.poll(() => page.locator('.leaflet-container').count()).toBe(1);
+    });
+  });
+}

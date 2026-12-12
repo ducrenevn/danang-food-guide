@@ -30,7 +30,7 @@ for (const width of [320, 390, 768, 1366]) {
     // New drinks use the neutral text fallback rather than a fake photo.
     await expect(page.locator('#discover .photo.missing')).toHaveCount(drinks.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await page.getByRole('button', {name: 'Coffee & drinks', exact: true}).click();
+    await page.getByRole('button', {name: 'All drinks', exact: true}).click();
     await expect(page.locator('#discover .card')).toHaveCount(dishes.filter(row => row.type === 'drink').length);
     await page.getByRole('searchbox', {name: 'Search dishes'}).fill('trà tắc');
     await expect(page.locator('#discover [data-open-id="tra-tac"]')).toBeVisible();

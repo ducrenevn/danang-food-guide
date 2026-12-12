@@ -256,3 +256,18 @@
   .dish-places-tools .sort-field{max-width:none;margin-left:0}
   .dish-places-tools .dish-view-switch .switch{flex:1}
 }
+
+/* Stabilization (I3): the canvas height is fitted in map.js so the map and its credits clear the
+   floating navigation; short screens also drop repeated top matter. */
+.map-canvas{height:var(--map-fit-height,clamp(340px,58dvh,620px));min-height:var(--map-fit-min,240px)}
+@media(min-width:950px){.map-canvas{min-height:280px}}
+@media(max-width:760px){#map .map-heading p{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#map .map-heading{margin:2px 0 8px}}
+@media(max-height:820px) and (min-width:950px){
+  /* Heading and hotel share a row instead of stacking two full-width bands. */
+  #map.map-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,460px);column-gap:16px;align-items:center}
+  #map .map-heading{grid-column:1;margin:0 0 6px}
+  #map .hotel-controls{grid-column:2;grid-row:1;margin:0 0 6px}
+  #map .map-filter,#map .map-layout{grid-column:1 / -1}
+  #map .map-filter{margin:4px 0 6px}
+  #map .map-area-chips{margin-top:5px}
+}
