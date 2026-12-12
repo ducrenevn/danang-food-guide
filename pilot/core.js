@@ -104,6 +104,23 @@ const GuideCore = (() => {
     }
     return [...groups.values()];
   }
+  // Splits an already sorted list of eligible physical locations into pins and
+  // address-only rows for a dish-scoped map. Pins are numbered in list order.
+  // Venues that share a coordinate keep separate numbers and are never offset;
+  // `sharedWith` names the others at the same point. A dish map never invents a
+  // position, so a row without a valid sourced position stays address-only.
+  function dishMapModel(rows, positionOf) {
+    const mapped = [], unmapped = [], shared = new Map();
+    for (const row of rows) {
+      const position = positionOf(row);
+      if (!position || !Array.isArray(position.latlng)) { unmapped.push(row); continue; }
+      const key = position.latlng.join(',');
+      mapped.push({ row, latlng: position.latlng, number: mapped.length + 1, key, sharedWith: [] });
+      shared.set(key, [...(shared.get(key) || []), row.id]);
+    }
+    mapped.forEach(item => { item.sharedWith = shared.get(item.key).filter(id => id !== item.row.id); });
+    return { mapped, unmapped, total: rows.length };
+  }
   function closestMapped(rows, distanceFor) {
     let nearest = null, distance = Infinity;
     for (const row of rows) {
@@ -159,6 +176,6 @@ const GuideCore = (() => {
       return Array.isArray(values) ? values.filter(v => typeof v === 'string' && /^(dish|place):[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) : [];
     } catch { return []; }
   }
-  return { normalize, matches, matchesDish, matchesPlace, eligibleDish, eligiblePlace, publicCatalogue, recommendationOrder, distanceOrder, sortPlaces, sortPlaceGroups, sortDishes, groupPlaces, closestMapped, venueKindOptions, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
+  return { normalize, matches, matchesDish, matchesPlace, eligibleDish, eligiblePlace, publicCatalogue, recommendationOrder, distanceOrder, sortPlaces, sortPlaceGroups, sortDishes, groupPlaces, dishMapModel, closestMapped, venueKindOptions, coordinates, distance, safeUrl, parseRoute, routeHash, priceLabel, savedKeys };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = GuideCore;
