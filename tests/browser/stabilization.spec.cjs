@@ -557,3 +557,24 @@ test('a pointer click on a pin selects it without moving focus into the summary'
   await expect(page.locator('#detail .dish-map-selected h4')).toBeVisible();
   await expect(page.locator('#detail .dish-map-selected h4')).not.toBeFocused();
 });
+
+// Fitting the canvas to the screen must not move the camera when layout settles late
+// (slower fonts or images): the centre and zoom stay where they were.
+for (const [width, height] of [[1366, 768], [390, 844]]) {
+  test(`main map keeps its camera when the canvas is refitted after a late layout change at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await offline(page);
+    await page.goto('/pilot/#map');
+    await ready(page);
+    await expect.poll(() => page.evaluate(() => typeof liveMap !== 'undefined' && !!liveMap && liveMap._loaded)).toBeTruthy();
+    const camera = () => page.evaluate(() => ({ lat: liveMap.getCenter().lat, lng: liveMap.getCenter().lng, zoom: liveMap.getZoom(), canvas: document.getElementById('street-map').offsetHeight }));
+    await page.waitForTimeout(500);
+    const before = await camera();
+    await page.evaluate(() => { const heading = document.querySelector('#map .map-heading'); heading.style.height = (heading.offsetHeight + 60) + 'px'; });
+    await expect.poll(async () => (await camera()).canvas).toBeLessThan(before.canvas);
+    const after = await camera();
+    expect(after.zoom).toBe(before.zoom);
+    expect(after.lat).toBeCloseTo(before.lat, 6);
+    expect(after.lng).toBeCloseTo(before.lng, 6);
+  });
+}

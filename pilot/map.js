@@ -151,8 +151,12 @@ function fitMapHeight() {
   const top = canvas.getBoundingClientRect().top + window.scrollY;
   const height = Math.round(Math.min(620, Math.max(stacked ? (window.innerHeight < 700 ? 200 : 240) : 280, window.innerHeight - top - reserve)));
   if (canvas.style.getPropertyValue('--map-fit-height') === height + 'px') return;
+  // Resizing must not move the camera: keep the centre and zoom the visitor (or a test) sees.
+  let camera = null;
+  try { if (liveMap) camera = {center: liveMap.getCenter(), zoom: liveMap.getZoom()}; } catch { /* view not set yet */ }
   canvas.style.setProperty('--map-fit-height', height + 'px');
   liveMap?.invalidateSize({pan: false});
+  if (camera) liveMap.setView(camera.center, camera.zoom, {animate: false});
 }
 function scheduleMapFit() {
   cancelAnimationFrame(mapFitFrame);
