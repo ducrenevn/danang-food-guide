@@ -298,7 +298,7 @@ for (const [width, height] of VIEWPORTS) {
         await expect.poll(async () => (await rectOf(page, '#street-map')).bottom).toBeLessThanOrEqual((await rectOf(page, '.bottom')).top);
         const nav = await rectOf(page, '.bottom');
         const canvas = await rectOf(page, '#street-map'), attribution = await rectOf(page, '#street-map .leaflet-control-attribution');
-        expect(canvas.height, 'the map stays usable').toBeGreaterThanOrEqual(width >= 950 ? 270 : 230);
+        expect(canvas.height, 'the map stays usable').toBeGreaterThanOrEqual(width >= 950 ? 270 : height < 700 ? 190 : 230);
         expect(overlaps(attribution, nav), 'tile attribution is not covered').toBe(false);
         expect(overlaps(canvas, nav), 'the map is not covered').toBe(false);
         // Where the screen allows it, the venue credit and (on phones) the Browse list affordance fit as well.
@@ -474,3 +474,29 @@ for (const [width, height] of VIEWPORTS) {
     });
   });
 }
+
+// The frame-delayed focus restore after closing a dialog must not take focus back
+// from a control the visitor has already moved to (flaked on slower Linux CI).
+test('closing a dish does not pull focus back from a control used straight afterwards', async ({ page }) => {
+  await offline(page);
+  // Hold animation frames on demand so the "visitor acts before the retry frame" order is deterministic.
+  await page.addInitScript(() => {
+    const raf = window.requestAnimationFrame.bind(window);
+    window.__held = []; window.__hold = false;
+    window.requestAnimationFrame = callback => {
+      if (!window.__hold) return raf(callback);
+      window.__held.push(callback); return 0;
+    };
+  });
+  await page.goto('/pilot/#discover');
+  await ready(page);
+  await page.locator('#discover .card-open').first().click();
+  await expect(page.locator('#detail')).toHaveJSProperty('open', true);
+  await page.evaluate(() => { window.__hold = true; });
+  await page.locator('#close').click();
+  await expect(page.locator('#detail')).toHaveJSProperty('open', false);
+  await page.locator('#dishes-sort').focus();
+  await page.evaluate(() => { window.__hold = false; window.__held.splice(0).forEach(callback => callback(performance.now())); });
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await expect(page.locator('#dishes-sort')).toBeFocused();
+});

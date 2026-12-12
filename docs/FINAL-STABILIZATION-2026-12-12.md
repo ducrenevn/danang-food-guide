@@ -30,13 +30,15 @@ Each finding was reproduced on the unmodified candidate first. The measured valu
 ## Limitations and remaining issues
 
 1. **R1 is not resolved** and is the release gate the review named.
-2. **320×640 cannot fit everything.** The map canvas (240 px minimum), its in-canvas attribution and the zoom controls clear the navigation; the venue credit and the *Browse places* summary fall below the fold there. They fit at 390×844 and on short laptops.
+2. **320×640 cannot fit everything.** The map canvas (240 px minimum, 200 px on phones under 700 px tall, where the hotel subtitle is also hidden), its in-canvas attribution and the zoom controls clear the navigation; the venue credit and the *Browse places* summary fall below the fold there. They fit at 390×844 and on short laptops.
 3. **Hotel editing** suspends the map fit so the canvas does not resize while a hotel is placed; it refits when editing ends.
 4. **Heading under the tabs after choosing Map** on very short phones: the map is revealed as a whole, so "Where to try …" can sit just behind the sticky tabs while the switch, count and map stay visible.
 5. **Terms for counts** still mix "places", "locations" and "recommendations" (grouped branches). Aligning them is an editorial and copy decision.
 6. **WebKit tab order.** WebKit skips links when tabbing, so the next stop after the summary heading is **Details**; Chromium and Firefox stop on **Directions** first. Both are summary actions.
 7. **Vector drawing** is checked manually (real provider, software GL, four sizes, no page errors); CI stubs the provider as before.
-8. **Hosted check.** The review noted the published Pages site differs from this candidate. That is a release-packaging check and is not changed here.
+8. **Linux CI fonts are wider than local Windows fonts.** The first two CI runs on this branch failed only on Linux: a Places hotel headline truncated at 390 px, and the 320×640 map preamble was taller than the fixed 240 px canvas minimum allowed. Both were reproduced on Linux (WSL, same Python server and Playwright as CI), fixed (headline wraps; the phone canvas minimum and subtitle adapt to height) and given regression tests. A wide-font (Verdana) run of the full suite also passed on all three engines.
+9. **Focus-restore race (found, fixed).** An existing sorting test failed intermittently on Linux (about 1 in 3 on the baseline too). Cause: after a dialog closed, the frame-delayed retry of focus restoration could pull focus back to the opener after the visitor had already moved to the next control. The retry now stands down once focus has moved elsewhere; a deterministic regression test holds the animation frame to prove it, and fails without the fix on all three engines.
+10. **Hosted check.** The review noted the published Pages site differs from this candidate. That is a release-packaging check and is not changed here.
 
 ## Verification
 

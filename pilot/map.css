@@ -271,3 +271,9 @@
   #map .map-filter{margin:4px 0 6px}
   #map .map-area-chips{margin-top:5px}
 }
+
+/* On the shortest phones the map screen drops its decorative hotel line and allows a smaller canvas. */
+@media(max-width:760px) and (max-height:699px){
+  .map-canvas{min-height:200px}
+  #map .hotel-subtitle{display:none}
+}

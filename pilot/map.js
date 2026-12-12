@@ -149,7 +149,7 @@ function fitMapHeight() {
   const stacked = window.innerWidth < 950;
   const reserve = Math.max(0, window.innerHeight - nav.getBoundingClientRect().top) + 10 + below + (stacked && summary ? summary.offsetHeight + 8 : 0);
   const top = canvas.getBoundingClientRect().top + window.scrollY;
-  const height = Math.round(Math.min(620, Math.max(stacked ? 240 : 280, window.innerHeight - top - reserve)));
+  const height = Math.round(Math.min(620, Math.max(stacked ? (window.innerHeight < 700 ? 200 : 240) : 280, window.innerHeight - top - reserve)));
   if (canvas.style.getPropertyValue('--map-fit-height') === height + 'px') return;
   canvas.style.setProperty('--map-fit-height', height + 'px');
   liveMap?.invalidateSize({pan: false});
