@@ -58,7 +58,7 @@ Seven high-priority drink guides, three additional chè choices, sort controls a
 
 ## Feature-completion direction — 11 December 2026
 
-The consolidated app was published at `c473fbfb33b518548abf3bb6582604bb22c84451` (Pages run 48757348796). The owner identifies **a dish-specific map inside the Where to eat modal** as the last major planned feature. Follow [dish recommendation map and final review handoff](DISH-RECOMMENDATION-MAP-AND-FINAL-REVIEW-2026-12-11.md). After that, prioritize independent critical acceptance and content refinement over feature expansion.
+The consolidated app was published at `c473fbfb33b518548abf3bb6582604bb22c84451` (Pages run 48757348796). The owner identifies **a dish-specific map inside the Where to eat modal** as the last major planned feature. Follow [dish recommendation map and final review handoff](DISH-RECOMMENDATION-MAP-AND-FINAL-REVIEW-2026-12-11.md). After that, prioritize independent critical acceptance and content refinement over feature expansion. The map is implemented on `feat/dish-recommendation-map-20261211`; see [implementation record](DISH-RECOMMENDATION-MAP-IMPLEMENTATION-2026-12-11.md) for decisions and remaining issues.
 
 ### Next content batch — desserts and everyday street snacks
 
