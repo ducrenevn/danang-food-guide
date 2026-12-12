@@ -108,3 +108,152 @@ for (const [width, height] of VIEWPORTS) {
     });
   });
 }
+
+// ── I4: the embedded Map is offered only when it can show a pin ───────────────────────────
+test.describe('I4 map option, addresses and City map', () => {
+  test.beforeEach(async ({ page }) => { await offline(page); });
+
+  test('the Map option appears exactly for dishes with at least one confirmed pin', async ({ page }) => {
+    await page.goto('/pilot/'); await ready(page);
+    const result = await page.evaluate(() => {
+      const mismatches = [], seen = { withPins: 0, noPins: 0 };
+      for (const dishRow of S.dishes) {
+        const joins = dishPlaces(dishRow.id);
+        if (!joins.length) continue;
+        openDetail('dish', dishRow.id);
+        document.getElementById('dish-tab-places').click();
+        const pinned = joins.some(join => mapPosition(place(join.placeId)));
+        const panel = document.getElementById('dish-panel-places');
+        const hasMap = !!panel.querySelector('button[aria-label="Map view"]');
+        const rows = panel.querySelectorAll('#where-to-try .place-row').length;
+        const directions = panel.querySelectorAll('#where-to-try a[href*="google.com/maps/dir"]').length;
+        pinned ? seen.withPins++ : seen.noPins++;
+        if (hasMap !== pinned || !directions || !rows) mismatches.push([dishRow.id, { pinned, hasMap, rows, directions }]);
+        // Address-only recommendations always show where they are.
+        panel.querySelectorAll('#where-to-try .place-row').forEach(row => {
+          const unpinned = !row.querySelector('[aria-label$="on the city map"]');
+          if (unpinned && !row.querySelector('.branch-address')) mismatches.push([dishRow.id, 'address missing']);
+        });
+        document.getElementById('detail').close(); disposeDishMap();
+      }
+      return { mismatches, seen };
+    });
+    expect(result.mismatches).toEqual([]);
+    expect(result.seen.noPins).toBeGreaterThanOrEqual(11);
+    expect(result.seen.withPins).toBeGreaterThan(15);
+  });
+
+  test('a dish with no pins keeps its places, addresses, Directions and a pending note', async ({ page }) => {
+    await openDish(page, 'lau');
+    await page.locator('#dish-tab-places').click();
+    const panel = page.locator('#dish-panel-places');
+    await expect(panel.getByRole('group', { name: 'Show places as' })).toHaveCount(0);
+    await expect(panel.locator('.selection-note').first()).toContainText('Map pins pending');
+    const rows = panel.locator('#where-to-try .place-row');
+    await expect(rows).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      await expect(rows.nth(i).locator('.branch-address')).not.toHaveText('');
+      await expect(rows.nth(i).getByRole('link', { name: 'Directions' })).toHaveAttribute('href', /google\.com\/maps\/dir/);
+    }
+    // A stale remembered Map mode cannot resurrect the option.
+    await page.evaluate(() => history.replaceState({ ...history.state, dishPlaceView: 'map' }, '', location.hash));
+    await page.reload(); await ready(page);
+    await expect(page.locator('#detail .dish-map-view')).toHaveCount(0);
+    await expect(page.locator('#dish-panel-places #where-to-try')).toBeVisible();
+  });
+
+  test('mixed coverage shows the address on address-only rows and summaries, and keeps counts and Directions', async ({ page }) => {
+    await openDish(page, 'pho-bo');
+    await page.locator('#dish-tab-places').click();
+    await expect(page.locator('#dish-panel-places .selection-note').first()).toContainText('5 without a map pin yet');
+    await page.getByRole('button', { name: 'Map view' }).click();
+    await expect(page.locator('.dish-map-count')).toHaveText('4 of 9 locations on the map · 5 address only');
+    const epic = page.locator('.dish-map-row[data-place="epic-vietnamese-bistro"]');
+    await expect(epic).toContainText('10 An Thượng 5');
+    await epic.locator('.map-place-open').click();
+    const summary = page.locator('.dish-map-selected');
+    await expect(summary.locator('h4')).toHaveText('Epic Vietnamese Bistro');
+    await expect(summary).toContainText('10 An Thượng 5');
+    await expect(summary).toContainText('Pin not confirmed');
+    await expect(summary.getByRole('link', { name: /^Directions to/ })).toHaveAttribute('href', /destination=/);
+  });
+
+  test('the list action that leaves the dish is City map, distinct from the dish Map view', async ({ page }) => {
+    await openDish(page, 'pho-bo');
+    await page.locator('#dish-tab-places').click();
+    await expect(page.locator('#dish-panel-places').getByRole('button', { name: 'Map view' })).toHaveCount(1);
+    const action = page.locator('#where-to-try .place-row').first().getByRole('button', { name: /on the city map$/ });
+    await expect(action).toHaveText('City map');
+    await action.click();
+    await expect(page.locator('#detail')).toHaveJSProperty('open', false);
+    expect(new URL(page.url()).hash).toMatch(/^#map\/pin\//);
+  });
+});
+
+// ── I5: sort and evidence describe what is on screen ──────────────────────────────────────
+test.describe('I5 sort, prices and sources', () => {
+  test.beforeEach(async ({ page }) => { await offline(page); });
+  const names = page => page.locator('#detail .dish-map-row strong').allTextContents();
+  const collator = new Intl.Collator('vi', { numeric: true });
+
+  test('Map list follows the chosen sort across pinned and address-only rows; pins number from the mapped subset', async ({ page }) => {
+    await openDish(page, 'pho-bo');
+    await page.locator('#dish-tab-places').click();
+    await page.getByRole('button', { name: 'Map view' }).click();
+    await page.locator('#dish-place-sort').selectOption('name');
+    await expect(page.locator('#detail .dish-map-row')).toHaveCount(9);
+    const sorted = await names(page);
+    expect(sorted.length).toBe(9);
+    for (let i = 1; i < sorted.length; i++) expect(collator.compare(sorted[i - 1], sorted[i]), sorted[i - 1] + ' before ' + sorted[i]).toBeLessThanOrEqual(0);
+    expect(sorted.indexOf('Epic Vietnamese Bistro')).toBeLessThan(sorted.indexOf('KHONG Vegan Kitchen'));
+    const numbers = await page.locator('#detail .dish-map-row').evaluateAll(rows => rows.map(row => Number(row.querySelector('.map-row-number')?.textContent || 0)));
+    expect(numbers.filter(Boolean)).toEqual([1, 2, 3, 4]);
+    expect(numbers.some(value => value === 0)).toBe(true);
+    // The map's pins carry the same numbers as the rows.
+    const pinNumbers = await page.locator('#detail [data-dish-pin] .marker-head').allTextContents();
+    expect(pinNumbers.map(Number).sort()).toEqual([1, 2, 3, 4]);
+    // Recommended order is the shared catalogue ordering, the same one the List shows.
+    await page.locator('#dish-place-sort').selectOption('recommended');
+    const recommended = await names(page);
+    await page.locator('#dish-panel-places').getByRole('button', { name: 'List view' }).click();
+    const listNames = await page.locator('#where-to-try .place-row strong, #where-to-try .place-group-copy > strong').allTextContents();
+    expect(listNames.slice(0, 6).every(name => recommended.includes(name) || /Phở Thìn/.test(name))).toBe(true);
+  });
+
+  test('distance order leaves places without a pin last', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('taste-hotel', JSON.stringify({ name: 'Synthetic hotel', lat: 16.0626, lng: 108.2425 })));
+    await openDish(page, 'pho-bo');
+    await page.locator('#dish-tab-places').click();
+    await page.getByRole('button', { name: 'Map view' }).click();
+    await page.locator('#dish-place-sort').selectOption('distance');
+    const flags = await page.locator('#detail .dish-map-row').evaluateAll(rows => rows.map(row => !!row.querySelector('.map-row-unpinned')));
+    expect(flags).toEqual([false, false, false, false, true, true, true, true, true]);
+  });
+
+  test('a branch price shows its unit once on the recommendation, with the date only when the note omits it', async ({ page }) => {
+    await openDish(page, 'pho-bo');
+    await page.locator('#dish-tab-places').click();
+    const epic = page.locator('#where-to-try .place-row', { hasText: 'Epic Vietnamese Bistro' });
+    await expect(epic.locator('.price-estimate')).toHaveText('₫85k–95k · per bowl');
+    await expect(epic.locator('.description')).toContainText('Checked 11 Dec 2026');
+    // A note without its own date gets the structured check date.
+    await page.goto('/pilot/#dish/ca-phe-den'); await ready(page);
+    await page.locator('#dish-tab-places').click();
+    const long = page.locator('#where-to-try .place-row, #where-to-try .place-group').filter({ hasText: 'Long' }).first();
+    await long.evaluate(node => node.open = true).catch(() => {});
+    await expect(page.locator('#where-to-try .price-estimate', { hasText: '₫17k–18k' }).first()).toContainText('per drink · checked 11 Dec 2026');
+  });
+
+  test('the place view carries each dish price and the branch menu and pin references', async ({ page }) => {
+    await page.goto('/pilot/#place/epic-vietnamese-bistro'); await ready(page);
+    const dishes = page.locator('#detail .order-item');
+    await expect(dishes.filter({ hasText: 'Phở' }).first().locator('.order-price')).toContainText('₫85k–95k · per bowl');
+    await page.locator('#detail .sources-notes > summary').click();
+    const refs = page.locator('#detail .sources-notes .source-links a');
+    await expect(refs.filter({ hasText: /epicvietnamesebistro\.vn/ }).first()).toHaveAttribute('href', /epicvietnamesebistro\.vn/);
+    await expect(page.locator('#detail .sources-notes .source-links a', { hasText: 'Map position' })).toHaveCount(0); // address-only branch has no pin evidence
+    await page.goto('/pilot/#place/pho-bun-cha-ha-noi-xua'); await ready(page);
+    await page.locator('#detail .sources-notes > summary').click();
+    await expect(page.locator('#detail .sources-notes .source-links a', { hasText: 'Map position' })).toHaveCount(1);
+  });
+});

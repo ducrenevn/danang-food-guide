@@ -134,15 +134,18 @@ test('every eligible mapped branch is pinned, not just the first page; address-o
 
 test('zero, one and several mapped venues each have a useful state', async ({ page }) => {
   await prepare(page);
-  // Zero pins: no blank map; the rows are the places, each opens its detail.
+  // Zero pins: the Map option is not offered; the list keeps every place, address and Directions.
   await openWhere(page, 'lau');
-  await showMap(page);
-  await expect(page.locator('.dish-map-canvas')).toBeHidden();
-  await expect(page.locator('.dish-map-count')).toContainText('No confirmed map pins for this dish yet');
-  await expect(page.locator('.dish-map-rows [data-place]')).toHaveCount(3);
-  await expect(page.locator('.venue-coordinate-credit')).toBeHidden();
+  await expect(page.locator('#dish-panel-places').getByRole('button', { name: 'Map view' })).toHaveCount(0);
+  await expect(page.locator('#dish-panel-places').getByRole('button', { name: 'List view' })).toHaveCount(0);
+  await expect(page.locator('.dish-map-view')).toHaveCount(0);
+  await expect(page.locator('#dish-panel-places .selection-note').first()).toContainText('Map pins pending');
+  await expect(page.locator('#dish-place-sort')).toBeVisible();
+  await expect(page.locator('#where-to-try .place-row')).toHaveCount(3);
+  await expect(page.locator('#where-to-try .place-row').getByRole('link', { name: 'Directions' })).toHaveCount(3);
+  await expect(page.locator('#where-to-try .place-row').getByRole('button', { name: /city map/ })).toHaveCount(0);
   expect(await page.locator('.leaflet-container').count()).toBe(0);
-  await page.locator('.dish-map-rows [data-place] button').first().click();
+  await page.locator('#where-to-try .place-open').first().click();
   await expect(page.locator('#detail-kind')).toHaveText(/place/i);
   await page.goto('/pilot/#dish/dim-sum');
   await ready(page);
@@ -213,7 +216,7 @@ test('choosing a place far below the map brings its summary (and the map, when a
   await expect(last).toHaveAttribute('aria-pressed', 'true');
   // A pinned row far below: the map with its highlighted pin and the summary show together.
   await last.scrollIntoViewIfNeeded();
-  const pinned = rows.nth(3);
+  const pinned = page.locator('.dish-map-rows [data-place]').filter({ hasNot: page.locator('.map-row-unpinned') }).last().locator('button').first();
   await pinned.click();
   await expect(page.locator('[data-dish-pin][aria-pressed="true"]')).toHaveCount(1);
   await expect.poll(() => inView(page.locator('.dish-map-selected'))).toBe(true);

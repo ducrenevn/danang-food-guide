@@ -151,7 +151,7 @@ test('the final mobile map row and its actions remain reachable above previews o
 
 test('explicit Show on map uses neighbourhood zoom and keeps the desktop preview above map captions', async ({ page }) => {
   await openMap(page, 1366, 768, '#place/co-sau');
-  await page.getByRole('button', { name: 'Show on map', exact: true }).click();
+  await page.getByRole('button', { name: 'Show on city map', exact: true }).click();
   await expect(page.locator('.guide-marker')).toHaveCount(20);
   await expect.poll(async () => (await camera(page)).zoom).toBeGreaterThanOrEqual(16);
   const inspectPreview = async () => {

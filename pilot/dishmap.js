@@ -167,14 +167,8 @@ function createDishMapView(config) {
   function renderRow(row, number) {
     const article = el('article', 'map-place-row dish-map-row');
     article.dataset.place = row.id;
-    // With no pins there is nothing to select on a map: a row opens the place itself.
-    const navigates = !model.mapped.length;
     // event.detail is 0 for keyboard and assistive-technology activation: focus then follows the summary.
-    const open = button('', 'map-place-open', event => {
-      if (navigates) { persist(); config.open(row.id); }
-      else select(row.id, { reveal: true, fromRow: true, keyboard: event.detail === 0 });
-    });
-    if (navigates) { open.dataset.openKind = 'place'; open.dataset.openId = row.id; }
+    const open = button('', 'map-place-open', event => select(row.id, { reveal: true, keyboard: event.detail === 0 }));
     const badge = number
       ? el('span', 'map-row-number' + (isCafe(row) ? ' cafe-number' : '') + (row.kind === 'drinks' ? ' drinks-number' : ''), String(number))
       : el('span', 'map-row-unpinned');
@@ -183,13 +177,16 @@ function createDishMapView(config) {
     const copy = el('span', 'map-row-copy');
     copy.append(el('strong', '', row.name));
     copy.append(el('span', 'map-row-area', labels[row.area] || row.area));
-    if (row.brandGroup) copy.append(el('span', 'map-row-note', row.address));
+    // Branches and address-only rows are identified by their address.
+    if (row.brandGroup || !number) copy.append(el('span', 'map-row-note', row.address));
     const distance = hotelDistanceLabel(row);
     if (distance) copy.append(el('span', 'hotel-distance', distance));
+    const price = associationPrice(config.joins.get(row.id));
+    if (price) copy.append(el('span', 'price-estimate', price));
     if (!number) copy.append(el('span', 'map-row-note', 'Address only · map pin not confirmed'));
     open.append(badge, copy);
     open.setAttribute('aria-label', 'View ' + placeAccessibleName(row) + (number ? ', pin ' + number : ', address only'));
-    if (!navigates) open.setAttribute('aria-pressed', 'false');
+    open.setAttribute('aria-pressed', 'false');
     const actions = el('div', 'map-row-actions');
     const go = link('Directions', directions(row), 'map-directions');
     go.setAttribute('aria-label', 'Directions to ' + placeAccessibleName(row));
@@ -201,35 +198,30 @@ function createDishMapView(config) {
   function renderRows() {
     byId = new Map();
     rows.replaceChildren();
-    model.mapped.forEach(item => { byId.set(item.row.id, item); rows.append(renderRow(item.row, item.number)); });
-    model.unmapped.forEach(row => { byId.set(row.id, { row, number: 0 }); rows.append(renderRow(row, 0)); });
+    // One list in the visitor's chosen order; pin numbers come from the mapped subset.
+    model.ordered.forEach(item => { byId.set(item.row.id, item); rows.append(renderRow(item.row, item.number)); });
     rowsTitle.textContent = 'All ' + model.total + (model.total === 1 ? ' location' : ' locations');
     const mapped = model.mapped.length;
-    count.textContent = !mapped
-      ? 'No confirmed map pins for this dish yet. Every place is listed below with its address and directions.'
-      : (mapped === model.total ? mapped + (mapped === 1 ? ' location' : ' locations') + ' on the map'
-        : mapped + ' of ' + model.total + ' locations on the map · ' + (model.total - mapped) + ' address only');
-    top.hidden = !mapped;
+    count.textContent = mapped === model.total ? mapped + (mapped === 1 ? ' location' : ' locations') + ' on the map'
+      : mapped + ' of ' + model.total + ' locations on the map · ' + (model.total - mapped) + ' address only';
     canvas.setAttribute('aria-label', 'Map of ' + mapped + (mapped === 1 ? ' place' : ' places') + ' to try ' + config.dish.name);
   }
 
   function renderSelected() {
     selectedBox.replaceChildren();
     const item = inst.selected && byId.get(inst.selected);
-    selectedBox.hidden = !model.mapped.length;
-    if (!item) {
-      if (model.mapped.length) selectedBox.append(el('p', 'muted dish-map-hint', 'Select a numbered pin, or a place below, to see it here.'));
-      return;
-    }
+    if (!item) { selectedBox.append(el('p', 'muted dish-map-hint', 'Select a numbered pin, or a place below, to see it here.')); return; }
     const row = item.row, join = config.joins.get(row.id);
     const head = el('div', 'dish-map-selected-head');
     const title = el('h4', '', row.name); title.tabIndex = -1;
     head.append(el('p', 'dish-map-kicker', (item.number ? 'Pin ' + item.number + ' · ' : '') + (row.recommendationType === 'personal' ? 'Personal pick' : 'Researched suggestion')), title);
     selectedBox.append(head, el('p', 'muted', labels[row.area] || row.area));
-    if (row.brandGroup) selectedBox.append(el('p', 'dish-map-caption', row.address));
+    if (row.brandGroup || !item.number) selectedBox.append(el('p', 'dish-map-caption', row.address));
     const distance = hotelDistanceLabel(row);
     if (distance) selectedBox.append(el('p', 'hotel-distance', distance));
     if (join?.orderNote) selectedBox.append(el('p', 'muted dish-map-order', join.orderNote));
+    const price = associationPrice(join, join?.orderNote);
+    if (price) selectedBox.append(el('p', 'price-estimate', price));
     if (!item.number) selectedBox.append(el('p', 'dish-map-caption', 'Pin not confirmed. Directions use the place name and address.'));
     if (item.sharedWith?.length) {
       const choices = el('div', 'same-location-choices');

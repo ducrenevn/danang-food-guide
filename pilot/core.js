@@ -105,21 +105,26 @@ const GuideCore = (() => {
     return [...groups.values()];
   }
   // Splits an already sorted list of eligible physical locations into pins and
-  // address-only rows for a dish-scoped map. Pins are numbered in list order.
+  // address-only rows for a dish-scoped map. `ordered` keeps every row in the
+  // caller's sort order, so one comparison list serves both kinds; pins are
+  // numbered 1..n from the mapped subset in that same order.
   // Venues that share a coordinate keep separate numbers and are never offset;
   // `sharedWith` names the others at the same point. A dish map never invents a
   // position, so a row without a valid sourced position stays address-only.
   function dishMapModel(rows, positionOf) {
-    const mapped = [], unmapped = [], shared = new Map();
+    const mapped = [], unmapped = [], ordered = [], shared = new Map();
     for (const row of rows) {
       const position = positionOf(row);
-      if (!position || !Array.isArray(position.latlng)) { unmapped.push(row); continue; }
+      if (!position || !Array.isArray(position.latlng)) {
+        unmapped.push(row); ordered.push({ row, latlng: null, number: 0, key: null, sharedWith: [] }); continue;
+      }
       const key = position.latlng.join(',');
-      mapped.push({ row, latlng: position.latlng, number: mapped.length + 1, key, sharedWith: [] });
+      const item = { row, latlng: position.latlng, number: mapped.length + 1, key, sharedWith: [] };
+      mapped.push(item); ordered.push(item);
       shared.set(key, [...(shared.get(key) || []), row.id]);
     }
     mapped.forEach(item => { item.sharedWith = shared.get(item.key).filter(id => id !== item.row.id); });
-    return { mapped, unmapped, total: rows.length };
+    return { mapped, unmapped, ordered, total: rows.length };
   }
   function closestMapped(rows, distanceFor) {
     let nearest = null, distance = Infinity;

@@ -197,7 +197,7 @@
 .same-location-choices button{min-height:44px;max-width:100%;white-space:normal;text-align:left;font-size:13px}
 
 /* Dish-scoped map inside Where to eat. Same palette and pins as the main map. */
-.dish-places-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 14px;margin:0 0 10px}
+.dish-places-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 10px}
 .dish-places-tools .dish-place-sort{flex:1 1 170px;min-width:150px;max-width:260px;margin:0}
 @media(min-width:340px){.dish-places-tools{flex-wrap:nowrap}.dish-places-tools .dish-place-sort{flex:1 1 0;min-width:0;max-width:260px}}
 .dish-view-switch .switch{font-size:.85rem;gap:7px;padding:7px 12px;min-width:44px}
@@ -244,3 +244,15 @@
 
 /* Stabilization: returning to the list from a selected place stays compact. */
 .dish-map-back{min-height:44px;padding:4px 0;margin-top:6px}
+
+/* Stabilization: List / Map and Sort share one row and one control height; narrow screens stack them full width. */
+.dish-places-tools{align-items:center;gap:8px 12px}
+.dish-places-tools .sort-field{flex:1 1 0;min-width:0;max-width:260px;margin-left:auto}
+.dish-places-tools .sort-field select{flex:1;min-width:0;min-height:46px}
+.dish-places-tools .dish-view-switch{padding:0;gap:0;flex:0 0 auto}
+.dish-places-tools .dish-view-switch .switch{min-height:44px;border-radius:9px}
+@media(max-width:379px){
+  .dish-places-tools{display:grid;grid-template-columns:minmax(0,1fr)}
+  .dish-places-tools .sort-field{max-width:none;margin-left:0}
+  .dish-places-tools .dish-view-switch .switch{flex:1}
+}

@@ -270,6 +270,15 @@ function recommendationBadge(row) {
   root.append(el('span', 'badge' + (row.recommendationType === 'personal' ? ' personal' : ''), row.recommendationType === 'personal' ? (row.ownerFavourite ? 'A personal favourite' : 'Personal pick') : 'Researched suggestion'));
   return root;
 }
+// A branch's own price for one dish, from the dish–place association (the venue's
+// general price is a different claim). A note that already states the check date
+// remains the single place that date appears.
+function associationPrice(join, note = '') {
+  const label = join?.priceVnd && GuideCore.priceLabel(join);
+  if (!label) return '';
+  const date = join.verifiedAt ? formatDate(join.verifiedAt) : '';
+  return label + ' · ' + join.priceVnd.unit + (date && !note.includes(date) ? ' · checked ' + date : '');
+}
 function placeRow(row, action, options = {}) {
   const root = el('article', 'place-row'), open = button('', 'place-open', action);
   open.setAttribute('aria-label', 'Explore ' + placeAccessibleName(row));
@@ -277,13 +286,13 @@ function placeRow(row, action, options = {}) {
   // Place cards remain text-only until authentic, rights-cleared branch media is available.
   const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', options.orderNote || row.description));
   if (options.compact) root.classList.add('dish-place-row');
-  if (row.brandGroup) {
-    root.classList.add('branch-row');
-    info.insertBefore(el('p', 'branch-address muted', row.address), info.lastElementChild);
-  }
+  if (row.brandGroup) root.classList.add('branch-row');
+  // Branches, and address-only places in a dish's list, are identified by their address.
+  if (row.brandGroup || (options.compact && !mapPosition(row))) info.insertBefore(el('p', 'branch-address muted', row.address), info.lastElementChild);
   if (row.kind === 'drinks') info.insertBefore(el('span', 'venue-kind-label', 'Drinks'), info.lastElementChild);
-  const meta = el('div', 'place-meta'), price = GuideCore.priceLabel(row);
-  if (price) meta.append(el('span', 'price-estimate', price + (options.compact && row.priceEstimateVnd ? ' · ' + row.priceEstimateVnd.unit + ' · owner estimate' : row.priceVnd && !row.priceEstimateVnd ? ' · ' + row.priceVnd.unit : '')));
+  const meta = el('div', 'place-meta'), price = GuideCore.priceLabel(row), dishPrice = associationPrice(options.join, options.orderNote);
+  if (dishPrice) meta.append(el('span', 'price-estimate', dishPrice));
+  else if (price) meta.append(el('span', 'price-estimate', price + (options.compact && row.priceEstimateVnd ? ' · ' + row.priceEstimateVnd.unit + ' · owner estimate' : row.priceVnd && !row.priceEstimateVnd ? ' · ' + row.priceVnd.unit : '')));
   const distance = hotelDistanceLabel(row); if (distance) meta.append(el('span', 'hotel-distance', distance));
   if (meta.childNodes.length) info.append(meta);
   open.append(info);
@@ -292,8 +301,9 @@ function placeRow(row, action, options = {}) {
   if (row.brandGroup) go.setAttribute('aria-label', 'Directions to ' + placeAccessibleName(row));
   actions.append(go);
   if (mapPosition(row) && currentRoute?.pin !== row.id) {
-    const mapAction = withIcon(button('Map', 'secondary', () => showPlaceOnMap(row.id)), 'pin');
-    if (row.brandGroup) mapAction.setAttribute('aria-label', 'Map ' + placeAccessibleName(row));
+    // Leaves the dish for the whole-city map; a dish's own map is the List / Map switch above.
+    const mapAction = withIcon(button('City map', 'secondary', () => showPlaceOnMap(row.id)), 'pin');
+    mapAction.setAttribute('aria-label', 'Show ' + placeAccessibleName(row) + ' on the city map');
     actions.append(mapAction);
   }
   actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
@@ -443,7 +453,7 @@ function appendReferences(root, sources) {
   (sources || []).forEach(source => {
     if (!GuideCore.safeUrl(source.url) || seen.has(source.url)) return;
     seen.add(source.url);
-    const reference = link(sourceName(source.url), source.url);
+    const reference = link(source.label || sourceName(source.url), source.url);
     reference.title = source.url; links.append(reference);
   });
   if (links.childNodes.length) root.append(el('p', 'notes-reference-label', 'References'), links);
@@ -456,7 +466,10 @@ function sourcesDisclosure(row) {
     root.append(el('p', '', 'Map position: ' + (row.coordinateSource?.note || 'Sourced location') + (row.coordinateSource?.checkedAt ? ' Checked ' + formatDate(row.coordinateSource.checkedAt) + '.' : '.') + ' Use directions to check the entrance.'));
   } else root.append(el('p', '', 'The address is listed, but an exact map pin is still being checked. Directions use the place name and address.'));
   if (row.mealTimesBasis) root.append(el('p', '', row.mealTimesBasis));
-  appendReferences(root, row.sources); return root;
+  // Branch menus checked for a dish, and the evidence behind this place's own map pin, stay followable here.
+  const dishSources = S.joins.filter(join => join.placeId === row.id).flatMap(join => join.sources || []);
+  const pinSource = mapPosition(row) && row.coordinateSource?.url ? [{ url: row.coordinateSource.url, label: 'Map position · ' + sourceName(row.coordinateSource.url) }] : [];
+  appendReferences(root, [...(row.sources || []), ...pinSource, ...dishSources]); return root;
 }
 function updateDetailNavigation() {
   const back = $('detail-back'), collapse = $('collapse');
@@ -647,13 +660,15 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   let order = placeSortMode(state?.dishPlaceOrder);
   let limit = Number.isInteger(state?.dishPlaceLimit) ? Math.max(6, Math.min(associations.length, state.dishPlaceLimit)) : 6;
   const joins = new Map(associations.map(join => [join.placeId, join]));
-  let mode = state?.dishPlaceView === 'map' ? 'map' : 'list';
+  // Offer the embedded map only when at least one place has a confirmed pin.
+  const pinned = associations.some(join => mapPosition(place(join.placeId)));
+  let mode = pinned && state?.dishPlaceView === 'map' ? 'map' : 'list';
   function remember(patch = {}) {
     if (ownsHistory(currentRoute) && currentRoute.kind === 'dish' && currentRoute.id === row.id)
       history.replaceState({...history.state, dishPlaceOrder:order, dishPlaceLimit:limit, dishPlaceView:mode, ...patch}, '', location.hash);
   }
   // The map shows every eligible physical location in the current sort order, not just the visible page.
-  const mapView = createDishMapView({
+  const mapView = !pinned ? null : createDishMapView({
     dish: row, joins,
     rows: () => GuideCore.sortPlaces(associations.map(join => place(join.placeId)), order, hotelDistance),
     selected: state?.dishMapSelected, view: state?.dishMapView,
@@ -662,11 +677,13 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   const render = () => {
     const sorted = associations.map(join => place(join.placeId));
     const groups = GuideCore.sortPlaceGroups(sorted, order, hotelDistance);
-    summary.textContent = groupCountLabel(groups, sorted.length) + ' · Personal picks and researched suggestions are labelled separately.';
+    const unpinned = sorted.filter(venue => !mapPosition(venue)).length;
+    summary.textContent = groupCountLabel(groups, sorted.length) + ' · Personal picks and researched suggestions are labelled separately.' +
+      (!unpinned ? '' : pinned ? ' ' + unpinned + ' without a map pin yet.' : ' Map pins pending · Directions use each address.');
     places.replaceChildren();
     groups.slice(0, limit).forEach(group => places.append(placeGroup(group, 'dish:' + row.id,
       (venue, branch) => placeRow(venue, () => openDetail('place', venue.id, fromMap),
-        {compact:true, branch, orderNote:joins.get(venue.id).orderNote}))));
+        {compact:true, branch, orderNote:joins.get(venue.id).orderNote, join:joins.get(venue.id)}))));
     if (groups.length > limit) places.append(button('Show more ' + (groups.length === sorted.length ? 'places' : 'recommendations') + ' (' + (groups.length - limit) + ')', 'secondary more-dish-places', () => {
       const prior = limit; limit += 6; remember(); render();
       places.children[prior]?.querySelector('summary, .place-open')?.focus();
@@ -684,24 +701,23 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
     mapView.setVisible(mode === 'map');
     if (fromUser) { remember(); modeButtons[mode].focus({ preventScroll: true }); if (mode === 'map') mapView.reveal(); }
   }
-  [['list', 'List'], ['map', 'Map']].forEach(([key, text]) => {
-    const node = withIcon(button(text, 'switch', () => { if (mode !== key) setMode(key, true); }), key === 'map' ? 'map' : 'list');
-    node.setAttribute('aria-label', text + ' view'); node.setAttribute('aria-pressed', String(key === mode)); modeButtons[key] = node; switches.append(node);
-  });
-  toolbar.append(switches);
-  if (associations.length > 1) {
-    const label = el('label', 'filter-label dish-place-sort', 'Sort places'), select = el('select');
-    select.id = select.name = 'dish-place-sort';
-    placeSortOptions().forEach(([value, name]) => { const option = el('option', '', name); option.value = value; select.append(option); });
-    select.value = order;
-    select.addEventListener('change', () => { order = select.value; limit = 6; remember(); render(); mapView.refresh(); });
-    label.append(select); toolbar.append(label);
+  if (mapView) {
+    [['list', 'List'], ['map', 'Map']].forEach(([key, text]) => {
+      const node = withIcon(button(text, 'switch', () => { if (mode !== key) setMode(key, true); }), key === 'map' ? 'map' : 'list');
+      node.setAttribute('aria-label', text + ' view'); node.setAttribute('aria-pressed', String(key === mode)); modeButtons[key] = node; switches.append(node);
+    });
+    toolbar.append(switches);
   }
-  root.append(toolbar);
+  if (associations.length > 1) {
+    // The same inline Sort control as Discover and Places, so it aligns with the List / Map switch.
+    const sort = sortField('Sort places', placeSortOptions(), order, value => { order = value; limit = 6; remember(); render(); mapView?.refresh(); }, 'dish-place-sort');
+    sort.classList.add('dish-place-sort'); toolbar.append(sort);
+  }
+  if (toolbar.childNodes.length) root.append(toolbar);
   if (associations.length > 1 && hotel) root.append(el('p', 'selection-note', 'Hotel distances are straight-line estimates; unpinned places sort last.'));
-  root.append(places, mapView.root); render();
+  root.append(places); if (mapView) root.append(mapView.root); render();
   // Hidden panels and a closed dialog have no size; the view mounts its map only once visible.
-  places.hidden = summary.hidden = mode === 'map'; mapView.root.hidden = mode !== 'map';
+  places.hidden = summary.hidden = mode === 'map'; if (mapView) mapView.root.hidden = mode !== 'map';
   return root;
 }
 function renderDishTabs(row, guide, associations, body, actions, fromMap) {
@@ -805,7 +821,10 @@ function renderDetail(kind, id, fromMap = false) {
       const item = dish(join.dishId); if (!item) return;
       const node = button('', 'order-item', () => openDetail('dish', item.id, fromMap)), copy = el('div', 'order-copy');
       // Explicit links open the illustrated dish guide; no image is used on the venue profile.
-      copy.append(el('strong', '', item.name), el('p', '', join.orderNote || item.englishName)); node.append(copy); orders.append(node);
+      copy.append(el('strong', '', item.name), el('p', '', join.orderNote || item.englishName));
+      const price = associationPrice(join, join.orderNote || '');
+      if (price) copy.append(el('p', 'price-estimate order-price', price));
+      node.append(copy); orders.append(node);
     });
     if (orders.children.length) body.append(section(row.orderNote ? 'Get to know the dishes' : 'What to order', orders));
     if (row.practicalNote) {
@@ -820,7 +839,7 @@ function renderDetail(kind, id, fromMap = false) {
     if (row.delivery?.length) { const delivery = el('div', 'actions'); row.delivery.forEach(item => delivery.append(link('Check ' + item.platform, item.url, 'secondary'))); body.append(section('Delivery', delivery)); }
     body.append(sourcesDisclosure(row));
     actions.append(saveButton('place', id, true));
-    if (mapPosition(row) && (!fromMap || currentRoute?.pin !== id)) actions.append(withIcon(button('Show on map', 'secondary', () => showPlaceOnMap(id)), 'map'));
+    if (mapPosition(row) && (!fromMap || currentRoute?.pin !== id)) actions.append(withIcon(button('Show on city map', 'secondary', () => showPlaceOnMap(id)), 'map'));
     actions.append(withIcon(link('Directions', directions(row), 'primary'), 'pin'));
   }
   if (!dialog.open) dialog.showModal(); body.scrollTop = 0; $('close').focus(); updateSavedControls();

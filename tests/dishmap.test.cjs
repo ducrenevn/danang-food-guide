@@ -15,6 +15,15 @@ test('a dish map includes every eligible mapped branch in list order and keeps a
   assert.deepEqual(model.unmapped.map(r => r.id), ['x', 'y']);
 });
 
+test('one ordered list keeps the caller\'s sort across pins and address-only rows', () => {
+  const rows = ['x', 'a', 'y', 'b', 'c'].map(id => row(id));
+  const model = core.dishMapModel(rows, positionOf);
+  // Display order is exactly the input order; only pin numbers come from the mapped subset.
+  assert.deepEqual(model.ordered.map(item => item.row.id), ['x', 'a', 'y', 'b', 'c']);
+  assert.deepEqual(model.ordered.map(item => item.number), [0, 1, 0, 2, 3]);
+  assert.equal(model.ordered[0].latlng, null);
+});
+
 test('venues at one coordinate stay separate, unmoved and reachable from each other', () => {
   const model = core.dishMapModel(['a', 'b', 'c'].map(id => row(id)), positionOf);
   const [a, b, c] = model.mapped;
@@ -27,7 +36,7 @@ test('venues at one coordinate stay separate, unmoved and reachable from each ot
 });
 
 test('zero and single pin models are well formed', () => {
-  assert.deepEqual(core.dishMapModel([], positionOf), { mapped: [], unmapped: [], total: 0 });
+  assert.deepEqual(core.dishMapModel([], positionOf), { mapped: [], unmapped: [], ordered: [], total: 0 });
   const none = core.dishMapModel([row('x'), row('y')], positionOf);
   assert.equal(none.mapped.length, 0);
   assert.equal(none.unmapped.length, 2);
