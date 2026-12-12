@@ -14,7 +14,22 @@ async function openMap(page, width = 1366, height = 768, hash = '#map') {
   await page.goto('/pilot/' + hash);
   await expect(page.locator('#loading')).toBeHidden();
   await expect(page.locator('#load-error')).toBeHidden();
-  if (hash === '#map') await expect(page.locator('.guide-marker')).toHaveCount(20);
+  if (hash === '#map') {
+    await expect(page.locator('.guide-marker')).toHaveCount(20);
+    await settleMapLayout(page);
+  }
+}
+// The canvas is fitted to the screen as the provider credit and other rows below it appear,
+// which takes a few frames (longer on slow CI). Camera baselines are only meaningful once
+// the canvas has stopped resizing, so wait until its size is unchanged across several samples.
+async function settleMapLayout(page) {
+  let last = '', stable = 0;
+  for (let attempt = 0; attempt < 60 && stable < 3; attempt++) {
+    const now = await page.evaluate(() => { const canvas = document.getElementById('street-map'); return canvas.offsetWidth + 'x' + canvas.offsetHeight; });
+    stable = now === last ? stable + 1 : 0; last = now;
+    if (stable < 3) await page.waitForTimeout(200);
+  }
+  expect(stable, 'the map canvas stopped resizing').toBeGreaterThanOrEqual(3);
 }
 
 async function camera(page) {

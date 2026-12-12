@@ -568,13 +568,22 @@ for (const [width, height] of [[1366, 768], [390, 844]]) {
     await ready(page);
     await expect.poll(() => page.evaluate(() => typeof liveMap !== 'undefined' && !!liveMap && liveMap._loaded)).toBeTruthy();
     const camera = () => page.evaluate(() => ({ lat: liveMap.getCenter().lat, lng: liveMap.getCenter().lng, zoom: liveMap.getZoom(), canvas: document.getElementById('street-map').offsetHeight }));
-    await page.waitForTimeout(500);
+    // Let the first fit steps finish (the provider credit row appears asynchronously) before the baseline.
+    let last = '', stable = 0;
+    for (let attempt = 0; attempt < 60 && stable < 3; attempt++) {
+      const now = await page.evaluate(() => { const canvas = document.getElementById('street-map'); return canvas.offsetWidth + 'x' + canvas.offsetHeight; });
+      stable = now === last ? stable + 1 : 0; last = now;
+      if (stable < 3) await page.waitForTimeout(200);
+    }
+    expect(stable, 'the map canvas stopped resizing').toBeGreaterThanOrEqual(3);
     const before = await camera();
     await page.evaluate(() => { const heading = document.querySelector('#map .map-heading'); heading.style.height = (heading.offsetHeight + 60) + 'px'; });
     await expect.poll(async () => (await camera()).canvas).toBeLessThan(before.canvas);
     const after = await camera();
+    // Resizing can leave half a pixel of rounding; losing the centre would move it by tens of pixels.
+    const degreesPerPixel = 360 / (256 * 2 ** before.zoom);
     expect(after.zoom).toBe(before.zoom);
-    expect(after.lat).toBeCloseTo(before.lat, 6);
-    expect(after.lng).toBeCloseTo(before.lng, 6);
+    expect(Math.abs(after.lat - before.lat)).toBeLessThan(degreesPerPixel);
+    expect(Math.abs(after.lng - before.lng)).toBeLessThan(degreesPerPixel);
   });
 }
