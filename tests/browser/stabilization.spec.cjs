@@ -211,6 +211,8 @@ test.describe('I5 sort, prices and sources', () => {
     expect(numbers.filter(Boolean)).toEqual([1, 2, 3, 4]);
     expect(numbers.some(value => value === 0)).toBe(true);
     // The map's pins carry the same numbers as the rows.
+    // Pins are drawn once the map has loaded; wait for them instead of reading an empty list.
+    await expect(page.locator('#detail [data-dish-pin]')).toHaveCount(4);
     const pinNumbers = await page.locator('#detail [data-dish-pin] .marker-head').allTextContents();
     expect(pinNumbers.map(Number).sort()).toEqual([1, 2, 3, 4]);
     // Recommended order is the shared catalogue ordering, the same one the List shows.
