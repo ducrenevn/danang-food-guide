@@ -19,13 +19,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.0664166,
-      "lng": 108.2296495
+      "lat": 16.0661233,
+      "lng": 108.229693
     },
     "coordinateSource": {
-      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link."
+      "url": "https://www.openstreetmap.org/node/12337003901",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Mỳ Quảng Cô Sáu' on Trần Hưng Đạo. OSM address tag 389 conflicts with the published 397; identity and street match, so the OSM feature is used and the door number remains a listing discrepancy."
     },
     "mealTimes": [
       "breakfast",
@@ -56,13 +56,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.0722697,
-      "lng": 108.2191652
+      "lat": 16.0723814,
+      "lng": 108.2191279
     },
     "coordinateSource": {
-      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link."
+      "url": "https://www.openstreetmap.org/node/4430077491",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Mi Quang 1A' on Hải Phòng; OSM has no house number. Published listing gives 1A Hải Phòng."
     },
     "mealTimes": [
       "breakfast",
@@ -98,13 +98,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.059052457519535,
-      "lng": 108.2161981821115
+      "lat": 16.0588034,
+      "lng": 108.2160349
     },
     "coordinateSource": {
-      "url": "https://maps.app.goo.gl/LMr2iVY8PaAVJPPb9",
-      "checkedAt": "2026-11-30",
-      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      "url": "https://www.openstreetmap.org/node/4541527689",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Bà Dưỡng' with exact address 23 Kiệt 280 Hoàng Diệu."
     },
     "mealTimes": [
       "lunch",
@@ -143,13 +143,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.06389,
-      "lng": 108.22159
+      "lat": 16.0639276,
+      "lng": 108.2214957
     },
     "coordinateSource": {
-      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link."
+      "url": "https://www.openstreetmap.org/node/12372824403",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Bún Chả Cá Bà Hoa'; OSM has no address tag. Published listing gives 27 Lê Hồng Phong."
     },
     "mealTimes": [
       "breakfast",
@@ -194,15 +194,6 @@
         "note": "Article dated 30 November 2026 identifies exact address and assorted rice-cake offerings. Do not treat article price as guaranteed."
       }
     ],
-    "coordinates": {
-      "lat": 16.063354093529565,
-      "lng": 108.21891654428494
-    },
-    "coordinateSource": {
-      "url": "https://www.foodtourdanang.vn/en/banh-beo-ba-be?food=134",
-      "checkedAt": "2026-12-10",
-      "note": "Fetched raw public venue-page HTML; var lat='16.063354093529565';var lng='108.21891654428494', alongside matching name and100HoàngVănThụ address."
-    },
     "mealTimes": [
       "breakfast",
       "lunch",
@@ -233,13 +224,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.05492294297055,
-      "lng": 108.24111238780877
+      "lat": 16.054737,
+      "lng": 108.2410262
     },
     "coordinateSource": {
-      "url": "https://www.foodtourdanang.vn/pho-thin-13-lo-duc",
-      "checkedAt": "2026-12-10",
-      "note": "Fetched raw public venue-page HTML; var lat='16.05492294297055';var lng='108.24111238780877', with matching name and102NguyễnVănThoại address."
+      "url": "https://www.openstreetmap.org/node/13371161201",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Pho Tin - 13 Lò Dúc' on Nguyễn Văn Thoại; OSM has no house number. Published listing gives 102 Nguyễn Văn Thoại."
     },
     "mealTimes": [
       "breakfast",
@@ -269,15 +260,6 @@
         "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
       }
     ],
-    "coordinates": {
-      "lat": 16.073985861361177,
-      "lng": 108.24204138340534
-    },
-    "coordinateSource": {
-      "url": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
-      "checkedAt": "2026-11-30",
-      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
-    },
     "mapsUrl": "https://maps.app.goo.gl/NrLJjqtm6durB4jB9",
     "mealTimes": [
       "breakfast",
@@ -314,13 +296,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.0654283406239,
-      "lng": 108.24464623044487
+      "lat": 16.0654095,
+      "lng": 108.2448713
     },
     "coordinateSource": {
-      "url": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
-      "checkedAt": "2026-11-30",
-      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      "url": "https://www.openstreetmap.org/node/10855442410",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'NHÀ VIỆT Bánh Mì & Coffee'; OSM has no address tag. Owner listing gives 4 Hà Chương; street-level pin near the OSM address point for 4 Hà Chương."
     },
     "mapsUrl": "https://maps.app.goo.gl/eRCryBAcBksJCWDp9",
     "mealTimes": [
@@ -358,13 +340,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.054041343084506,
-      "lng": 108.2377123838516
+      "lat": 16.0538831,
+      "lng": 108.2377184
     },
     "coordinateSource": {
-      "url": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
-      "checkedAt": "2026-11-30",
-      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      "url": "https://www.openstreetmap.org/node/5276547122",
+      "checkedAt": "2026-12-13",
+      "note": "OSM bakery node 'Ba Hưng' with exact address 47 Nguyễn Văn Thoại."
     },
     "mapsUrl": "https://maps.app.goo.gl/uWgot8kYvJrNrzuf7",
     "mealTimes": [
@@ -403,13 +385,13 @@
       }
     ],
     "coordinates": {
-      "lat": 16.067048946158415,
-      "lng": 108.23543768962853
+      "lat": 16.067449,
+      "lng": 108.233602
     },
     "coordinateSource": {
-      "url": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
-      "checkedAt": "2026-11-30",
-      "note": "Owner recommendation; address and pin supplied by owner, not an independent visit."
+      "url": "https://www.openstreetmap.org/node/14335385440",
+      "checkedAt": "2026-12-13",
+      "note": "OSM bakery node 'Đồng Tiến Bakery - 147 Nguyễn Công Trứ' with exact address."
     },
     "mapsUrl": "https://maps.app.goo.gl/gFPScxzcCPkVC2SG7",
     "mealTimes": [
@@ -453,16 +435,7 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Choose a bowl of Mì Quảng or share pork belly, rice paper and herbs with fermented anchovy dipping sauce.",
-    "practicalNote": "A lively two-floor restaurant; tables may be shared.",
-    "coordinates": {
-      "lat": 16.04708,
-      "lng": 108.2211049
-    },
-    "coordinateSource": {
-      "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
-      "checkedAt": "2026-12-10",
-      "note": "Coordinates extracted from the Michelin page's Location map link (q parameter)."
-    }
+    "practicalNote": "A lively two-floor restaurant; tables may be shared."
   },
   {
     "id": "bun-cha-ca-hon",
@@ -492,13 +465,13 @@
     "orderNote": "The đặc biệt combines crabmeat with fried and poached fishcakes. Mackerel or tuna toppings are also listed.",
     "practicalNote": "Use the full alley address, 113/03. Bring cash.",
     "coordinates": {
-      "lat": 16.0741438,
-      "lng": 108.2212217
+      "lat": 16.0740827,
+      "lng": 108.2212407
     },
     "coordinateSource": {
-      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-hon",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
+      "url": "https://www.openstreetmap.org/node/12350543701",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Bún chả cá Hờn' with address 3 Kiệt 113 Nguyễn Chí Thanh, matching the published 113/03 alley address."
     }
   },
   {
@@ -525,16 +498,7 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Choose sliced beef, pork knuckle or meatballs to suit your preference.",
-    "practicalNote": "Plan this for breakfast: the published listing has morning-only service. Check before going.",
-    "coordinates": {
-      "lat": 16.0669093,
-      "lng": 108.2229997
-    },
-    "coordinateSource": {
-      "url": "https://guide.michelin.com/au/en/da-nang-region/da-nang_2984390/restaurant/bun-bo-hue-ba-thuong",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
-    }
+    "practicalNote": "Plan this for breakfast: the published listing has morning-only service. Check before going."
   },
   {
     "id": "le-gia-khang",
@@ -562,16 +526,7 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Choose your toppings. The thập cẩm includes blood curd, pork loaf and tendon; xí quách is a large beef bone.",
-    "practicalNote": "The listed service has an afternoon break. Arrive early if you want the limited beef-bone option.",
-    "coordinates": {
-      "lat": 16.0548911,
-      "lng": 108.2441419
-    },
-    "coordinateSource": {
-      "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
-    }
+    "practicalNote": "The listed service has an afternoon break. Arrive early if you want the limited beef-bone option."
   },
   {
     "id": "banh-beo-banh-dap",
@@ -599,15 +554,6 @@
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Try both dishes. The bánh bèo here has pork and wood-ear sauce, shallots and peanuts.",
     "practicalNote": "A late-afternoon or early-evening stop. Bring cash and check service before going.",
-    "coordinates": {
-      "lat": 16.0598894,
-      "lng": 108.2194858
-    },
-    "coordinateSource": {
-      "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
-    },
     "aliases": [
       "Bánh Bèo Chén – Bánh Đập Anh Thư"
     ]
@@ -639,13 +585,13 @@
     "orderNote": "Choose seafood and confirm the preparation and total price before ordering. Share a few dishes across the table.",
     "practicalNote": "The alley route needs care. Michelin describes a shuttle from Phan Vinh Street; confirm locally if you need it.",
     "coordinates": {
-      "lat": 16.1021138,
-      "lng": 108.2528756
+      "lat": 16.102266,
+      "lng": 108.2534494
     },
     "coordinateSource": {
-      "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
+      "url": "https://www.openstreetmap.org/node/7141021585",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Nam Danh' with address 139/59/38 Trần Quang Khải, matching the published address."
     }
   },
   {
@@ -674,16 +620,7 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Choose xôi gà for sticky rice topped with pulled chicken and fried shallots, or bún gà for a brothy bowl.",
-    "practicalNote": "Useful when you want a simple choice between rice and noodles.",
-    "coordinates": {
-      "lat": 16.0641542,
-      "lng": 108.2208754
-    },
-    "coordinateSource": {
-      "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
-      "checkedAt": "2026-12-10",
-      "note": "Michelin Location map link (q parameter)."
-    }
+    "practicalNote": "Useful when you want a simple choice between rice and noodles."
   },
   {
     "id": "ca-phe-muoi-hue-3",
@@ -749,13 +686,13 @@
     "orderNote": "Look for the kem bơ stalls in the food section; Cô Vân is named in the city tourism guide.",
     "practicalNote": "The pin marks the market, not a particular stall. Walk inside to the food section.",
     "coordinates": {
-      "lat": 16.041804128050458,
-      "lng": 108.24225566598182
+      "lat": 16.0416775,
+      "lng": 108.2424764
     },
     "coordinateSource": {
-      "url": "https://www.foodtourdanang.vn/cho-bac-my-an?food=507",
-      "checkedAt": "2026-12-10",
-      "note": "Published tourism map pin for the market, not a particular stall. Walk inside to the food section."
+      "url": "https://www.openstreetmap.org/way/118614280",
+      "checkedAt": "2026-12-13",
+      "note": "OSM marketplace polygon 'Chợ Bắc Mỹ An'; polygon centre used for the market, not a particular stall."
     }
   },
   {
@@ -787,16 +724,7 @@
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
     "orderNote": "Choose grill meats and share them with the accompanying side dishes.",
-    "practicalNote": "This is the Dương Đình Nghệ branch. The operator currently lists evening service; check the menu before going.",
-    "coordinates": {
-      "lat": 16.06916377754952,
-      "lng": 108.24267502698736
-    },
-    "coordinateSource": {
-      "url": "https://foodtourdanang.vn/en/nha-hang-han-quoc-veteran-restaurant",
-      "checkedAt": "2026-12-10",
-      "note": "Public tourism venue-page HTML map variables alongside matching restaurant name and8DươngĐìnhNghệ address."
-    }
+    "practicalNote": "This is the Dương Đình Nghệ branch. The operator currently lists evening service; check the menu before going."
   },
   {
     "id": "golden-dragon",
@@ -830,13 +758,13 @@
     "orderNote": "Choose dim sum from the menu or check the current set-menu or buffet offering.",
     "practicalNote": "On the second floor of Grand Mercure. The operator currently lists Tuesday–Sunday service; menus and promotions vary by day.",
     "coordinates": {
-      "lat": 16.048599020318303,
-      "lng": 108.22695195041688
+      "lat": 16.0483659,
+      "lng": 108.2268229
     },
     "coordinateSource": {
-      "url": "https://www.foodtourdanang.vn/nha-hang-golden-dragon?food=81",
-      "checkedAt": "2026-12-10",
-      "note": "Public tourism venue-page HTML map variables alongside matching name andGrandMercure address; building-level locator."
+      "url": "https://www.openstreetmap.org/node/7253556386",
+      "checkedAt": "2026-12-13",
+      "note": "OSM restaurant node 'Golden dragon' on Đảo Xanh 1; building-level pin for the Grand Mercure complex, not the second-floor dining room."
     }
   },
   {

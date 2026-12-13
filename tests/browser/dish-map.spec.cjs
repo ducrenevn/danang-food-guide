@@ -282,7 +282,9 @@ test('co-located venues keep one coordinate and stay independently selectable', 
   const [a, b] = ['mi-quang-1a', 'que-xua'];
   expect(ids).toEqual(expect.arrayContaining([a, b]));
   const target = places.find(row => row.id === a).coordinates;
-  const edited = places.map(row => row.id === b ? { ...row, coordinates: { ...row.coordinates, lat: target.lat, lng: target.lng } } : row);
+  // Quê Xưa is address-only in the release catalogue. Supply synthetic provenance solely for this injected test fixture.
+  const edited = places.map(row => row.id === b ? { ...row, coordinates: { lat: target.lat, lng: target.lng },
+    coordinateSource: { url: 'https://example.com/synthetic-shared-location', checkedAt: '2026-12-13', note: 'Synthetic browser regression fixture only' } } : row);
   await prepare(page, { data: { places: edited } });
   await openWhere(page, 'mi-quang');
   await showMap(page);
