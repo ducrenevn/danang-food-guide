@@ -33,7 +33,7 @@ const styles = '<style>' + leafletCss + '\n' + await read('pilot/pilot.css') + '
 html = html.replace('</head>', () => styles + '</head>');
 const data = `window.TASTE_PREVIEW_DATA=${JSON.stringify([dishes, places, joins, photos, guides])};\nfor(const [id,url] of ${JSON.stringify(imageRecords)}){Object.assign(window.TASTE_PREVIEW_DATA[3][id],{url,src480:url,src960:url})}\nwindow.TASTE_BUNDLED_LEAFLET=true;`;
 let scripts = '<script>' + safeScript(data) + '</script>\n';
-for (const name of ['vendor/leaflet/leaflet.js', 'core.js', 'basemap.js', 'map.js', 'hotel.js', 'navigation.js', 'pilot.js']) {
+for (const name of ['vendor/leaflet/leaflet.js', 'core.js', 'basemap.js', 'map.js', 'hotel.js', 'dishmap.js', 'navigation.js', 'pilot.js']) {
   scripts += '<script>' + safeScript(await read('pilot/' + name)) + '</script>\n';
 }
 html = html.replace('</body>', () => scripts + '</body>');

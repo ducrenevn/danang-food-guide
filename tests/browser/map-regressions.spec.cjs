@@ -14,7 +14,22 @@ async function openMap(page, width = 1366, height = 768, hash = '#map') {
   await page.goto('/pilot/' + hash);
   await expect(page.locator('#loading')).toBeHidden();
   await expect(page.locator('#load-error')).toBeHidden();
-  if (hash === '#map') await expect(page.locator('.guide-marker')).toHaveCount(20);
+  if (hash === '#map') {
+    await expect(page.locator('.guide-marker')).toHaveCount(20);
+    await settleMapLayout(page);
+  }
+}
+// The canvas is fitted to the screen as the provider credit and other rows below it appear,
+// which takes a few frames (longer on slow CI). Camera baselines are only meaningful once
+// the canvas has stopped resizing, so wait until its size is unchanged across several samples.
+async function settleMapLayout(page) {
+  let last = '', stable = 0;
+  for (let attempt = 0; attempt < 60 && stable < 3; attempt++) {
+    const now = await page.evaluate(() => { const canvas = document.getElementById('street-map'); return canvas.offsetWidth + 'x' + canvas.offsetHeight; });
+    stable = now === last ? stable + 1 : 0; last = now;
+    if (stable < 3) await page.waitForTimeout(200);
+  }
+  expect(stable, 'the map canvas stopped resizing').toBeGreaterThanOrEqual(3);
 }
 
 async function camera(page) {
@@ -151,7 +166,7 @@ test('the final mobile map row and its actions remain reachable above previews o
 
 test('explicit Show on map uses neighbourhood zoom and keeps the desktop preview above map captions', async ({ page }) => {
   await openMap(page, 1366, 768, '#place/co-sau');
-  await page.getByRole('button', { name: 'Show on map', exact: true }).click();
+  await page.getByRole('button', { name: 'Show on city map', exact: true }).click();
   await expect(page.locator('.guide-marker')).toHaveCount(20);
   await expect.poll(async () => (await camera(page)).zoom).toBeGreaterThanOrEqual(16);
   const inspectPreview = async () => {

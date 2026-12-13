@@ -57,5 +57,5 @@ test('drinks venues are searchable without dish associations and controls are co
   const a=branch('a'), b={id:'b',name:'Evening venue',kind:'drinks',status:'verified'};
   assert.ok(core.matchesPlace('drinks',b,[],[]));
   assert.deepEqual(core.venueKindOptions([a,{...b,status:'draft'}]),[]);
-  assert.deepEqual(core.venueKindOptions([a,b]),[['','All places'],['food','Food'],['drinks','Drinks']]);
+  assert.deepEqual(core.venueKindOptions([a,b]),[['','All types'],['food','Food'],['drinks','Drinks']]);
 });

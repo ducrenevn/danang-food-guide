@@ -6,6 +6,13 @@ let activeBasemap='', requestedBasemap='', basemapMessage='';
 const mapCdn='https://unpkg.com/maplibre-gl@5.24.1/dist/';
 const bridgeCdn='https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
 const attribution=' <a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+// Venue coordinates come from OpenStreetMap contributors, independently of whichever
+// tile provider is drawing the basemap. Shared by the main map and the dish map.
+function venueCoordinateCredit(){
+  const credit=el('p','venue-coordinate-credit','Some venue locations: ');
+  credit.append(link('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright','venue-data-link'),document.createTextNode(' · '),link('ODbL 1.0','https://opendatacommons.org/licenses/odbl/1-0/','venue-data-link'));
+  return credit;
+}
 function preferredBasemap(){
   return 'liberty';
 }

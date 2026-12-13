@@ -102,7 +102,8 @@ function applyRoute(route, options = {}) {
   detailTrail = previousDetails(route);
   const dialog = $('detail');
   const changedView = !old || old.view !== route.view;
-  if (dialog.open && (!route.kind || changedView)) dialog.close();
+  // Release the embedded dish map now; the dialog's close event is only a safety net.
+  if (dialog.open && (!route.kind || changedView)) { dialog.close(); if (typeof disposeDishMap === 'function') disposeDishMap(); }
   if (changedView) {
     closeCompact(); renderView(route.view);
     window.scrollTo({ top: S.scroll[route.view] || 0, behavior: 'instant' });
@@ -129,8 +130,11 @@ function applyRoute(route, options = {}) {
   // typing or choosing a filter. Only explicit dismissal/history restores a
   // place control; a filter update must keep focus on its initiating field.
   if (!shouldRestore || options.restoreFocus === false) return;
+  let restored = null;
   const restore = () => {
     if (!currentRoute || routeHash(currentRoute) !== routeHash(route) || $('detail').open) return;
+    // The frame-delayed retry must not pull focus back once the visitor has moved on.
+    if (restored && document.activeElement !== restored && document.activeElement !== document.body) return;
     if (route.view === 'map') {
       if (hotelPlacement || hotelEditor) return;
       if (route.pin) focusMapPreview(route.pin);
@@ -138,7 +142,7 @@ function applyRoute(route, options = {}) {
     } else if (old?.view === route.view) restoreDetailFocus(old, oldDetails);
     else focusView(route.view);
   };
-  restore(); requestAnimationFrame(restore);
+  restore(); restored = document.activeElement; requestAnimationFrame(restore);
 }
 function setView(view) {
   if (currentRoute?.view === view && !currentRoute.kind && !currentRoute.pin) return;

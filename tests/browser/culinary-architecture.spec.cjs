@@ -114,7 +114,7 @@ for(const width of [320,1366]) {
     const unknown=group.locator('.place-row').filter({has:page.locator('[data-open-id="fixture-unknown"]')});
     await expect(nearRow).toContainText('Order note for fixture-near');
     await expect(unknown).not.toContainText('from hotel');
-    await expect(unknown.getByRole('button',{name:/^Map /})).toHaveCount(0);
+    await expect(unknown.getByRole('button',{name:/on the city map/})).toHaveCount(0);
     const directions=await nearRow.getByRole('link',{name:/^Directions to /}).getAttribute('href');
     expect(new URL(directions).searchParams.get('destination')).toContain('fixture-near synthetic address');
     expect(await page.locator('#detail-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
@@ -161,7 +161,7 @@ test('standalone drinks need no food association; meal occasions are not hours',
   await expect(page.locator('#detail .order-item')).toHaveCount(0);
   await page.locator('#detail .sources-notes summary').click();
   await expect(page.locator('#detail .sources-notes')).toContainText('Suggested evening visits, not opening status.');
-  await page.locator('#detail-actions').getByRole('button',{name:'Show on map',exact:true}).click();
+  await page.locator('#detail-actions').getByRole('button',{name:'Show on city map',exact:true}).click();
   await expect(page).toHaveURL(/#map\/pin\/fixture-drinks$/);
   await expect(page.locator('[data-pin="fixture-drinks"].drinks-marker')).toHaveCount(1);
   await expect(page.locator('#compact')).toContainText('Drinks');
