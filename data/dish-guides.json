@@ -1049,6 +1049,150 @@
       "vi": "hạt lựu",
       "en": "small ruby-like chewy dessert pieces",
       "note": "The name refers to the shape; these are often made with water chestnut and starch, not actual pomegranate seeds."
+    },
+    "goi-cuon": {
+      "vi": "gỏi cuốn",
+      "en": "fresh rice-paper roll"
+    },
+    "tom-thit": {
+      "vi": "tôm thịt",
+      "en": "shrimp and pork"
+    },
+    "la-lot": {
+      "vi": "lá lốt",
+      "en": "wild betel leaf (Piper lolot)"
+    },
+    "bo-la-lot": {
+      "vi": "bò lá lốt",
+      "en": "grilled beef in lá lốt leaves"
+    },
+    "hen": {
+      "vi": "hến",
+      "en": "small clams"
+    },
+    "com-hen": {
+      "vi": "cơm hến",
+      "en": "clam rice"
+    },
+    "bun-hen": {
+      "vi": "bún hến",
+      "en": "clam rice noodles"
+    },
+    "mi-hen": {
+      "vi": "mì hến",
+      "en": "clam noodles"
+    },
+    "mam-ruoc": {
+      "vi": "mắm ruốc",
+      "en": "fermented small-shrimp paste"
+    },
+    "top-mo": {
+      "vi": "tóp mỡ",
+      "en": "crispy pork-fat pieces"
+    },
+    "pha-lau-tron": {
+      "vi": "phá lấu trộn",
+      "en": "tossed cooked offal salad"
+    },
+    "long-bo": {
+      "vi": "lòng bò",
+      "en": "beef offal"
+    },
+    "xoai-xanh": {
+      "vi": "xoài xanh",
+      "en": "green mango"
+    },
+    "chuoi-chat": {
+      "vi": "chuối chát",
+      "en": "astringent green banana"
+    },
+    "nuoc-mam-gung": {
+      "vi": "nước mắm gừng",
+      "en": "ginger fish sauce"
+    },
+    "banh-tieu": {
+      "vi": "bánh tiêu",
+      "en": "fried hollow sesame bread"
+    },
+    "xoi": {
+      "vi": "xôi",
+      "en": "sticky rice"
+    },
+    "banh-cam": {
+      "vi": "bánh cam",
+      "en": "fried glutinous-rice ball"
+    },
+    "banh-trang-tron": {
+      "vi": "bánh tráng trộn",
+      "en": "mixed rice-paper salad"
+    },
+    "rau-ram": {
+      "vi": "rau răm",
+      "en": "Vietnamese coriander"
+    },
+    "ca-vien": {
+      "vi": "cá viên",
+      "en": "fish balls"
+    },
+    "tom-vien": {
+      "vi": "tôm viên",
+      "en": "shrimp balls"
+    },
+    "mam-toi": {
+      "vi": "mắm tỏi",
+      "en": "garlic fish sauce"
+    },
+    "trung-muoi": {
+      "vi": "trứng muối",
+      "en": "salted egg"
+    },
+    "tao-pho": {
+      "vi": "tào phớ",
+      "en": "soft sweet tofu pudding"
+    },
+    "gung": {
+      "vi": "gừng",
+      "en": "ginger"
+    },
+    "banh-kho-me": {
+      "vi": "bánh khô mè",
+      "en": "sesame-coated crisp rice cake"
+    },
+    "me": {
+      "vi": "mè",
+      "en": "sesame"
+    },
+    "banh-bao-hap": {
+      "vi": "bánh bao hấp",
+      "en": "steamed bun"
+    },
+    "banh-bao-chien": {
+      "vi": "bánh bao chiên",
+      "en": "fried bun"
+    },
+    "bun-dau": {
+      "vi": "bún đậu",
+      "en": "rice noodles with fried tofu"
+    },
+    "mam-tom": {
+      "vi": "mắm tôm",
+      "en": "fermented shrimp paste"
+    },
+    "cha-com": {
+      "vi": "chả cốm",
+      "en": "pork cake with green rice flakes"
+    },
+    "banh-hoi": {
+      "vi": "bánh hỏi",
+      "en": "fine woven rice vermicelli sheets"
+    },
+    "long-heo": {
+      "vi": "lòng heo",
+      "en": "pork offal"
+    },
+    "chao-long": {
+      "vi": "cháo lòng",
+      "en": "offal rice porridge"
     }
   },
   "dishes": {
@@ -3244,6 +3388,26 @@
           "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
           "checkedAt": "2026-12-13",
           "note": "Vietnamese local guide documents chè bắp availability in Đà Nẵng; no universal availability or price claim."
+        },
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-che-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup identifies Cô Châm and Xuân Trang; includes public Facebook lead."
+        },
+        {
+          "url": "https://vinpearl.com/vi/top-15-quan-che-da-nang-chuan-vi-thu-hut-ca-dan-ban-dia-va-khach-du-lich",
+          "checkedAt": "2026-12-13",
+          "note": "Historical Vietnamese travel guide lists Cô Châm, Xuân Trang and Na Na corn/bean varieties; exact branch to verify."
+        },
+        {
+          "url": "https://www.reddit.com/r/DaNang/comments/1vrn0j9/food_question_for_the_locals/",
+          "checkedAt": "2026-12-13",
+          "note": "Aug 2026 community discussion recommends Xuân Trang for beans and Liên for fruit/durian; a single user's follow-up reports trying mixed and mung-bean chè. Anecdotal, no branch-specific corn claim."
+        },
+        {
+          "url": "https://go-danang.com/posts/che-khong-ngot-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English local-authored article with Nov 2026 menu: coffee flan and topping variants."
         }
       ]
     },
@@ -4209,9 +4373,9 @@
     },
     "banh-trang-kep": {
       "facts": {
-        "Origin": "Strongly associated with Đà Nẵng snack culture",
         "Texture": "Crisp or chewy depending on style",
-        "Serving": "Small portions with a dipping sauce"
+        "Serving": "Small portions with a dipping sauce",
+        "Tradition": "Strongly associated with Đà Nẵng snack culture"
       },
       "whereNote": "Look for bánh tráng kẹp signs at afternoon snack shops and neighbourhood alley stalls.",
       "ingredientNote": "Pâté, egg, dried beef, shrimp products or fish sauce may be used. Ask about the filling and dip.",
@@ -4271,6 +4435,16 @@
           "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
           "checkedAt": "2026-12-13",
           "note": "Municipal article documents bánh kẹp with pâté and dried beef."
+        },
+        {
+          "url": "https://collect.vn/vi/journal/a-food-guide-to-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local editorial guide describes Dì Hoa and Quán Gỏi Cá Vinh, including serving styles. Not personal visit by guide owners."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/kham-pha/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism centre 2026 selection identifies Dì Hoa and Bún Riêu Cua 39."
         }
       ]
     },
@@ -4321,6 +4495,21 @@
           "url": "https://danangfantasticity.com/ru/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
           "checkedAt": "2026-12-13",
           "note": "City tourism guide describes market food stalls and specific dishes. Historical market pattern, not live hours."
+        },
+        {
+          "url": "https://vnexpress.net/chu-de/dac-san-da-nang-3512-p4",
+          "checkedAt": "2026-12-13",
+          "note": "VnExpress feature index documents Mít trộn Bà Già and Bánh tráng kẹp Dì Hoa; historical profiles."
+        },
+        {
+          "url": "https://cungbeer.vn/en/cam-nang/dac-san-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English companion local food guide; cites prior Vietnamese reporting and identifies markets, Mít trộn Bà Già and snail-stall areas."
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/an-vat-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese secondary guide identifies bridge snack cluster, market stalls and prior reporting. Check original article and present-day stall."
         }
       ]
     },
@@ -4366,6 +4555,16 @@
           "url": "https://danangfantasticity.com/ru/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
           "checkedAt": "2026-12-13",
           "note": "City tourism guide describes market food stalls and specific dishes. Historical market pattern, not live hours."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/kham-pha-cac-mon-an-vat-ngon-re-nuc-tieng-tai-da-nang-22649",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide to snack culture and local discovery; reported prices and hours not imported."
+        },
+        {
+          "url": "https://cungbeer.vn/en/cam-nang/dac-san-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English companion local food guide; cites prior Vietnamese reporting and identifies markets, Mít trộn Bà Già and snail-stall areas."
         }
       ]
     },
@@ -4408,6 +4607,11 @@
           "url": "https://foodtourdanang.vn/pho-yaourt-bang-lang",
           "checkedAt": "2026-12-13",
           "note": "Existing city food-tourism reference to Bằng Lăng snack street and salted yogurt; previously reviewed in ram guide."
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/an-vat-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese secondary guide identifies bridge snack cluster, market stalls and prior reporting. Check original article and present-day stall."
         }
       ]
     },
@@ -4464,6 +4668,21 @@
           "url": "https://dantri.com.vn/du-lich/dac-san-ca-trich-an-tuoi-nuot-song-noi-tieng-o-da-nang-20211011211244417.htm",
           "checkedAt": "2026-12-13",
           "note": "Vietnamese reporting describes raw herring, dry and wet styles, acid treatment and accompaniments."
+        },
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        },
+        {
+          "url": "https://collect.vn/vi/journal/a-food-guide-to-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local editorial guide describes Dì Hoa and Quán Gỏi Cá Vinh, including serving styles. Not personal visit by guide owners."
+        },
+        {
+          "url": "https://www.reddit.com/r/DaNang/comments/1sbantk/which_foods_do_i_must_try_in_danang/",
+          "checkedAt": "2026-12-13",
+          "note": "Apr 2026 community thread mentions Gỏi cá Nam Ô and other dishes; not a verified venue endorsement."
         }
       ]
     },
@@ -4523,6 +4742,16 @@
           "url": "https://ghiendanang.com/banh-can-da-nang/",
           "checkedAt": "2026-12-13",
           "note": "Local guide gives examples of egg and shrimp versions and afternoon service."
+        },
+        {
+          "url": "https://thanhpho.danang.vn/top-7-tiem-banh-can-o-da-nang-co-huong-vi-chuan-chinh-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide lists Bánh Căn Hẻm, Dì Hoàng and Bà Bốn; fanpage and address alias require checking."
+        },
+        {
+          "url": "https://www.drt.danang.vn/banh-can-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide describes crisp pancakes with multiple fillings and more east-bank options; source is a discovery roundup."
         }
       ]
     },
@@ -4558,6 +4787,16 @@
           "url": "https://danangfantasticity.com/en/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
           "checkedAt": "2026-12-13",
           "note": "City tourism confirms a dedicated bún riêu listing in the 2026 selection."
+        },
+        {
+          "url": "https://guide.michelin.com/qa/en/da-nang-region/da-nang_2984390/restaurant/bun-rieu-cua-39",
+          "checkedAt": "2026-12-13",
+          "note": "Branch profile documents crab soup with fishcake special and morning service."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/kham-pha/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism centre 2026 selection identifies Dì Hoa and Bún Riêu Cua 39."
         }
       ]
     },
@@ -4598,6 +4837,11 @@
           "url": "https://danang.nssc.gov.vn/van-hoa/am-thuc/",
           "checkedAt": "2026-12-13",
           "note": "Regional culture portal identifies Cầu Mống's roasting tradition and rice-paper serving."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/vi-sao-be-thui-cau-mong-da-nang-ngon-me-hoac-thuc-khach-5478",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide documents Quán Rô and Cầu Mống roasting and rice-paper serving."
         }
       ]
     },
@@ -4634,6 +4878,16 @@
           "url": "https://baodanang.vn/hap-dan-mon-ca-nuc-cuon-banh-trang-3196734.html",
           "checkedAt": "2026-12-13",
           "note": "Local newspaper documents steamed or braised scad, water spinach, rice paper, sauces and Đà Nẵng availability."
+        },
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/bat-mi-6-quan-banh-trang-cuon-ca-nuc-o-da-nang-ngon-nuc-tieng-6913",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide lists Bé Nâu and Bà Xin with scad wraps and accompaniments."
         }
       ]
     },
@@ -4683,6 +4937,16 @@
           "url": "https://hoianheritage.net/vi/trao-doi-chuyen-nganh/chuyen-de-nghien-cuu-trao-doi/dac-san-banh-bao-banh-vac-pho-hoi-1154.html",
           "checkedAt": "2026-12-13",
           "note": "Hội An heritage research article describes the town's dumpling tradition."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/white-rose-dumplings-banh-bao-banh-vac-hoi-an",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies the White Rose Dumpling House in Hội An and regional tradition."
+        },
+        {
+          "url": "https://vietnambyregion.com/food/where-to-eat-hoi-an/",
+          "checkedAt": "2026-12-13",
+          "note": "English guide checked Nov 2026 describes White Rose as family shop and shrimp dipping sauce."
         }
       ]
     },
@@ -4732,6 +4996,11 @@
           "url": "https://queolua.vn/kien-thuc/cach-lam-banh-flan-min-mang-khong-ro-mat-thanh-cong-ngay-lan-dau",
           "checkedAt": "2026-12-13",
           "note": "Vietnamese recipe describes egg, milk and caramel custard."
+        },
+        {
+          "url": "https://chekhongngot.com/vi/che-ngon-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Operator-owned article explicitly recommends own flan; commercial source, not independent endorsement."
         }
       ]
     },
@@ -4761,6 +5030,16 @@
           "url": "https://khamphadanang.vn/banh-chuoi-chien-da-nang/",
           "checkedAt": "2026-12-13",
           "note": "Vietnamese local guide describes banana fritters, fried sweet potato and local stall styles; addresses and prices not imported."
+        },
+        {
+          "url": "https://top10danang.com/banh-chuoi-chien-da-nang-15-dia-chi-hut-khach-vua-ngon-vua-re/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese directory documents banana fritters and named stalls; Cô Dung address differs from Foody, do not merge automatically."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
         }
       ]
     },
@@ -4793,6 +5072,11 @@
           "url": "https://www.vietfuntravel.com.vn/blog/Cac-quan-an-vat-ngon-o-da-nang.html",
           "checkedAt": "2026-12-13",
           "note": "Vietnamese snack guide lists sweet potato cakes among inexpensive local snacks; historical discovery lead only."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu?page=2",
+          "checkedAt": "2026-12-13",
+          "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
         }
       ]
     },
@@ -4831,6 +5115,16 @@
           "url": "https://thanhpho.danang.vn/top-5-dia-diem-banh-ca-da-nang-voi-vo-banh-gion-rum-sieu-ngon/",
           "checkedAt": "2026-12-13",
           "note": "Local Vietnamese guide identifies taiyaki shops and both sweet and savoury fillings; no branch claims imported."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/kichi-banh-ca-taiyaki-banh-bach-tuoc-takoyaki-dung-si-thanh-khe",
+          "checkedAt": "2026-12-13",
+          "note": "Foody listing identifies taiyaki shop, no endorsement."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/banh-ca-taiyaki-soc-nau-hoang-dieu",
+          "checkedAt": "2026-12-13",
+          "note": "Community photo/review listing identifies sweet/savoury fish-shaped cakes; confirm business still operates."
         }
       ]
     },
@@ -4870,6 +5164,11 @@
           "url": "https://www.foody.vn/da-nang/an-vat-via-he-phuc-vu-trung-vit-lon",
           "checkedAt": "2026-12-13",
           "note": "Local community listings corroborate the dish and bread accompaniment; no current hours or venue endorsements."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/king-nuoc-ep-cut-lon-xao-me",
+          "checkedAt": "2026-12-13",
+          "note": "Historical community menu/photo listing for tamarind quail and duck balut; reviews old/mixed, verify operation and quality."
         }
       ]
     },
@@ -4920,6 +5219,658 @@
           "url": "https://www.foody.vn/da-nang/food/dia-diem?ds=Restaurant&q=s%E1%BB%AFa+d%C3%A2u",
           "checkedAt": "2026-12-13",
           "note": "Community listings describe evening soy, mung bean and peanut milk counters; historical reviews, not verified hours or prices."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu?page=2",
+          "checkedAt": "2026-12-13",
+          "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
+        }
+      ]
+    },
+    "goi-cuon": {
+      "facts": {
+        "Texture": "Soft rice paper and crisp herbs",
+        "Serving": "Individual rolls with dipping sauce"
+      },
+      "whereNote": "Look for dedicated gỏi cuốn counters, takeaway shops and Vietnamese eateries; choose a filling rather than assuming all rolls are shrimp and pork.",
+      "ingredientNote": "Shrimp, pork, fish sauce, soy and peanuts may be present. Vegetarian filling does not guarantee a vegetarian dip.",
+      "menu": {
+        "options": [
+          {
+            "label": "Gỏi cuốn tôm thịt",
+            "termIds": [
+              "goi-cuon",
+              "tom-thit"
+            ]
+          },
+          {
+            "label": "Gỏi cuốn nem nướng",
+            "termIds": [
+              "goi-cuon",
+              "nem-nuong"
+            ]
+          },
+          {
+            "label": "Gỏi cuốn chay",
+            "termIds": [
+              "goi-cuon",
+              "chay"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "rau-song",
+          "nuoc-cham"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi hai cuốn tôm thịt.",
+            "en": "Two shrimp-and-pork rolls, please."
+          }
+        ],
+        "intro": "Options differ by shop; ask about the dipping sauce."
+      },
+      "sources": [
+        {
+          "url": "https://www.vietnam.travel/vi/things-to-do/10-delicious-vietnamese-rolls",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnam tourism Vietnamese dish descriptions: fresh spring rolls with shrimp, pork and vermicelli; grilled ground beef in lá lốt."
+        },
+        {
+          "url": "https://top10danang.com/top-15-quan-goi-cuon-da-nang-mon-ngon-khong-the-bo-qua/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese commercial local directory, updated Jan 2026; shrimp/pork, grilled nem and other roll varieties; verify individual shops."
+        },
+        {
+          "url": "https://shopeefood.vn/da-nang/vy-vy-foods-goi-cuon-bo-la-lot-bo-lui",
+          "checkedAt": "2026-12-13",
+          "note": "Delivery listing explicitly names fresh rolls, beef in lá lốt and bò lụi; verify dine-in and availability."
+        }
+      ]
+    },
+    "bo-la-lot": {
+      "facts": {
+        "Tradition": "Popular throughout Vietnam, especially the south",
+        "Flavour": "Smoky beef and aromatic leaves",
+        "Serving": "Grilled rolls, sometimes with noodles and wraps"
+      },
+      "whereNote": "Look for shops specialising in nem lụi and bò lá lốt or stalls serving grilled rolls. Ask what comes with the plate.",
+      "ingredientNote": "Usually beef; some recipes mix in pork or other ingredients. Dips may contain fish or peanuts.",
+      "menu": {
+        "vocabulary": [
+          "bo-la-lot",
+          "la-lot",
+          "bun",
+          "banh-trang",
+          "nuoc-cham"
+        ],
+        "phrases": [
+          {
+            "vi": "Bò lá lốt có ăn kèm bún và rau không?",
+            "en": "Does the grilled beef come with noodles and herbs?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.vietnam.travel/vi/things-to-do/10-delicious-vietnamese-rolls",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnam tourism Vietnamese dish descriptions: fresh spring rolls with shrimp, pork and vermicelli; grilled ground beef in lá lốt."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/quan-an-phuc-vu-bo-la-lot",
+          "checkedAt": "2026-12-13",
+          "note": "Foody community listings for Hai Ông and Được Chợ Hàn; listing and customer comments are leads, not current verification."
+        },
+        {
+          "url": "https://shopeefood.vn/da-nang/vy-vy-foods-goi-cuon-bo-la-lot-bo-lui",
+          "checkedAt": "2026-12-13",
+          "note": "Delivery listing explicitly names fresh rolls, beef in lá lốt and bò lụi; verify dine-in and availability."
+        }
+      ]
+    },
+    "com-hen": {
+      "facts": {
+        "Origin": "Cồn Hến, Huế",
+        "Flavour": "Savoury clams, fermented shrimp, chilli",
+        "Serving": "Rice or noodles with toppings and broth"
+      },
+      "whereNote": "Look for specialist cơm hến or bún hến shops, including small neighbourhood Huế-style eateries; many also list other clam noodle preparations.",
+      "ingredientNote": "Contains molluscs, commonly fermented shrimp paste, peanuts and pork fat. The toppings and broth differ by shop.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cơm hến",
+            "termIds": [
+              "com-hen"
+            ]
+          },
+          {
+            "label": "Bún hến",
+            "termIds": [
+              "bun-hen"
+            ]
+          },
+          {
+            "label": "Mì hến",
+            "termIds": [
+              "mi-hen"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "hen",
+          "mam-ruoc",
+          "top-mo",
+          "dau-phong"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một tô bún hến, ít cay.",
+            "en": "A bowl of clam noodles, not too spicy, please."
+          }
+        ],
+        "intro": "Choose rice, rice vermicelli or another noodle style. Broth may be served separately or in the bowl."
+      },
+      "sources": [
+        {
+          "url": "https://nongthon.vietnamtourism.gov.vn/com-hen-hue-mon-an-dan-da-ben-dong-song-huong/",
+          "checkedAt": "2026-12-13",
+          "note": "National rural tourism article identifies the Cồn Hến tradition and rice, clam broth, peanuts, cracklings and fresh greens."
+        },
+        {
+          "url": "https://thanhpho.danang.vn/?p=48408",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup dated Dec 2025 with named clam-rice and clam-noodle shops, including topping and sauce descriptions."
+        },
+        {
+          "url": "https://govietnam.travel/en/food/bun-hen-hue/",
+          "checkedAt": "2026-12-13",
+          "note": "English culinary background for bún hến; broth quantity varies, no Da Nang restaurant claim."
+        }
+      ]
+    },
+    "pha-lau-tron": {
+      "facts": {
+        "Tradition": "Distinct Đà Nẵng preparation",
+        "Flavour": "Tangy, spicy and savoury",
+        "Texture": "Chewy offal and crisp fruit and herbs"
+      },
+      "whereNote": "Look for phá lấu trộn or phá lấu lòng bò specialists, especially around the city centre and market streets. Ask for the tossed preparation rather than stew.",
+      "ingredientNote": "Includes beef organs such as tripe and liver. Contains fish sauce and may include other seasonings.",
+      "menu": {
+        "vocabulary": [
+          "pha-lau-tron",
+          "long-bo",
+          "xoai-xanh",
+          "chuoi-chat",
+          "nuoc-mam-gung"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một phần phá lấu trộn.",
+            "en": "A portion of tossed beef offal, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vnexpress.net/quan-pha-lau-tron-30-nam-o-da-nang-4868369.html",
+          "checkedAt": "2026-12-13",
+          "note": "April 2025 VnExpress interviews owner of Phá Lấu Hương and distinguishes local tossed cooked offal from Southern stew."
+        }
+      ]
+    },
+    "banh-tieu": {
+      "facts": {
+        "Texture": "Crisp outer shell and airy interior",
+        "Flavour": "Lightly sweet with toasted sesame"
+      },
+      "whereNote": "Look around market entrances and neighbourhood fried-bread carts, including sellers who also offer bánh bao or soy milk.",
+      "ingredientNote": "Usually wheat flour and sesame; fillings or shared oil can introduce other allergens.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh tiêu",
+            "termIds": [
+              "banh-tieu"
+            ]
+          },
+          {
+            "label": "Bánh tiêu kẹp xôi",
+            "termIds": [
+              "banh-tieu",
+              "xoi"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "me",
+          "nong",
+          "mang-di"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một cái bánh tiêu nóng.",
+            "en": "One warm sesame bread, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/review-cho-bac-my-an-can-quet-thien-duong-an-vat-da-nang-8829",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese visitor guide describes mixed rice paper with mango, quail eggs and rau răm and lists bánh cam and bánh tiêu at the market entrance; not proof of a particular stall."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        },
+        {
+          "url": "https://mytour.vn/vi/blog/bai-viet/top-6-dia-diem-banh-tieu-thom-ngon-nhat-o-da-nang.html",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide updated September 2026 describes hot fried bánh tiêu and bánh tiêu kẹp xôi; stall location needs verification."
+        }
+      ]
+    },
+    "banh-cam": {
+      "facts": {
+        "Texture": "Crisp or chewy shell and soft filling",
+        "Flavour": "Sweet bean and toasted sesame"
+      },
+      "whereNote": "Look at fried-snack carts and market entrances, including Chợ Bắc Mỹ An, where local guides report bánh cam alongside bánh tiêu.",
+      "ingredientNote": "May contain sesame and mung beans; coating, filling and shared oil vary.",
+      "menu": {
+        "vocabulary": [
+          "banh-cam",
+          "dau-xanh",
+          "me",
+          "nhan-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Bánh này nhân đậu xanh phải không?",
+            "en": "Does this cake have mung-bean filling?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/review-cho-bac-my-an-can-quet-thien-duong-an-vat-da-nang-8829",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese visitor guide describes mixed rice paper with mango, quail eggs and rau răm and lists bánh cam and bánh tiêu at the market entrance; not proof of a particular stall."
+        },
+        {
+          "url": "https://govietnam.travel/en/food/banh-cam-banh-cong-mien-tay/",
+          "checkedAt": "2026-12-13",
+          "note": "English background distinguishes sweet sesame glutinous-rice balls and northern bánh rán naming."
+        }
+      ]
+    },
+    "banh-trang-tron": {
+      "facts": {
+        "Texture": "Chewy rice paper and crisp mango",
+        "Flavour": "Tangy, savoury and often spicy",
+        "Serving": "Mixed in a bag or container"
+      },
+      "whereNote": "Look for bánh tráng trộn carts and snack counters around markets, including the entrance to Chợ Bắc Mỹ An.",
+      "ingredientNote": "May contain eggs, dried beef, dried shrimp, fish sauce, peanuts and chilli. Ask about toppings.",
+      "menu": {
+        "vocabulary": [
+          "banh-trang-tron",
+          "xoai-xanh",
+          "rau-ram",
+          "trung-cut",
+          "bo-kho",
+          "it-cay"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một phần bánh tráng trộn, ít cay.",
+            "en": "One mixed rice-paper snack, not too spicy, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/review-cho-bac-my-an-can-quet-thien-duong-an-vat-da-nang-8829",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese visitor guide describes mixed rice paper with mango, quail eggs and rau răm and lists bánh cam and bánh tiêu at the market entrance; not proof of a particular stall."
+        }
+      ]
+    },
+    "ca-vien-chien": {
+      "facts": {
+        "Serving": "Individual skewers or a mixed plate",
+        "Texture": "Golden outside, springy inside",
+        "Flavour": "Savoury, sometimes sweet and spicy sauce"
+      },
+      "whereNote": "Look for cá viên chiên or xiên que snack counters near schools and neighbourhood shopping streets; toppings, sauces and portion units differ.",
+      "ingredientNote": "Processed balls may mix fish, shrimp, meat, wheat, soy or other ingredients. Shared frying oil is common; ask about allergens.",
+      "menu": {
+        "options": [
+          {
+            "label": "Cá viên chiên",
+            "termIds": [
+              "ca-vien"
+            ]
+          },
+          {
+            "label": "Bò viên chiên",
+            "termIds": [
+              "bo-vien"
+            ]
+          },
+          {
+            "label": "Tôm viên chiên",
+            "termIds": [
+              "tom-vien"
+            ]
+          },
+          {
+            "label": "Xúc xích chiên",
+            "termIds": [
+              "xuc-xich"
+            ]
+          },
+          {
+            "label": "Cá viên chiên mắm tỏi",
+            "termIds": [
+              "ca-vien",
+              "mam-toi"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "trung-muoi",
+          "it-cay",
+          "phan"
+        ],
+        "phrases": [
+          {
+            "vi": "Một xiên có mấy viên?",
+            "en": "How many balls are in one skewer?"
+          }
+        ],
+        "intro": "Choose individual skewers or a mixed portion. Not every vendor has every sauce."
+      },
+      "sources": [
+        {
+          "url": "https://vietspots.com/vi/m/751",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local listing and transcribed menu gives fish, beef and shrimp balls and sausages; no price imported."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/anh-dong-lc-food-ca-vien-chien-mam-toi-sot-trung-muoi",
+          "checkedAt": "2026-12-13",
+          "note": "Foody listing names garlic fish-sauce and salted-egg sauce variants; zero reviews, verify independently."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/ca-vien-chien-mam-duc-beo",
+          "checkedAt": "2026-12-13",
+          "note": "Single unreviewed Foody listing, use only as lead."
+        }
+      ]
+    },
+    "tau-hu": {
+      "facts": {
+        "Texture": "Silky, very soft tofu",
+        "Serving": "Warm or chilled",
+        "Flavour": "Mild soybean and sweet syrup"
+      },
+      "whereNote": "Look for tàu hũ or tào phớ dessert shops, soy milk counters and traditional dessert sellers. Ask how they serve it.",
+      "ingredientNote": "Contains soy. Milk, condensed milk, coconut, nuts or other toppings can be added; not necessarily dairy-free.",
+      "menu": {
+        "options": [
+          {
+            "label": "Tàu hũ nước đường",
+            "termIds": [
+              "tau-hu"
+            ]
+          },
+          {
+            "label": "Tàu hũ trân châu",
+            "termIds": [
+              "tau-hu",
+              "tran-chau"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "gung",
+          "nuoc-cot-dua",
+          "it-ngot",
+          "tao-pho"
+        ],
+        "phrases": [
+          {
+            "vi": "Tàu hũ này ăn nóng hay lạnh?",
+            "en": "Is this tofu pudding served warm or cold?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup describes warm ginger syrup and chilled topping variations; links operator fanpages."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local directory corroborates Xe Lam and Truyền Thái Y and lists fanpages; likely overlapping reporting."
+        }
+      ]
+    },
+    "banh-kho-me": {
+      "facts": {
+        "Origin": "Cẩm Lệ village tradition, Đà Nẵng",
+        "Texture": "Light, crisp centre with a sesame coating",
+        "Serving": "Packaged snack or tea accompaniment"
+      },
+      "whereNote": "Look for locally made bánh khô mè at speciality-food shops, markets or established producers; confirm retail access rather than assuming a factory is a shop.",
+      "ingredientNote": "Contains sesame; typically rice or glutinous rice flour, sugar and sometimes ginger. Check package labels for allergens and storage.",
+      "sources": [
+        {
+          "url": "https://www.tourismdanang.vn/am-thuc/banh-kho-me-cam-le/",
+          "checkedAt": "2026-12-13",
+          "note": "Local tourism documents Cẩm Lệ village, toasted sesame, sugar coating, rice flour and bánh bảy lửa tradition."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/banh-kho-me-ba-lieu-me-san-pham-ocop-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism OCOP producer profile, historical purchase-location lead."
+        },
+        {
+          "url": "https://www.tourismdanang.vn/cam-nang/cam-nang-mua-sam-khi-di-du-lich-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local tourism overview identifies sesame cakes and seasoned beef sausage as food gifts."
+        }
+      ]
+    },
+    "cha-bo-da-nang": {
+      "facts": {
+        "Tradition": "Đà Nẵng regional speciality",
+        "Texture": "Springy, firm and finely ground",
+        "Flavour": "Beef, pepper and garlic"
+      },
+      "whereNote": "Look for nem chả speciality shops or market counters with labelled chả bò; some food stalls sell individual pieces.",
+      "ingredientNote": "Contains beef and seasonings; composition varies by producer. Keep refrigerated when required and check labelled storage and use-by dates.",
+      "menu": {
+        "vocabulary": [
+          "cha-bo",
+          "phan"
+        ],
+        "phrases": [
+          {
+            "vi": "Chả bò này bán theo lạng hay theo cây?",
+            "en": "Is this beef sausage sold by 100 grams or by the whole roll?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tourismdanang.vn/cam-nang/cam-nang-mua-sam-khi-di-du-lich-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local tourism overview identifies sesame cakes and seasoned beef sausage as food gifts."
+        },
+        {
+          "url": "https://phiencho.khuyennongvn.gov.vn/cha-bo-hung-hong-da-nang-sp147313.html",
+          "checkedAt": "2026-12-13",
+          "note": "National agricultural promotion listing describes Hùng Hồng beef sausage with pepper, garlic and producer contact locations; retail access unconfirmed."
+        },
+        {
+          "url": "https://vnexpress.net/quan-pha-lau-tron-30-nam-o-da-nang-4868369.html",
+          "checkedAt": "2026-12-13",
+          "note": "April 2025 VnExpress interviews owner of Phá Lấu Hương and distinguishes local tossed cooked offal from Southern stew."
+        }
+      ]
+    },
+    "banh-bao": {
+      "facts": {
+        "Texture": "Fluffy steamed dough or crisp fried exterior",
+        "Serving": "Individual warm bun"
+      },
+      "whereNote": "Look for bánh bao signs at bakeries, breakfast stalls and fried-dough carts, including vendors selling bánh tiêu.",
+      "ingredientNote": "Wheat is common in the dough; pork, egg, milk, soy or other fillings vary by vendor.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh bao hấp",
+            "termIds": [
+              "banh-bao-hap"
+            ]
+          },
+          {
+            "label": "Bánh bao chiên",
+            "termIds": [
+              "banh-bao-chien"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "nhan-thit",
+          "trung-cut",
+          "nhan-ngot"
+        ],
+        "phrases": [
+          {
+            "vi": "Bánh bao này nhân gì?",
+            "en": "What filling is in this bun?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        },
+        {
+          "url": "https://mytour.vn/vi/blog/bai-viet/top-6-dia-diem-banh-tieu-thom-ngon-nhat-o-da-nang.html",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide updated September 2026 describes hot fried bánh tiêu and bánh tiêu kẹp xôi; stall location needs verification."
+        }
+      ]
+    },
+    "bun-dau-mam-tom": {
+      "facts": {
+        "Tradition": "Northern Vietnam",
+        "Serving": "Shared or individual platter",
+        "Flavour": "Crisp tofu and strong fermented shrimp dip"
+      },
+      "whereNote": "Look for dedicated bún đậu shops and check the platter components and sauce when ordering.",
+      "ingredientNote": "Contains soy and typically fermented shrimp; pork and other sides may be included. A tofu-only plate is not necessarily vegetarian.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bún đậu",
+            "termIds": [
+              "bun-dau"
+            ]
+          },
+          {
+            "label": "Bún đậu thập cẩm",
+            "termIds": [
+              "bun-dau",
+              "thap-cam"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "mam-tom",
+          "dau-hu",
+          "thit-luoc",
+          "cha-com",
+          "rau-song"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi một mẹt bún đậu thập cẩm.",
+            "en": "One mixed bún đậu platter, please."
+          },
+          {
+            "vi": "Có nước mắm thay mắm tôm không?",
+            "en": "Is fish sauce available instead of shrimp paste?"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-bun-dau-mam-tom-tai-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Local Vietnamese guide describes fried tofu, pork, sausage, herbs and fermented shrimp paste at named shops."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/nho-bun-dau-mam-tom",
+          "checkedAt": "2026-12-13",
+          "note": "Community listing with dated customer comments; exact branch uncertain because URL/title and displayed address differ."
+        }
+      ]
+    },
+    "banh-hoi": {
+      "facts": {
+        "Tradition": "Central and south-central Vietnamese serving styles",
+        "Texture": "Soft, finely woven rice noodles",
+        "Serving": "Plate with herbs, meat and dipping sauce"
+      },
+      "whereNote": "Look for bánh hỏi lòng heo, bánh hỏi cháo lòng and Bình Định-style breakfast specialists, particularly earlier in the day.",
+      "ingredientNote": "Pork offal, pork fat, fish sauce and other seasonings may be served; ask what the set includes.",
+      "menu": {
+        "options": [
+          {
+            "label": "Bánh hỏi lòng heo",
+            "termIds": [
+              "banh-hoi",
+              "long-heo"
+            ]
+          },
+          {
+            "label": "Bánh hỏi thịt nướng",
+            "termIds": [
+              "banh-hoi",
+              "thit-nuong"
+            ]
+          }
+        ],
+        "vocabulary": [
+          "chao-long",
+          "mo-hanh",
+          "nuoc-cham"
+        ],
+        "phrases": [
+          {
+            "vi": "Cho tôi bánh hỏi thịt nướng, không lòng.",
+            "en": "Grilled pork with bánh hỏi, no offal, please."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/goi-y-11-quan-banh-hoi-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese travel guide identifies local bánh hỏi with pork offal, grilled pork and cháo lòng; verify named venues."
         }
       ]
     }

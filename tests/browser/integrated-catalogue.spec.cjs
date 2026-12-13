@@ -52,8 +52,8 @@ for (const width of [390,1366]) {
   });
 }
 test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
-  expect(dishes).toHaveLength(66);
-  const newDishIds = ["banh-trang-kep","mit-tron","oc-hut","sua-chua-muoi","goi-ca-nam-o","banh-can","bun-rieu","be-thui-cau-mong","ca-nuc-cuon-banh-trang","banh-bao-banh-vac","kem-flan","chuoi-chien","khoai-lang-chien","banh-ca-taiyaki","cut-lon-xao-me","sua-dau-nanh"];
+  expect(dishes).toHaveLength(80);
+  const newDishIds = ["banh-trang-kep","mit-tron","oc-hut","sua-chua-muoi","goi-ca-nam-o","banh-can","bun-rieu","be-thui-cau-mong","ca-nuc-cuon-banh-trang","banh-bao-banh-vac","kem-flan","chuoi-chien","khoai-lang-chien","banh-ca-taiyaki","cut-lon-xao-me","sua-dau-nanh","goi-cuon","bo-la-lot","com-hen","pha-lau-tron","banh-tieu","banh-cam","banh-trang-tron","ca-vien-chien","tau-hu","banh-kho-me","cha-bo-da-nang","banh-bao","bun-dau-mam-tom","banh-hoi"];
   for (const id of newDishIds) expect(dishes.find(d => d.id === id && d.status === 'verified')).toBeTruthy();
   for (const id of newDishIds) expect(photos[id]).toBeUndefined();
   expect(places).toHaveLength(90);

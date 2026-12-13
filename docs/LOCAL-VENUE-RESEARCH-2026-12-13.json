@@ -1,0 +1,1406 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-13",
+  "scope": "Editorial research leads, not production places. Location hints unverified; no coordinates, price guarantees, or personal endorsements.",
+  "priorityDefinitions": {
+    "A": "verify first",
+    "B": "corroborate",
+    "C": "weak or stale, optional"
+  },
+  "communitySources": [
+    {
+      "url": "https://www.reddit.com/r/DaNang/comments/1vrn0j9/food_question_for_the_locals/",
+      "checkedAt": "2026-12-13",
+      "note": "Aug 2026 community discussion recommends Xuân Trang for beans and Liên for fruit/durian; a single user's follow-up reports trying mixed and mung-bean chè. Anecdotal, no branch-specific corn claim."
+    },
+    {
+      "url": "https://www.reddit.com/r/DaNang/comments/1sbantk/which_foods_do_i_must_try_in_danang/",
+      "checkedAt": "2026-12-13",
+      "note": "Apr 2026 community thread mentions Gỏi cá Nam Ô and other dishes; not a verified venue endorsement."
+    },
+    {
+      "url": "https://www.meetdanang.com/blog/city-center-where-locals-eat/",
+      "checkedAt": "2026-12-13",
+      "note": "English local editorial street-by-street guide, Sept 2026; use as neighbourhood discovery, not guaranteed operating schedules."
+    }
+  ],
+  "facebookAccess": "Direct Facebook access blocked. Fanpage links are source-reported and unopened.",
+  "leads": [
+    {
+      "id": "di-hoa-kep",
+      "name": "Bánh tráng kẹp Dì Hoa",
+      "locationHint": "Núi Thành",
+      "kind": "shop",
+      "dishIds": [
+        "banh-trang-kep"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
+          "checkedAt": "2026-12-13",
+          "note": "Municipal Vietnamese food guide; dish-specific listings, historical descriptions and reported addresses."
+        },
+        {
+          "url": "https://collect.vn/vi/journal/a-food-guide-to-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local editorial guide describes Dì Hoa and Quán Gỏi Cá Vinh, including serving styles. Not personal visit by guide owners."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/kham-pha/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism centre 2026 selection identifies Dì Hoa and Bún Riêu Cua 39."
+        },
+        {
+          "url": "https://vnexpress.net/chu-de/dac-san-da-nang-3512-p4",
+          "checkedAt": "2026-12-13",
+          "note": "VnExpress feature index documents Mít trộn Bà Già and Bánh tráng kẹp Dì Hoa; historical profiles."
+        }
+      ],
+      "note": "Long-running specialist; 2026 Michelin Selected. Distinguish from existing ram cuốn cải Dì Hoa. Reported alley numbering differs."
+    },
+    {
+      "id": "di-hoang-kep",
+      "name": "Bánh tráng kẹp Dì Hoàng",
+      "locationHint": "Điện Biên Phủ",
+      "kind": "shop",
+      "dishIds": [
+        "banh-trang-kep"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
+          "checkedAt": "2026-12-13",
+          "note": "Municipal Vietnamese food guide; dish-specific listings, historical descriptions and reported addresses."
+        }
+      ],
+      "note": "Municipal lead; not the bánh căn Dì Hoàng."
+    },
+    {
+      "id": "ba-gia-kep",
+      "name": "Bánh kẹp Bà Già",
+      "locationHint": "Cách Mạng Tháng 8",
+      "kind": "shop",
+      "dishIds": [
+        "banh-trang-kep"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
+          "checkedAt": "2026-12-13",
+          "note": "Municipal Vietnamese food guide; dish-specific listings, historical descriptions and reported addresses."
+        }
+      ],
+      "note": "Distinct from Mít trộn Bà Già."
+    },
+    {
+      "id": "nhi-tran-kep",
+      "name": "Bánh tráng Nhi Trần",
+      "locationHint": "Tân Thái 10",
+      "kind": "shop",
+      "dishIds": [
+        "banh-trang-kep"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
+          "checkedAt": "2026-12-13",
+          "note": "Municipal Vietnamese food guide; dish-specific listings, historical descriptions and reported addresses."
+        }
+      ],
+      "note": "East-bank candidate; confirm current menu."
+    },
+    {
+      "id": "mit-ba-gia",
+      "name": "Mít trộn Bà Già",
+      "locationHint": "Lý Thái Tổ",
+      "kind": "shop",
+      "dishIds": [
+        "mit-tron"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vnexpress.net/chu-de/dac-san-da-nang-3512-p4",
+          "checkedAt": "2026-12-13",
+          "note": "VnExpress feature index documents Mít trộn Bà Già and Bánh tráng kẹp Dì Hoa; historical profiles."
+        },
+        {
+          "url": "https://cungbeer.vn/en/cam-nang/dac-san-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English companion local food guide; cites prior Vietnamese reporting and identifies markets, Mít trộn Bà Già and snail-stall areas."
+        }
+      ],
+      "note": "Historic feature; newer summary refers to older reporting. Verify still operating."
+    },
+    {
+      "id": "con-market",
+      "name": "Chợ Cồn",
+      "locationHint": "Hải Châu",
+      "kind": "market",
+      "dishIds": [
+        "mit-tron",
+        "oc-hut",
+        "che",
+        "banh-can"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/kham-pha-cac-mon-an-vat-ngon-re-nuc-tieng-tai-da-nang-22649",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide to snack culture and local discovery; reported prices and hours not imported."
+        },
+        {
+          "url": "https://cungbeer.vn/cam-nang/an-vat-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese secondary guide identifies bridge snack cluster, market stalls and prior reporting. Check original article and present-day stall."
+        },
+        {
+          "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
+          "checkedAt": "2026-12-13",
+          "note": "Recent Vietnamese article names shops reported to serve chè bắp; not branch-specific menu verification."
+        }
+      ],
+      "note": "Market-area discovery only. Locate current stalls and confirm each dish; no guessed stall pin."
+    },
+    {
+      "id": "tran-thi-ly-snack",
+      "name": "Trần Thị Lý bridge / Bằng Lăng snack cluster",
+      "locationHint": "Bùi Thị Xuân / Bằng Lăng",
+      "kind": "area",
+      "dishIds": [
+        "sua-chua-muoi",
+        "mit-tron",
+        "oc-hut",
+        "ram-cuon-cai"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cungbeer.vn/cam-nang/an-vat-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese secondary guide identifies bridge snack cluster, market stalls and prior reporting. Check original article and present-day stall."
+        },
+        {
+          "url": "https://cungbeer.vn/en/cam-nang/dac-san-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English companion local food guide; cites prior Vietnamese reporting and identifies markets, Mít trộn Bà Già and snail-stall areas."
+        }
+      ],
+      "note": "Confirm current cluster, vendors and afternoon/evening pattern. Not a single restaurant."
+    },
+    {
+      "id": "oc-hoang-hoa-tham",
+      "name": "Ốc hút street stalls",
+      "locationHint": "Hoàng Hoa Thám",
+      "kind": "area",
+      "dishIds": [
+        "oc-hut"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cungbeer.vn/en/cam-nang/dac-san-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English companion local food guide; cites prior Vietnamese reporting and identifies markets, Mít trộn Bà Già and snail-stall areas."
+        }
+      ],
+      "note": "Historical street lead, no named stall or guaranteed hours."
+    },
+    {
+      "id": "goi-ca-vinh",
+      "name": "Quán Gỏi Cá Vinh",
+      "locationHint": "Nguyễn Lương Bằng, Nam Ô",
+      "kind": "shop",
+      "dishIds": [
+        "goi-ca-nam-o"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://collect.vn/vi/journal/a-food-guide-to-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local editorial guide describes Dì Hoa and Quán Gỏi Cá Vinh, including serving styles. Not personal visit by guide owners."
+        }
+      ],
+      "note": "Local editorial describes raw herring and wrap accompaniments. Verify styles, do not claim raw fish safety."
+    },
+    {
+      "id": "goi-ca-thanh-huong",
+      "name": "Gỏi cá Nam Ô Thanh Hương",
+      "locationHint": "Nguyễn Lương Bằng",
+      "kind": "shop",
+      "dishIds": [
+        "goi-ca-nam-o"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        }
+      ],
+      "note": "Municipal specific lead; check fresh menu and branch."
+    },
+    {
+      "id": "goi-ca-sau-hao",
+      "name": "Gỏi cá Nam Ô Sáu Hào",
+      "locationHint": "Trần Cao Vân",
+      "kind": "shop",
+      "dishIds": [
+        "goi-ca-nam-o"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        }
+      ],
+      "note": "City-centre alternative to Nam Ô."
+    },
+    {
+      "id": "can-hem",
+      "name": "Bánh Căn Hẻm",
+      "locationHint": "Hoàng Diệu",
+      "kind": "shop",
+      "dishIds": [
+        "banh-can"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/top-7-tiem-banh-can-o-da-nang-co-huong-vi-chuan-chinh-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide lists Bánh Căn Hẻm, Dì Hoàng and Bà Bốn; fanpage and address alias require checking."
+        },
+        {
+          "url": "https://www.drt.danang.vn/banh-can-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide describes crisp pancakes with multiple fillings and more east-bank options; source is a discovery roundup."
+        }
+      ],
+      "note": "Two directory reports; fanpage name includes Kiệt 8 while address reports 338/66; reconcile."
+    },
+    {
+      "id": "can-di-hoang",
+      "name": "Bánh căn Dì Hoàng",
+      "locationHint": "Trưng Nữ Vương",
+      "kind": "shop",
+      "dishIds": [
+        "banh-can"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/top-7-tiem-banh-can-o-da-nang-co-huong-vi-chuan-chinh-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide lists Bánh Căn Hẻm, Dì Hoàng and Bà Bốn; fanpage and address alias require checking."
+        },
+        {
+          "url": "https://www.drt.danang.vn/banh-can-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide describes crisp pancakes with multiple fillings and more east-bank options; source is a discovery roundup."
+        }
+      ],
+      "note": "Morning candidate; confirm current schedule and fillings."
+    },
+    {
+      "id": "can-kim-ha",
+      "name": "Bánh căn Kim Hà",
+      "locationHint": "Nguyễn Công Trứ",
+      "kind": "shop",
+      "dishIds": [
+        "banh-can"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/banh-can-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide describes crisp pancakes with multiple fillings and more east-bank options; source is a discovery roundup."
+        }
+      ],
+      "note": "East-bank option; confirm not another regional style."
+    },
+    {
+      "id": "can-na-ni",
+      "name": "Bánh căn Na Ni",
+      "locationHint": "Phạm Cự Lượng",
+      "kind": "shop",
+      "dishIds": [
+        "banh-can"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/banh-can-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Local guide describes crisp pancakes with multiple fillings and more east-bank options; source is a discovery roundup."
+        }
+      ],
+      "note": "Check style, dipping sauce and current menu."
+    },
+    {
+      "id": "rieu-39",
+      "name": "Bún Riêu Cua 39",
+      "locationHint": "Lê Hồng Phong",
+      "kind": "shop",
+      "dishIds": [
+        "bun-rieu"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/qa/en/da-nang-region/da-nang_2984390/restaurant/bun-rieu-cua-39",
+          "checkedAt": "2026-12-13",
+          "note": "Branch profile documents crab soup with fishcake special and morning service."
+        },
+        {
+          "url": "https://danangfantasticity.com/en/kham-pha/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism centre 2026 selection identifies Dì Hoa and Bún Riêu Cua 39."
+        }
+      ],
+      "note": "Order tô riêu đặc biệt with crab and fish cakes; exact morning schedule to verify."
+    },
+    {
+      "id": "be-ro",
+      "name": "Bê thui Quán Rô",
+      "locationHint": "Bùi Hiển",
+      "kind": "shop",
+      "dishIds": [
+        "be-thui-cau-mong"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/vi-sao-be-thui-cau-mong-da-nang-ngon-me-hoac-thuc-khach-5478",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide documents Quán Rô and Cầu Mống roasting and rice-paper serving."
+        }
+      ],
+      "note": "Specialist, by-weight price reported but not imported."
+    },
+    {
+      "id": "nuc-ba-xin",
+      "name": "Cá nục hấp Bà Xin",
+      "locationHint": "Ông Ích Khiêm",
+      "kind": "shop",
+      "dishIds": [
+        "ca-nuc-cuon-banh-trang"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        },
+        {
+          "url": "https://visitdanang.travel/vi/bat-mi-6-quan-banh-trang-cuon-ca-nuc-o-da-nang-ngon-nuc-tieng-6913",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide lists Bé Nâu and Bà Xin with scad wraps and accompaniments."
+        }
+      ],
+      "note": "Two local guides; confirm steamed scad with wraps."
+    },
+    {
+      "id": "nuc-be-nau",
+      "name": "Cá nục cuốn bánh tráng Bé Nâu",
+      "locationHint": "Núi Thành",
+      "kind": "shop",
+      "dishIds": [
+        "ca-nuc-cuon-banh-trang"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/bat-mi-6-quan-banh-trang-cuon-ca-nuc-o-da-nang-ngon-nuc-tieng-6913",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide lists Bé Nâu and Bà Xin with scad wraps and accompaniments."
+        }
+      ],
+      "note": "Small specialist candidate."
+    },
+    {
+      "id": "nuc-han-thuyen",
+      "name": "Cá nục nướng giấy bạc",
+      "locationHint": "Hàn Thuyên",
+      "kind": "shop",
+      "dishIds": [
+        "ca-nuc-cuon-banh-trang"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/thuong-thuc-nhung-mon-cuon-dac-trung-o-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies raw-fish specialists and cooked scad wrap shops and preparation styles."
+        }
+      ],
+      "note": "Verify exact name and wrap accompaniments."
+    },
+    {
+      "id": "white-rose",
+      "name": "White Rose / Bông Hồng Trắng",
+      "locationHint": "Hai Bà Trưng, Hội An",
+      "kind": "shop",
+      "dishIds": [
+        "banh-bao-banh-vac"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/en/white-rose-dumplings-banh-bao-banh-vac-hoi-an",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism identifies the White Rose Dumpling House in Hội An and regional tradition."
+        },
+        {
+          "url": "https://vietnambyregion.com/food/where-to-eat-hoi-an/",
+          "checkedAt": "2026-12-13",
+          "note": "English guide checked Nov 2026 describes White Rose as family shop and shrimp dipping sauce."
+        }
+      ],
+      "note": "Hội An excursion, not central Da Nang. Confirm paired dumplings."
+    },
+    {
+      "id": "che-khong-ngot",
+      "name": "Chè Không Ngọt",
+      "locationHint": "Châu Thị Vĩnh Tế",
+      "kind": "shop",
+      "dishIds": [
+        "che",
+        "kem-flan"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://chekhongngot.com/vi/che-ngon-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Operator-owned article explicitly recommends own flan; commercial source, not independent endorsement."
+        },
+        {
+          "url": "https://go-danang.com/posts/che-khong-ngot-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "English local-authored article with Nov 2026 menu: coffee flan and topping variants."
+        }
+      ],
+      "note": "Own menu and local-authored November 2026 report. Commercial self-source disclosed."
+    },
+    {
+      "id": "che-xuan-trang-le-duan",
+      "name": "Chè Xuân Trang (Lê Duẩn)",
+      "locationHint": "Lê Duẩn",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinpearl.com/vi/top-15-quan-che-da-nang-chuan-vi-thu-hut-ca-dan-ban-dia-va-khach-du-lich",
+          "checkedAt": "2026-12-13",
+          "note": "Historical Vietnamese travel guide lists Cô Châm, Xuân Trang and Na Na corn/bean varieties; exact branch to verify."
+        },
+        {
+          "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
+          "checkedAt": "2026-12-13",
+          "note": "Recent Vietnamese article names shops reported to serve chè bắp; not branch-specific menu verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/DaNang/comments/1vrn0j9/food_question_for_the_locals/",
+          "checkedAt": "2026-12-13",
+          "note": "Aug 2026 community discussion recommends Xuân Trang for beans and Liên for fruit/durian; a single user's follow-up reports trying mixed and mung-bean chè. Anecdotal, no branch-specific corn claim."
+        }
+      ],
+      "note": "Bean chè community preference; confirm this branch specifically serves corn."
+    },
+    {
+      "id": "che-xuan-trang-dong-da",
+      "name": "Chè Xuân Trang (Đống Đa)",
+      "locationHint": "Đống Đa",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinpearl.com/vi/top-15-quan-che-da-nang-chuan-vi-thu-hut-ca-dan-ban-dia-va-khach-du-lich",
+          "checkedAt": "2026-12-13",
+          "note": "Historical Vietnamese travel guide lists Cô Châm, Xuân Trang and Na Na corn/bean varieties; exact branch to verify."
+        },
+        {
+          "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
+          "checkedAt": "2026-12-13",
+          "note": "Recent Vietnamese article names shops reported to serve chè bắp; not branch-specific menu verification."
+        }
+      ],
+      "note": "Branch-level menu verification needed, do not copy chain-wide assumptions."
+    },
+    {
+      "id": "che-co-cham",
+      "name": "Chè xoa xoa hạt lựu Cô Châm",
+      "locationHint": "Núi Thành",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-che-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup identifies Cô Châm and Xuân Trang; includes public Facebook lead."
+        },
+        {
+          "url": "https://vinpearl.com/vi/top-15-quan-che-da-nang-chuan-vi-thu-hut-ca-dan-ban-dia-va-khach-du-lich",
+          "checkedAt": "2026-12-13",
+          "note": "Historical Vietnamese travel guide lists Cô Châm, Xuân Trang and Na Na corn/bean varieties; exact branch to verify."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/100040098144640"
+      ],
+      "note": "Specific xoa xoa specialist, possible other Hải Thanh branch. Fanpage lead listed by Hello Đà Nẵng."
+    },
+    {
+      "id": "che-na-na",
+      "name": "Chè Thái Na Na",
+      "locationHint": "Hoàng Diệu",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinpearl.com/vi/top-15-quan-che-da-nang-chuan-vi-thu-hut-ca-dan-ban-dia-va-khach-du-lich",
+          "checkedAt": "2026-12-13",
+          "note": "Historical Vietnamese travel guide lists Cô Châm, Xuân Trang and Na Na corn/bean varieties; exact branch to verify."
+        },
+        {
+          "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
+          "checkedAt": "2026-12-13",
+          "note": "Recent Vietnamese article names shops reported to serve chè bắp; not branch-specific menu verification."
+        }
+      ],
+      "note": "Corn and bean chè lead; verify exact branch."
+    },
+    {
+      "id": "che-chom-hom",
+      "name": "Chè Chôm Hổm",
+      "locationHint": "Phan Châu Trinh",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://chekhongngot.com/vi/che-ngon-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Operator-owned article explicitly recommends own flan; commercial source, not independent endorsement."
+        },
+        {
+          "url": "https://tripmap.vn/news-che_bap_da_nang_an_chieu_thi_ghe_dau_bap_non_ngot_diu_chan-c3d93946.html",
+          "checkedAt": "2026-12-13",
+          "note": "Recent Vietnamese article names shops reported to serve chè bắp; not branch-specific menu verification."
+        }
+      ],
+      "note": "Evening street dessert; two reported locations; verify identity and mobility."
+    },
+    {
+      "id": "bac-my-an-reuse",
+      "name": "Chợ Bắc Mỹ An (existing place)",
+      "locationHint": "Ngũ Hành Sơn",
+      "kind": "existing-market",
+      "dishIds": [
+        "banh-trang-tron",
+        "banh-tieu",
+        "banh-cam"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://visitdanang.travel/vi/review-cho-bac-my-an-can-quet-thien-duong-an-vat-da-nang-8829",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese visitor guide describes mixed rice paper with mango, quail eggs and rau răm and lists bánh cam and bánh tiêu at the market entrance; not proof of a particular stall."
+        }
+      ],
+      "note": "Reuse existing bac-my-an-market only after association review; market entrance stalls, not a guarantee. Existing kem bơ link remains."
+    },
+    {
+      "id": "kem-co-van",
+      "name": "Kem bơ Cô Vân",
+      "locationHint": "Chợ Bắc Mỹ An",
+      "kind": "stall",
+      "dishIds": [
+        "kem-bo"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/en-a-nang-an-gid",
+          "checkedAt": "2026-12-13",
+          "note": "Municipal Vietnamese food guide; dish-specific listings, historical descriptions and reported addresses."
+        }
+      ],
+      "note": "May complement existing market record; confirm stall identity before adding separate record."
+    },
+    {
+      "id": "chuoi-co-dung",
+      "name": "Bánh Chuối Chiên Cô Dung",
+      "locationHint": "Đinh Gia Trinh / Phan Đăng Lưu",
+      "kind": "shop",
+      "dishIds": [
+        "chuoi-chien",
+        "banh-tieu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://top10danang.com/banh-chuoi-chien-da-nang-15-dia-chi-hut-khach-vua-ngon-vua-re/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese directory documents banana fritters and named stalls; Cô Dung address differs from Foody, do not merge automatically."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        }
+      ],
+      "note": "Conflicting street reports may be different vendors or relocation; resolve before importing."
+    },
+    {
+      "id": "choi-fried",
+      "name": "Chối – bánh chuối chiên, bánh khoai chiên",
+      "locationHint": "branch to confirm",
+      "kind": "shop",
+      "dishIds": [
+        "chuoi-chien",
+        "khoai-lang-chien",
+        "banh-tieu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu?page=2",
+          "checkedAt": "2026-12-13",
+          "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
+        }
+      ],
+      "note": "Two branches reported, verify separately."
+    },
+    {
+      "id": "chuoi-le-quang-dao",
+      "name": "Bánh chuối chiên Đà Nẵng",
+      "locationHint": "Lê Quang Đạo",
+      "kind": "shop",
+      "dishIds": [
+        "chuoi-chien"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://top10danang.com/banh-chuoi-chien-da-nang-15-dia-chi-hut-khach-vua-ngon-vua-re/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese directory documents banana fritters and named stalls; Cô Dung address differs from Foody, do not merge automatically."
+        }
+      ],
+      "note": "Tourist-side simple snack lead; verify current seller."
+    },
+    {
+      "id": "tai-kichi",
+      "name": "Kichi – Bánh Cá Taiyaki",
+      "locationHint": "Dũng Sĩ Thanh Khê",
+      "kind": "shop",
+      "dishIds": [
+        "banh-ca-taiyaki"
+      ],
+      "priority": "C",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/kichi-banh-ca-taiyaki-banh-bach-tuoc-takoyaki-dung-si-thanh-khe",
+          "checkedAt": "2026-12-13",
+          "note": "Foody listing identifies taiyaki shop, no endorsement."
+        }
+      ],
+      "note": "Listing without strong independent corroboration."
+    },
+    {
+      "id": "tai-soc-nau",
+      "name": "Bánh cá Sóc Nâu",
+      "locationHint": "Hoàng Diệu",
+      "kind": "shop",
+      "dishIds": [
+        "banh-ca-taiyaki"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/banh-ca-taiyaki-soc-nau-hoang-dieu",
+          "checkedAt": "2026-12-13",
+          "note": "Community photo/review listing identifies sweet/savoury fish-shaped cakes; confirm business still operates."
+        }
+      ],
+      "note": "Community photos/reviews; verify currency."
+    },
+    {
+      "id": "cut-king",
+      "name": "King Nước Ép & Cút Lộn Xào Me",
+      "locationHint": "Trần Kế Xương",
+      "kind": "shop",
+      "dishIds": [
+        "cut-lon-xao-me"
+      ],
+      "priority": "C",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/king-nuoc-ep-cut-lon-xao-me",
+          "checkedAt": "2026-12-13",
+          "note": "Historical community menu/photo listing for tamarind quail and duck balut; reviews old/mixed, verify operation and quality."
+        }
+      ],
+      "note": "Older, mixed reviews; verify quality and current existence before recommending."
+    },
+    {
+      "id": "tiem-pho",
+      "name": "Tiệm Phớ",
+      "locationHint": "Đống Đa",
+      "kind": "shop",
+      "dishIds": [
+        "sua-dau-nanh",
+        "tau-hu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/?p=45954",
+          "checkedAt": "2026-12-13",
+          "note": "Local soy milk guide identifies milk stalls and Tiệm Phớ, warm milk and food pairings."
+        }
+      ],
+      "note": "Confirm both warm soy milk and pudding, exact branch."
+    },
+    {
+      "id": "soy-tieu",
+      "name": "Sữa Đậu Nành & Bánh Tiêu",
+      "locationHint": "Nguyễn Công Trứ",
+      "kind": "stall",
+      "dishIds": [
+        "sua-dau-nanh",
+        "banh-tieu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu?page=2",
+          "checkedAt": "2026-12-13",
+          "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
+        }
+      ],
+      "note": "Simple everyday pairing; verify operating hours."
+    },
+    {
+      "id": "soy-tieu-vy",
+      "name": "Sữa đậu Tiểu Vy",
+      "locationHint": "Hà Huy Tập",
+      "kind": "shop",
+      "dishIds": [
+        "sua-dau-nanh",
+        "banh-tieu"
+      ],
+      "priority": "C",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        }
+      ],
+      "note": "Unreviewed listing; verify."
+    },
+    {
+      "id": "chin-kitchen",
+      "name": "Chin’s Kitchen",
+      "locationHint": "Lê Đình Dương",
+      "kind": "shop",
+      "dishIds": [
+        "goi-cuon"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://top10danang.com/top-15-quan-goi-cuon-da-nang-mon-ngon-khong-the-bo-qua/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese commercial local directory, updated Jan 2026; shrimp/pork, grilled nem and other roll varieties; verify individual shops."
+        }
+      ],
+      "note": "Check fresh-roll fillings and exact menu."
+    },
+    {
+      "id": "vy-vy-foods",
+      "name": "Vy Vy Foods",
+      "locationHint": "Lê Duy Đình",
+      "kind": "shop",
+      "dishIds": [
+        "goi-cuon",
+        "bo-la-lot"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://shopeefood.vn/da-nang/vy-vy-foods-goi-cuon-bo-la-lot-bo-lui",
+          "checkedAt": "2026-12-13",
+          "note": "Delivery listing explicitly names fresh rolls, beef in lá lốt and bò lụi; verify dine-in and availability."
+        }
+      ],
+      "note": "Delivery lead; confirm public dine-in/takeaway before adding."
+    },
+    {
+      "id": "hai-ong",
+      "name": "Hai Ông – Bò Lá Lốt & Cá Nục Nướng",
+      "locationHint": "Lê Thanh Nghị",
+      "kind": "shop",
+      "dishIds": [
+        "bo-la-lot"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/quan-an-phuc-vu-bo-la-lot",
+          "checkedAt": "2026-12-13",
+          "note": "Foody community listings for Hai Ông and Được Chợ Hàn; listing and customer comments are leads, not current verification."
+        }
+      ],
+      "note": "Community lead; grilled scad does not establish the scad wrap dish."
+    },
+    {
+      "id": "duoc-cho-han",
+      "name": "Được Chợ Hàn – Nem Lụi & Bò Lá Lốt",
+      "locationHint": "branches to identify",
+      "kind": "shop",
+      "dishIds": [
+        "bo-la-lot",
+        "nem-lui"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/quan-an-phuc-vu-bo-la-lot",
+          "checkedAt": "2026-12-13",
+          "note": "Foody community listings for Hai Ông and Được Chợ Hàn; listing and customer comments are leads, not current verification."
+        }
+      ],
+      "note": "Two branches reported; check one physical location at a time."
+    },
+    {
+      "id": "hen-pasteur",
+      "name": "Cơm Hến Pasteur",
+      "locationHint": "Lê Độ",
+      "kind": "shop",
+      "dishIds": [
+        "com-hen"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/?p=48408",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup dated Dec 2025 with named clam-rice and clam-noodle shops, including topping and sauce descriptions."
+        }
+      ],
+      "note": "Named fanpage lead, local directory. Rice and noodles; verify actual branch."
+    },
+    {
+      "id": "hen-thanh",
+      "name": "Cơm hến Thanh",
+      "locationHint": "Huỳnh Thúc Kháng",
+      "kind": "shop",
+      "dishIds": [
+        "com-hen"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/?p=48408",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup dated Dec 2025 with named clam-rice and clam-noodle shops, including topping and sauce descriptions."
+        }
+      ],
+      "note": "Confirm rice/noodle menu."
+    },
+    {
+      "id": "hen-me-tam",
+      "name": "Cơm hến – bún hến Mệ Tâm",
+      "locationHint": "Trưng Nữ Vương",
+      "kind": "shop",
+      "dishIds": [
+        "com-hen"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/?p=48408",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup dated Dec 2025 with named clam-rice and clam-noodle shops, including topping and sauce descriptions."
+        }
+      ],
+      "note": "Both styles explicitly named."
+    },
+    {
+      "id": "hen-co-giao",
+      "name": "Cơm, mì, bún hến Cô Giao",
+      "locationHint": "Lê Duẩn",
+      "kind": "shop",
+      "dishIds": [
+        "com-hen"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://thanhpho.danang.vn/?p=48408",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup dated Dec 2025 with named clam-rice and clam-noodle shops, including topping and sauce descriptions."
+        }
+      ],
+      "note": "Three staple variations named; check confusion with O Giao."
+    },
+    {
+      "id": "pha-huong",
+      "name": "Phá Lấu Hương",
+      "locationHint": "Hùng Vương",
+      "kind": "shop",
+      "dishIds": [
+        "pha-lau-tron",
+        "cha-bo-da-nang"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vnexpress.net/quan-pha-lau-tron-30-nam-o-da-nang-4868369.html",
+          "checkedAt": "2026-12-13",
+          "note": "April 2025 VnExpress interviews owner of Phá Lấu Hương and distinguishes local tossed cooked offal from Southern stew."
+        }
+      ],
+      "note": "Owner interview April 2025 documents tossed beef offal and sausage sides; verify chả bò specifically, not merely chả."
+    },
+    {
+      "id": "tieu-anh-quy",
+      "name": "Bánh Bao – Bánh Tiêu Anh Quý",
+      "locationHint": "Cầu Phú Lộc / Dũng Sĩ Thanh Khê",
+      "kind": "stall",
+      "dishIds": [
+        "banh-tieu",
+        "banh-bao"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        },
+        {
+          "url": "https://mytour.vn/vi/blog/bai-viet/top-6-dia-diem-banh-tieu-thom-ngon-nhat-o-da-nang.html",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide updated September 2026 describes hot fried bánh tiêu and bánh tiêu kẹp xôi; stall location needs verification."
+        }
+      ],
+      "note": "Community reviews and local guide; cart location may move."
+    },
+    {
+      "id": "tieu-ong-man",
+      "name": "Bánh Tiêu Kẹp Xôi Ông Mẫn",
+      "locationHint": "Lê Thanh Nghị / Phan Đăng Lưu / Cầm Bá Thước",
+      "kind": "stall",
+      "dishIds": [
+        "banh-tieu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu?page=2",
+          "checkedAt": "2026-12-13",
+          "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
+        },
+        {
+          "url": "https://mytour.vn/vi/blog/bai-viet/top-6-dia-diem-banh-tieu-thom-ngon-nhat-o-da-nang.html",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide updated September 2026 describes hot fried bánh tiêu and bánh tiêu kẹp xôi; stall location needs verification."
+        }
+      ],
+      "note": "Sticky-rice variant; conflicting location hints need resolution."
+    },
+    {
+      "id": "tieu-tuan",
+      "name": "Tuấn – Bánh Bao & Bánh Tiêu Miền Tây",
+      "locationHint": "Trần Cao Vân",
+      "kind": "shop",
+      "dishIds": [
+        "banh-tieu",
+        "banh-bao"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/tim-kiem/b%C3%A1nh-ti%C3%AAu",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
+        },
+        {
+          "url": "https://mytour.vn/vi/blog/bai-viet/top-6-dia-diem-banh-tieu-thom-ngon-nhat-o-da-nang.html",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese guide updated September 2026 describes hot fried bánh tiêu and bánh tiêu kẹp xôi; stall location needs verification."
+        }
+      ],
+      "note": "Confirm exact alley number, nearby similarly named stall."
+    },
+    {
+      "id": "skewer-co-dinh",
+      "name": "Cô Dinh – Trà Sữa & Ăn Vặt",
+      "locationHint": "Lê Hiến Mai",
+      "kind": "shop",
+      "dishIds": [
+        "ca-vien-chien"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vietspots.com/vi/m/751",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local listing and transcribed menu gives fish, beef and shrimp balls and sausages; no price imported."
+        }
+      ],
+      "note": "Menu explicitly lists fish, beef and other balls; verify dine-in."
+    },
+    {
+      "id": "skewer-anh-dong",
+      "name": "Anh Đông LC Food",
+      "locationHint": "Như Nguyệt",
+      "kind": "shop",
+      "dishIds": [
+        "ca-vien-chien"
+      ],
+      "priority": "C",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/anh-dong-lc-food-ca-vien-chien-mam-toi-sot-trung-muoi",
+          "checkedAt": "2026-12-13",
+          "note": "Foody listing names garlic fish-sauce and salted-egg sauce variants; zero reviews, verify independently."
+        }
+      ],
+      "note": "Unreviewed directory listing; sauces are discovery leads."
+    },
+    {
+      "id": "skewer-duc-beo",
+      "name": "Cá Viên Chiên Mắm Đức Béo",
+      "locationHint": "Lý Triện",
+      "kind": "shop",
+      "dishIds": [
+        "ca-vien-chien"
+      ],
+      "priority": "C",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.foody.vn/da-nang/ca-vien-chien-mam-duc-beo",
+          "checkedAt": "2026-12-13",
+          "note": "Single unreviewed Foody listing, use only as lead."
+        }
+      ],
+      "note": "Unreviewed directory listing."
+    },
+    {
+      "id": "tofu-covang",
+      "name": "Tàu Hũ Tươi CoVang",
+      "locationHint": "Hoàng Đức Lương",
+      "kind": "shop",
+      "dishIds": [
+        "tau-hu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup describes warm ginger syrup and chilled topping variations; links operator fanpages."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/CososanxuatCoVangDaNang/"
+      ],
+      "note": "Fanpage referenced by local guide; verify public retail access."
+    },
+    {
+      "id": "tofu-xe-lam",
+      "name": "Tàu Hũ Xe Lam",
+      "locationHint": "Trần Phú",
+      "kind": "shop",
+      "dishIds": [
+        "tau-hu"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup describes warm ginger syrup and chilled topping variations; links operator fanpages."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local directory corroborates Xe Lam and Truyền Thái Y and lists fanpages; likely overlapping reporting."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/tauhuxelamdanang"
+      ],
+      "note": "Two overlapping directory sources; confirm current counter and toppings."
+    },
+    {
+      "id": "tofu-thai-y-1",
+      "name": "Truyền Thái Y",
+      "locationHint": "Nguyễn Chí Thanh",
+      "kind": "shop",
+      "dishIds": [
+        "tau-hu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup describes warm ginger syrup and chilled topping variations; links operator fanpages."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local directory corroborates Xe Lam and Truyền Thái Y and lists fanpages; likely overlapping reporting."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/tauhutranchauduongdensingapore"
+      ],
+      "note": "Singapore-style variants. Verify this branch."
+    },
+    {
+      "id": "tofu-thai-y-2",
+      "name": "Truyền Thái Y",
+      "locationHint": "Châu Thị Vĩnh Tế",
+      "kind": "shop",
+      "dishIds": [
+        "tau-hu"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://www.drt.danang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese local roundup describes warm ginger syrup and chilled topping variations; links operator fanpages."
+        },
+        {
+          "url": "https://khamphadanang.vn/dia-diem-ban-tau-hu-ngon-da-nang-ban-nen-thu/",
+          "checkedAt": "2026-12-13",
+          "note": "Local directory corroborates Xe Lam and Truyền Thái Y and lists fanpages; likely overlapping reporting."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/tauhutranchauduongdensingapore"
+      ],
+      "note": "Second reported branch; verify separately."
+    },
+    {
+      "id": "me-ba-lieu-me",
+      "name": "Bánh khô mè Bà Liễu Mẹ",
+      "locationHint": "Ông Ích Đường",
+      "kind": "producer",
+      "dishIds": [
+        "banh-kho-me"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://danangfantasticity.com/en/banh-kho-me-ba-lieu-me-san-pham-ocop-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "City tourism OCOP producer profile, historical purchase-location lead."
+        },
+        {
+          "url": "https://www.tourismdanang.vn/am-thuc/banh-kho-me-cam-le/",
+          "checkedAt": "2026-12-13",
+          "note": "Local tourism documents Cẩm Lệ village, toasted sesame, sugar coating, rice flour and bánh bảy lửa tradition."
+        }
+      ],
+      "note": "Confirm public purchase counter and correct Bà Liễu brand identity; do not pin a private factory."
+    },
+    {
+      "id": "cha-hung-hong",
+      "name": "Nem chả Hùng Hồng",
+      "locationHint": "Trần Bình Trọng / Ngô Gia Tự",
+      "kind": "producer",
+      "dishIds": [
+        "cha-bo-da-nang"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://phiencho.khuyennongvn.gov.vn/cha-bo-hung-hong-da-nang-sp147313.html",
+          "checkedAt": "2026-12-13",
+          "note": "National agricultural promotion listing describes Hùng Hồng beef sausage with pepper, garlic and producer contact locations; retail access unconfirmed."
+        }
+      ],
+      "note": "Government producer listing, two possible locations; verify retail location and public access."
+    },
+    {
+      "id": "bun-dau-nho",
+      "name": "Nhớ – Bún Đậu Mắm Tôm",
+      "locationHint": "Lý Thái Tổ",
+      "kind": "shop",
+      "dishIds": [
+        "bun-dau-mam-tom"
+      ],
+      "priority": "A",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://hellodanang.vn/topAZ/quan-bun-dau-mam-tom-tai-da-nang",
+          "checkedAt": "2026-12-13",
+          "note": "Local Vietnamese guide describes fried tofu, pork, sausage, herbs and fermented shrimp paste at named shops."
+        },
+        {
+          "url": "https://www.foody.vn/da-nang/nho-bun-dau-mam-tom",
+          "checkedAt": "2026-12-13",
+          "note": "Community listing with dated customer comments; exact branch uncertain because URL/title and displayed address differ."
+        }
+      ],
+      "unopenedFacebookLeads": [
+        "https://www.facebook.com/nhobundaumamtom"
+      ],
+      "note": "Foody URL/title and displayed address conflict; recent local guide corroborates Lý Thái Tổ, verify."
+    },
+    {
+      "id": "hoi-hien",
+      "name": "Bánh hỏi Hiền",
+      "locationHint": "Châu Thị Vĩnh Tế",
+      "kind": "shop",
+      "dishIds": [
+        "banh-hoi"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/goi-y-11-quan-banh-hoi-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese travel guide identifies local bánh hỏi with pork offal, grilled pork and cháo lòng; verify named venues."
+        }
+      ],
+      "note": "Grilled meat/offal and porridge; verify opening hours."
+    },
+    {
+      "id": "hoi-thu",
+      "name": "Bánh hỏi cháo lòng Thu",
+      "locationHint": "Lê Thanh Nghị",
+      "kind": "shop",
+      "dishIds": [
+        "banh-hoi"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/goi-y-11-quan-banh-hoi-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese travel guide identifies local bánh hỏi with pork offal, grilled pork and cháo lòng; verify named venues."
+        }
+      ],
+      "note": "Breakfast specialist lead."
+    },
+    {
+      "id": "hoi-dat-vo",
+      "name": "Bánh cuốn Đất Võ",
+      "locationHint": "Phan Đăng Lưu",
+      "kind": "shop",
+      "dishIds": [
+        "banh-hoi",
+        "banh-cuon-tay-son"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://vinwonders.com/vi/wonderpedia/news/goi-y-11-quan-banh-hoi-da-nang/",
+          "checkedAt": "2026-12-13",
+          "note": "Vietnamese travel guide identifies local bánh hỏi with pork offal, grilled pork and cháo lòng; verify named venues."
+        }
+      ],
+      "note": "Bình Định restaurant; verify both dish links independently."
+    }
+  ]
+}
