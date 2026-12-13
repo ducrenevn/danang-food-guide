@@ -87,12 +87,18 @@ for (const [width, height] of VIEWPORTS) {
       await expect(branch.locator('.place-area')).toContainText('Sơn Trà');
     });
 
-    test('the Where to try heading is hidden but still announced to assistive technology', async ({ page }) => {
+    test('the Where to try heading is announced, and visible only where the dialog header does not name the dish', async ({ page }) => {
       await openWhereToEat(page);
       const heading = page.getByRole('heading', { name: 'Where to try Phở', exact: true });
       await expect(heading).toHaveCount(1);
       const box = await rect(heading);
-      expect(box.width, 'the heading is visually hidden').toBeLessThanOrEqual(1.5);
+      if (width <= 360) {
+        // The dialog header hides the dish name at this width, so the heading names it.
+        await expect(heading).toBeVisible();
+        expect(box.width, 'the heading is shown').toBeGreaterThan(100);
+      } else {
+        expect(box.width, 'the heading is visually hidden').toBeLessThanOrEqual(1.5);
+      }
     });
 
     test('the places summary no longer repeats the label explanation', async ({ page }) => {

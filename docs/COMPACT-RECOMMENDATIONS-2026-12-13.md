@@ -68,7 +68,13 @@ Two existing assertions were updated to the new design, not weakened:
 
 ## Screenshots
 
-Captured at 1366×768, 390×844 and 320×640 with the tile provider stubbed, so the images are deterministic. They are in the local scratchpad, not the repository.
+Full dish dialog on Where to eat (header, tabs, list and footer), Phở, no saved hotel, with the tile provider stubbed. Before is the published base; after is this branch. The dialog height is fixed by the viewport, so the gain shows in the body: the list area is 44px taller at all three sizes, because the footer shrinks from about 70px to about 25px.
 
-- Before: `before-dish-<size>.png` and `before-library-<size>.png`
-- After: `after3-dish-<size>.png` and `after3-library-<size>.png`
+- `docs/review/compact-recommendations/before-dialog-<size>.png`
+- `docs/review/compact-recommendations/after-dialog-<size>.png`
+
+Sizes: 1366×768, 390×844, 320×640.
+
+## Visual review fix
+
+At 320px the dialog header hides the dish name (the eyebrow is hidden at 360px and below). Hiding the "Where to try" heading there left the tab with no visible dish name, so at 360px and below the heading is shown again. Wider screens keep it visually hidden. A test covers both cases.

@@ -319,4 +319,6 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
 .detail-save{display:inline-flex;flex-shrink:0;margin-left:auto}
 .detail-save:empty{display:none}
 .detail-save+#close{margin-left:0}
+/* At 360px and below the dialog header no longer names the dish, so the Where to eat heading stays visible there. */
+@media(max-width:360px){.dish-places-panel>h3.visually-hidden{position:static!important;width:auto;height:auto;margin:0 0 7px!important;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:1rem;line-height:1.3}}
 .detail-top .detail-save .save{width:44px;height:44px;min-width:44px;padding:10px;background:var(--card);border:1px solid var(--line);box-shadow:none}
