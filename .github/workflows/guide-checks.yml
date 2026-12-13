@@ -24,6 +24,9 @@ jobs:
       - run: npm run build
       - run: npm run review
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Focused hotel reload regression preflight
+        if: github.ref == 'refs/heads/feat/compact-recommendation-layout-20261213'
+        run: npx playwright test tests/browser/guide.spec.cjs -g 'hotel save, reload, edit and remove remain local and update distance sorting' --repeat-each=2 --workers=1
       - run: npm run test:browser
       - name: Keep review screenshots and test report
         if: always()
