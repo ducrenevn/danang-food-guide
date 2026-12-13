@@ -601,6 +601,38 @@ for (const [width, height] of [[320, 640], [390, 844], [1366, 704]]) {
   }
 }
 
+// Startup order: map.js registers resize and scroll listeners before pilot.js (which defines
+// `$` and the application state) has run. An early resize used to throw "$ is not defined"
+// from the frame callbacks. The page now ignores events that arrive before it has started.
+for (const [width, height] of [[320, 640], [1366, 768]]) {
+  test(`a resize or scroll before the application script has run is ignored at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await offline(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    // Hold the last script back: map.js has run (its listeners exist), pilot.js has not.
+    await page.route('**/pilot/pilot.js*', async route => { await held; await route.continue(); });
+    await page.goto('/pilot/#map', { waitUntil: 'commit' });
+    await page.waitForFunction(() => typeof fitMapHeight === 'function' && typeof $ === 'undefined');
+    await page.evaluate(async () => {
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    expect(errors, 'no error from the early events').toEqual([]);
+    release();
+    await ready(page);
+    await expect.poll(() => page.evaluate(() => typeof liveMap !== 'undefined' && !!liveMap && liveMap._loaded)).toBeTruthy();
+    // Normal resizing still refits the canvas once the application is running.
+    const before = await page.evaluate(() => document.getElementById('street-map').offsetHeight);
+    await page.setViewportSize({ width, height: height + 160 });
+    await expect.poll(() => page.evaluate(() => document.getElementById('street-map').offsetHeight)).toBeGreaterThan(before);
+    expect(errors).toEqual([]);
+  });
+}
+
 // Fitting the canvas to the screen must not move the camera when layout settles late
 // (slower fonts or images): the centre and zoom stay where they were.
 for (const [width, height] of [[1366, 768], [390, 844]]) {

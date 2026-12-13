@@ -141,7 +141,11 @@ function buildMap() {
 // floating navigation on the first screen. Positions are measured in document space, so the
 // result does not depend on how far the page is scrolled. Short screens trade map height
 // for visible attribution; the min keeps the map usable.
+// map.js loads before pilot.js, which defines `$` and the application state. Listeners registered
+// here can fire (for example a resize while mobile browsers settle) before that script has run.
+function guideStarted() { return typeof $ === 'function' && typeof S !== 'undefined'; }
 function fitMapHeight() {
+  if (!guideStarted()) return;
   const canvas = $('street-map'), frame = $('map-frame'), nav = document.querySelector('.bottom');
   if (!canvas || !frame || !nav || $('map').hidden || hotelEditor || hotelPlacement) return;
   const below = frame.offsetHeight - canvas.offsetHeight;
@@ -559,6 +563,7 @@ function scheduleCompactLayout(ensurePin = false) {
 }
 
 function updateCompactLayout() {
+  if (!guideStarted()) return;
   const sheet = $('compact'), canvas = $('street-map');
   if (!sheet || sheet.hidden || typeof S === 'undefined' || S.view !== 'map' || !canvas) {
     document.documentElement.style.removeProperty('--map-preview-clearance');
