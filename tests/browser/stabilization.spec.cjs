@@ -560,6 +560,47 @@ test('a pointer click on a pin selects it without moving focus into the summary'
   await expect(page.locator('#detail .dish-map-selected h4')).not.toBeFocused();
 });
 
+// Pointer regression: after the I2 reveal change the pins sit lower in the scrolled dialog, and
+// pressing the mouse on a pin let the browser scroll the focused pin into view before release,
+// so the click was lost (Chromium, 320×640, saved hotel). Mouse and touch must both select.
+const PIN_ID = 'pho-bun-cha-ha-noi-xua';
+for (const [width, height] of [[320, 640], [390, 844], [1366, 704]]) {
+  for (const withHotel of [false, true]) {
+    for (const input of ['mouse', 'touch']) {
+      test.describe(`pin selection by ${input} at ${width}×${height} ${withHotel ? 'with a saved hotel' : 'without a hotel'}`, () => {
+        test.use({ viewport: { width, height }, hasTouch: input === 'touch', isMobile: input === 'touch' && width < 500 });
+        test.beforeEach(async ({ page }) => {
+          await offline(page);
+          if (withHotel) await page.addInitScript(value => localStorage.setItem('taste-hotel', JSON.stringify(value)), FOCUS_HOTEL);
+        });
+        test('a press on a pin selects it', async ({ page }, info) => {
+          test.skip(input === 'touch' && info.project.name === 'firefox', 'Playwright has no touch emulation in Firefox');
+          await openDish(page, 'pho-bo');
+          await page.focus('#dish-tab-places'); await page.keyboard.press('Enter');
+          const mapButton = page.getByRole('button', { name: 'Map view' });
+          if (input === 'touch') await mapButton.tap(); else await mapButton.click();
+          await expect.poll(() => page.locator('.leaflet-container').count()).toBe(1);
+          const pin = page.locator('.leaflet-marker-icon[data-dish-pin="' + PIN_ID + '"]');
+          await expect(pin).toBeVisible();
+          // Let the reveal scroll settle, then press exactly where the pin head is drawn.
+          await page.waitForTimeout(600);
+          const point = await page.evaluate(id => {
+            const head = document.querySelector('[data-dish-pin="' + id + '"] .marker-head').getBoundingClientRect();
+            const x = head.left + head.width / 2, y = head.top + head.height / 2;
+            return { x, y, hit: !!document.elementFromPoint(x, y)?.closest('[data-dish-pin="' + id + '"]') };
+          }, PIN_ID);
+          expect(point.hit, 'the pin head is under the pointer before the press').toBe(true);
+          if (input === 'touch') await page.touchscreen.tap(point.x, point.y); else await page.mouse.click(point.x, point.y);
+          await expect(pin).toHaveAttribute('aria-pressed', 'true');
+          await expect(page.locator('#detail .dish-map-selected h4')).toBeVisible();
+          // A pointer selection never pulls focus into the summary.
+          await expect(page.locator('#detail .dish-map-selected h4')).not.toBeFocused();
+        });
+      });
+    }
+  }
+}
+
 // Fitting the canvas to the screen must not move the camera when layout settles late
 // (slower fonts or images): the centre and zoom stay where they were.
 for (const [width, height] of [[1366, 768], [390, 844]]) {

@@ -361,6 +361,11 @@ function createDishMapView(config) {
         dragging: !touch, touchZoom: !touch, zoomAnimation: !reduce, fadeAnimation: !reduce, markerZoomAnimation: !reduce,
       });
       inst.map = map; inst.mounting = false;
+      // Leaflet focuses its container on mousedown and then scrolls the page back, but not this
+      // dialog. The dialog scrolled mid-press, the pin moved from under the pointer and the click
+      // was lost (Chromium, 320×640). Focusing the container first, without scrolling, makes
+      // Leaflet's handler stand down. Keyboard focus on pins is untouched.
+      canvas.addEventListener('mousedown', () => { if (document.activeElement !== canvas) canvas.focus({ preventScroll: true }); }, true);
       inst.layer = L.layerGroup().addTo(map);
       move.hidden = !touch;
       setMoving(false);
