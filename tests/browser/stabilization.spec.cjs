@@ -304,9 +304,11 @@ for (const [width, height] of VIEWPORTS) {
         expect(overlaps(attribution, nav), 'tile attribution is not covered').toBe(false);
         expect(overlaps(canvas, nav), 'the map is not covered').toBe(false);
         // Where the screen allows it, the venue credit and (on phones) the Browse list affordance fit as well.
+        // The credit rows appear after the first fit and the canvas then shrinks to make room, so these
+        // are polled: they must hold once the layout has settled (a slow Linux WebKit run read them mid-fit).
         if (height >= 704 && !(width === 320)) {
-          expect((await rectOf(page, '#venue-coordinate-credit')).bottom, 'venue coordinate credit').toBeLessThanOrEqual(nav.top);
-          if (width < 950) expect((await rectOf(page, '#map-list-summary')).bottom, 'Browse places').toBeLessThanOrEqual(nav.top);
+          await expect.poll(async () => (await rectOf(page, '#venue-coordinate-credit')).bottom, { message: 'venue coordinate credit' }).toBeLessThanOrEqual(nav.top);
+          if (width < 950) await expect.poll(async () => (await rectOf(page, '#map-list-summary')).bottom, { message: 'Browse places' }).toBeLessThanOrEqual(nav.top);
         }
         // Resizing keeps it fitted (rotation, browser chrome) wherever the map can still fit.
         if (height >= 700) {
