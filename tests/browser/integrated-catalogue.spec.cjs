@@ -52,11 +52,14 @@ for (const width of [390,1366]) {
   });
 }
 test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
-  expect(dishes).toHaveLength(50);
+  expect(dishes).toHaveLength(66);
+  const newDishIds = ["banh-trang-kep","mit-tron","oc-hut","sua-chua-muoi","goi-ca-nam-o","banh-can","bun-rieu","be-thui-cau-mong","ca-nuc-cuon-banh-trang","banh-bao-banh-vac","kem-flan","chuoi-chien","khoai-lang-chien","banh-ca-taiyaki","cut-lon-xao-me","sua-dau-nanh"];
+  for (const id of newDishIds) expect(dishes.find(d => d.id === id && d.status === 'verified')).toBeTruthy();
+  for (const id of newDishIds) expect(photos[id]).toBeUndefined();
   expect(places).toHaveLength(90);
   expect(joins).toHaveLength(107);
   expect(Object.keys(photos)).toHaveLength(43);
-  expect(Object.keys(photos).sort()).toEqual(dishes.filter(d => d.status === 'verified' && d.drinkKind !== 'everyday').map(d => d.id).sort());
+  expect(Object.keys(photos).sort()).toEqual(dishes.filter(d => d.status === 'verified' && d.drinkKind !== 'everyday' && !newDishIds.includes(d.id)).map(d => d.id).sort());
   for (const [id, photo] of Object.entries(photos)) {
     expect(photo.src480).toBe('../images/food/' + id + '-480.webp');
     expect(photo.src960).toBe('../images/food/' + id + '-960.webp');
@@ -117,7 +120,7 @@ for (const width of [320, 1366]) {
 }
 test('only selected rich menus receive editorial groups; short menus remain simple',async({page})=>{
   const guides=require('../../data/dish-guides.json');
-  for(const [id,count,groupCount] of [['com-tam',15,3],['bun-bo-hue',8,3],['chao',8,3],['che',10,4]]) {
+  for(const [id,count,groupCount] of [['com-tam',15,3],['bun-bo-hue',8,3],['chao',8,3],['che',12,4]]) {
     await open(page,'#dish/'+id);
     await page.locator('#dish-tab-menu').click();
     const panel=page.locator('#dish-panel-menu');
