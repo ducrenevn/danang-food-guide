@@ -1,0 +1,20 @@
+# Taste Da Nang — culinary architecture implementation
+Date: 2026-12-11. Development branch only. Based on accepted application bf0195b051760a2ecdf3a677c47c3ca4134fa621 and reviewed culinary handoff b558357b32f849057cc038decadcf2206242f4fd. No culinary batch or venue candidate is approved by this implementation.
+
+## Decisions implemented
+- Optional brandGroup {id,name} on physical food/drinks place records; no new entities or routes. Validate stable slug/name/kind consistency, and independently sourced branch eligibility and provenance. Existing records require no edits.
+- Filter, sort, then group Places and dish recommendations. Single matching location renders normally. Group summary shows eligible count and closest mapped location if a hotel exists; distance sort orders by sourced straight-line distance. Branch rows keep their own addresses, notes, prices, map/directions/save actions and accessible labels. Map and Saved remain individual locations.
+- Keep existing dish tabs and discoveryNote for selective local availability advice. No compulsory restaurant association or extra street-food classification.
+- Add place kind drinks, no artificial dish link required; only drink dishes can link to drinks-led venues. Conditional Venue type filter in Places/Map and Evening drinks chooser action; text-only venue hero when no relevant image exists. Preserve existing coffee records, navigation and photo assets.
+- Clarify Coffee & drinks, Dinner, suggested Good for occasions, conditional late-night filter, reported schedule and mealTimesBasis. No open-now claim or time calculations. Use actual coordinate-source notes rather than infer location evidence from personal recommendation.
+- Use branch search aliases and group labels. Search general menu choices in Discover; merchant search does not inherit general dish descriptions or menu vocabulary. Exact recognized family menu variants require branch-specific wording (not a promise of availability).
+- Shared public catalogue projection for browser, static build and standalone review; filter draft/retired data, joins, dish guidance, unused terms and photo metadata. Copy only referenced local images into dist. Keep the already-visible Bò né draft ID as a narrow transition until the culinary promotion is accepted. This does not approve any new dishes. No private intake data in public Git; branch-root Pages remains a separate release-boundary review.
+
+## Culinary handoff
+Continue under the old compatible fields now. After the architecture branch is accepted, add brandGroup only for researched equivalent branches; retain separate physical place IDs, independent sources/status and join evidence. Use kind drinks for independently accepted beverage-led establishments, without a fabricated dish. All new fields are optional except the chosen kind. Existing aliases should represent equivalent dish family names, not evidence of merchant variants. Keep opening schedules sourced and distinct from local eating patterns. Prefer discoveryNote for independent street-food cues. No schema-driven quota for restaurant coverage.
+
+## Acceptance
+Architecture branch does not edit dishes.json, places.json, dish-places.json, dish-guides.json, photo metadata or image assets. Tests exercise optional contract validation, filtering and group logic, synthetic browser branches/venues, history and hotel handling, standalone data loading, and generated public build exclusion of unpublished fixtures. Existing regression suite retained. The content batch needs its own independent source/editorial checks and updated baseline test expectations before integration. The release owner must verify actual hosting source and approve publication of a generated, reviewed build; no Pages migration or production merge in this branch.
+
+## Deferred
+Separate brand database, group-level routes/saves, variant-level association model, live opening-hours service, generic nightlife directory, actual restaurant content, photography changes, private intake migration. No new backend or third-party services.

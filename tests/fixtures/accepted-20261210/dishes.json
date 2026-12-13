@@ -1,0 +1,444 @@
+[
+  {
+    "id": "mi-quang",
+    "name": "Mì Quảng",
+    "englishName": "Quảng-style rice noodles",
+    "description": "Wide rice noodles, a little rich broth, herbs, peanuts and crisp rice crackers.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "A brilliant first taste of Da Nang. Break the cracker into the bowl.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/mi-quang-1a",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "bo-ne",
+    "name": "Bò né",
+    "englishName": "Sizzling beef & egg",
+    "description": "Beef, fried egg and often pâté, served on a hot plate with baguette.",
+    "type": "meat",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "brunch"
+    ],
+    "status": "draft",
+    "tip": "A hearty breakfast; split a plate if you are planning another stop.",
+    "sources": [
+      {
+        "url": "https://hellodanang.vn/topAZ/quan-bo-ne-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "Local guide supports the dish description; venue is still a research candidate."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "banh-xeo",
+    "name": "Bánh xèo",
+    "englishName": "Crispy savoury pancakes",
+    "description": "Golden rice-flour pancakes with fillings, fresh herbs, rice paper and dipping sauce.",
+    "type": "pancakes",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Order a plate for the table and assemble your own wraps.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "pho-bo",
+    "name": "Phở bò",
+    "englishName": "Beef noodle soup",
+    "description": "Rice noodles in fragrant beef broth with beef, herbs and optional chilli.",
+    "type": "noodles",
+    "region": "northern-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "A comforting first breakfast. Ask for chilli on the side if you prefer mild food.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+        "checkedAt": "2026-12-10",
+        "note": "National tourism introduction checked for the dish description."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "banh-mi",
+    "name": "Bánh mì",
+    "englishName": "Vietnamese baguette",
+    "description": "A crisp baguette filled with meats or other fillings, pickled vegetables and herbs.",
+    "type": "bread",
+    "region": "vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "Easy to share, and a good option to take away.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes/",
+        "checkedAt": "2026-12-10",
+        "note": "National tourism introduction checked for the dish description."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "bun-cha",
+    "name": "Bún chả",
+    "englishName": "Hanoi grilled pork noodles",
+    "description": "Grilled pork served with rice vermicelli, herbs and sweet-sour dipping broth.",
+    "type": "noodles",
+    "region": "northern-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Dip small bundles of noodles into the broth.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/beyond-pho-5-awesome-vietnamese-noodles/",
+        "checkedAt": "2026-12-10",
+        "note": "National tourism noodle guide checked for the dish description."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "cao-lau",
+    "name": "Cao lầu",
+    "englishName": "Hội An-style noodles",
+    "description": "Chewy noodles with pork, greens, crispy toppings and a little sauce.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Especially worth trying in Hội An. A specific restaurant recommendation is still being researched.",
+    "sources": [
+      {
+        "url": "https://vietnam.travel/things-to-do/explore-food-hoi-an/",
+        "checkedAt": "2026-12-10",
+        "note": "National tourism introduction checked for the dish description; no local venue recommended yet."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "banh-beo",
+    "name": "Bánh bèo",
+    "englishName": "Steamed rice cakes",
+    "description": "Small steamed rice cakes with savoury toppings that vary by shop: shrimp, pork, mushrooms or fried shallots.",
+    "type": "dumplings",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "Order several little dishes and share them.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "kem-bo",
+    "name": "Kem bơ",
+    "englishName": "Avocado ice cream",
+    "description": "Creamy avocado paired with ice cream, sometimes topped with coconut.",
+    "type": "dessert",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "A refreshing afternoon stop.",
+    "sources": [
+      {
+        "url": "https://danangfantasticity.com/en/cho-dem/tong-hop-cac-cho-am-thuc-noi-tieng-tai-da-nang",
+        "checkedAt": "2026-12-10",
+        "note": "City tourism description of kem bơ at Bắc Mỹ An market; historic prices and hours not reused."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "ca-phe-muoi",
+    "name": "Cà phê muối",
+    "englishName": "Salted cream coffee",
+    "description": "Vietnamese coffee with a lightly salted creamy topping.",
+    "type": "drink",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "A coffee break between food stops.",
+    "sources": [
+      {
+        "url": "https://caphemuoihue.com/",
+        "checkedAt": "2026-12-10",
+        "note": "Operator introduction checked for the signature salt coffee."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "korean-bbq",
+    "name": "Korean BBQ",
+    "englishName": "Grilled meat & side dishes",
+    "description": "Grill meat at the table and enjoy it with vegetables, sauces and banchan.",
+    "type": "meat",
+    "region": "other",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Plan this as a longer shared meal.",
+    "sources": [
+      {
+        "url": "https://veteran.com.vn/en",
+        "checkedAt": "2026-12-10",
+        "note": "Restaurant operator confirms Korean barbecue menu."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "dim-sum",
+    "name": "Dim sum",
+    "englishName": "Cantonese small plates",
+    "description": "A selection of dumplings, buns and other small dishes to share.",
+    "type": "dumplings",
+    "region": "other",
+    "mealTimes": [
+      "brunch",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Order several different dishes for the table.",
+    "sources": [
+      {
+        "url": "https://grandmercuredanang.com/restaurants-bars/the-golden-dragon/",
+        "checkedAt": "2026-12-10",
+        "note": "Restaurant operator confirms the dim sum menu."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "bun-cha-ca",
+    "name": "Bún chả cá",
+    "englishName": "Fishcake noodle soup",
+    "description": "Rice vermicelli and fishcakes in a gently tangy broth, often with tomato and pumpkin.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "A particularly local breakfast option.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/bun-cha-ca-ba-hoa",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "banh-trang-thit-heo",
+    "name": "Bánh tráng cuốn thịt heo",
+    "englishName": "Pork & herb rice-paper rolls",
+    "description": "Thin slices of pork belly wrapped in rice paper with herbs and vegetables, then dipped in fermented anchovy sauce.",
+    "type": "meat",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Build a small wrap with pork and plenty of herbs. Add a little sauce first.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/que-xua",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "bun-bo-hue",
+    "name": "Bún bò Huế",
+    "englishName": "Huế-style beef noodle soup",
+    "description": "Rice vermicelli in a rich lemongrass broth, with beef and other toppings that vary by shop.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Choose the toppings you enjoy; mixed bowls can include tendon, pork loaf or blood curd.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/ie/en/da-nang-region/da-nang_2984390/restaurant/le-gia-khang-ngu-hanh-son",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "banh-dap",
+    "name": "Bánh đập",
+    "englishName": "Crisp & soft rice-paper snack",
+    "description": "A crisp rice cracker layered with a soft rice sheet, broken into pieces and dipped in a savoury sauce.",
+    "type": "snack",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "snack"
+    ],
+    "status": "verified",
+    "tip": "Break off a small piece and dip it; it pairs well with bánh bèo.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/mo/en/da-nang-region/da-nang_2984390/restaurant/banh-beo-banh-%C4%91ap",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "nem-lui",
+    "name": "Nem lụi",
+    "englishName": "Grilled pork skewers",
+    "description": "Grilled pork skewers served with herbs, rice paper and dipping sauce for making your own wraps.",
+    "type": "meat",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Slide the pork off the skewer and wrap it with herbs before dipping.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/banh-xeo-ba-duong",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "xoi-ga",
+    "name": "Xôi gà",
+    "englishName": "Chicken sticky rice",
+    "description": "Warm sticky rice topped with chicken and savoury garnishes, such as fried shallots and pickled onions.",
+    "type": "rice",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch"
+    ],
+    "status": "verified",
+    "tip": "A filling alternative to a bowl of noodles.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "bun-ga",
+    "name": "Bún gà",
+    "englishName": "Chicken noodle soup",
+    "description": "Rice noodles and chicken in a clear, savoury broth.",
+    "type": "noodles",
+    "region": "central-vietnam",
+    "mealTimes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Choose this when you feel like a simple, comforting bowl.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  },
+  {
+    "id": "hai-san",
+    "name": "Hải sản",
+    "englishName": "Seafood for sharing",
+    "description": "Seafood prepared to order in different ways, from steaming to grilling or garlic-butter dishes.",
+    "type": "seafood",
+    "region": "vietnam",
+    "mealTimes": [
+      "lunch",
+      "dinner"
+    ],
+    "status": "verified",
+    "tip": "Agree on the seafood, portion size, preparation and total price before ordering.",
+    "sources": [
+      {
+        "url": "https://guide.michelin.com/vn/en/da-nang-region/da-nang_2984390/restaurant/nam-%C4%91anh",
+        "checkedAt": "2026-12-10",
+        "note": "Published listing checked for name, address and dish; not a personal visit."
+      }
+    ],
+    "verifiedAt": "2026-12-10"
+  }
+]
