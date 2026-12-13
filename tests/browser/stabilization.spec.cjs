@@ -43,7 +43,8 @@ for (const [width, height] of VIEWPORTS) {
       await openDish(page, 'pho-bo');
       await page.locator('#dish-tab-places').click();
       const panel = page.locator('#dish-panel-places');
-      await expectClear(page, panel.locator('h3').first(), 'panel heading');
+      // The visible heading is removed in favour of the dish name in the dialog; the summary line now leads.
+      await expectClear(page, panel.locator('.selection-note').first(), 'places summary');
       await expectClear(page, panel.locator('.dish-places-tools'), 'list/map and sort controls');
       await expectClear(page, panel.locator('.place-row, .place-group').first(), 'first recommendation');
       // Once the hero name has scrolled away, the compact header names the dish.
@@ -428,7 +429,7 @@ test.describe('terminology and disclosure', () => {
     await page.locator('#detail-actions .primary').click();
     await expect(page.locator('#dish-tab-places')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#detail-actions .primary')).toBeHidden();
-    await expect(page.locator('#detail-actions .save-label')).toBeVisible();
+    await expect(page.locator('#detail-save .save')).toBeVisible();
     await page.locator('#dish-tab-discover').click();
     await expect(page.locator('#detail-actions .primary')).toHaveText('Find a place');
   });

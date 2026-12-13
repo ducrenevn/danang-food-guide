@@ -290,3 +290,35 @@ dialog .feedback-region>.toast{position:absolute;bottom:16px;width:max-content;m
 
 /* The hotel headline wraps rather than truncating, so fallback fonts never hide it. */
 .hotel-context strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* Compact recommendation rows (dish Where to eat and Places). The name leads; provenance is a small
+   label; the area and address share one line; Save sits in the upper-right corner; the route actions
+   are quieter. Visible controls are smaller, but every tap area stays 44px: Save is a 44px button,
+   and the route buttons extend their own hit area by 4px above and below. */
+.place-row .place-open{display:block;width:100%;padding:9px 14px 0;gap:0;min-height:0}
+.place-row .place-info{display:grid;gap:2px;min-width:0}
+.place-row .place-line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:1px;padding-right:40px}
+.place-row .place-info .badge{font-size:.6rem;letter-spacing:.06em;font-weight:650;color:#6d7a72;line-height:1.5}
+.place-row .place-area{margin:0;font-size:.8rem;line-height:1.4}
+.place-row .place-info>strong{display:block;margin:2px 0 0;padding-right:40px;font-size:.98rem;line-height:1.3}
+.place-row .place-info .description{display:block;margin:3px 0 0;font-size:.84rem;line-height:1.4}
+.place-row .place-info .venue-kind-label{margin-top:2px}
+.place-row .place-meta{margin-top:4px;font-size:.75rem;gap:4px 9px}
+.place-row .place-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;padding:5px 14px 7px}
+.place-row .place-actions .secondary{position:relative;min-height:36px;padding:6px 10px;font-size:.8rem;line-height:1.25;background:transparent;border:1px solid #b9c7bd;border-radius:9px;box-shadow:none}
+.place-row .place-actions .secondary::before{content:'';position:absolute;inset:-4px -2px}
+.place-row .place-actions .secondary:hover{background:var(--soft);border-color:var(--jade)}
+.place-row>.save{position:absolute;top:0;right:0;width:44px;height:44px;min-width:44px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;box-shadow:none}
+.place-row>.save::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.place-row>.save:hover::before{background:#fff}
+.place-row>.save[aria-pressed=true]::before{background:#fff4ea;border-color:var(--accent)}
+.place-row>.save svg{position:relative;width:18px;height:18px}
+.place-row>.save:focus-visible{outline-offset:-2px}
+/* The dish's own Save sits beside Close in the dialog header. */
+.detail-top .eyebrow{flex:1 1 auto}
+.detail-save{display:inline-flex;flex-shrink:0;margin-left:auto}
+.detail-save:empty{display:none}
+.detail-save+#close{margin-left:0}
+/* At 360px and below the dialog header no longer names the dish, so the Where to eat heading stays visible there. */
+@media(max-width:360px){.dish-places-panel>h3.visually-hidden{position:static!important;width:auto;height:auto;margin:0 0 7px!important;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;font-size:1rem;line-height:1.3}}
+.detail-top .detail-save .save{width:44px;height:44px;min-width:44px;padding:10px;background:var(--card);border:1px solid var(--line);box-shadow:none}

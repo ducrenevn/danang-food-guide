@@ -288,11 +288,14 @@ function placeRow(row, action, options = {}) {
   open.setAttribute('aria-label', 'Explore ' + placeAccessibleName(row));
   open.dataset.openKind = 'place'; open.dataset.openId = row.id;
   // Place cards remain text-only until authentic, rights-cleared branch media is available.
-  const info = el('div', 'place-info'); info.append(recommendationBadge(row), el('strong', '', row.name), el('span', 'muted', labels[row.area] || row.area), el('p', 'muted description', options.orderNote || row.description));
+  const info = el('div', 'place-info'), line = el('div', 'place-line'), area = el('span', 'muted place-area', labels[row.area] || row.area);
+  // Branches, and address-only places in a dish's list, are identified by their address, on the area line where it fits.
+  if (row.brandGroup || (options.compact && !mapPosition(row))) area.append(' · ', el('span', 'branch-address', row.address));
+  // Provenance is a small label on the same line as the area, so the card gains no row for it.
+  line.append(recommendationBadge(row).firstElementChild, area);
+  info.append(line, el('strong', '', row.name), el('p', 'muted description', options.orderNote || row.description));
   if (options.compact) root.classList.add('dish-place-row');
   if (row.brandGroup) root.classList.add('branch-row');
-  // Branches, and address-only places in a dish's list, are identified by their address.
-  if (row.brandGroup || (options.compact && !mapPosition(row))) info.insertBefore(el('p', 'branch-address muted', row.address), info.lastElementChild);
   if (row.kind === 'drinks') info.insertBefore(el('span', 'venue-kind-label', 'Drinks'), info.lastElementChild);
   const meta = el('div', 'place-meta'), price = GuideCore.priceLabel(row), dishPrice = associationPrice(options.join, options.orderNote);
   if (dishPrice) meta.append(el('span', 'price-estimate', dishPrice));
@@ -310,7 +313,8 @@ function placeRow(row, action, options = {}) {
     mapAction.setAttribute('aria-label', 'Show ' + placeAccessibleName(row) + ' on the city map');
     actions.append(mapAction);
   }
-  actions.append(saveButton('place', row.id)); root.append(open, actions); return root;
+  // Save sits in the upper-right corner, out of the action row, so it adds no line to the card.
+  root.append(open, actions, saveButton('place', row.id)); return root;
 }
 
 // One compact Sort control for Discover, Places and dish recommendations (the map
@@ -652,7 +656,7 @@ function dishDiscoverPanel(row, guide) {
 }
 function dishPlacesPanel(row, associations, fromMap, guide = {}) {
   const root = el('div', 'dish-places-panel'), places = el('div', 'detail-places'); places.id = 'where-to-try';
-  const title = el('h3', '', 'Where to try ' + row.name); root.append(title);
+  const title = el('h3', 'visually-hidden', 'Where to try ' + row.name); root.append(title);
   if (!associations.length) {
     const pending = el('div', 'dish-places-pending');
     // Everyday street food and drinks need no venue: curated local-finding advice replaces the pending state.
@@ -685,8 +689,8 @@ function dishPlacesPanel(row, associations, fromMap, guide = {}) {
     const sorted = associations.map(join => place(join.placeId));
     const groups = GuideCore.sortPlaceGroups(sorted, order, hotelDistance);
     const unpinned = sorted.filter(venue => !mapPosition(venue)).length;
-    summary.textContent = groupCountLabel(groups, sorted.length) + ' · Personal picks and researched suggestions are labelled separately.' +
-      (!unpinned ? '' : pinned ? ' ' + unpinned + ' without a map pin yet.' : ' Map pins pending · Directions use each address.');
+    summary.textContent = groupCountLabel(groups, sorted.length) +
+      (!unpinned ? '' : pinned ? ' · ' + unpinned + ' without a map pin yet.' : ' · Map pins pending · Directions use each address.');
     places.replaceChildren();
     groups.slice(0, limit).forEach(group => places.append(placeGroup(group, 'dish:' + row.id,
       (venue, branch) => placeRow(venue, () => openDetail('place', venue.id, fromMap),
@@ -742,7 +746,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
   // detail types that do not offer another section).
   if (configs.length === 1) {
     const standalone = el('div', 'dish-panel'); standalone.append(configs[0][2]()); body.append(standalone, guidanceSources(row, guide));
-    actions.append(saveButton('dish', row.id, true), button('Explore more dishes', 'primary', () => closeDetail()));
+    actions.append(button('Explore more dishes', 'primary', () => closeDetail()));
     return;
   }
   const keys = configs.map(c => c[0]), buttons = new Map(), panels = new Map(), container = el('div', 'dish-panels');
@@ -780,7 +784,7 @@ function renderDishTabs(row, guide, associations, body, actions, fromMap) {
     if (next) { event.preventDefault(); activate(next, true, true); }
   });
   tabs.style.setProperty('--tab-count', String(keys.length));
-  body.append(anchor, tabs, container, guidanceSources(row, guide)); actions.append(saveButton('dish', row.id, true), primary);
+  body.append(anchor, tabs, container, guidanceSources(row, guide)); actions.append(primary);
   activate(selected, false, false, false);
 }
 
@@ -790,7 +794,8 @@ function renderDetail(kind, id, fromMap = false) {
   disposeDishMap();
   if (!dialog.open) S.detailFocus = document.activeElement;
   S.detailKind = kind; S.detailId = id; S.detailFromMap = fromMap;
-  body.replaceChildren(); actions.replaceChildren();
+  body.replaceChildren(); actions.replaceChildren(); $('detail-save').replaceChildren();
+  if (kind === 'dish') $('detail-save').append(saveButton('dish', id));
   updateDetailNavigation();
   const kindLabel = $('detail-kind');
   kindLabel.textContent = kindLabel.dataset.label = kind === 'dish' ? 'The dish guide' : row.kind === 'drinks' ? 'A place for drinks' : 'A place to try';

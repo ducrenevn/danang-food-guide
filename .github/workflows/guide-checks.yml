@@ -1,7 +1,7 @@
 name: Food guide checks
 on:
   push:
-    branches: [feat/guide-foundation, feat/guide-redesign-20261210, fix/guide-usability-20261210, feat/modal-hero-20261210, feat/dish-intentions-20261210, fix/dish-tab-baseline-20261210, fix/card-grid-alignment-20261210, feat/culinary-architecture-20261211, review/culinary-integrated-20261211, feat/visitor-experience-improvements, review/consolidated-acceptance-20261211, feat/dish-recommendation-map-20261211, review/v1-release-integration-20261213]
+    branches: [feat/guide-foundation, feat/guide-redesign-20261210, fix/guide-usability-20261210, feat/modal-hero-20261210, feat/dish-intentions-20261210, fix/dish-tab-baseline-20261210, fix/card-grid-alignment-20261210, feat/culinary-architecture-20261211, review/culinary-integrated-20261211, feat/visitor-experience-improvements, review/consolidated-acceptance-20261211, feat/dish-recommendation-map-20261211, review/v1-release-integration-20261213, feat/compact-recommendation-layout-20261213]
   pull_request:
     branches: [main]
 permissions:
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -24,6 +24,9 @@ jobs:
       - run: npm run build
       - run: npm run review
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Focused hotel reload regression preflight
+        if: github.ref == 'refs/heads/feat/compact-recommendation-layout-20261213'
+        run: npx playwright test tests/browser/guide.spec.cjs -g 'hotel save, reload, edit and remove remain local and update distance sorting' --repeat-each=2 --workers=1
       - run: npm run test:browser
       - name: Keep review screenshots and test report
         if: always()

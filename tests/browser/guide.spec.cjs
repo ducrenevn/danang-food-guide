@@ -110,6 +110,13 @@ test('hotel save, reload, edit and remove remain local and update distance sorti
   expect(page.url()).not.toContain('Test');
   await page.reload();
   await expect(page.locator('#hotel-shortcut')).toContainText('Test accommodation');
+  // The hotel editor opens Map, and reload preserves that route. The saved hotel
+  // label alone does not establish catalogue/route readiness for navigation.
+  await expect(page.locator('#loading')).toBeHidden();
+  await expect(page.locator('#load-error')).toBeHidden();
+  await expect(page).toHaveURL(/#map$/);
+  await expect(page.locator('#map')).toBeVisible();
+  await expect(page.locator('#hotel-controls')).toBeVisible();
   await nav(page, 'Places');
   await page.getByRole('combobox', { name: 'Sort places', exact: true }).selectOption('distance');
   await expect(page.locator('#library')).toContainText('straight-line');
