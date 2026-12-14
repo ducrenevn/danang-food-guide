@@ -52,8 +52,8 @@ for (const width of [390,1366]) {
   });
 }
 test('expanded catalogue retains physical places and source-backed map counts', async ({page}) => {
-  expect(dishes).toHaveLength(80);
-  const newDishIds = ["banh-trang-kep","mit-tron","oc-hut","sua-chua-muoi","goi-ca-nam-o","banh-can","bun-rieu","be-thui-cau-mong","ca-nuc-cuon-banh-trang","banh-bao-banh-vac","kem-flan","chuoi-chien","khoai-lang-chien","banh-ca-taiyaki","cut-lon-xao-me","sua-dau-nanh","goi-cuon","bo-la-lot","com-hen","pha-lau-tron","banh-tieu","banh-cam","banh-trang-tron","ca-vien-chien","tau-hu","banh-kho-me","cha-bo-da-nang","banh-bao","bun-dau-mam-tom","banh-hoi"];
+  expect(dishes).toHaveLength(91);
+  const newDishIds = ["banh-trang-kep","mit-tron","oc-hut","sua-chua-muoi","goi-ca-nam-o","banh-can","bun-rieu","be-thui-cau-mong","ca-nuc-cuon-banh-trang","banh-bao-banh-vac","kem-flan","chuoi-chien","khoai-lang-chien","banh-ca-taiyaki","cut-lon-xao-me","sua-dau-nanh","goi-cuon","bo-la-lot","com-hen","pha-lau-tron","banh-tieu","banh-cam","banh-trang-tron","ca-vien-chien","tau-hu","banh-kho-me","cha-bo-da-nang","banh-bao","bun-dau-mam-tom","banh-hoi","do-nuong","chan-ga-nuong","ca-duoi-nuong","bap-xao","goi-bo-kho","trung-vit-lon","tre","sua-bap","nuoc-sam","tra-da","banh-uot"];
   for (const id of newDishIds) expect(dishes.find(d => d.id === id && d.status === 'verified')).toBeTruthy();
   for (const id of newDishIds) expect(photos[id]).toBeUndefined();
   expect(places).toHaveLength(90);
@@ -132,7 +132,7 @@ test('only selected rich menus receive editorial groups; short menus remain simp
   await open(page,'#dish/mi-quang');
   await page.locator('#dish-tab-menu').click();
   await expect(page.locator('#dish-panel-menu .menu-option-group')).toHaveCount(0);
-  await expect(page.locator('#dish-panel-menu .menu-terms').first().locator('.menu-term')).toHaveCount(5);
+  await expect(page.locator('#dish-panel-menu .menu-terms').first().locator('.menu-term')).toHaveCount(6);
 });
 
 
@@ -157,4 +157,19 @@ test('same-building venues remain individually reachable and map previews have n
   await page.locator('[data-pin="co-sau"]').press('Enter');
   await expect(page.locator('#compact')).toBeVisible();
   await expect(page.locator('#compact img, #compact .compact-thumb')).toHaveCount(0);
+});
+
+test('regional menu additions retain existing choices and are searchable', async ({page}) => {
+  const guide = require('../../data/dish-guides.json').dishes;
+  expect(guide['banh-canh'].menu.options.map(o => o.label)).toEqual(['Bánh canh cá lóc','Bánh canh chả cá','Bánh canh chả cua','Bánh canh ruộng']);
+  expect(guide['mi-quang'].menu.options.map(o => o.label)).toEqual(['Mì Quảng gà','Mì Quảng tôm thịt','Mì Quảng cá','Mì Quảng ếch','Mì Quảng sứa','Mì Quảng đặc biệt']);
+  await open(page,'#discover');
+  const search = page.getByRole('searchbox',{name:'Search dishes'});
+  for (const [q,id] of [['bánh canh ruộng','banh-canh'],['mì quảng sứa','mi-quang'],['bánh tráng cuốn bơ','banh-trang-tron']]) {
+    await search.fill(q);
+    await expect(page.locator('#discover [data-open-id="'+id+'"]')).toBeVisible();
+  }
+  await open(page,'#dish/banh-canh');
+  await page.locator('#dish-tab-menu').click();
+  await expect(page.locator('#dish-panel-menu')).toContainText('Bánh canh ruộng');
 });

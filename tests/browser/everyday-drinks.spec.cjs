@@ -2,7 +2,7 @@ const {test, expect} = require('@playwright/test');
 const dishes = require('../../data/dishes.json');
 const joins = require('../../data/dish-places.json');
 const guides = require('../../data/dish-guides.json');
-const drinks = ['nuoc-mia', 'nuoc-ep', 'nuoc-dua', 'sinh-to', 'tra-sua', 'tra-tac', 'rau-ma', 'sua-dau-nanh'];
+const drinks = ['nuoc-mia', 'nuoc-ep', 'nuoc-dua', 'sinh-to', 'tra-sua', 'tra-tac', 'rau-ma', 'sua-dau-nanh', 'sua-bap', 'nuoc-sam', 'tra-da'];
 async function open(page, hash) {
   await page.goto('/pilot/' + hash);
   await expect(page.locator('#loading')).toBeHidden();
