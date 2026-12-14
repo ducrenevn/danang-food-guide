@@ -151,3 +151,8 @@ The earlier baseline above is historical. The combined candidate contains 50 gui
 5. [Map refinement request](MAP-VISUAL-REFINEMENT-HANDOFF-2026-12-11.md) and other dated handoffs (open proposals or point-in-time history, not blanket authorization).
 
 When dated reports conflict, follow the latest accepted product decisions and the current contract; verify actual runtime behavior separately. Preserve historical evidence and add explicit supersession notes rather than erasing history.
+
+
+## Editorial scale addendum — 14 December 2026 (candidate)
+
+The recommended Discover order is curated catalogue order, not chronological import order. Prioritise defining regional foods and familiar staples, then everyday meals, snacks, desserts and drinks; selected international dishes remain immediately discoverable through their category or search. Region describes defining culinary association (and drives Local essentials), not a universal claim about birthplace. Use an Origin fact only when evidence warrants it; otherwise use Tradition or Local style. Dish occasions are useful overlapping tags, not mutually exclusive categories or venue hours. Research-only queues may separate source-supported dish targets from unconfirmed secondary associations; neither is a public dish-place join. Preserve branch identity and visitor area distinctions while administrative wards change. See the [quality pass](CULINARY-QUALITY-PASS-02-2026-12-14.md).

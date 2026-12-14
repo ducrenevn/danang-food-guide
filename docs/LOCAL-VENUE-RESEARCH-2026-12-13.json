@@ -1,7 +1,7 @@
 {
   "version": 1,
   "checkedAt": "2026-12-14",
-  "scope": "Editorial research leads, not production places. Location hints unverified; no coordinates, price guarantees, or personal endorsements.",
+  "scope": "Editorial research leads, not production places. Location hints unverified unless explicitly described as published branch addresses; no coordinates, price guarantees, or personal endorsements. dishIds = source-supported research targets, not approved menu associations. unconfirmedDishIds = speculative/ambiguous secondary targets requiring separate evidence; never auto-import. Market/area rows are discovery context, not named stalls.",
   "priorityDefinitions": {
     "A": "verify first",
     "B": "corroborate",
@@ -64,7 +64,7 @@
     {
       "id": "di-hoa-kep",
       "name": "Bánh tráng kẹp Dì Hoa",
-      "locationHint": "Núi Thành",
+      "locationHint": "62/2A Núi Thành (published branch address; entrance to verify)",
       "kind": "shop",
       "dishIds": [
         "banh-trang-kep"
@@ -91,9 +91,14 @@
           "url": "https://vnexpress.net/chu-de/dac-san-da-nang-3512-p4",
           "checkedAt": "2026-12-13",
           "note": "VnExpress feature index documents Mít trộn Bà Già and Bánh tráng kẹp Dì Hoa; historical profiles."
+        },
+        {
+          "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/di-hoa-hoa-cuong",
+          "checkedAt": "2026-12-14",
+          "note": "Exact branch profile: 62/2A Núi Thành, Hòa Cường; dry and wet rice-paper snacks, khô trứng. Published hours differ by localized profile."
         }
       ],
-      "note": "Long-running specialist; 2026 Michelin Selected. Distinguish from existing ram cuốn cải Dì Hoa. Reported alley numbering differs. 2026 city list reports 62/2A Núi Thành; exact number remains to reconcile."
+      "note": "Michelin branch profile and 2026 city list agree on 62/2A Núi Thành, Hòa Cường. Older local guide gives a different alley-number form; verify entrance, operation and menu. Distinct from ram cuốn cải Dì Hoa on Lê Duẩn. Michelin localized schedules disagree, so do not import hours."
     },
     {
       "id": "di-hoang-kep",
@@ -186,8 +191,7 @@
         "oc-hut",
         "che",
         "banh-can",
-        "goi-bo-kho",
-        "tre"
+        "goi-bo-kho"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -218,7 +222,10 @@
           "note": "Independent first-person food report originally April 2025, updated 2026; informed by local foodie groups and friends, includes positive and mixed impressions. Separate firsthand visits from unvisited suggestions."
         }
       ],
-      "note": "Market-area discovery only. Locate current stalls and confirm each dish; no guessed stall pin. Historical market-level leads for dried-beef salad and packaged tré; no specific stall claim."
+      "note": "Market-area discovery only. Locate current stalls and confirm each dish; no guessed stall pin. Historical market-level leads for dried-beef salad and packaged tré; no specific stall claim.",
+      "unconfirmedDishIds": [
+        "tre"
+      ]
     },
     {
       "id": "tran-thi-ly-snack",
@@ -742,8 +749,7 @@
       "locationHint": "Đinh Gia Trinh / Phan Đăng Lưu",
       "kind": "shop",
       "dishIds": [
-        "chuoi-chien",
-        "banh-tieu"
+        "chuoi-chien"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -759,7 +765,10 @@
           "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
         }
       ],
-      "note": "Conflicting street reports may be different vendors or relocation; resolve before importing."
+      "note": "Conflicting street reports may be different vendors or relocation; resolve before importing.",
+      "unconfirmedDishIds": [
+        "banh-tieu"
+      ]
     },
     {
       "id": "choi-fried",
@@ -768,8 +777,7 @@
       "kind": "shop",
       "dishIds": [
         "chuoi-chien",
-        "khoai-lang-chien",
-        "banh-tieu"
+        "khoai-lang-chien"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -780,7 +788,10 @@
           "note": "Additional community discovery results, including Chối and soy milk with bánh tiêu."
         }
       ],
-      "note": "Two branches reported, verify separately."
+      "note": "Two branches reported, verify separately.",
+      "unconfirmedDishIds": [
+        "banh-tieu"
+      ]
     },
     {
       "id": "chuoi-le-quang-dao",
@@ -845,8 +856,7 @@
       "locationHint": "Trần Kế Xương",
       "kind": "shop",
       "dishIds": [
-        "cut-lon-xao-me",
-        "trung-vit-lon"
+        "cut-lon-xao-me"
       ],
       "priority": "C",
       "status": "research-lead",
@@ -862,7 +872,10 @@
           "note": "Foody community listing identifies Lanh and King; older comments."
         }
       ],
-      "note": "Older, mixed reviews; verify quality and current existence before recommending. Duck egg availability must be independently confirmed."
+      "note": "Older, mixed reviews; verify quality and current existence before recommending. Duck egg availability must be independently confirmed.",
+      "unconfirmedDishIds": [
+        "trung-vit-lon"
+      ]
     },
     {
       "id": "tiem-pho",
@@ -910,8 +923,7 @@
       "locationHint": "Hà Huy Tập",
       "kind": "shop",
       "dishIds": [
-        "sua-dau-nanh",
-        "banh-tieu"
+        "sua-dau-nanh"
       ],
       "priority": "C",
       "status": "research-lead",
@@ -922,7 +934,10 @@
           "note": "Vietnamese community search with vendors and reviews on fried dough and steamed/fried buns; dates and current operation require checks."
         }
       ],
-      "note": "Unreviewed listing; verify."
+      "note": "Unreviewed listing; verify.",
+      "unconfirmedDishIds": [
+        "banh-tieu"
+      ]
     },
     {
       "id": "chin-kitchen",
@@ -1084,8 +1099,7 @@
       "locationHint": "Hùng Vương",
       "kind": "shop",
       "dishIds": [
-        "pha-lau-tron",
-        "cha-bo-da-nang"
+        "pha-lau-tron"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -1096,7 +1110,10 @@
           "note": "April 2025 VnExpress interviews owner of Phá Lấu Hương and distinguishes local tossed cooked offal from Southern stew."
         }
       ],
-      "note": "Owner interview April 2025 documents tossed beef offal and sausage sides; verify chả bò specifically, not merely chả."
+      "note": "Owner interview April 2025 documents tossed beef offal and sausage sides; verify chả bò specifically, not merely chả.",
+      "unconfirmedDishIds": [
+        "cha-bo-da-nang"
+      ]
     },
     {
       "id": "tieu-anh-quy",
@@ -1446,8 +1463,7 @@
       "locationHint": "Phan Đăng Lưu",
       "kind": "shop",
       "dishIds": [
-        "banh-hoi",
-        "banh-cuon-tay-son"
+        "banh-hoi"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -1458,7 +1474,10 @@
           "note": "Vietnamese travel guide identifies local bánh hỏi with pork offal, grilled pork and cháo lòng; verify named venues."
         }
       ],
-      "note": "Bình Định restaurant; verify both dish links independently."
+      "note": "Bình Định restaurant; verify both dish links independently.",
+      "unconfirmedDishIds": [
+        "banh-cuon-tay-son"
+      ]
     },
     {
       "id": "nhau-hung-xiec",
@@ -1526,9 +1545,7 @@
       "name": "TA – Quán Nhậu Tự Do",
       "locationHint": "branch to establish",
       "kind": "shop",
-      "dishIds": [
-        "do-nuong"
-      ],
+      "dishIds": [],
       "priority": "B",
       "status": "research-lead",
       "sources": [
@@ -1538,7 +1555,10 @@
           "note": "English local-living guide, indexed November 2026, reports neighbourhood meals and TA Quán Nhậu Tự Do. Full page fetch unavailable; indexed excerpt only."
         }
       ],
-      "note": "Indexed local guide only. Confirm name, current address and specific grill menu; no alcohol-focused expansion."
+      "note": "Indexed local guide only. Confirm name, current address and specific grill menu; no alcohol-focused expansion.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "nuong-du-muc",
@@ -1565,8 +1585,7 @@
       "locationHint": "Ngũ Hành Sơn street",
       "kind": "shop",
       "dishIds": [
-        "chan-ga-nuong",
-        "do-nuong"
+        "chan-ga-nuong"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -1582,7 +1601,10 @@
           "note": "Foody topic listings identify specific chicken-foot shops; reviews may be old."
         }
       ],
-      "note": "Mixed Foody reviews, distinguish physical branches."
+      "note": "Mixed Foody reviews, distinguish physical branches.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "hai-coi-ngo-thi-nham",
@@ -1590,8 +1612,7 @@
       "locationHint": "Ngô Thì Nhậm",
       "kind": "shop",
       "dishIds": [
-        "chan-ga-nuong",
-        "do-nuong"
+        "chan-ga-nuong"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -1607,7 +1628,10 @@
           "note": "Foody topic listings identify specific chicken-foot shops; reviews may be old."
         }
       ],
-      "note": "Older community comments; verify feet/wings and current operation."
+      "note": "Older community comments; verify feet/wings and current operation.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "hai-coi-nguyen-van-thoai",
@@ -1697,8 +1721,7 @@
       "locationHint": "Doãn Khuê / Tuyên Sơn",
       "kind": "shop",
       "dishIds": [
-        "ca-duoi-nuong",
-        "do-nuong"
+        "ca-duoi-nuong"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -1714,7 +1737,10 @@
           "note": "2024 Vietnamese roundup identifies Cô Bông, Kiều Trinh, Hoa Mập and others; verify current identity."
         }
       ],
-      "note": "September 2026 secondary check; reconcile old area hint and current address."
+      "note": "September 2026 secondary check; reconcile old area hint and current address.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "ca-duoi-kieu-trinh",
@@ -1722,8 +1748,7 @@
       "locationHint": "Phạm Văn Đồng",
       "kind": "shop",
       "dishIds": [
-        "ca-duoi-nuong",
-        "do-nuong"
+        "ca-duoi-nuong"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -1739,7 +1764,10 @@
           "note": "Secondary Vietnamese article claims suggestions from Food Đà Nẵng and Ghiền ăn vặt Facebook groups; group posts not directly accessible. Use names as search leads only."
         }
       ],
-      "note": "Historical local guide, Facebook community lead secondhand; check operation."
+      "note": "Historical local guide, Facebook community lead secondhand; check operation.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "ca-duoi-hoa-map",
@@ -1747,8 +1775,7 @@
       "locationHint": "2 Tháng 9 / Núi Thành",
       "kind": "shop",
       "dishIds": [
-        "ca-duoi-nuong",
-        "do-nuong"
+        "ca-duoi-nuong"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -1764,7 +1791,10 @@
           "note": "Vietnamese roundup places Hoa Mập on 2/9; reconcile with Núi Thành report."
         }
       ],
-      "note": "Conflicting street reports could be relocation or branches; resolve before accepting."
+      "note": "Conflicting street reports could be relocation or branches; resolve before accepting.",
+      "unconfirmedDishIds": [
+        "do-nuong"
+      ]
     },
     {
       "id": "ca-duoi-421",
@@ -2061,8 +2091,7 @@
       "locationHint": "retail branch to establish",
       "kind": "producer",
       "dishIds": [
-        "cha-bo-da-nang",
-        "tre"
+        "cha-bo-da-nang"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -2073,7 +2102,10 @@
           "note": "Báo Đà Nẵng Jan 2026 documents tré, galangal, thính and banana-leaf wrapping, and Cô Huệ beef sausage production."
         }
       ],
-      "note": "Báo Đà Nẵng profile identifies producer and product types; confirm public retail access and exact menu."
+      "note": "Báo Đà Nẵng profile identifies producer and product types; confirm public retail access and exact menu.",
+      "unconfirmedDishIds": [
+        "tre"
+      ]
     },
     {
       "id": "sua-nguyen-hao",
@@ -2101,7 +2133,6 @@
       "locationHint": "Bà Huyện Thanh Quan",
       "kind": "shop",
       "dishIds": [
-        "sua-bap",
         "sua-dau-nanh"
       ],
       "priority": "B",
@@ -2118,7 +2149,10 @@
           "note": "2024 local guide mentions soy milk stalls and Sữa Bắp Phố Hội; brand name alone does not prove a current corn-milk menu."
         }
       ],
-      "note": "Brand name suggests corn but quoted articles describe soy milk; confirm actual corn drink before linking."
+      "note": "Brand name suggests corn but quoted articles describe soy milk; confirm actual corn drink before linking.",
+      "unconfirmedDishIds": [
+        "sua-bap"
+      ]
     },
     {
       "id": "sua-di-hue",
@@ -2174,8 +2208,7 @@
       "locationHint": "Châu Thị Vĩnh Tế",
       "kind": "shop",
       "dishIds": [
-        "banh-mi",
-        "sua-dau-nanh"
+        "banh-mi"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -2191,7 +2224,10 @@
           "note": "2024 local guide mentions soy milk stalls and Sữa Bắp Phố Hội; brand name alone does not prove a current corn-milk menu."
         }
       ],
-      "note": "Reported breakfast pairing; confirm exact branch and current soy milk."
+      "note": "Reported breakfast pairing; confirm exact branch and current soy milk.",
+      "unconfirmedDishIds": [
+        "sua-dau-nanh"
+      ]
     },
     {
       "id": "nuoc-sam-kim-ngan",
@@ -2463,8 +2499,7 @@
       "locationHint": "Lý Văn Tố",
       "kind": "shop",
       "dishIds": [
-        "mi-quang",
-        "com-chay"
+        "mi-quang"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -2475,7 +2510,10 @@
           "note": "Independent first-person food report originally April 2025, updated 2026; informed by local foodie groups and friends, includes positive and mixed impressions. Separate firsthand visits from unvisited suggestions."
         }
       ],
-      "note": "First-person positive vegetarian mì Quảng report; do not assume rice meals, confirm separately."
+      "note": "First-person positive vegetarian mì Quảng report; do not assume rice meals, confirm separately.",
+      "unconfirmedDishIds": [
+        "com-chay"
+      ]
     },
     {
       "id": "mi-quang-nu-do",
@@ -2517,8 +2555,7 @@
       "locationHint": "Dương Tự Minh",
       "kind": "stall",
       "dishIds": [
-        "mi-quang",
-        "bun-bo-hue"
+        "mi-quang"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -2529,7 +2566,10 @@
           "note": "Independent first-person food report originally April 2025, updated 2026; informed by local foodie groups and friends, includes positive and mixed impressions. Separate firsthand visits from unvisited suggestions."
         }
       ],
-      "note": "First-person account of mixed mì Quảng; verify whether both dishes still sold."
+      "note": "First-person account of mixed mì Quảng; verify whether both dishes still sold.",
+      "unconfirmedDishIds": [
+        "bun-bo-hue"
+      ]
     },
     {
       "id": "bun-mam-be-ha",
@@ -2678,9 +2718,7 @@
       "locationHint": "Đống Đa",
       "kind": "shop",
       "dishIds": [
-        "bun-thit-nuong",
-        "nem-lui",
-        "bo-la-lot"
+        "bun-thit-nuong"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -2691,16 +2729,18 @@
           "note": "Independent first-person food report originally April 2025, updated 2026; informed by local foodie groups and friends, includes positive and mixed impressions. Separate firsthand visits from unvisited suggestions."
         }
       ],
-      "note": "Positive first-person report, source also describes related grill dishes; verify every dish separately at Đà Nẵng branch, not Hanoi."
+      "note": "Positive first-person report, source also describes related grill dishes; verify every dish separately at Đà Nẵng branch, not Hanoi.",
+      "unconfirmedDishIds": [
+        "nem-lui",
+        "bo-la-lot"
+      ]
     },
     {
       "id": "nem-nuong-phu-hong",
       "name": "Nem Nướng Phú Hồng",
       "locationHint": "Thanh Khê",
       "kind": "shop",
-      "dishIds": [
-        "nem-lui"
-      ],
+      "dishIds": [],
       "priority": "B",
       "status": "research-lead",
       "sources": [
@@ -2715,7 +2755,10 @@
           "note": "Official city tourism 2026 Michelin list, useful for names and award context, district labels sometimes conflict with branch profiles."
         }
       ],
-      "note": "Michelin listing but first-person writer found sauce too sweet. Verify distinct nem nướng vs nem lụi; do not link automatically."
+      "note": "Michelin listing but first-person writer found sauce too sweet. Verify distinct nem nướng vs nem lụi; do not link automatically.",
+      "unconfirmedDishIds": [
+        "nem-lui"
+      ]
     },
     {
       "id": "com-ga-ba-thuy",
@@ -2742,8 +2785,7 @@
       "locationHint": "An Mỹ 08",
       "kind": "shop",
       "dishIds": [
-        "cao-lau",
-        "mi-quang"
+        "cao-lau"
       ],
       "priority": "A",
       "status": "research-lead",
@@ -2754,7 +2796,10 @@
           "note": "Independent first-person food report originally April 2025, updated 2026; informed by local foodie groups and friends, includes positive and mixed impressions. Separate firsthand visits from unvisited suggestions."
         }
       ],
-      "note": "Positive firsthand report on fresh noodles reportedly delivered from Hội An; confirm both dishes and supply claims."
+      "note": "Positive firsthand report on fresh noodles reportedly delivered from Hội An; confirm both dishes and supply claims.",
+      "unconfirmedDishIds": [
+        "mi-quang"
+      ]
     },
     {
       "id": "chao-co-chu-nho",
@@ -2858,8 +2903,7 @@
       "locationHint": "coastal road, branch to establish",
       "kind": "shop",
       "dishIds": [
-        "hai-san",
-        "ca-duoi-nuong"
+        "hai-san"
       ],
       "priority": "B",
       "status": "research-lead",
@@ -2880,7 +2924,10 @@
           "note": "2024 Vietnamese roundup identifies Cô Bông, Kiều Trinh, Hoa Mập and others; verify current identity."
         }
       ],
-      "note": "Ray claim requires menu confirmation; mixed district labels. Confirm location and price units."
+      "note": "Ray claim requires menu confirmation; mixed district labels. Confirm location and price units.",
+      "unconfirmedDishIds": [
+        "ca-duoi-nuong"
+      ]
     },
     {
       "id": "banh-mi-co-tien",
@@ -2919,6 +2966,44 @@
         }
       ],
       "note": "Recent English guide identifies fresh rolls, verify menu and positioning; likely more visitor-oriented."
+    },
+    {
+      "id": "che-lien-dien-bien-phu",
+      "name": "Chè Liên (Điện Biên Phủ)",
+      "locationHint": "320 Điện Biên Phủ",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://chelien.com.vn/",
+          "checkedAt": "2026-12-14",
+          "note": "Operator homepage confirms three branch street addresses; branch-specific menu/coordinates not established."
+        }
+      ],
+      "note": "Published operator branch address; confirm current operation, exact branch menu, entrance and area. Existing Hải Phòng branch is separate. No inherited menu or coordinates."
+    },
+    {
+      "id": "che-lien-le-thanh-nghi",
+      "name": "Chè Liên (Lê Thanh Nghị)",
+      "locationHint": "80 Lê Thanh Nghị",
+      "kind": "shop",
+      "dishIds": [
+        "che"
+      ],
+      "priority": "B",
+      "status": "research-lead",
+      "sources": [
+        {
+          "url": "https://chelien.com.vn/",
+          "checkedAt": "2026-12-14",
+          "note": "Operator homepage confirms three branch street addresses; branch-specific menu/coordinates not established."
+        }
+      ],
+      "note": "Published operator branch address; confirm current operation, exact branch menu, entrance and area. Existing Hải Phòng branch is separate. No inherited menu or coordinates."
     }
   ]
 }

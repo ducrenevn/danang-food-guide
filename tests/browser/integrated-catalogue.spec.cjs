@@ -132,7 +132,7 @@ test('only selected rich menus receive editorial groups; short menus remain simp
   await open(page,'#dish/mi-quang');
   await page.locator('#dish-tab-menu').click();
   await expect(page.locator('#dish-panel-menu .menu-option-group')).toHaveCount(0);
-  await expect(page.locator('#dish-panel-menu .menu-terms').first().locator('.menu-term')).toHaveCount(6);
+  await expect(page.locator('#dish-panel-menu .menu-terms').first().locator('.menu-term')).toHaveCount(7);
 });
 
 
@@ -162,7 +162,7 @@ test('same-building venues remain individually reachable and map previews have n
 test('regional menu additions retain existing choices and are searchable', async ({page}) => {
   const guide = require('../../data/dish-guides.json').dishes;
   expect(guide['banh-canh'].menu.options.map(o => o.label)).toEqual(['Bánh canh cá lóc','Bánh canh chả cá','Bánh canh chả cua','Bánh canh ruộng']);
-  expect(guide['mi-quang'].menu.options.map(o => o.label)).toEqual(['Mì Quảng gà','Mì Quảng tôm thịt','Mì Quảng cá','Mì Quảng ếch','Mì Quảng sứa','Mì Quảng đặc biệt']);
+  expect(guide['mi-quang'].menu.options.map(o => o.label)).toEqual(['Mì Quảng gà','Mì Quảng tôm thịt','Mì Quảng cá','Mì Quảng ếch','Mì Quảng sứa','Mì Quảng chay','Mì Quảng đặc biệt']);
   await open(page,'#discover');
   const search = page.getByRole('searchbox',{name:'Search dishes'});
   for (const [q,id] of [['bánh canh ruộng','banh-canh'],['mì quảng sứa','mi-quang'],['bánh tráng cuốn bơ','banh-trang-tron']]) {
@@ -172,4 +172,22 @@ test('regional menu additions retain existing choices and are searchable', async
   await open(page,'#dish/banh-canh');
   await page.locator('#dish-tab-menu').click();
   await expect(page.locator('#dish-panel-menu')).toContainText('Bánh canh ruộng');
+});
+
+test('editorial collections follow regional and occasion tags, with curated first dishes', async ({page}) => {
+  await open(page,'#discover');
+  await expect(page.locator('#discover .card').first().locator('[data-open-id]')).toHaveAttribute('data-open-id','mi-quang');
+  await page.getByRole('button',{name:'Local essentials',exact:true}).click();
+  for (const id of ['mi-quang','banh-trang-thit-heo','goi-ca-nam-o','banh-trang-kep']) await expect(page.locator('#discover [data-open-id="'+id+'"]')).toBeVisible();
+  for (const id of ['xoi-ga','bun-ga','bun-rieu','korean-bbq']) await expect(page.locator('#discover [data-open-id="'+id+'"]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Small bites',exact:true}).click();
+  await expect(page.locator('#discover [data-open-id="oc-hut"]')).toBeVisible();
+  await expect(page.locator('#discover [data-open-id="tra-da"]')).toHaveCount(0);
+  await open(page,'#dish/com-chay');
+  await page.locator('#dish-tab-menu').click();
+  const groups=page.locator('#dish-panel-menu .menu-option-group');
+  await expect(groups).toHaveCount(2);
+  await expect(groups.locator('.menu-group-title')).toHaveText(['Rice & shared dishes','Noodles & rolls']);
+  await groups.nth(1).locator('summary').click();
+  await expect(groups.nth(1)).toContainText('Phở chay');
 });

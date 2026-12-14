@@ -14,8 +14,13 @@
     "sources": [
       {
         "url": "https://guide.michelin.com/us/en/da-nang-region/da-nang_2984390/restaurant/my-quang-co-sau",
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-14",
         "note": "Published listing checked for name, address and dish; not a personal visit."
+      },
+      {
+        "url": "https://danangfantasticity.com/cn/my-quang-co-sau",
+        "checkedAt": "2026-12-14",
+        "note": "25 Sep 2024 city profile corroborates street number and historical Sơn Trà location; reports daily service, conflicts with current Michelin."
       }
     ],
     "coordinates": {
@@ -33,7 +38,7 @@
       "dinner"
     ],
     "orderNote": "Try Mì Quảng with chicken, fish or shrimp. Pork belly with rice paper and herbs is another option.",
-    "practicalNote": "On the east bank of the Hàn River. Published opening days disagree; check before going.",
+    "practicalNote": "East bank of the Hàn River. Michelin and city tourism list 397 Trần Hưng Đạo; the mapped node has a different house number. Published opening days conflict, so confirm before travelling.",
     "mealTimesBasis": "Suggested meal occasions from the published menu and service information; not live opening status."
   },
   {
@@ -599,7 +604,7 @@
     "name": "Bà Vui",
     "kind": "food",
     "nameLang": "vi",
-    "description": "A focused chicken menu: sticky rice or a bowl of chicken noodles.",
+    "description": "Long-running chicken specialist serving chicken vermicelli soup and chicken sticky rice.",
     "area": "hai-chau",
     "address": "55 Lê Hồng Phong, Đà Nẵng",
     "cuisine": "vietnamese",
@@ -609,7 +614,7 @@
     "sources": [
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-vui",
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-14",
         "note": "Published listing checked for name, address and dish; not a personal visit."
       }
     ],
@@ -619,7 +624,7 @@
       "dinner"
     ],
     "mealTimesBasis": "Editorial meal suggestions informed by published menu and service information; not live opening status.",
-    "orderNote": "Choose xôi gà for sticky rice topped with pulled chicken and fried shallots, or bún gà for a brothy bowl.",
+    "orderNote": "Try bún gà for a clear, lightly tangy broth, or xôi gà with pulled chicken, pickled onions and fried shallots.",
     "practicalNote": "Useful when you want a simple choice between rice and noodles."
   },
   {
@@ -1096,7 +1101,7 @@
     "sources": [
       {
         "url": "https://guide.michelin.com/en/da-nang-region/da-nang_2984390/restaurant/ba-%C4%91ong",
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-14",
         "note": "Michelin identifies 145 Huỳnh Thúc Kháng, crispy roast pork and mixed toppings, fresh sugarcane juice, daily 06:00–19:00 and cash only. The alternative address reported elsewhere remains unresolved."
       },
       {
@@ -1108,6 +1113,11 @@
         "url": "https://khamphadanang.vn/dia-diem/bun-mam-ba-dong-da-nang/",
         "checkedAt": "2026-12-11",
         "note": "Local review corroborates 145 Huỳnh Thúc Kháng and topping choices; old menu text and diner prices conflict, so no numeric structured price assigned."
+      },
+      {
+        "url": "https://danangfantasticity.com/tin-tuc/danh-sach-cac-co-so-an-uong-michelin-guide-da-nang-2026",
+        "checkedAt": "2026-12-14",
+        "note": "2026 city list; useful branch-name discovery, district/address discrepancies remain."
       }
     ],
     "mealTimes": [
@@ -1117,7 +1127,7 @@
     ],
     "mealTimesBasis": "Suggested occasions informed by reviewed venue listings, not live opening status.",
     "orderNote": "Try bún mắm heo quay (crispy roast pork) or thập cẩm (mixed toppings). Michelin also mentions fresh sugarcane juice as an accompaniment; ask whether it is available.",
-    "practicalNote": "A daytime specialist; Michelin and local review identify 145 Huỳnh Thúc Kháng, but a separate city listing reportedly gives 141 Lê Duẩn. Confirm the exact branch before travelling. Hours and older menu prices differ; bring cash. The map marker identifies a named business on Huỳnh Thúc Kháng; exact numbered door remains uncertain.",
+    "practicalNote": "Daytime noodle shop. The branch-level Michelin listing says 145 Huỳnh Thúc Kháng; the city list says 141 Lê Duẩn. The map pin is for the named business on Huỳnh Thúc Kháng, not a confirmed numbered door. Confirm the exact branch and hours before travelling; bring cash.",
     "allergyNote": "Fermented fish dressing and peanuts are common; ask about other toppings and sauces.",
     "coordinates": {
       "lat": 16.0574457,
@@ -1657,7 +1667,7 @@
     "sources": [
       {
         "url": "https://visitdanang.travel/vi/phat-cuong-voi-top-6-quan-ram-cuon-cai-da-nang-ngon-chuan-vi-10977",
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-14",
         "note": "Local tourism guide describes fried rolls with mustard greens, rice paper, vegetables and dipping sauce; Dì Hoa and Bà Thanh addresses, service and reference prices."
       },
       {
@@ -1672,7 +1682,7 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Order freshly fried ram with cải xanh, herbs, rice paper and dipping sauce.",
-    "practicalNote": "Simple seating. Published guides quote about 10,000–25,000 VND per portion; confirm portion size and today's price. The map pin is still being checked because published addresses differ; confirm the entrance before travelling.",
+    "practicalNote": "Small alley snack shop. This is Ram Cuốn Cải Dì Hoa on Lê Duẩn, not the rice-paper snack shop Dì Hoa on Núi Thành. Confirm the entrance and current price before going; pin withheld pending verification.",
     "googlePlaceId": "ChIJZTUxHxIZQjERgcUzY-Ito5U",
     "openingHours": "Reported daily 16:00–21:00; check before visiting."
   },
@@ -1984,7 +1994,7 @@
     "sources": [
       {
         "url": "https://chelien.com.vn/",
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-14",
         "note": "Operator website confirms Hải Phòng branch at 175 Hải Phòng; additional branches 320 Điện Biên Phủ and 80 Lê Thanh Nghị, not separately imported."
       },
       {
@@ -2005,7 +2015,7 @@
     ],
     "mealTimesBasis": "Suggested occasions from published food and venue evidence, not live opening status.",
     "orderNote": "Try chè Thái sầu riêng if you like durian, or ask for chè Thái không sầu riêng; bean and coconut desserts are alternatives.",
-    "practicalNote": "Casual dessert stop. Local menu transcription lists many chè choices around 15,000–25,000 VND; confirm current menu. Other branches are separate locations. City tourism reference is 15–35k VND; exact dessert prices depend on the choice and current menu.",
+    "practicalNote": "This is the 175 Hải Phòng branch. The operator also lists separate Điện Biên Phủ and Lê Thanh Nghị branches. Choose chè by topping and confirm the current menu and price.",
     "googlePlaceId": "ChIJJRvF6kkYQjERxtXYO1fCZCY",
     "openingHours": "City tourism listing reports daily 08:00–23:00; check before visiting."
   },
